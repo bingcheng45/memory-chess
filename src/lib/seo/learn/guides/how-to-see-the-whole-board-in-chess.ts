@@ -4,8 +4,11 @@ const guide: LearnDocument = {
   meta: {
     slug: "how-to-see-the-whole-board-in-chess",
     title: "How to See the Whole Board in Chess",
+    searchTitle: "How to See the Whole Board in Chess: 5-Step Sweep",
     h1: "How to see the whole board in chess",
     description: "Learn how to see the whole board in chess by naming every piece on the four edges before each move. Then trace enemy lines after a capture or pawn move.",
+    searchDescription:
+      "To see the whole board in chess, sweep from the edges in before each move: name every piece on the a-file, h-file and back ranks, then trace enemy lines.",
     group: "board-vision",
     level: "beginner",
     publishedAt: "2026-03-24T00:00:00.000Z",

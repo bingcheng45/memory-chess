@@ -28,6 +28,7 @@ describe("buildLearnPageMetadata", () => {
     ["how-to-play-memory-chess-board-game", "How to Play Memory Chess: Rules and How to Win"],
     ["chess-coordinates-practice", "Chess Coordinates Practice: Free Trainer + Drills"],
     ["how-to-stop-blundering-in-chess", "How to Stop Blundering in Chess: A 5-Step Check"],
+    ["how-to-see-the-whole-board-in-chess", "How to See the Whole Board in Chess: 5-Step Sweep"],
   ])("titles the English %s guide %p in search and on its share card", (slug, title) => {
     const metadata = buildLearnPageMetadata(pageFor(slug));
 
@@ -38,6 +39,18 @@ describe("buildLearnPageMetadata", () => {
     const english = buildLearnPageMetadata(pageFor("blindfold-chess-training-for-beginners"));
     const searchDescription =
       "Blindfold chess training in about five weeks: 3 to 6 minutes of drills a day, a pass mark for each of four stages, and a free browser trainer to practise on.";
+
+    expect([english.description, english.openGraph?.description, english.twitter?.description]).toEqual([
+      searchDescription,
+      searchDescription,
+      searchDescription,
+    ]);
+  });
+
+  it("gives the English whole-board guide its search description", () => {
+    const english = buildLearnPageMetadata(pageFor("how-to-see-the-whole-board-in-chess"));
+    const searchDescription =
+      "To see the whole board in chess, sweep from the edges in before each move: name every piece on the a-file, h-file and back ranks, then trace enemy lines.";
 
     expect([english.description, english.openGraph?.description, english.twitter?.description]).toEqual([
       searchDescription,

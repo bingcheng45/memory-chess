@@ -61,7 +61,7 @@ they key their data by the raw page address, which the scrubber can't fully clea
 
 `round_source` values: `home_quick`, `home_intro`, `home_tier`, `calibration`, `calibration_cta`, `guide_cta`,
 `guide_try`, `blindfold_page`, `article_cta`, `game_form`, `tile_drill`, `try_again`, `insight`, `result_next`, `plan`, `daily`, `review`,
-`dashboard`, `share`, `link` (a round link naming no known source).
+`dashboard`, `share`, `header` (the Play button in the site header), `link` (a round link naming no known source).
 
 ## Never collected
 

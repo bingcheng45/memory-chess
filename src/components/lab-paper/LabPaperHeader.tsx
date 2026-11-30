@@ -6,6 +6,8 @@ import { Link, usePathname } from "@/i18n/navigation";
 import LanguageSettings from "@/components/ui/LanguageSettings";
 import SiteLink from "@/components/ui/SiteLink";
 import { useDailyState } from "@/hooks/useDailyState";
+import { DEFAULT_PRESET } from "@/lib/game/configPrefill";
+import { playHref } from "@/lib/game/roundLink";
 import { HeaderStreakChip } from "./HeaderStreakChip";
 import "./lab-paper.css";
 import "./lab-header-fit.css";
@@ -20,7 +22,9 @@ const SITE_LINKS = [
   { href: "/about", key: "about", extra: true },
 ] as const;
 
-const PLAY_HREF = "/game";
+const GAME_HREF = "/game";
+/** Starts the default round straight away; the setup form stays at the plain game address the nav links to. */
+const PLAY_HREF = playHref(DEFAULT_PRESET.pieceCount, DEFAULT_PRESET.memorizeTime, "header");
 const MENU_ONLY_LINKS = [{ href: "/changelog", key: "changelog" }] as const;
 
 export interface PageSectionLink {
@@ -119,7 +123,7 @@ function SiteLinkWithDailyDot({ link, dailyReady, ...props }: SiteLinkWithDailyD
   const nav = useTranslations("common.nav");
   const entry = useTranslations("dailyEntry");
   const label = nav(link.key);
-  const prefetch = link.href === PLAY_HREF ? undefined : false;
+  const prefetch = link.href === GAME_HREF ? undefined : false;
   if (link.href !== "/dashboard" || !dailyReady) return <SiteLink href={link.href} label={label} prefetch={prefetch} {...props} />;
   return (
     <Link href={link.href} prefetch={prefetch} {...props} aria-label={entry("navReady", { label })}>

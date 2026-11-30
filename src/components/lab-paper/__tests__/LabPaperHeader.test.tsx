@@ -4,6 +4,8 @@ import { LabPaperHeader } from "@/components/lab-paper/LabPaperHeader";
 import { LabHomeHeader } from "@/components/home/LabHomeHeader";
 import type { LabSummaryData } from "@/hooks/useLabData";
 import { EMPTY_SUMMARY } from "@/lib/lab/summary";
+import { roundSourceFrom } from "@/lib/analytics/events";
+import { roundSourceParam } from "@/lib/game/roundLink";
 import deMessages from "../../../../messages/de.json";
 
 let mockPathname = "/";
@@ -27,6 +29,8 @@ const hrefsOf = (container: HTMLElement) =>
   within(container)
     .getAllByRole("link")
     .map((link) => [link.textContent, link.getAttribute("href")]);
+
+const HEADER_ROUND = "/game?pieceCount=6&memorizeTime=10&from=header";
 
 const SITE = [
   ["Play", "/game"],
@@ -55,13 +59,20 @@ describe("the Lab Paper header", () => {
     expect(within(wordmark).getByText("Chess")).toHaveClass("lab-wordmark-chess");
   });
 
-  it("links the site's pages with no page menu of its own, and plays a round from a Play button", () => {
+  it("links the site's pages with no page menu of its own, and starts the default round from a Play button", () => {
     renderWithIntl(<LabPaperHeader />);
 
     expect(hrefsOf(screen.getByRole("navigation", { name: "Main" }))).toEqual(SITE);
     expect(screen.queryByRole("button", { name: "Lab" })).toBeNull();
-    expect(screen.getByRole("link", { name: "Play Play" }).getAttribute("href")).toBe("/game");
+    expect(screen.getByRole("link", { name: "Play Play" }).getAttribute("href")).toBe(HEADER_ROUND);
     expect(screen.getByRole("button", { name: /change language/i })).toBeInTheDocument();
+  });
+
+  it("names the header as the round's source, so a round it starts is counted apart from the others", () => {
+    renderWithIntl(<LabPaperHeader />);
+    const href = screen.getByRole("link", { name: "Play Play" }).getAttribute("href")!;
+
+    expect(roundSourceFrom(roundSourceParam(new URL(href, "https://thememorychess.com").searchParams))).toBe("header");
   });
 
   it("marks the link to the current route, and to the route a nested page sits under, as the current page", () => {
@@ -136,7 +147,7 @@ describe("the homepage's header", () => {
     const trigger = screen.getByRole("button", { name: "Lab" });
 
     expect(hrefsOf(screen.getByRole("navigation", { name: "Main" }))).toEqual(SITE);
-    expect(screen.getByRole("link", { name: "Play a free round" }).getAttribute("href")).toBe("/game");
+    expect(screen.getByRole("link", { name: "Play a free round" }).getAttribute("href")).toBe(HEADER_ROUND);
     expect(trigger).toHaveAttribute("aria-expanded", "false");
     expect(screen.queryByRole("link", { name: /^Notebook/ })).toBeNull();
 

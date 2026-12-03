@@ -14,7 +14,7 @@ Word counts include the h1, description, quick answer, takeaways, audience lines
 ## What exists today
 
 - 14 guides under `/learn/<slug>`, defined in `src/lib/seo/learn/guides/*.ts` and ordered in `guides/index.ts`. The brief said 15. The 15th and 16th URLs are retired guides that now redirect (`chess-board-vision-drills` and `working-memory-exercises-for-chess`, in `src/lib/seo/learn/retired.ts`).
-- 3 articles under `/articles/<slug>`, defined in `src/lib/articles/entries/*.ts`. All three are about a person and translated into 23 locales. Learn is English-only.
+- 6 articles under `/articles/<slug>`, defined in `src/lib/articles/entries/*.ts`. All six are about a person and translated into 23 locales. Learn is English-only. The Articles table below lists the first three. `miguel-najdorf`, `garry-kasparov` and `dominic-obrien` came later, in #195 and #196.
 - The hub groups guides by 4 goals (`reduce-blunders`, `visualization`, `memory`, `routine`) in `src/lib/seo/learn/schema.ts`.
 - Learn is the last main section still drawn in the old dark editorial shell (`EditorialPageShell`). Home, Play, Articles, Leaderboard, Dashboard, About and Changelog use Lab Paper. `/learn` is not in `LAB_PAPER_ROUTES` (`src/lib/lab-paper/routes.ts`). Matching "our existing designs" therefore means moving Learn onto Lab Paper. See the reference screenshots `learn-1440.png` against `articles-1440.png`.
 
@@ -173,8 +173,11 @@ Read time "today" is the hand-typed `timeToRead`. "Derived" is words divided by 
 | [How Judit Polgár played blindfold chess at age seven](/articles/judit-polgar) | 1138 | Judit Polgár | 6 pieces, 5s | `blindfold-chess-training-for-beginners` | 11 |
 | [Adriaan de Groot's 1944 test of chess memory, by the numbers](/articles/adriaan-de-groot) | 1134 | Adriaan de Groot | 22 pieces, 5s | `chess-memory-training`, `how-to-see-the-whole-board-in-chess` | 11 |
 | [How Magnus Carlsen names a famous game from one position](/articles/magnus-carlsen) | 1134 | Magnus Carlsen | 12 pieces, 5s | `chess-pattern-recognition-drills`, `chess-visualization-exercises` | 11 |
+| [How Miguel Najdorf played 45 blindfold games at once](/articles/miguel-najdorf) | 954 | Miguel Najdorf | 12 pieces, 15s | `blindfold-chess-training-for-beginners`, `chess-visualization-exercises` | 10 |
+| [Garry Kasparov's memory test: 117 of 120 pieces](/articles/garry-kasparov) | 1073 | Garry Kasparov | 8 pieces, 5s | `chess-memory-training`, `chess-pattern-recognition-drills` | 8 |
+| [Dominic O'Brien's memory palace, and what it means for chess](/articles/dominic-obrien) | 1065 | Dominic O'Brien | 12 pieces, 20s | `chess-memory-training`, `chess-visualization-exercises` | 12 |
 
-Each article has a portrait with a licence credit, a fact file, a typed-in body, one drill CTA, a "Train it with a guide" list and a numbered source list. Questions they answer: "How did Judit Polgár learn blindfold chess?", "What did de Groot's chess memory experiment find?", "How good is Magnus Carlsen's memory?", "Do strong players remember random positions better?".
+Each article has a portrait with a licence credit, a fact file, a typed-in body, one drill CTA, a "Train it with a guide" list and a numbered source list. Questions they answer: "How did Judit Polgár learn blindfold chess?", "What did de Groot's chess memory experiment find?", "How good is Magnus Carlsen's memory?", "Do strong players remember random positions better?", "What is the blindfold chess world record?", "Do chess players have a photographic memory?", "Can a memory palace help at chess?".
 
 ### Current CTAs, in one place
 
@@ -220,5 +223,5 @@ The group order on the hub follows a reader's path: start, see the board, hold i
 - **No images in any guide.** `public/images/learn/` holds 4 SVGs (`blunder-board.svg`, `memory-stack.svg`, `routine-path.svg`, `visualization-map.svg`) that nothing references.
 - **Diagrams are checked but never drawn.** 50 positions across 11 guides are replayed by `guideFacts.test.ts`, and every one is described only in prose ("Put a White bishop on b5, a Black knight on c6 ..."). These are the cheapest diagrams the revamp can add: the data and the checks already exist.
 - **Everything is beginner level.** 12 guides say Beginner and 2 say Beginner to Intermediate. A level filter has nothing to filter today.
-- **Only 3 articles, all biographies.** Article CTAs from guides are limited to these three.
+- **Only 6 articles, all biographies.** Article CTAs from guides are limited to these six.
 - **Inbound links are uneven.** `how-to-think-in-chess-for-beginners` has 1 inbound guide link.

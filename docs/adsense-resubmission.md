@@ -42,11 +42,13 @@ The full review is at https://claude.ai/artifact/UPqNtC1LBciiv9FMzKNJyq. In shor
       `ads.txt` stay, so site verification keeps working. Set `ADSENSE_SCRIPT_ENABLED` to `true` in `src/lib/adsense.ts`,
       merge and deploy before submitting, then confirm `curl -s https://thememorychess.com/ | grep -c adsbygoogle`
       prints 1. Turn it off again if the submission is rejected.
-- [ ] **www works.** In Vercel Domains, `www.thememorychess.com` is attached as a 308 redirect to
-      `thememorychess.com`, not as a second primary domain. `curl -I https://www.thememorychess.com/` answers 308 to
-      the apex over valid TLS. Check which hostname the AdSense site entry uses.
-- [ ] **Alias redirects.** `curl -I https://memory-chess.vercel.app/learn` answers 308 to
-      `https://thememorychess.com/learn`.
+- [ ] **www works.** The site is served by Cloudflare since 2026-11-17. In the Cloudflare dashboard for the
+      `thememorychess.com` zone, `www` is a proxied record with a redirect rule that sends it with a 308 to the apex,
+      and the apex is the custom domain of the `memory-chess-gateway` Worker. `curl -I https://www.thememorychess.com/`
+      answers 308 to the apex over valid TLS. Check which hostname the AdSense site entry uses.
+- [ ] **Old Vercel host is off.** The Vercel project was paused on 2026-11-20, so `memory-chess.vercel.app` no longer
+      reaches the site and the redirect in `next.config.ts` never runs. `curl -I https://memory-chess.vercel.app/learn`
+      does not answer 200. It answered 503 while paused.
 - [ ] **Audit passes on production.** `npm run audit:adsense -- --base https://thememorychess.com`.
 - [x] **Search Console** property verified (DNS or meta tag), sitemap submitted, clicks and impressions recorded below. Verified by DNS; sitemap submitted 2026-09-15 with 0 errors.
 - [ ] **Community launch done**, organic posts only, no link exchanges. Record each date below.
@@ -111,7 +113,8 @@ The round-funnel events start the day PR #33 merges. From then on production sen
 
 The clean production-only series for these events starts 2026-09-29. Read nothing earlier as comparable.
 
-Note added 2026-10-18 for PR #117. From the day it merges, a player's first-ever round from a link waits behind a
+Note added 2026-10-18 for PR #117, superseded by the one-start note of 2026-11-13 below. It is kept for reading the
+series between the two merges. From the day it merges, a player's first-ever round from a link waits behind a
 one-line rule and Start. That round's `round_start` fires when Start is pressed, so `home_quick` (and other link)
 `round_start` counts mean "players who pressed Start", not "visitors who landed". Visitors who leave at the rule
 send only `round_intro_view`. GA4 cannot tell an intro round's `round_start` from a later round's, so read the

@@ -7,6 +7,23 @@ export class SheetsConfigError extends Error {
   name = "SheetsConfigError";
 }
 
+/**
+ * Parses the service account JSON. Some env tools (dotenv-style parsers reading `vercel env pull`
+ * output, for one) turn the `\n` escapes in `private_key` into real line breaks, which JSON
+ * rejects inside a string, so a failed parse is retried with those line breaks escaped again.
+ */
+export function parseServiceAccountKey(raw: string): object {
+  for (const candidate of [raw, raw.replace(/\r?\n/g, "\\n")]) {
+    try {
+      const parsed: unknown = JSON.parse(candidate);
+      if (parsed && typeof parsed === "object") return parsed;
+    } catch {
+      // try the next candidate
+    }
+  }
+  throw new SheetsConfigError("Invalid Google service account key format");
+}
+
 interface AppendGoogleSheetRowOptions {
   range: string;
   row: readonly SheetCell[];
@@ -29,12 +46,7 @@ export async function appendGoogleSheetRow({
     throw new SheetsConfigError("Google Sheet ID is missing");
   }
 
-  let credentials: object;
-  try {
-    credentials = JSON.parse(serviceAccountKey) as object;
-  } catch {
-    throw new SheetsConfigError("Invalid Google service account key format");
-  }
+  const credentials = parseServiceAccountKey(serviceAccountKey);
 
   const { GoogleAuth } = await import("google-auth-library");
   const auth = new GoogleAuth({

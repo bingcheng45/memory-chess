@@ -131,10 +131,10 @@ Expect well over 40 rows across the four boards. A count near zero means the pag
 Browser evidence covers one round on one machine. After a merge, also show that the live site's core features work (`docs/critical-features.md`):
 
 ```bash
-gh run list --workflow "Production health" --commit <merge sha> --json conclusion,url
+GITHUB_TOKEN=$(gh auth token) node scripts/health-status.mjs --sha <merge sha>
 ```
 
-Report the run's pass/fail table, or run `HEALTHCHECK_TOKEN=... node scripts/prod-health.mjs --sha <merge sha>` yourself. A change is not done while this fails.
+Report its output. It waits for the `production-health` commit status that the gateway's scheduled check posts every 10 minutes. A change is not done while this fails.
 
 ## Cleanup
 

@@ -26,7 +26,7 @@ export function writeNextEligibleAt(fromTime = Date.now()): void {
   }
 }
 
-const ASK_FROM_ROUND = 5;
+const ASK_FROM_ROUND = 2;
 
 let sessionFirstResult: string | null = null;
 

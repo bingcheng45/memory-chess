@@ -659,7 +659,7 @@ describe("GameResult", () => {
     }
   });
 
-  it("asks for feedback on the fifth round of the first day or the first round of a later day, never on the first or fourth result", async () => {
+  it("asks for feedback from the second round, never on a first result", async () => {
     const asks = async (rounds: number, firstDay?: string) => {
       mockGameState = { ...baseGameState, labRound: LAB_ROUND };
       mockRecordBefore = { rounds, days: firstDay ? [firstDay] : [] };
@@ -671,7 +671,7 @@ describe("GameResult", () => {
     };
 
     try {
-      expect([await asks(0), await asks(3, "2026-10-18"), await asks(4, "2026-10-18"), await asks(1, "2026-10-17")]).toEqual([false, false, true, true]);
+      expect([await asks(0), await asks(1, "2026-10-18"), await asks(4, "2026-10-18"), await asks(1, "2026-10-17")]).toEqual([false, true, true, true]);
     } finally {
       mockGameState = baseGameState;
       mockRecordBefore = null;

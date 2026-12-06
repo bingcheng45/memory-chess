@@ -1,8 +1,8 @@
 # Proves the live site's core features work: game feedback, the contact form and saving scores.
 # The checks themselves run inside Cloudflare (the gateway Worker's scheduled job, every 10 minutes, plus a daily
-# sheet write probe), because Bot Fight Mode challenges GitHub's runners. The job posts a "production-health" commit
-# status on the live build. This workflow reads that status: after every push to main it waits for the merged
-# commit's result, and every hour it checks main has a fresh passing result.
+# sheet write probe), because Bot Fight Mode challenges GitHub's runners. The job posts "production-health" (reads) and
+# "production-health/write" commit statuses on the live build. This workflow reads them: after every push to main it
+# waits for the merged commit's results, and every hour it checks main has fresh passing results.
 # A failure opens (or comments on) a "Production health failing" issue, and closes it once fixed.
 name: Production health
 

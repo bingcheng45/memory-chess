@@ -16,6 +16,8 @@
     // The gateway counts AI crawlers for the whole site, and only where this says production.
     "SITE_ENV": "production"
   },
+  // Production health check (src/lib/cloudflare/healthCron.ts). The second runs the daily sheet write probe.
+  "triggers": { "crons": ["*/10 * * * *", "17 1 * * *"] },
   "observability": {
     "enabled": true
   }

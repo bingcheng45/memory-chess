@@ -43,6 +43,48 @@ export interface ChangelogTable {
 
 export const CHANGELOG_ENTRIES: readonly ChangelogEntry[] = [
   {
+    version: "2.0.4",
+    publishedAt: "2026-12-06T00:00:00.000+08:00",
+    title: "Your feedback reaches us again, and every round starts sooner",
+    summary:
+      "We fixed a bug that stopped your feedback and contact messages from reaching us. This update also gets you into a round faster, helps you keep your streak, and adds three new articles.",
+    groups: [
+      {
+        title: "Fixed",
+        changes: [
+          "Since mid-November, feedback sent after a round and messages from the contact form ended in an error and never reached us. They arrive again now. If you saw that error, please send your message once more.",
+        ],
+      },
+      {
+        title: "Start playing sooner",
+        changes: [
+          "Every way into a round now opens with the same 3, 2, 1 countdown as Start round, so you go straight to the board. The daily board still waits for you to press Start, since it uses your one try for the day.",
+          "On a phone, the home page opens on real chess boards, with Play a free round right in front of you.",
+          "Play at the top of every page now lets you choose your pieces and time before you begin.",
+          "Pages load faster wherever you are in the world.",
+        ],
+      },
+      {
+        title: "Keep your streak and your scores",
+        changes: [
+          "Once you have a 2-day streak, your streak tells you on the day it would end and takes you straight to the daily board.",
+          "Remind me daily adds a repeating event to your calendar for when the daily board opens, in your local time.",
+          "When your score makes the leaderboard, Claim your spot appears right under it and then shows your rank. Offensive names are kept off the board.",
+          "From your second round, Download a copy keeps your record safe, since it lives only in this browser. It now brings back your rating and win streak on a new device too.",
+        ],
+      },
+      {
+        title: "Learn and train",
+        changes: [
+          "Read three new articles on Miguel Najdorf, Garry Kasparov and Dominic O'Brien's memory palace, in all 24 languages.",
+          "Practise on the new blindfold trainer page, or try a small round right inside the blindfold, calculation and getting better at chess guides.",
+          "Your first whole-board drill is gentler, with 6 pieces and 15 seconds.",
+          "In Brain Lab, the squares you miss most now always show on a real 8x8 chessboard.",
+        ],
+      },
+    ],
+  },
+  {
     version: "2.0.3",
     publishedAt: "2026-10-25T00:00:00.000+08:00",
     title: "A board that fits your screen, and your rank on every score",

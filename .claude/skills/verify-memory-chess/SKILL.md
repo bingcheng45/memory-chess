@@ -126,6 +126,16 @@ Expect well over 40 rows across the four boards. A count near zero means the pag
 
 `/api/leaderboard` returns `{ data: [], error }` and `/api/game-stats` errors; the UI shows the "Leaderboard Temporarily Unavailable" state and hides the games-played counter. That is the expected passing state for an unconfigured run, and the graceful-degradation path is itself worth asserting. With credentials present in `.env.local`, expect real rows and assert content instead.
 
+## Production health
+
+Browser evidence covers one round on one machine. After a merge, also show that the live site's core features work (`docs/critical-features.md`):
+
+```bash
+gh run list --workflow "Production health" --commit <merge sha> --json conclusion,url
+```
+
+Report the run's pass/fail table, or run `HEALTHCHECK_TOKEN=... node scripts/prod-health.mjs --sha <merge sha>` yourself. A change is not done while this fails.
+
 ## Cleanup
 
 ```bash

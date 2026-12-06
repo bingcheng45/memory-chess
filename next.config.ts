@@ -56,6 +56,10 @@ const SECURITY_HEADERS = [
 
 const nextConfig: NextConfig = {
   output: "standalone",
+  // The commit this build came from, so the post-deploy health check knows when the new build is live.
+  env: {
+    BUILD_COMMIT_SHA: process.env.WORKERS_CI_COMMIT_SHA ?? process.env.GITHUB_SHA ?? "",
+  },
   reactStrictMode: true,
   /**
    * The middleware strips a trailing slash in the same 308 as its locale and

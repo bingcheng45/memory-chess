@@ -30,11 +30,8 @@ interface AppendGoogleSheetRowOptions {
   valueInputOption: "RAW" | "USER_ENTERED";
 }
 
-export async function appendGoogleSheetRow({
-  range,
-  row,
-  valueInputOption,
-}: AppendGoogleSheetRowOptions): Promise<void> {
+/** Calls the Sheets API for the configured spreadsheet with the service account's token. */
+export async function sheetsRequest(path: string, init: RequestInit = {}): Promise<Response> {
   const serviceAccountKey = process.env.GOOGLE_SERVICE_ACCOUNT_KEY;
   const spreadsheetId = process.env.GOOGLE_SHEET_ID;
 
@@ -59,20 +56,29 @@ export async function appendGoogleSheetRow({
     throw new Error("Unable to authorize Google Sheets request");
   }
 
-  const endpoint = new URL(
-    `https://sheets.googleapis.com/v4/spreadsheets/${encodeURIComponent(spreadsheetId)}/values/${encodeURIComponent(range)}:append`,
-  );
-  endpoint.searchParams.set("valueInputOption", valueInputOption);
-  endpoint.searchParams.set("insertDataOption", "INSERT_ROWS");
-
-  const response = await fetch(endpoint, {
-    method: "POST",
-    headers: {
-      Authorization: `Bearer ${accessToken}`,
-      "Content-Type": "application/json",
+  return fetch(
+    `https://sheets.googleapis.com/v4/spreadsheets/${encodeURIComponent(spreadsheetId)}${path}`,
+    {
+      ...init,
+      headers: {
+        ...init.headers,
+        Authorization: `Bearer ${accessToken}`,
+        "Content-Type": "application/json",
+      },
     },
-    body: JSON.stringify({ values: [[...row]] }),
-  });
+  );
+}
+
+export async function appendGoogleSheetRow({
+  range,
+  row,
+  valueInputOption,
+}: AppendGoogleSheetRowOptions): Promise<void> {
+  const query = new URLSearchParams({ valueInputOption, insertDataOption: "INSERT_ROWS" });
+  const response = await sheetsRequest(
+    `/values/${encodeURIComponent(range)}:append?${query}`,
+    { method: "POST", body: JSON.stringify({ values: [[...row]] }) },
+  );
 
   if (!response.ok) {
     throw new Error(

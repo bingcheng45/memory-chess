@@ -45,7 +45,6 @@
     "chess.js": "^1.1.0",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
-    "google-auth-library": "^9.15.1",
     "lucide-react": "^0.487.0",
     "next": "16.4.3",
     "next-intl": "^4.13.7",

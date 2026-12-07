@@ -1,5 +1,9 @@
 import "server-only";
 
+import { getGoogleAccessToken } from "@/lib/server/googleAccessToken";
+
+const SHEETS_SCOPE = "https://www.googleapis.com/auth/spreadsheets";
+
 type SheetCell = string | number | boolean;
 
 /** The sheet cannot be written because the server is not set up for it, as opposed to a write that was tried and failed. */
@@ -45,16 +49,7 @@ export async function sheetsRequest(path: string, init: RequestInit = {}): Promi
 
   const credentials = parseServiceAccountKey(serviceAccountKey);
 
-  const { GoogleAuth } = await import("google-auth-library");
-  const auth = new GoogleAuth({
-    credentials,
-    scopes: ["https://www.googleapis.com/auth/spreadsheets"],
-  });
-  const accessToken = await auth.getAccessToken();
-
-  if (!accessToken) {
-    throw new Error("Unable to authorize Google Sheets request");
-  }
+  const accessToken = await getGoogleAccessToken(credentials, SHEETS_SCOPE);
 
   return fetch(
     `https://sheets.googleapis.com/v4/spreadsheets/${encodeURIComponent(spreadsheetId)}${path}`,

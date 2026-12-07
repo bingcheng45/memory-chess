@@ -15,8 +15,8 @@ jest.mock("@/lib/supabase", () => ({
   },
   leaderboardWriter: () => supabaseState.serviceRoleWriter,
 }));
-jest.mock("google-auth-library", () => ({
-  GoogleAuth: jest.fn().mockImplementation(() => ({ getAccessToken: async () => "token" })),
+jest.mock("@/lib/server/googleAccessToken", () => ({
+  getGoogleAccessToken: async () => "token",
 }));
 
 import { POST } from "@/app/api/health/route";

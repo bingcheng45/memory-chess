@@ -4,14 +4,18 @@ const guide: LearnDocument = {
   meta: {
     slug: "how-to-play-memory-chess-board-game",
     title: "How to Play Memory Chess: Wooden Board Game Rules",
-    searchTitle: "How to Play Memory Chess (Wooden Game): Rules",
-    h1: "How to play Memory Chess, the wooden board game",
+    searchTitle: "How to Play Memory Chess: Wooden Game Rules",
+    h1: "How to play Memory Chess, the wooden peg game",
     description:
-      "Learn how to play Memory Chess, the wooden peg board game. See what is in the box, how to set up, take a turn and win, and the common variants.",
+      "See what is in the box, how to set up, take a turn and win, and the common variants of the wooden peg board game.",
+    searchDescription:
+      "Memory Chess rules for the wooden peg game: 24 pegs, a colour die, 2 to 4 players, ages 3 and up. Set up, play and win in 6 steps, plus variants.",
+    hideQuickPlay: true,
+    aboutGame: { name: "Memory Chess (wooden peg game)", sameAs: "https://boardgamegeek.com/boardgame/200024/memory-chess" },
     group: "memory",
     level: "beginner",
     publishedAt: "2026-10-20T00:00:00.000Z",
-    updatedAt: "2026-10-20T00:00:00.000Z",
+    updatedAt: "2026-12-14T00:00:00.000Z",
     questions: [
       "How do you play memory chess?",
       "What are the rules of the wooden memory chess game?",
@@ -25,19 +29,33 @@ const guide: LearnDocument = {
   },
   intro: {
     quickAnswer:
-      "Stand all 24 pegs in the round board with their coloured ends down. On your turn, roll the colour die and lift one peg. If its base matches the die, keep it and roll again. If not, put it back in the same hole and the next player goes. The first to hold four pegs of one colour wins.",
+      "Memory Chess is a wooden memory game for ages 3 and up, played by 2 to 4 people. A set has 24 pegs in six colours, a colour die and a round board. Stand the pegs in the board colour-end down, roll the die and lift a peg. If its base matches the die, keep it and roll again. If not, put it back in the same hole. The first to hold four pegs of one colour wins.",
     takeaways: [
       "The colour is painted on the bottom of each peg, so it is hidden while the peg stands in the board.",
       "A missed peg goes back in the hole it came from. Remembering those misses is the whole game.",
       "The rules card with many sets plays to four of one colour. Other printed rules play until the board is empty.",
     ],
-    audience: [
-      "You have the wooden set with 24 pegs and a colour die, and the rules card is lost or hard to read.",
-      "You are teaching the game to a child of three or older.",
-      "You searched for Memory Chess and want to know which game you found.",
-    ],
+    audience: [],
   },
   sections: [
+    {
+      id: "rules",
+      heading: "Memory Chess rules in 6 steps",
+      blocks: [
+        {
+          kind: "list",
+          ordered: true,
+          items: [
+            "Stand all 24 pegs in the holes, colour end down, without looking at the colours.",
+            "Turn the board around so nobody knows which peg is where.",
+            "Roll the die. The colour on top is the colour you want.",
+            "Lift one peg and look at its base.",
+            "A match: keep the peg and roll again. A miss: put it back in the same hole and pass the die.",
+            "The first player with four pegs of one colour wins.",
+          ],
+        },
+      ],
+    },
     {
       id: "whats-in-the-box",
       heading: "What comes in a wooden Memory Chess set",
@@ -59,42 +77,15 @@ const guide: LearnDocument = {
         {
           kind: "prose",
           paragraphs: [
-            "Each peg is plain wood on top. Its colour is painted on the base, the end that goes down into the hole. Once a peg stands in the board, nobody can see its colour until it is lifted out.",
-            "Sets from different makers look alike, but their printed rules differ a little. Most are sold for ages 3 and up, and a few say 4 and up.",
-          ],
-        },
-      ],
-    },
-    {
-      id: "setup",
-      heading: "How to set up the board",
-      blocks: [
-        {
-          kind: "list",
-          ordered: true,
-          items: [
-            "Tip the pegs out beside the board so every player sees the six colours.",
-            "Without looking at the colours, stand all 24 pegs in the holes, colour end down.",
-            "Turn the board around a few times, so nobody knows which peg went where.",
-            "Put the die in the middle of the board and pick a first player.",
+            "Each peg is plain wood on top. Its colour is painted on the base, the end that goes down into the hole. Once a peg stands in the board, nobody can see its colour until it is lifted out. Most sets are sold for ages 3 and up, and a few say 4 and up.",
           ],
         },
       ],
     },
     {
       id: "take-a-turn",
-      heading: "How a turn works: roll, lift, keep or put back",
+      heading: "A turn in action: roll, lift, keep or put back",
       blocks: [
-        {
-          kind: "list",
-          ordered: true,
-          items: [
-            "Roll the die. The face that lands on top is the colour you are looking for.",
-            "Lift one peg you think has that colour and look at its base.",
-            "If the colours match, keep the peg in front of you and roll again.",
-            "If they do not match, put the peg back in exactly the same hole. Your turn ends and the next player rolls.",
-          ],
-        },
         {
           kind: "rulesDemo",
           caption: "A two-player game step by step: setup, a match, a miss that goes back in its hole, and a win.",
@@ -169,7 +160,7 @@ const guide: LearnDocument = {
     },
     {
       id: "tips",
-      heading: "Tips for playing with children and with adults",
+      heading: "Tips for playing with children",
       blocks: [
         {
           kind: "list",

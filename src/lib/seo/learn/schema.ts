@@ -91,6 +91,10 @@ export type LearnMeta = {
   readonly description: string;
   /** The English meta description and share description when they differ from `description`. English-only, like `searchTitle`. */
   readonly searchDescription?: string;
+  /** Leave the chess "Try a round" button out of the header, for a guide about something that is not the chess trainer. */
+  readonly hideQuickPlay?: boolean;
+  /** The thing the guide is about, when it is a game rather than a keyword. Becomes the schema `about` entity. */
+  readonly aboutGame?: { readonly name: string; readonly sameAs?: string };
   readonly group: LearnGroupId;
   readonly level: LearnLevel;
   readonly publishedAt: string;

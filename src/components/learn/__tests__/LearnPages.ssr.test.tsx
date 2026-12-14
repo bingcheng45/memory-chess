@@ -148,7 +148,7 @@ describe("a guide page", () => {
       "20-minute-daily-chess-study-plan": "4/10",
       "how-many-chess-puzzles-a-day": "4/10",
       "how-to-analyze-chess-games-for-beginners": "4/10",
-      "how-to-play-memory-chess-board-game": "4/10",
+      "how-to-play-memory-chess-board-game": undefined,
       "chess-position-memory-trainers-compared": "4/10",
       "lichess-vs-chess-com-visualization-training": "4/10",
       "memory-chess-vs-darksquares": "4/10",
@@ -240,18 +240,18 @@ describe("the wooden board game guide", () => {
   it("serves the written rules, the demo's caption and its sections to a crawler", async () => {
     const markup = await guide(SLUG);
 
-    expect(texts(markup, "h1")).toEqual(["How to play Memory Chess, the wooden board game"]);
+    expect(texts(markup, "h1")).toEqual(["How to play Memory Chess, the wooden peg game"]);
     expect(texts(markup, "h2")).toEqual([
+      "Memory Chess rules in 6 steps",
       "What comes in a wooden Memory Chess set",
-      "How to set up the board",
-      "How a turn works: roll, lift, keep or put back",
+      "A turn in action: roll, lift, keep or put back",
       "How to win wooden Memory Chess",
       "Memory Chess variants and house rules",
-      "Tips for playing with children and with adults",
+      "Tips for playing with children",
       "Two games share the name Memory Chess",
       "Questions",
     ]);
-    expect(markup).toContain("If they do not match, put the peg back in exactly the same hole.");
+    expect(markup).toContain("A match: keep the peg and roll again. A miss: put it back in the same hole and pass the die.");
     expect(markup).toContain("<figcaption>A two-player game step by step: setup, a match, a miss that goes back in its hole, and a win.</figcaption>");
     expect(markup).toContain('<a href="/" class="lg-link">Memory Chess online</a>');
     expect(markup).toContain('<a href="/learn#memory">Memory and patterns</a>');
@@ -277,14 +277,22 @@ describe("the wooden board game guide", () => {
     expect(markup).toContain('id="take-a-turn"');
   });
 
+  it("describes the six visible rules steps as a HowTo and leaves the chess quick-play button out of the header", async () => {
+    const markup = await guide(SLUG);
+    const howTo = graph(markup).find((node) => node["@type"] === "HowTo") as { step: unknown[] };
+
+    expect(howTo.step).toHaveLength(6);
+    expect(markup).not.toContain("data-reader-round");
+  });
+
   it("describes itself as an article in the memory group with an FAQ", async () => {
     const nodes = graph(await guide(SLUG));
 
-    expect(nodes.map((node) => node["@type"])).toEqual(["Article", "WebPage", "BreadcrumbList", "FAQPage", "Organization", "WebSite"]);
+    expect(nodes.map((node) => node["@type"])).toEqual(["Article", "WebPage", "BreadcrumbList", "HowTo", "FAQPage", "Organization", "WebSite"]);
     expect(nodes[0]).toMatchObject({
-      headline: "How to play Memory Chess, the wooden board game",
+      headline: "How to play Memory Chess, the wooden peg game",
       articleSection: "Memory and patterns",
-      about: { "@type": "Thing", name: "how to play memory chess" },
+      about: { "@type": "Game", name: "Memory Chess (wooden peg game)" },
     });
   });
 });

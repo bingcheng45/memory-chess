@@ -80,7 +80,7 @@ describe("Learn search", () => {
     ["two", "chess-calculation-exercises-for-beginners", 3.39],
     ["number", "adriaan-de-groot", 2.39],
     ["seven", "judit-polgar", 3.19],
-    ["played", "miguel-najdorf", 3.19],
+    ["played", "miguel-najdorf", 2.73],
     ["20", "20-minute-daily-chess-study-plan", 8.78],
   ])("leaves %p weak in the hub and on the search page though %s scores it high, since a number or filler word names no subject", (query, slug, hubScore) => {
     expect(search(query, browser)[0]).toMatchObject({ slug, score: hubScore, titleMatch: false });

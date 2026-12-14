@@ -97,7 +97,7 @@ describe("game reference guide links", () => {
     const { container } = render(await GameReference({ locale: "en" }));
 
     expect(guideLinks(container)).toEqual([
-      ["/learn/how-to-play-memory-chess-board-game", "Read its rules"],
+      ["/learn/how-to-play-memory-chess-board-game", "Memory Chess board game rules"],
       ["/learn/chess-visualization-exercises", "chess visualization exercises"],
       ["/learn/blindfold-chess-training-for-beginners", "blindfold chess training plan"],
       ["/learn/chess-memory-training", "chess memory training ladder"],
@@ -108,6 +108,6 @@ describe("game reference guide links", () => {
   it("keeps only the rules guide on a translated page", async () => {
     const { container } = render(await GameReference({ locale: "de" }));
 
-    expect(guideLinks(container)).toEqual([["/learn/how-to-play-memory-chess-board-game", "Read its rules (English)"]]);
+    expect(guideLinks(container)).toEqual([["/learn/how-to-play-memory-chess-board-game", "Memory Chess board game rules (English)"]]);
   });
 });

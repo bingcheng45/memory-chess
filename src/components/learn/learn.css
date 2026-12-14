@@ -350,3 +350,7 @@
 @media (prefers-reduced-motion: reduce) {
   .lab-paper .wg-peg, .lab-paper .wg-die, .lab-paper .wg-paint, .lab-paper .wg-tray-win, .lab-paper .wg-turn, .lab-paper .wg-dots button::before { transition: none; }
 }
+@media print {
+  .lab-paper .lg-rail, .lab-paper .lg-progress, .lab-paper .lg-buy, .lab-paper .lg-buy-inline, .lab-paper .lg-ctas, .lab-paper .lg-after, .lab-paper .lg-print { display: none; }
+  .lab-paper .lg-cols { display: block; }
+}

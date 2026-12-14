@@ -206,6 +206,16 @@ describe("LearnBlockView", () => {
       expect(gtag.mock.calls).toEqual([["event", "affiliate_click", { store: "amazon", placement: "block" }]]);
     });
 
+    it("does not count a right-click, which only opens the context menu", () => {
+      const gtag = jest.fn();
+      window.gtag = gtag;
+      draw(block);
+
+      fireEvent(screen.getByRole("link", { name: /Find the set on Amazon/ }), new MouseEvent("auxclick", { bubbles: true, button: 2 }));
+
+      expect(gtag).not.toHaveBeenCalled();
+    });
+
     it("draws the inline version as a quiet text link with the disclosure and no set drawing", () => {
       const gtag = jest.fn();
       window.gtag = gtag;
@@ -237,10 +247,11 @@ describe("LearnBlockView", () => {
       window.IntersectionObserver = FakeObserver as unknown as typeof IntersectionObserver;
       draw(block);
 
-      notify([{ isIntersecting: false } as IntersectionObserverEntry], {} as IntersectionObserver);
+      notify([{ isIntersecting: false, intersectionRatio: 0 } as IntersectionObserverEntry], {} as IntersectionObserver);
+      notify([{ isIntersecting: true, intersectionRatio: 0.2 } as IntersectionObserverEntry], {} as IntersectionObserver);
       expect(gtag).not.toHaveBeenCalled();
 
-      notify([{ isIntersecting: true } as IntersectionObserverEntry], {} as IntersectionObserver);
+      notify([{ isIntersecting: true, intersectionRatio: 0.6 } as IntersectionObserverEntry], {} as IntersectionObserver);
 
       expect(gtag.mock.calls).toEqual([["event", "affiliate_block_view", { store: "amazon", placement: "block" }]]);
       expect(disconnect).toHaveBeenCalled();

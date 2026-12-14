@@ -202,10 +202,15 @@ export type FunnelEvent =
       name: "result_share";
       params: ShareParams;
     }
-  /** A shop link followed from a guide. GA4's page_location already names the guide. */
+  /** A shop link followed from a guide. GA4's page_location already names the guide; `placement` names the link. */
   | {
       name: "affiliate_click";
-      params: { store: "amazon" };
+      params: { store: "amazon"; placement: "block" | "inline" };
+    }
+  /** A shop link was at least half on screen, once per page view. The denominator for `affiliate_click`. */
+  | {
+      name: "affiliate_block_view";
+      params: { store: "amazon"; placement: "block" | "inline" };
     }
   /** The daily board's calendar file was downloaded. Only where the button was, never the visitor's time zone. */
   | {

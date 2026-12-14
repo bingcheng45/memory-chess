@@ -338,6 +338,8 @@
 .lab-paper .lg-buy .wg-set { flex: 0 0 140px; }
 .lab-paper .lg-buy > div { display: grid; gap: 10px; flex: 1 1 240px; justify-items: start; }
 .lab-paper .lg-buy p { font: 400 14px/1.5 var(--lp-body); color: var(--lp-muted); }
+.lab-paper .lg-buy-inline { display: grid; gap: 4px; margin: 8px 0 24px; }
+.lab-paper .lg-buy-inline small { font: 400 14px/1.5 var(--lp-body); color: var(--lp-muted); }
 @media (max-width: 767px) {
   .lab-paper .wg-below { min-height: 196px; }
   .lab-paper .wg-dots { margin-left: 0; width: 100%; }

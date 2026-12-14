@@ -4,7 +4,7 @@ const guide: LearnDocument = {
   meta: {
     slug: "how-to-play-memory-chess-board-game",
     title: "How to Play Memory Chess: Wooden Board Game Rules",
-    searchTitle: "How to Play Memory Chess: Rules and How to Win",
+    searchTitle: "How to Play Memory Chess (Wooden Game): Rules",
     h1: "How to play Memory Chess, the wooden board game",
     description:
       "Learn how to play Memory Chess, the wooden peg board game. See what is in the box, how to set up, take a turn and win, and the common variants.",
@@ -50,6 +50,11 @@ const guide: LearnDocument = {
             "24 wooden pegs, four each of six colours. The usual colours are red, yellow, blue, green, black and white.",
             "One wooden die with a colour on each face, one for each peg colour.",
           ],
+        },
+        {
+          kind: "affiliate",
+          label: "Don't have a set? See it on Amazon",
+          inline: true,
         },
         {
           kind: "prose",

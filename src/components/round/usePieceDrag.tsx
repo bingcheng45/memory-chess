@@ -73,7 +73,18 @@ export interface PieceDrag<S extends DragSource> {
 
 /** The live board square under a point. The ghost and the pieces ignore the pointer, so the hit is the square. */
 function squareAt(x: number, y: number): HTMLElement | null {
-  return document.elementFromPoint?.(x, y)?.closest<HTMLElement>("[data-live] > [data-coordinate]") ?? null;
+  const hit = document.elementFromPoint?.(x, y);
+  const square = hit?.closest<HTMLElement>("[data-live] > [data-coordinate]");
+  if (square || !hit?.matches("[data-live]")) return square ?? null;
+  // The board's own border is no square, but a piece let go on it was let go on the board: take the square just inside.
+  const box = hit.getBoundingClientRect();
+  const inside = (point: number, low: number, high: number, border: number) =>
+    Math.min(Math.max(point, low + border + 0.5), high - border - 0.5);
+  const nearest = document.elementFromPoint(
+    inside(x, box.left, box.right, hit.clientLeft),
+    inside(y, box.top, box.bottom, hit.clientTop),
+  );
+  return nearest?.closest<HTMLElement>("[data-live] > [data-coordinate]") ?? null;
 }
 
 function ghostTransform(x: number, y: number, size: number, lift: number): string {

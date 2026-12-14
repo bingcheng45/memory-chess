@@ -205,6 +205,38 @@ describe("drag and drop", () => {
     expect(palette("black rook")).toHaveAccessibleName("black rook, 2 left");
   });
 
+  describe("released on the board's own border", () => {
+    const ON_BORDER = { clientX: -1, clientY: 5 };
+    afterEach(() => jest.restoreAllMocks());
+    beforeEach(() => {
+      const squares = document.elementFromPoint.bind(document);
+      jest.spyOn(Element.prototype, "getBoundingClientRect").mockImplementation(function (this: Element) {
+        const board = this.matches(".lab-board");
+        return { left: 0, top: 0, right: board ? 80 : 0, bottom: board ? 10 : 0, width: 0, height: 0, x: 0, y: 0, toJSON: () => ({}) };
+      });
+      Object.assign(document, {
+        elementFromPoint: (x: number, y: number) => (x < 0 && y < 10 ? document.querySelector(".lab-board") : squares(x, y)),
+      });
+    });
+
+    it("places a palette piece on the nearest square instead of dropping it", () => {
+      renderWithIntl(<Round initial={rebuilding()} />);
+
+      drag(palette("white knight"), [{ clientX: 300, clientY: 600 }, { clientX: 20, clientY: 40 }, ON_BORDER]);
+
+      expect(cell("a8")).toHaveAccessibleName("a8, white knight");
+    });
+
+    it("keeps a placed piece on the board instead of removing it", () => {
+      renderWithIntl(<Round initial={rebuilding({ type: "place", piece: { color: "black", type: "rook" }, square: "d8", now: 2000 })} />);
+
+      drag(cell("d8"), [pointOf("d8"), pointOf("b8"), ON_BORDER]);
+
+      expect(cell("a8")).toHaveAccessibleName("a8, black rook");
+      expect(palette("black rook")).toHaveAccessibleName("black rook, 1 left");
+    });
+  });
+
   it("puts everything back when Escape cancels the drag, and the release is not a tap", () => {
     renderWithIntl(<Round initial={rebuilding({ type: "place", piece: { color: "black", type: "rook" }, square: "a8", now: 2000 })} />);
     const init = { pointerId: 3, isPrimary: true, button: 0 };

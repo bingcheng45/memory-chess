@@ -91,7 +91,7 @@ describe("ChangelogPage", () => {
     const links = within(index).getAllByRole("link");
     expect(links).toHaveLength(CHANGELOG_ENTRIES.length);
     expect(links[0]).toHaveAttribute("href", "#v2-0-5");
-    expect(links[0]).toHaveTextContent("v2.0.5December 14, 2026Pieces you drop on the board's edge now stay on the board");
+    expect(links[0]).toHaveTextContent("v2.0.5December 14, 2026Dropped pieces now stay on the board");
     expect(within(links[0]).getByText("December 14, 2026")).toHaveAttribute("datetime", "2026-12-14T00:00:00.000+08:00");
     expect(links.map((link) => link.getAttribute("href"))).toEqual(
       CHANGELOG_ENTRIES.map((entry) => `#v${entry.version.replaceAll(".", "-")}`),

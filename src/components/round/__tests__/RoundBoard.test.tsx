@@ -279,17 +279,35 @@ describe("drag and drop", () => {
     expect(cell("d1")).toHaveAccessibleName("d1, white queen");
   });
 
-  it("cancels when the pointer capture is lost mid-drag, and the next press drags again", () => {
+  it("cancels when the pointer capture is lost mid-drag and no release follows, and the next press drags again", () => {
+    jest.useFakeTimers();
     renderWithIntl(<Round initial={rebuilding({ type: "place", piece: { color: "black", type: "rook" }, square: "a8", now: 2000 })} />);
     const init = { pointerId: 5, isPrimary: true, button: 0 };
 
     fireEvent.pointerDown(cell("a8"), { ...init, ...pointOf("a8") });
     fireEvent.pointerMove(cell("a8"), { ...init, ...pointOf("d8") });
     fireEvent.lostPointerCapture(cell("a8"), init);
+    act(() => {
+      jest.advanceTimersByTime(300);
+    });
     expect(document.querySelector(".lab-drag-ghost")).toBeNull();
     drag(cell("a8"), [pointOf("a8"), pointOf("e8")]);
 
     expect(cell("e8")).toHaveAccessibleName("e8, black rook");
+    jest.useRealTimers();
+  });
+
+  it("drops a piece whose release arrives just after the browser reported the capture lost", () => {
+    renderWithIntl(<Round initial={rebuilding()} />);
+    const init = { pointerId: 6, isPrimary: true, button: 0, pointerType: "mouse" };
+
+    fireEvent.pointerDown(palette("white king"), { ...init, clientX: 300, clientY: 600 });
+    fireEvent.pointerMove(palette("white king"), { ...init, ...pointOf("c3") });
+    fireEvent.lostPointerCapture(palette("white king"), init);
+    fireEvent.pointerUp(palette("white king"), { ...init, ...pointOf("c3") });
+
+    expect(cell("c3")).toHaveAccessibleName("c3, white king");
+    expect(document.querySelector(".lab-drag-ghost")).toBeNull();
   });
 
   it("treats a press on a placed piece that barely moves as a tap, which lifts it", () => {

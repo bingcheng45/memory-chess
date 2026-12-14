@@ -28,8 +28,8 @@ describe("LabHero", () => {
   it("points readers who wanted the wooden board game at its rules", () => {
     renderWithIntl(<LabHero />);
 
-    expect(screen.getByText(/Looking for the wooden Memory Chess board game\?/)).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "Read its rules" })).toHaveAttribute("href", "/learn/how-to-play-memory-chess-board-game");
+    expect(screen.getByText(/Looking for the wooden game\?/)).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Memory Chess board game rules" })).toHaveAttribute("href", "/learn/how-to-play-memory-chess-board-game");
   });
 
   it("marks the rules link as English from a translated home page", () => {

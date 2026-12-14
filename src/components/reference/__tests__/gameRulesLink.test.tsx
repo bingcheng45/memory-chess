@@ -18,15 +18,15 @@ describe("the board game rules line on /game", () => {
     const html = await served("en");
 
     expect(html.indexOf("A chess memory test shows you")).toBeGreaterThan(-1);
-    expect(html.indexOf("A chess memory test shows you")).toBeLessThan(html.indexOf("Looking for the wooden Memory Chess board game?"));
+    expect(html.indexOf("A chess memory test shows you")).toBeLessThan(html.indexOf("Looking for the wooden game?"));
   });
 
   it("links the English rules guide from the served HTML", async () => {
     const html = await served("en");
 
-    expect(html).toContain("Looking for the wooden Memory Chess board game?");
+    expect(html).toContain("Looking for the wooden game?");
     expect(html).toContain('href="/learn/how-to-play-memory-chess-board-game"');
-    expect(html).toContain(">Read its rules</a>");
+    expect(html).toContain(">Memory Chess board game rules</a>");
   });
 
   it("links the same guide in German and marks it as English", async () => {

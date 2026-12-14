@@ -124,11 +124,13 @@ export default function LearnGuidePage({ guide, siblingSlugs, titles }: LearnGui
               <time dateTime={page.comparison.checkedAt}>{COPY.checked(COPY.date(page.comparison.checkedAt))}</time>.
             </p>
           ) : null}
-          <LearnQuickPlay
-            unrated={{ pieceCount: TRY_IT_PIECES, memorizeTime: newReaderRound(page.primaryCta).memorizeTime }}
-            locale={locale}
-            copy={{ quickPlay: COPY.quickPlay, tryRound: COPY.chrome.tryRound, dailyBoard: COPY.dailyBoard }}
-          />
+          {meta.hideQuickPlay ? null : (
+            <LearnQuickPlay
+              unrated={{ pieceCount: TRY_IT_PIECES, memorizeTime: newReaderRound(page.primaryCta).memorizeTime }}
+              locale={locale}
+              copy={{ quickPlay: COPY.quickPlay, tryRound: COPY.chrome.tryRound, dailyBoard: COPY.dailyBoard }}
+            />
+          )}
           <ul className="lg-meta">
             <li>{COPY.level(meta.level)}</li>
             <li>{COPY.minRead(page.readingMinutes)}</li>

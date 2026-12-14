@@ -5,7 +5,7 @@ import type { LearnPage } from ".";
 import { LEARN_GUIDE_COPY, type GuideCopy } from "./guideCopy";
 import { guidePath } from "./links";
 import { type ComparedProduct, LEARN_AUTHOR } from "./schema";
-import { searchTitleOf } from "./text";
+import { richText, searchTitleOf } from "./text";
 
 const SITE_URL = "https://thememorychess.com";
 const HUB_URL = `${SITE_URL}/learn`;
@@ -14,6 +14,12 @@ const guideUrl = (slug: string) => `${HUB_URL}/${slug}`;
 
 /** Alphabetical, so the publisher's own product is not listed first by default. */
 const byName = (a: ComparedProduct, b: ComparedProduct) => a.name.localeCompare(b.name, "en", { sensitivity: "base" });
+
+/** The visible steps of a guide's `rules` section, so a HowTo never describes more than a reader sees. */
+function howToSteps(page: LearnPage): string[] {
+  const list = page.sections.find((section) => section.id === "rules")?.blocks.find((block) => block.kind === "list" && block.ordered);
+  return list?.kind === "list" ? list.items.map(richText) : [];
+}
 
 export function guideStructuredData(page: LearnPage, locale: string = DEFAULT_LOCALE, copy: GuideCopy = LEARN_GUIDE_COPY) {
   const { meta } = page;
@@ -39,7 +45,9 @@ export function guideStructuredData(page: LearnPage, locale: string = DEFAULT_LO
         articleSection: page.group.label,
         educationalLevel: copy.level(meta.level),
         timeRequired: `PT${page.readingMinutes}M`,
-        about: { "@type": "Thing", name: meta.keywords.primary },
+        about: meta.aboutGame
+          ? { "@type": "Game", name: meta.aboutGame.name, ...(meta.aboutGame.sameAs ? { sameAs: meta.aboutGame.sameAs } : {}) }
+          : { "@type": "Thing", name: meta.keywords.primary },
         author: { "@type": "Person", "@id": LEARN_AUTHOR.id, name: LEARN_AUTHOR.name, url: LEARN_AUTHOR.url },
         publisher: { "@id": ORGANIZATION_ID },
         mainEntityOfPage: { "@id": `${url}#webpage` },
@@ -79,6 +87,16 @@ export function guideStructuredData(page: LearnPage, locale: string = DEFAULT_LO
                 name: product.name,
                 ...(product.url ? { url: product.url } : {}),
               })),
+            },
+          ]
+        : []),
+      ...(howToSteps(page).length > 0
+        ? [
+            {
+              "@type": "HowTo",
+              "@id": `${url}#howto`,
+              name: meta.h1,
+              step: howToSteps(page).map((text, index) => ({ "@type": "HowToStep", position: index + 1, text })),
             },
           ]
         : []),

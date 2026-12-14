@@ -25,7 +25,7 @@ describe("buildLearnPageMetadata", () => {
 
   it.each([
     ["blindfold-chess-training-for-beginners", "Blindfold Chess Training: 5-Week Plan + Trainer"],
-    ["how-to-play-memory-chess-board-game", "How to Play Memory Chess (Wooden Game): Rules"],
+    ["how-to-play-memory-chess-board-game", "How to Play Memory Chess: Wooden Game Rules"],
     ["chess-coordinates-practice", "Chess Coordinates Practice: Free Trainer + Drills"],
     ["how-to-stop-blundering-in-chess", "How to Stop Blundering in Chess: A 5-Step Check"],
     ["how-to-see-the-whole-board-in-chess", "How to See the Whole Board in Chess: 5-Step Sweep"],

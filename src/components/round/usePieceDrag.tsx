@@ -23,6 +23,11 @@ export type DragSource =
 const TAP_SLOP_PX = { mouse: 6, finger: 15 } as const;
 /** How long after a drag's release its click may still come: a phone sends it in a task of its own, later. */
 const DRAG_CLICK_MS = 400;
+/**
+ * How long a lost pointer capture waits for the release behind it. Chrome can report the capture lost a few
+ * milliseconds before the pointerup that ends the same press, and that release must still drop the piece.
+ */
+const CAPTURE_LOSS_GRACE_MS = 100;
 /** How far above a finger the ghost rides, as a share of its size, so the finger does not hide it. */
 const TOUCH_LIFT = 0.75;
 /** The ghost's size where nothing on the page has one to lend it. */
@@ -119,6 +124,7 @@ export function usePieceDrag<S extends DragSource>({ enabled, onStart, onDrop }:
   const gesture = useRef<Gesture<S> | null>(null);
   const unlisten = useRef<(() => void) | null>(null);
   const target = useRef<HTMLElement | null>(null);
+  const captureLoss = useRef<ReturnType<typeof setTimeout> | null>(null);
   const ghostNode = useRef<HTMLDivElement | null>(null);
   const [ghost, setGhost] = useState<Ghost | null>(null);
   const [dragging, setDragging] = useState<S | null>(null);
@@ -132,6 +138,8 @@ export function usePieceDrag<S extends DragSource>({ enabled, onStart, onDrop }:
 
   const settle = useCallback(
     (next: Gesture<S> | null) => {
+      if (captureLoss.current) clearTimeout(captureLoss.current);
+      captureLoss.current = null;
       gesture.current = next;
       if (!next) {
         unlisten.current?.();
@@ -163,6 +171,7 @@ export function usePieceDrag<S extends DragSource>({ enabled, onStart, onDrop }:
 
   useEffect(
     () => () => {
+      if (captureLoss.current) clearTimeout(captureLoss.current);
       unlisten.current?.();
       target.current?.removeAttribute("data-drop-target");
     },
@@ -205,6 +214,8 @@ export function usePieceDrag<S extends DragSource>({ enabled, onStart, onDrop }:
     const onUp = (event: PointerEvent) => {
       const current = gesture.current;
       if (current?.pointerId !== event.pointerId) return;
+      if (captureLoss.current) clearTimeout(captureLoss.current);
+      captureLoss.current = null;
       // A fast flick can be released before any move crossed the slop, so the release is judged by where it lands.
       const released = current.phase === "pressed" ? promote(current, event) : current;
       if (released.phase === "dragging") {
@@ -214,15 +225,20 @@ export function usePieceDrag<S extends DragSource>({ enabled, onStart, onDrop }:
       if (released.phase !== "pressed") swallowNextClick();
       settle(null);
     };
-    // The release clears the gesture before capture goes, so a capture lost with a gesture still open is a cancel.
     const onCancel = (event: PointerEvent) => {
       if (gesture.current?.pointerId === event.pointerId) settle(null);
+    };
+    // A release clears the gesture before capture goes, so a capture lost with the gesture still open is a cancel,
+    // unless the release that ends the press arrives right behind it.
+    const onCaptureLost = (event: PointerEvent) => {
+      if (gesture.current?.pointerId !== event.pointerId || captureLoss.current) return;
+      captureLoss.current = setTimeout(() => onCancel(event), CAPTURE_LOSS_GRACE_MS);
     };
     const listeners = [
       ["pointermove", onMove],
       ["pointerup", onUp],
       ["pointercancel", onCancel],
-      ["lostpointercapture", onCancel],
+      ["lostpointercapture", onCaptureLost],
     ] as const;
     for (const [type, listener] of listeners) window.addEventListener(type, listener, true);
     unlisten.current = () => {

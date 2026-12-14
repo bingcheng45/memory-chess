@@ -43,6 +43,22 @@ export interface ChangelogTable {
 
 export const CHANGELOG_ENTRIES: readonly ChangelogEntry[] = [
   {
+    version: "2.0.6",
+    publishedAt: "2026-12-14T12:00:00.000+08:00",
+    title: "Dragged pieces now land when you let go quickly",
+    summary:
+      "Your pieces now land where you let go, even when you drag with a mouse and release quickly. The pieces under the board also keep their usual two rows at every window size.",
+    groups: [
+      {
+        title: "Fixed",
+        changes: [
+          "Your piece now lands where you let go when you drag it with a mouse and release quickly. Before, some quick drags placed nothing and the piece vanished.",
+          "The pieces under the board now always sit in their usual two rows beside the tall Submit button, instead of one long row of twelve on some window sizes.",
+        ],
+      },
+    ],
+  },
+  {
     version: "2.0.5",
     publishedAt: "2026-12-14T00:00:00.000+08:00",
     title: "Pieces you drop on the board's edge now stay on the board",

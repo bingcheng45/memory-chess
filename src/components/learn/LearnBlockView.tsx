@@ -187,6 +187,14 @@ export default function LearnBlockView({ block, figure = 0, titles, context }: L
     case "affiliate": {
       const href = AFFILIATE.amazonProductUrl;
       if (!href) return null;
+      if (block.inline) {
+        return (
+          <p className="lg-buy-inline">
+            <LearnAffiliateLink href={href} label={block.label} placement="inline" />
+            <small>{AMAZON_DISCLOSURE}</small>
+          </p>
+        );
+      }
       return (
         <div className="lg-buy">
           <WoodenSetIllustration />

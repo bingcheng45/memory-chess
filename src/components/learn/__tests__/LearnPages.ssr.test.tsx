@@ -257,10 +257,11 @@ describe("the wooden board game guide", () => {
     expect(markup).toContain('<a href="/learn#memory">Memory and patterns</a>');
   });
 
-  it("links the tagged Amazon product once, sponsored, beside the disclosure", async () => {
+  it("links the tagged Amazon product twice, sponsored: an inline link in the box list and the block after the demo", async () => {
     const markup = await guide(SLUG);
 
     expect(amazonLinks(markup)).toEqual([
+      '<a href="https://link.amazon/B02uoulyl" target="_blank" rel="sponsored nofollow noopener" class="lg-link">',
       '<a href="https://link.amazon/B02uoulyl" target="_blank" rel="sponsored nofollow noopener" class="lab-btn lab-btn-secondary">',
     ]);
     expect(markup).toMatch(/link\.amazon\/B02uoulyl[^]*?<\/a><p>As an Amazon Associate, Memory Chess earns from qualifying purchases\.<\/p>/);

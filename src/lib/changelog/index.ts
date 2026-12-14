@@ -43,6 +43,22 @@ export interface ChangelogTable {
 
 export const CHANGELOG_ENTRIES: readonly ChangelogEntry[] = [
   {
+    version: "2.0.5",
+    publishedAt: "2026-12-14T00:00:00.000+08:00",
+    title: "Pieces you drop on the board's edge now stay on the board",
+    summary:
+      "We fixed a bug that could make a piece vanish when you let go of it right on the thin edge around the board. Now your piece lands on the nearest square instead.",
+    groups: [
+      {
+        title: "Fixed",
+        changes: [
+          "When you drag a piece with a mouse and let go right on the thin edge around the board, it now lands on the nearest square. Before, a piece from the tray under the board was not placed, and a piece already on the board disappeared.",
+          "Letting go clearly outside the board still takes a piece off it, just as before.",
+        ],
+      },
+    ],
+  },
+  {
     version: "2.0.4",
     publishedAt: "2026-12-06T00:00:00.000+08:00",
     title: "Your feedback reaches us again, and every round starts sooner",

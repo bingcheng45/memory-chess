@@ -68,7 +68,7 @@ body:has(#changelog-banner:not([hidden])) .lab-game { --banner-h: 56px; }
 }
 .lab-active-status { grid-area: status; display: grid; grid-template-columns: 40px minmax(0, 1fr) auto 40px 40px; grid-template-rows: var(--status-h) var(--meter-h); grid-template-areas: "leave head clock restart clear" "meter meter meter meter meter"; column-gap: 6px; align-items: center; }
 .lab-active-board { grid-area: board; justify-self: center; width: var(--board-size); height: var(--board-size); }
-.lab-active-controls { grid-area: controls; container: round-controls / inline-size; }
+.lab-active-controls { grid-area: controls; }
 
 /* The status row's pieces, laid out by its grid areas rather than by the shared head's own boxes. */
 .lab-active-status .lab-cal-head, .lab-active-status .lab-cal-head-end { display: contents; }
@@ -81,18 +81,11 @@ body:has(#changelog-banner:not([hidden])) .lab-game { --banner-h: 56px; }
 .lab-active-status .lab-meter { grid-area: meter; margin: 0; }
 .lab-active-status .lab-icon-btn { padding: 0 !important; }
 
-/* The palette as a white row over a black row beside a tall primary button, or one row of twelve where each piece
-   still gets 40px. The single row's button is short, so it takes the width the gaps give up to keep the longest
-   labels ("Ukryj szachownicę") to two lines: 12 x 40 + 11 x 2 + 6 + 92 = 600px. */
+/* The palette as a white row over a black row beside a tall primary button. */
 .lab-game-controls { display: grid; grid-template-columns: minmax(0, 1fr) var(--primary-w); grid-template-areas: "palette primary"; column-gap: var(--gap); height: var(--controls-h); }
 .lab-game-controls .lab-palette { grid-area: palette; margin: 0; grid-auto-rows: minmax(0, 1fr); gap: 4px; }
 .lab-game-controls .lab-palette button { height: auto; min-height: 0; max-height: none; aspect-ratio: auto; }
 .lab-game-controls .lab-primary-slot { grid-area: primary; height: 100%; min-height: 0; padding: 4px !important; font-size: 14px; line-height: 1.2; white-space: normal; overflow-wrap: anywhere; hyphens: auto; }
-@container round-controls (min-width: 600px) {
-  .lab-game-controls { --primary-w: 92px; height: 44px; column-gap: 6px; }
-  .lab-game-controls .lab-palette { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 2px; }
-  .lab-game-controls .lab-primary-slot { padding: 2px 4px !important; font-size: 13px; line-height: 1.15; }
-}
 
 /* panel. Below the board the stack spends 152px of height; beside it the panel spends 276px of width (260 + 16). Until
    either reaches the 600px cap, the panel seats the bigger board once the viewport is more than 128px wider than it

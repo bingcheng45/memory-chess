@@ -1,7 +1,8 @@
 "use client";
 
-import type { ReactNode } from "react";
+import { useCallback, type ReactNode } from "react";
 import { useTranslations } from "next-intl";
+import { HALF_IN_VIEW, useFirstSight } from "@/components/home/useFirstSight";
 import { trackEvent } from "@/lib/analytics/events";
 import { SUPPORT, isSupportAsk, type SupportPlacement } from "@/lib/support";
 
@@ -11,12 +12,15 @@ interface SupportLinkProps {
   readonly className?: string;
 }
 
-/** An outbound link to the support page. Draws nothing until `SUPPORT.url` is set. */
+/** An outbound link to the support page, reported once when seen and on every click. Draws nothing until `SUPPORT.url` is set. */
 export function SupportLink({ placement, children, className }: SupportLinkProps) {
+  const seen = useCallback(() => trackEvent({ name: "support_view", params: { placement } }), [placement]);
+  const link = useFirstSight<HTMLAnchorElement>(seen, HALF_IN_VIEW);
   if (SUPPORT.url === "") return null;
   const report = () => trackEvent({ name: "support_click", params: { placement } });
   return (
     <a
+      ref={link}
       id={`support-${placement}`}
       className={className}
       href={SUPPORT.url}

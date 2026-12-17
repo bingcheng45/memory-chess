@@ -4,6 +4,7 @@ import type { SearchOutcome } from "@/lib/seo/learn/search";
 import type { ShareNetwork } from "@/lib/shareIntents";
 import type { ResultView } from "@/lib/store/gameStore";
 import type { BeatId } from "@/lib/home/intro/introBeats";
+import type { SupportPlacement } from "@/lib/support";
 
 /** Where a round was started from. `link` is a round link that names no known source. */
 export const ROUND_SOURCES = [
@@ -215,7 +216,12 @@ export type FunnelEvent =
   /** The support link was followed. Only where it sat, never who followed it. */
   | {
       name: "support_click";
-      params: { placement: "result" | "dashboard" | "footer" };
+      params: { placement: SupportPlacement };
+    }
+  /** A support link was at least half on screen in a visible tab, once per page view. The denominator for `support_click`. */
+  | {
+      name: "support_view";
+      params: { placement: SupportPlacement };
     }
   /** The daily board's calendar file was downloaded. Only where the button was, never the visitor's time zone. */
   | {

@@ -1,4 +1,4 @@
-import { fireEvent } from "@testing-library/react";
+import { act, fireEvent } from "@testing-library/react";
 import { render, screen } from "@/test-utils/intl";
 import { SupportAsk, SupportLink } from "@/components/community/SupportLink";
 import Footer from "@/components/ui/Footer";
@@ -71,6 +71,51 @@ describe("with a support page set", () => {
     expect(trackEvent).not.toHaveBeenCalled();
     fireEvent(link, new MouseEvent("auxclick", { bubbles: true, button: 1 }));
     expect(trackEvent).toHaveBeenCalledTimes(1);
+  });
+
+  describe("once the link is on screen", () => {
+    let notify: IntersectionObserverCallback = () => undefined;
+    const sight = (intersectionRatio: number) =>
+      act(() => notify([{ isIntersecting: intersectionRatio > 0, intersectionRatio } as IntersectionObserverEntry], {} as IntersectionObserver));
+
+    const mockObserver = window.IntersectionObserver;
+    beforeEach(() => {
+      window.IntersectionObserver = class {
+        constructor(callback: IntersectionObserverCallback) {
+          notify = callback;
+        }
+        observe() {}
+        disconnect() {}
+      } as unknown as typeof IntersectionObserver;
+    });
+    afterEach(() => {
+      window.IntersectionObserver = mockObserver;
+    });
+
+    it.each(SUPPORT_PLACEMENTS)("reports the %s link seen once, when half of it shows, as the denominator for clicks", (placement) => {
+      render(<SupportLink placement={placement}>Support</SupportLink>);
+
+      sight(0.2);
+      expect(trackEvent).not.toHaveBeenCalled();
+      sight(0.6);
+      sight(1);
+
+      expect(jest.mocked(trackEvent).mock.calls).toEqual([[{ name: "support_view", params: { placement } }]]);
+    });
+
+    it("waits for a tab opened in the background to be shown", () => {
+      const visibility = jest.spyOn(document, "visibilityState", "get").mockReturnValue("hidden");
+      render(<SupportLink placement="footer">Support</SupportLink>);
+
+      sight(1);
+      expect(trackEvent).not.toHaveBeenCalled();
+
+      visibility.mockReturnValue("visible");
+      act(() => {
+        document.dispatchEvent(new Event("visibilitychange"));
+      });
+      expect(jest.mocked(trackEvent).mock.calls).toEqual([[{ name: "support_view", params: { placement: "footer" } }]]);
+    });
   });
 
   it.each([

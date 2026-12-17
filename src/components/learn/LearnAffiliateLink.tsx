@@ -1,12 +1,10 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useCallback } from "react";
+import { HALF_IN_VIEW, useFirstSight } from "@/components/home/useFirstSight";
 import { trackEvent } from "@/lib/analytics/events";
 
 export type AffiliatePlacement = "block" | "inline";
-
-/** Half the link must be on screen before it counts as seen. */
-const VISIBLE_RATIO = 0.5;
 
 const CLASS_NAME: Record<AffiliatePlacement, string> = {
   block: "lab-btn lab-btn-secondary",
@@ -22,22 +20,8 @@ export default function LearnAffiliateLink({
   readonly label: string;
   readonly placement?: AffiliatePlacement;
 }) {
-  const link = useRef<HTMLAnchorElement>(null);
-
-  useEffect(() => {
-    const target = link.current;
-    if (!target || typeof IntersectionObserver === "undefined") return;
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (!entries.some((entry) => entry.isIntersecting && entry.intersectionRatio >= VISIBLE_RATIO)) return;
-        trackEvent({ name: "affiliate_block_view", params: { store: "amazon", placement } });
-        observer.disconnect();
-      },
-      { threshold: VISIBLE_RATIO },
-    );
-    observer.observe(target);
-    return () => observer.disconnect();
-  }, [placement]);
+  const seen = useCallback(() => trackEvent({ name: "affiliate_block_view", params: { store: "amazon", placement } }), [placement]);
+  const link = useFirstSight<HTMLAnchorElement>(seen, HALF_IN_VIEW);
 
   // A middle-click or "open in new tab" fires auxclick, not click, and would otherwise go unreported.
   const report = () => trackEvent({ name: "affiliate_click", params: { store: "amazon", placement } });

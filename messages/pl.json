@@ -48,6 +48,11 @@
       "leaderboardLine": "Porozmawiaj z graczami z tego rankingu.",
       "aboutLine": "Wolisz czat?"
     },
+    "support": {
+      "footer": "Wesprzyj grę",
+      "line": "Gra za darmo, stworzona przez jedną osobę.",
+      "link": "Wesprzyj grę"
+    },
     "about": {
       "facts": "Memory Chess tworzy i prowadzi jeden programista, Bing Cheng. Serwis wystartował w marcu 2025 roku i działa w {languages} językach.",
       "plays": "Do <time>{date}</time> gracze ukończyli {count}+ gier."

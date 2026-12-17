@@ -48,6 +48,11 @@
       "leaderboardLine": "Keskustele tämän tulostaulun pelaajien kanssa.",
       "aboutLine": "Haluatko mieluummin jutella?"
     },
+    "support": {
+      "footer": "Tue peliä",
+      "line": "Ilmainen pelata, yhden ihmisen tekemä.",
+      "link": "Tue peliä"
+    },
     "about": {
       "facts": "Memory Chessin rakentaa ja ylläpitää yksi kehittäjä, Bing Cheng. Se julkaistiin ensimmäisen kerran maaliskuussa 2025, ja sitä voi pelata {languages} kielellä.",
       "plays": "Pelaajat olivat pelanneet loppuun {count}+ peliä <time>{date}</time> mennessä."

@@ -48,6 +48,11 @@
       "leaderboardLine": "Converse com os jogadores deste ranking.",
       "aboutLine": "Prefere conversar por chat?"
     },
+    "support": {
+      "footer": "Apoie o jogo",
+      "line": "Grátis para jogar, feito por uma só pessoa.",
+      "link": "Apoie o jogo"
+    },
     "about": {
       "facts": "O Memory Chess é criado e mantido por um único desenvolvedor, Bing Cheng. Ele entrou no ar em março de 2025 e pode ser jogado em {languages} idiomas.",
       "plays": "Até <time>{date}</time>, os jogadores tinham concluído {count}+ partidas."

@@ -212,6 +212,11 @@ export type FunnelEvent =
       name: "affiliate_block_view";
       params: { store: "amazon"; placement: "block" | "inline" };
     }
+  /** The support link was followed. Only where it sat, never who followed it. */
+  | {
+      name: "support_click";
+      params: { placement: "result" | "dashboard" | "footer" };
+    }
   /** The daily board's calendar file was downloaded. Only where the button was, never the visitor's time zone. */
   | {
       name: "reminder_set";

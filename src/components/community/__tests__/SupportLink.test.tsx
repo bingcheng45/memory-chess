@@ -1,0 +1,90 @@
+import { fireEvent } from "@testing-library/react";
+import { render, screen } from "@/test-utils/intl";
+import { SupportAsk, SupportLink } from "@/components/community/SupportLink";
+import Footer from "@/components/ui/Footer";
+import { LabPaperFooter } from "@/components/lab-paper/LabPaperFooter";
+import { SUPPORT, SUPPORT_MIN_ROUNDS, SUPPORT_PLACEMENTS, isSupportAsk } from "@/lib/support";
+import { trackEvent } from "@/lib/analytics/events";
+
+jest.mock("@/lib/articles/translatedLocales");
+jest.mock("@/lib/analytics/events", () => ({ ...jest.requireActual("@/lib/analytics/events"), trackEvent: jest.fn() }));
+
+const URL = "https://ko-fi.com/example";
+const original = SUPPORT.url;
+afterEach(() => {
+  SUPPORT.url = original;
+  jest.clearAllMocks();
+});
+
+describe("with no support page set", () => {
+  it("is the shipped default, so nothing is drawn", () => {
+    expect(original).toBe("");
+  });
+
+  it("draws no link and no ask, even for a long-time player", () => {
+    const { container } = render(
+      <>
+        <SupportLink placement="footer">Support</SupportLink>
+        <SupportAsk placement="result" rounds={500} />
+      </>,
+    );
+    expect(container).toBeEmptyDOMElement();
+    expect(isSupportAsk(500)).toBe(false);
+  });
+
+  it.each([
+    ["the site footer", Footer],
+    ["the Lab Paper footer", LabPaperFooter],
+  ])("leaves %s without a support link", (_name, Component) => {
+    render(<Component />);
+    expect(screen.queryByRole("link", { name: /Support (the game|us)/ })).toBeNull();
+  });
+});
+
+describe("with a support page set", () => {
+  beforeEach(() => {
+    SUPPORT.url = URL;
+  });
+
+  it.each(SUPPORT_PLACEMENTS)("opens the page in a new tab with the %s id and reports the click", (placement) => {
+    render(<SupportLink placement={placement}>Support</SupportLink>);
+
+    const link = screen.getByRole("link", { name: "Support" });
+    expect(link).toHaveAttribute("href", URL);
+    expect(link).toHaveAttribute("target", "_blank");
+    expect(link).toHaveAttribute("rel", "noopener noreferrer");
+    expect(link).toHaveAttribute("id", `support-${placement}`);
+
+    fireEvent.click(link);
+    expect(trackEvent).toHaveBeenCalledWith({ name: "support_click", params: { placement } });
+  });
+
+  it("reports a middle-click once and ignores a right-click", () => {
+    render(<SupportLink placement="footer">Support</SupportLink>);
+    const link = screen.getByRole("link", { name: "Support" });
+
+    fireEvent(link, new MouseEvent("auxclick", { bubbles: true, button: 2 }));
+    expect(trackEvent).not.toHaveBeenCalled();
+    fireEvent(link, new MouseEvent("auxclick", { bubbles: true, button: 1 }));
+    expect(trackEvent).toHaveBeenCalledTimes(1);
+  });
+
+  it.each([
+    [0, false],
+    [SUPPORT_MIN_ROUNDS - 1, false],
+    [SUPPORT_MIN_ROUNDS, true],
+    [200, true],
+  ])("asks a player with %i finished rounds: %s", (rounds, asked) => {
+    render(<SupportAsk placement="dashboard" rounds={rounds} />);
+    expect(screen.queryByRole("link", { name: /Support (the game|us)/ }) !== null).toBe(asked);
+  });
+
+  it.each([
+    ["the site footer", Footer],
+    ["the Lab Paper footer", LabPaperFooter],
+  ])("adds the link to %s next to the Telegram link", (_name, Component) => {
+    render(<Component />);
+    expect(screen.getByRole("link", { name: /Support (the game|us)/ })).toHaveAttribute("href", URL);
+    expect(screen.getByRole("link", { name: "Telegram" })).toBeInTheDocument();
+  });
+});

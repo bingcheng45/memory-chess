@@ -50,6 +50,7 @@ import ResultLabSlot, { ResultLabEnd } from "@/components/game/ResultLabSlot";
 import { recordReadDuringRound, warmedResultDeltas } from "@/components/game/resultDeltasWarm";
 import ErrorBoundary from "@/components/ui/ErrorBoundary";
 import { CommunityInvite } from "@/components/community/CommunityLink";
+import { SupportAsk } from "@/components/community/SupportLink";
 import { isReturningPlayer } from "@/lib/community";
 import ShareResult from "@/components/game/ShareResult";
 import { SubmittedStanding, useSubmittedStanding } from "@/components/game/SubmittedStanding";
@@ -548,7 +549,12 @@ export default function GameResult({ onTryAgain, onNewGame, onPlay }: GameResult
           </Link>
         </nav>
         {isReturningPlayer(history.length) && (
-          <CommunityInvite placement="result" line={tCommunity("resultLine")} link={tCommunity("link")} />
+          <CommunityInvite
+            placement="result"
+            line={tCommunity("resultLine")}
+            link={tCommunity("link")}
+            extra={<SupportAsk placement="result" rounds={history.length} />}
+          />
         )}
       </section>
 

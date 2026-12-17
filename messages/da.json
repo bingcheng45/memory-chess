@@ -48,6 +48,11 @@
       "leaderboardLine": "Snak med spillerne på denne rangliste.",
       "aboutLine": "Foretrækker du chat?"
     },
+    "support": {
+      "footer": "Støt spillet",
+      "line": "Gratis at spille, lavet af én person.",
+      "link": "Støt spillet"
+    },
     "about": {
       "facts": "Memory Chess er bygget og drives af én udvikler, Bing Cheng. Det gik først online i marts 2025 og kan spilles på {languages} sprog.",
       "plays": "Spillerne havde gennemført {count}+ spil pr. <time>{date}</time>."

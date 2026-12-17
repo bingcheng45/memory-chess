@@ -24,6 +24,7 @@ export const PRODUCT_HUNT_DAY_URL =
 export const PRODUCT_HUNT_WEEK_URL =
   "https://www.producthunt.com/products/memory-chess/launches/memory-chess?embed=true&utm_source=badge-top-post-topic-badge&utm_medium=badge&utm_campaign=badge-memory-chess";
 export const X_URL = "https://x.com/TheMemoryChess";
+export const TIKTOK_URL = "https://www.tiktok.com/@thememorychess.com";
 
 type BadgeTheme = "dark" | "light";
 
@@ -58,6 +59,25 @@ export function ProductHuntBadges({ theme, className }: { theme: BadgeTheme; cla
         </a>
       ))}
     </div>
+  );
+}
+
+export function TikTokIcon() {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="24"
+      height="24"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className="w-6 h-6"
+    >
+      <path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"></path>
+    </svg>
   );
 }
 
@@ -123,6 +143,15 @@ export default function Footer() {
             aria-label={t("footer.followOnX")}
           >
             <XIcon />
+          </a>
+          <a
+            href={TIKTOK_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-text-secondary hover:text-peach-500 transition-colors p-2"
+            aria-label="TikTok"
+          >
+            <TikTokIcon />
           </a>
         </div>
 

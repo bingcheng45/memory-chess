@@ -63,6 +63,7 @@ describe("the footer the locale layout renders", () => {
       "light",
     ]);
     expect(within(footer).getByRole("link", { name: "Follow us on Twitter/X" })).toHaveAttribute("href", "https://x.com/TheMemoryChess");
+    expect(within(footer).getByRole("link", { name: "TikTok" })).toHaveAttribute("href", "https://www.tiktok.com/@thememorychess.com");
     expect(within(footer).getByText(`© ${new Date().getFullYear()} Memory Chess. All rights reserved.`)).toBeInTheDocument();
   });
 

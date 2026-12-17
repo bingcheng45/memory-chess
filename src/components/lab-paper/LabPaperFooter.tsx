@@ -4,6 +4,8 @@ import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { FOOTER_LINKS, ProductHuntBadges, X_URL, XIcon } from "@/components/ui/Footer";
 import { CommunityLink } from "@/components/community/CommunityLink";
+import { SupportLink } from "@/components/community/SupportLink";
+import { SUPPORT } from "@/lib/support";
 import SiteLink from "@/components/ui/SiteLink";
 import { LAB_PAPER_CLASS } from "./shell";
 
@@ -38,6 +40,11 @@ export function LabPaperFooter() {
                 <li>
                   <CommunityLink placement="footer">{t("community.footer")}</CommunityLink>
                 </li>
+                {SUPPORT.url !== "" && (
+                  <li>
+                    <SupportLink placement="footer">{t("support.footer")}</SupportLink>
+                  </li>
+                )}
               </ul>
             </nav>
             <div>

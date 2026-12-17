@@ -48,6 +48,11 @@
       "leaderboardLine": "Charla con los jugadores de esta clasificación.",
       "aboutLine": "¿Prefieres chatear?"
     },
+    "support": {
+      "footer": "Apoya el juego",
+      "line": "Gratis para jugar, creado por una sola persona.",
+      "link": "Apoya el juego"
+    },
     "about": {
       "facts": "Memory Chess lo crea y lo mantiene un solo desarrollador, Bing Cheng. Se lanzó por primera vez en marzo de 2025 y se puede jugar en {languages} idiomas.",
       "plays": "Hasta el <time>{date}</time>, los jugadores habían terminado {count}+ partidas."

@@ -3,6 +3,7 @@
 import { useTranslations } from "next-intl";
 
 import { CommunityLink } from "@/components/community/CommunityLink";
+import { SupportLink } from "@/components/community/SupportLink";
 import SiteLink from "@/components/ui/SiteLink";
 
 export const FOOTER_LINKS = [
@@ -102,6 +103,9 @@ export default function Footer() {
           <CommunityLink placement="footer" className={FOOTER_LINK_CLASS}>
             {t("community.footer")}
           </CommunityLink>
+          <SupportLink placement="footer" className={FOOTER_LINK_CLASS}>
+            {t("support.footer")}
+          </SupportLink>
         </div>
 
         {/* Product Hunt Badges */}

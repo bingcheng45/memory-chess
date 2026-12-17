@@ -55,6 +55,7 @@ describe("the footer the locale layout renders", () => {
       ["Privacy", "/privacy"],
       ["Terms", "/terms"],
       ["Telegram", "https://t.me/TheMemoryChess"],
+      ["Support us", "https://ko-fi.com/bingcheng45"],
     ]);
     expect(within(footer).getByText("Recognition")).toBeInTheDocument();
     expect(within(footer).getAllByRole("img").map((badge) => new URL(badge.getAttribute("src")!).searchParams.get("theme"))).toEqual([

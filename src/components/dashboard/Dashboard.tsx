@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState, type ReactNode, type RefObject } 
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { CommunityInvite } from "@/components/community/CommunityLink";
+import { SupportAsk } from "@/components/community/SupportLink";
 import { isReturningPlayer } from "@/lib/community";
 import { useLabResults } from "@/hooks/useLabData";
 import { useLabRecord } from "@/components/home/useLabRecord";
@@ -218,7 +219,12 @@ export function Dashboard() {
             </Link>
           </Section>
           {isReturningPlayer(data.summary.rounds) && (
-            <CommunityInvite placement="dashboard" line={tCommunity("dashboardLine")} link={tCommunity("link")} />
+            <CommunityInvite
+              placement="dashboard"
+              line={tCommunity("dashboardLine")}
+              link={tCommunity("link")}
+              extra={<SupportAsk placement="dashboard" rounds={data.summary.rounds} />}
+            />
           )}
         </>
       )}

@@ -48,6 +48,11 @@
       "leaderboardLine": "Praat mee met de spelers van dit klassement.",
       "aboutLine": "Liever chatten?"
     },
+    "support": {
+      "footer": "Steun het spel",
+      "line": "Gratis te spelen, gemaakt door één persoon.",
+      "link": "Steun het spel"
+    },
     "about": {
       "facts": "Memory Chess wordt gebouwd en beheerd door één ontwikkelaar, Bing Cheng. Het ging in maart 2025 voor het eerst live en is te spelen in {languages} talen.",
       "plays": "Op <time>{date}</time> hadden spelers {count}+ potjes uitgespeeld."

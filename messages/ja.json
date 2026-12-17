@@ -48,6 +48,11 @@
       "leaderboardLine": "このランキングのプレイヤーと話しましょう。",
       "aboutLine": "チャットがお好みですか？"
     },
+    "support": {
+      "footer": "ゲームを応援する",
+      "line": "無料で遊べて、ひとりで作っています。",
+      "link": "ゲームを応援する"
+    },
     "about": {
       "facts": "Memory Chess は、ひとりの開発者 Bing Cheng が作り、運営しています。2025 年 3 月に初めて公開され、{languages} 言語で遊べます。",
       "plays": "<time>{date}</time>までに、プレイヤーが終えたゲームは {count} 回を超えました。"

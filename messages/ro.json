@@ -48,6 +48,11 @@
       "leaderboardLine": "Discută cu jucătorii din acest clasament.",
       "aboutLine": "Preferi un chat?"
     },
+    "support": {
+      "footer": "Susține jocul",
+      "line": "Gratuit, creat de o singură persoană.",
+      "link": "Susține jocul"
+    },
     "about": {
       "facts": "Memory Chess este construit și administrat de un singur dezvoltator, Bing Cheng. A fost lansat în martie 2025 și se poate juca în {languages} de limbi.",
       "plays": "Până la <time>{date}</time>, jucătorii terminaseră {count}+ de partide."

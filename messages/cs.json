@@ -48,6 +48,11 @@
       "leaderboardLine": "Popovídejte si s hráči z tohoto žebříčku.",
       "aboutLine": "Raději chat?"
     },
+    "support": {
+      "footer": "Podpořte hru",
+      "line": "Hra je zdarma a vytváří ji jeden člověk.",
+      "link": "Podpořte hru"
+    },
     "about": {
       "facts": "Memory Chess vyvíjí a provozuje jediný vývojář, Bing Cheng. Poprvé byl spuštěn v březnu 2025 a hraje se ve {languages} jazycích.",
       "plays": "Do <time>{date}</time> hráči dohráli {count}+ her."

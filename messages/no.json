@@ -48,6 +48,11 @@
       "leaderboardLine": "Snakk med spillerne på denne ledertavlen.",
       "aboutLine": "Foretrekker du chat?"
     },
+    "support": {
+      "footer": "Støtt spillet",
+      "line": "Gratis å spille, laget av én person.",
+      "link": "Støtt spillet"
+    },
     "about": {
       "facts": "Memory Chess er bygget og drives av én utvikler, Bing Cheng. Det ble lansert i mars 2025 og kan spilles på {languages} språk.",
       "plays": "Per <time>{date}</time> hadde spillerne fullført {count}+ spill."

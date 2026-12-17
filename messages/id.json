@@ -48,6 +48,11 @@
       "leaderboardLine": "Ngobrol dengan para pemain di papan peringkat ini.",
       "aboutLine": "Lebih suka mengobrol?"
     },
+    "support": {
+      "footer": "Dukung gim ini",
+      "line": "Gratis dimainkan, dibuat oleh satu orang.",
+      "link": "Dukung gim ini"
+    },
     "about": {
       "facts": "Memory Chess dibuat dan dikelola oleh satu pengembang, Bing Cheng. Situs ini pertama kali diluncurkan pada Maret 2025 dan bisa dimainkan dalam {languages} bahasa.",
       "plays": "Hingga <time>{date}</time>, para pemain telah menyelesaikan {count}+ permainan."

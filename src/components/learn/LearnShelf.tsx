@@ -1,31 +1,16 @@
 "use client";
 
-import { useEffect, useId, useRef } from "react";
+import { useId } from "react";
+import { HALF_IN_VIEW, useFirstSight } from "@/components/home/useFirstSight";
 import { AMAZON_DISCLOSURE } from "@/lib/affiliate/amazon";
 import type { Shelf } from "@/lib/affiliate/shelves";
 import { trackEvent } from "@/lib/analytics/events";
 
-/** Half the list must be on screen before the shelf counts as seen. */
-const VISIBLE_RATIO = 0.5;
+const reportShelfSeen = () => trackEvent({ name: "affiliate_block_view", params: { store: "amazon", placement: "shelf" } });
 
 export default function LearnShelf({ shelf }: { readonly shelf: Shelf }) {
-  const list = useRef<HTMLUListElement>(null);
+  const list = useFirstSight<HTMLUListElement>(reportShelfSeen, HALF_IN_VIEW);
   const headingId = useId();
-
-  useEffect(() => {
-    const target = list.current;
-    if (!target || typeof IntersectionObserver === "undefined") return;
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (!entries.some((entry) => entry.isIntersecting && entry.intersectionRatio >= VISIBLE_RATIO)) return;
-        trackEvent({ name: "affiliate_block_view", params: { store: "amazon", placement: "shelf" } });
-        observer.disconnect();
-      },
-      { threshold: VISIBLE_RATIO },
-    );
-    observer.observe(target);
-    return () => observer.disconnect();
-  }, []);
 
   if (shelf.items.length === 0) return null;
 

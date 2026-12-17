@@ -10,7 +10,7 @@ const guide: LearnDocument = {
     group: "visualization",
     level: "beginner",
     publishedAt: "2026-03-06T00:00:00.000Z",
-    updatedAt: "2026-10-20T00:00:00.000Z",
+    updatedAt: "2026-12-17T00:00:00.000Z",
     questions: [
       "What are the best chess visualization exercises?",
       "How do I improve my chess visualization?",

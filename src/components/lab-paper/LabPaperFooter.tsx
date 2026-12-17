@@ -2,7 +2,7 @@
 
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
-import { FOOTER_LINKS, ProductHuntBadges, X_URL, XIcon } from "@/components/ui/Footer";
+import { FOOTER_LINKS, ProductHuntBadges, TIKTOK_URL, TikTokIcon, X_URL, XIcon } from "@/components/ui/Footer";
 import { CommunityLink } from "@/components/community/CommunityLink";
 import { SupportLink } from "@/components/community/SupportLink";
 import { SUPPORT } from "@/lib/support";
@@ -57,6 +57,9 @@ export function LabPaperFooter() {
             <div className="lab-foot-social">
               <a href={X_URL} target="_blank" rel="noopener noreferrer" aria-label={t("footer.followOnX")}>
                 <XIcon />
+              </a>
+              <a href={TIKTOK_URL} target="_blank" rel="noopener noreferrer" aria-label="TikTok">
+                <TikTokIcon />
               </a>
             </div>
           </div>

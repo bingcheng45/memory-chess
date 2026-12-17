@@ -25,7 +25,7 @@ Effort is in hours of build time, not calendar time. "Works" is what we would se
 
 | # | Test | Needs | Effort | Monthly estimate (guess) | Works if, within 2 weeks |
 | --- | --- | --- | --- | --- | --- |
-| 1 | Ko-fi tip link (PR 305) | Account: Ko-fi (owner) | 1 h | $1 to $8 | 1 or more tips, and 10 or more `support_click` |
+| 1 | Ko-fi tip link (PR 305) | Account: Ko-fi (owner) | 1 h | $2 to $8 | 1 or more tips, and 10 or more `support_click` |
 | 2 | Amazon "Books and gear" shelf on the visualization and blindfold guides | Code, content, no new account | 5 h | $0.50 to $4 | 8 or more `affiliate_click`, and at least 1 qualifying order in Associates |
 | 3 | Pro waitlist (a fake door) | Code, no new account | 3 h | $0 now; tells us whether a $9 unlock can exist | 20 or more clicks on the waitlist button out of about 700 players |
 | 4 | Coach and club page with a classroom sheet | Code, content, existing contact form | 7 h | $0 to $30 (one licence a month) | 2 or more real enquiries from coaches or teachers |
@@ -38,7 +38,7 @@ Effort is in hours of build time, not calendar time. "Works" is what we would se
 
 - **What:** the support link from PR 305: footer, plus a one-line ask for players with 10 or more finished rounds on the result and dashboard screens.
 - **Needs:** a Ko-fi account (free plan: 0% platform fee on one-time tips; PayPal or Stripe fees still apply). Check the new-account fee setting, because one third-party source says new creators start at 5% on everything. Then paste the URL into `SUPPORT.url` in `src/lib/support.ts`.
-- **Estimate:** 840 players, 0.3% to 1% giving $3 on average is $1 to $8 a month. No reliable benchmark exists for free web games; this is a guess.
+- **Estimate:** 840 players, 0.1% to 0.3% tipping in a month at $3 on average is 1 to 3 tips, so about $2 to $8 before fees. No reliable benchmark exists for free web games; this is a guess.
 - **Works:** one tip, and `support_click` events by placement in GA4. If clicks are high and tips are zero, the page copy is the problem; if clicks are zero, placement is.
 - **First $1:** the most likely single path.
 

@@ -202,15 +202,15 @@ export type FunnelEvent =
       name: "result_share";
       params: ShareParams;
     }
-  /** A shop link followed from a guide. GA4's page_location already names the guide; `placement` names the link. */
+  /** A shop link followed from a guide. GA4's page_location already names the guide; `placement` names the link and `item` the shelf entry. */
   | {
       name: "affiliate_click";
-      params: { store: "amazon"; placement: "block" | "inline" };
+      params: { store: "amazon"; placement: "block" | "inline" | "shelf"; item?: string };
     }
   /** A shop link was at least half on screen, once per page view. The denominator for `affiliate_click`. */
   | {
       name: "affiliate_block_view";
-      params: { store: "amazon"; placement: "block" | "inline" };
+      params: { store: "amazon"; placement: "block" | "inline" | "shelf" };
     }
   /** The support link was followed. Only where it sat, never who followed it. */
   | {

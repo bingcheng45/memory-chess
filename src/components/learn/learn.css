@@ -339,6 +339,14 @@
 .lab-paper .lg-buy > div { display: grid; gap: 10px; flex: 1 1 240px; justify-items: start; }
 .lab-paper .lg-buy p { font: 400 14px/1.5 var(--lp-body); color: var(--lp-muted); }
 .lab-paper .lg-buy-inline { display: grid; gap: 4px; margin: 8px 0 24px; }
+.lab-paper .lg-shelf { margin: 48px 0 0; padding-top: 24px; border-top: 1px solid var(--lp-line); }
+.lab-paper .lg-shelf h2 { font: 600 22px/1.3 var(--lp-ui); color: var(--lp-ink); }
+.lab-paper .lg-shelf ul { margin: 12px 0 0; padding: 0; list-style: none; }
+.lab-paper .lg-shelf li { display: grid; gap: 4px; padding: 12px 0; border-bottom: 1px solid var(--lp-line); }
+.lab-paper .lg-shelf a { justify-self: start; font: 600 18px/1.4 var(--lp-ui); color: var(--lp-ink); text-decoration: none; }
+.lab-paper .lg-shelf a:hover { color: var(--lp-accent); }
+.lab-paper .lg-shelf li p, .lab-paper .lg-shelf-note { font: 400 16px/1.6 var(--lp-body); color: var(--lp-muted); }
+.lab-paper .lg-shelf-note { margin-top: 12px; font-size: 14px; line-height: 1.5; }
 .lab-paper .lg-buy-inline small { font: 400 14px/1.5 var(--lp-body); color: var(--lp-muted); }
 @media (max-width: 767px) {
   .lab-paper .wg-below { min-height: 196px; }
@@ -351,6 +359,6 @@
   .lab-paper .wg-peg, .lab-paper .wg-die, .lab-paper .wg-paint, .lab-paper .wg-tray-win, .lab-paper .wg-turn, .lab-paper .wg-dots button::before { transition: none; }
 }
 @media print {
-  .lab-paper .lg-rail, .lab-paper .lg-progress, .lab-paper .lg-buy, .lab-paper .lg-buy-inline, .lab-paper .lg-ctas, .lab-paper .lg-after, .lab-paper .lg-print { display: none; }
+  .lab-paper .lg-rail, .lab-paper .lg-progress, .lab-paper .lg-buy, .lab-paper .lg-shelf, .lab-paper .lg-buy-inline, .lab-paper .lg-ctas, .lab-paper .lg-after, .lab-paper .lg-print { display: none; }
   .lab-paper .lg-cols { display: block; }
 }

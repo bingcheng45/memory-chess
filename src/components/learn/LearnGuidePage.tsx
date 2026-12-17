@@ -3,6 +3,7 @@ import { Link } from "@/i18n/navigation";
 import { DEFAULT_LOCALE } from "@/i18n/routing";
 import { LabPaperHeader } from "@/components/lab-paper/LabPaperHeader";
 import { LAB_PAPER_CLASS } from "@/components/lab-paper/shell";
+import { shelfFor } from "@/lib/affiliate/shelves";
 import { newReaderRound } from "@/lib/game/readerRound";
 import { FAQ_ANCHOR, LEARN_AUTHOR } from "@/lib/seo/learn";
 import { groupAnchor, guidePath } from "@/lib/seo/learn/links";
@@ -13,6 +14,7 @@ import type { BodyBlock, EndBlock, LearnSection } from "@/lib/seo/learn/schema";
 import GuideLink from "./GuideLink";
 import LearnBlockView, { type GuideContext, type TitleLookup } from "./LearnBlockView";
 import LearnQuickPlay from "./LearnQuickPlay";
+import LearnShelf from "./LearnShelf";
 import LearnRailTracker from "./LearnRailTracker";
 import LearnTryIt from "./LearnTryIt";
 import "./learn.css";
@@ -82,6 +84,7 @@ export default function LearnGuidePage({ guide, siblingSlugs, titles }: LearnGui
   const figures = figureNumbers(page.sections);
   const ctas = page.end.filter((block) => block.kind === "cta");
   const rest = page.end.filter((block) => block.kind !== "cta");
+  const shelf = shelfFor(meta.slug, locale);
 
   return (
     <div className={`${LAB_PAPER_CLASS} lg-page`}>
@@ -222,6 +225,7 @@ export default function LearnGuidePage({ guide, siblingSlugs, titles }: LearnGui
               {rest.map((block) => (
                 <EndPart key={block.kind} block={block} titles={titles} context={context} />
               ))}
+              {shelf ? <LearnShelf shelf={shelf} /> : null}
               <div className="lg-after">
                 <p data-interface-label className="lg-after-label">{group.label}</p>
                 {siblingSlugs.length > 0 ? (

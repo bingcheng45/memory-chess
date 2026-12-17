@@ -91,6 +91,9 @@ Every new piece since 2026-09-28, for the cadence box above. The date is the pie
 | 2026-10-28 | How Miguel Najdorf played 45 blindfold games at once | `/articles/miguel-najdorf` | AI-drafted, fact-checked, owner review pending |
 | 2026-10-28 | Garry Kasparov's memory test: 117 of 120 pieces | `/articles/garry-kasparov` | AI-drafted, fact-checked, owner review pending |
 | 2026-10-28 | Dominic O'Brien's memory palace, and what it means for chess | `/articles/dominic-obrien` | AI-drafted, fact-checked, owner review pending |
+| 2026-12-18 | How George Koltanowski played 34 blindfold games | `/articles/george-koltanowski` | AI-drafted, fact-checked, owner review pending |
+| 2026-12-18 | Capablanca: the champion who knew no openings | `/articles/jose-raul-capablanca` | AI-drafted, fact-checked, owner review pending |
+| 2026-12-18 | Bobby Fischer's memory: 22 blitz games recited | `/articles/bobby-fischer` | AI-drafted, fact-checked, owner review pending |
 
 The three launch articles share one week, so together they count as one week of the cadence. None counts as
 owner-written. Each later article is one row, in its own week.

@@ -17,8 +17,12 @@ afterEach(() => {
 });
 
 describe("with no support page set", () => {
-  it("is the shipped default, so nothing is drawn", () => {
-    expect(original).toBe("");
+  beforeEach(() => {
+    SUPPORT.url = "";
+  });
+
+  it("ships pointing at the Ko-fi page", () => {
+    expect(original).toBe("https://ko-fi.com/bingcheng45");
   });
 
   it("draws no link and no ask, even for a long-time player", () => {

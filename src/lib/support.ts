@@ -1,9 +1,8 @@
 /**
  * Where a player can chip in toward the game: a Ko-fi, Buy Me a Coffee or Stripe payment-link page. An empty value
- * draws nothing anywhere, so the site never shows a support link that goes nowhere. Paste the page's URL here to turn
- * the ask on.
+ * draws nothing anywhere, so the site never shows a support link that goes nowhere.
  */
-export const SUPPORT = { url: "" };
+export const SUPPORT = { url: "https://ko-fi.com/bingcheng45" };
 
 export const SUPPORT_PLACEMENTS = ["result", "dashboard", "footer"] as const;
 

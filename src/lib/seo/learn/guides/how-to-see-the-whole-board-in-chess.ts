@@ -12,7 +12,7 @@ const guide: LearnDocument = {
     group: "board-vision",
     level: "beginner",
     publishedAt: "2026-03-24T00:00:00.000Z",
-    updatedAt: "2026-10-20T00:00:00.000Z",
+    updatedAt: "2026-12-17T00:00:00.000Z",
     questions: [
       "How do I see the whole board?",
       "How do I stop tunnel vision in chess?",

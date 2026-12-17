@@ -43,6 +43,43 @@ export interface ChangelogTable {
 
 export const CHANGELOG_ENTRIES: readonly ChangelogEntry[] = [
   {
+    version: "2.0.6",
+    publishedAt: "2026-12-18T00:00:00.000+08:00",
+    title: "Books to train with, and a way to support the game",
+    summary:
+      "Four training guides now end with a short shelf of chess books and gear to take your training further. And if you enjoy Memory Chess, you can now support it with a tip.",
+    groups: [
+      {
+        title: "Learn and train",
+        changes: [
+          {
+            segments: [
+              "Take your training further with Books and gear, a short shelf of chess books and gear at the end of the guides on ",
+              { text: "visualization exercises", href: "/learn/chess-visualization-exercises" },
+              ", ",
+              { text: "blindfold chess for beginners", href: "/learn/blindfold-chess-training-for-beginners" },
+              ", ",
+              { text: "seeing the whole board", href: "/learn/how-to-see-the-whole-board-in-chess" },
+              " and ",
+              { text: "calculation exercises", href: "/learn/chess-calculation-exercises-for-beginners" },
+              ".",
+            ],
+          },
+          "Each pick comes with one line on why it helps, and a link to it on Amazon.",
+        ],
+      },
+      {
+        title: "Support and follow the game",
+        changes: [
+          "Memory Chess is free to play and made by one person. If you enjoy it, your support helps keep it free.",
+          "If you would like to chip in, Support us at the bottom of the site takes you to a tip page on Ko-fi. Tipping is optional, and nothing in the game changes either way.",
+          "Once you have finished 10 rounds, you will also see a short line with the same link after each round and on your dashboard.",
+          "You can now follow Memory Chess on TikTok too. The link sits beside X at the bottom of the site.",
+        ],
+      },
+    ],
+  },
+  {
     version: "2.0.5",
     publishedAt: "2026-12-14T00:00:00.000+08:00",
     title: "Dropped pieces now stay on the board",

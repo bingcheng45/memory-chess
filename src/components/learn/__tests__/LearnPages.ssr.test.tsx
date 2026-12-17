@@ -8,6 +8,7 @@ import LearnSearchRoute, { metadata as searchMetadata } from "@/app/[locale]/lea
 import { EN_LEARN_PAGES } from "@/lib/seo/learn";
 import messages from "../../../../messages/en.json";
 import { AFFILIATE } from "@/lib/affiliate/amazon";
+import { SHELVES } from "@/lib/affiliate/shelves";
 
 jest.mock("next/link", () => {
   function MockNextLink({ children, href, prefetch, ...props }: ComponentProps<"a"> & { prefetch?: boolean }) {
@@ -45,6 +46,27 @@ async function guide(slug: string) {
 }
 
 describe("a guide page", () => {
+  describe("with a shelf registered", () => {
+    afterEach(() => {
+      Reflect.deleteProperty(SHELVES, "chess-visualization-exercises");
+    });
+
+    it("draws the shelf after the FAQ and before the closing guide list, for that guide only", async () => {
+      Object.defineProperty(SHELVES, "chess-visualization-exercises", {
+        configurable: true,
+        enumerable: true,
+        value: { heading: "Books and gear", items: [{ id: "x", title: "Fixture Book", by: "Fix Author", why: "Fixture reason.", href: "https://www.amazon.com/dp/FIX?tag=thememorychess-20" }] },
+      });
+
+      const markup = await guide("chess-visualization-exercises");
+
+      expect(texts(markup, "h2").slice(-2)).toEqual(["Questions", "Books and gear"]);
+      expect(markup).toContain('href="https://www.amazon.com/dp/FIX?tag=thememorychess-20"');
+      expect(markup.indexOf("lg-shelf")).toBeLessThan(markup.lastIndexOf('<div class="lg-after">'));
+      expect(await guide("chess-memory-training")).not.toContain("lg-shelf");
+    });
+  });
+
   it("links the blindfold guide to the blindfold trainer under its lede", async () => {
     const markup = await guide("blindfold-chess-training-for-beginners");
 

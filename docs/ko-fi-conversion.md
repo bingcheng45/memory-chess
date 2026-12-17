@@ -156,7 +156,7 @@ Ranked by expected effect for the effort, on this site, at this size. Effort is 
 - **Effort:** 3 hours. One localStorage flag, read with the same care as the lab record.
 - **Risk:** low. Some players will hide it. That is the point.
 - **Event:** need `support_dismiss` with `reason` (`hide`, `supported`) and `placement`.
-- **Recommendation:** ship with idea 1 or idea 2, whichever goes first. The more visible the ask becomes, the more this matters. We cannot know who tipped, because Ko-fi does not tell the site. So "I already did" is the only honest thank-you path we have.
+- **Recommendation:** ship before the baseline week and before idea 1 or idea 2, so every later comparison keeps exposure constant. The more visible the ask becomes, the more this matters. We cannot know who tipped, because Ko-fi does not tell the site. So "I already did" is the only honest thank-you path we have.
 
 ### 6. A progress line with a date
 
@@ -246,13 +246,14 @@ Traffic is too small for a split test. About 5,500 eligible result screens a mon
 - PR 309 is live, so `support_view` counts.
 - The owner registers the GA4 custom dimension `placement`, as `docs/monetization-tracking.md` describes.
 - The owner does idea 3 on the Ko-fi page. It is off-site, so it cannot change on-site click rate.
+- Idea 5 (the once-a-day cap, "Hide this" and "I already did") ships first and stays on for both weeks. Then week 1 and week 2 show the ask to the same audience at the same frequency, and only the wording changes.
 
 | Days | The one change | Read | Success signal | Stop rule |
 | --- | --- | --- | --- | --- |
-| 1 to 7 | None. Baseline of the current line. | `support_view` and `support_click` by placement, devices as well as events. Ko-fi tips. | Not a test. We need the baseline click rate. Expect well under 1% of views. (guess) | None. |
-| 8 to 14 | Idea 1 copy A, on its own line, with idea 5 (hide and "I already did") shipped in the same release. | Same, plus `support_dismiss`. | Result-screen click rate at least double week 1, and 5 or more clicks from 4 or more devices outside Singapore. A single tip counts as success on its own. | Stop and revert if 2 or more players complain about the ask (feedback form, Telegram, X), or if more than 30% of devices that saw the line press "Hide this", or if rounds per returning device fall by more than 10% against week 1. |
+| 1 to 7 | None. Baseline of the current line, with the cap and hide controls already on. | `support_view` and `support_click` by placement, devices as well as events. Ko-fi tips. | Not a test. We need the baseline click rate. Expect well under 1% of views. (guess) | None. |
+| 8 to 14 | Idea 1 copy A, on its own line. The cap and the hide controls are unchanged from week 1. | Same, plus `support_dismiss`. | Result-screen click rate at least double week 1, and 5 or more clicks from 4 or more devices outside Singapore. A single tip counts as success on its own. | Stop and revert if 2 or more players complain about the ask (feedback form, Telegram, X), or if more than 30% of devices that saw the line press "Hide this", or if rounds per returning device fall by more than 10% against week 1. |
 
-Idea 5 ships with idea 1 because a more visible ask without an off switch is not something we should run even for a week. It does not change who sees the line in week 2.
+Idea 5 ships before the baseline for two reasons. A more visible ask without an off switch is not something we should run even for a week. And a cap and a dismiss change how many views a device contributes, so adding them in week 2 would change the click rate on their own and hide the effect of the new wording.
 
 **Day 14 decision:**
 

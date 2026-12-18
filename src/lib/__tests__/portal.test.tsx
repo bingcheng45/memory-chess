@@ -13,6 +13,9 @@ describe("leavesGame", () => {
     ["/", true],
     ["/game?pieces=8&memorize=10", false],
     ["/game", false],
+    // A file the page saves, such as the record download.
+    ["blob:https://thememorychess.com/1f0c2c1e-aaaa-bbbb-cccc-000000000000", false],
+    ["blob:https://elsewhere.example/1f0c2c1e-aaaa-bbbb-cccc-000000000000", true],
   ])("%s -> %s", (href, leaves) => {
     expect(leavesGame(href, ORIGIN)).toBe(leaves);
   });

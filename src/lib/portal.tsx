@@ -7,9 +7,13 @@ const PortalContext = createContext(false);
 /** True inside the game portals' build (/portal), which links nowhere and asks nothing of any third party. */
 export const usePortal = (): boolean => useContext(PortalContext);
 
-/** A link that leaves the game: anything that is not the game's own address. A game link is handled by the game itself. */
+/**
+ * A link that leaves the game: anything that is not the game's own address. A game link is handled by the game itself.
+ * A blob link made by this page is a file being saved, such as the record download, and goes nowhere.
+ */
 export function leavesGame(href: string, origin: string): boolean {
   const url = new URL(href, origin);
+  if (url.protocol === "blob:") return url.origin !== origin;
   return url.origin !== origin || !(url.pathname === "/game" || url.pathname.startsWith("/game/"));
 }
 

@@ -1,0 +1,108 @@
+{
+  "sourceHash": "8d7ae65c2297c89abd7e6eb91847d38a819075aa40d68cb1b6b904d1e8dec3f8",
+  "approvedHash": "ebc0b959de39a8c54a3ac7c995ae3f474d1b98cf4e0d3ff0cdabacf35d623ee8",
+  "sameAsEnglish": [],
+  "text": {
+    "title": "Bobby Fischers Gedächtnis: 22 Blitzpartien aus dem Kopf aufgesagt",
+    "description": "Bobby Fischer konnte ein ganzes Blitzturnier aus dem Gedächtnis aufsagen, schrieb sein Biograf. Später erfand er Chess960, um die Macht auswendig gelernter Eröffnungen zu brechen.",
+    "person": {
+      "name": "Bobby Fischer",
+      "role": "Schachweltmeister, 1972 bis 1975"
+    },
+    "photo": {
+      "alt": "Bobby Fischer lächelnd in Amsterdam im Januar 1972",
+      "author": "Bert Verhoeff, Anefo, Nationaal Archief",
+      "license": "CC0 1.0",
+      "changes": "Zugeschnitten und verkleinert"
+    },
+    "facts": {
+      "born": "9. März 1943, Chicago, Illinois",
+      "died": "17. Januar 2008, Reykjavík, Island",
+      "country": "Vereinigte Staaten, später Island",
+      "title": "Großmeister, 1958",
+      "peakRating": "2785 (Juli 1972)",
+      "worldChampion": "1972 bis 1975",
+      "knownFor": "Erfinder von Fischer-Random-Schach, heute Chess960 genannt",
+      "memoryFeat": "Sagte alle 22 Partien eines Blitzturniers von 1970 auf"
+    },
+    "drill": {
+      "why": "Fischer schuf Chess960, damit keine auswendig gelernte Eröffnung helfen kann. Ein zufälliges Brett in Memory Chess verlangt von dir dasselbe, also sind 10 Figuren in 10 Sekunden ein fairer Einstieg."
+    },
+    "sections": [
+      {
+        "heading": "Mehr als 1.000 Züge nach einem Blitzturnier",
+        "paragraphs": [
+          "Im April 1970 trafen sich zwölf der stärksten Spieler der Welt im jugoslawischen Herceg Novi zu einem Blitzturnier. Jedes Paar spielte zweimal gegeneinander, also hatte jeder Spieler 22 Partien. Bobby Fischer holte 19 von 22 Punkten. Michail Tal wurde Zweiter, viereinhalb Punkte dahinter.",
+          "Das Ergebnis ist gut dokumentiert. Was danach geschah, stammt von Frank Brady, der Fischer persönlich kannte und später mehrere Bücher über ihn schrieb. In seinem Buch The Chess of Bobby Fischer von 1975 schrieb Brady, Fischer habe danach die Partienotationen aller 22 Partien aus dem Gedächtnis aufgesagt. Nach Bradys Zählung waren das mehr als 1.000 Züge.",
+          "Beim Blitzschach hat jeder Spieler etwa fünf Minuten für die ganze Partie. Brady fügte hinzu, Meister, die mit Fischer in diesem Tempo spielten, hätten festgestellt, dass er nach einem Blick von ein oder zwei Sekunden drei oder vier Züge voraussah.",
+          "Brady zog aus Geschichten wie dieser einen festen Schluss. Er schrieb, Fischer habe ein eidetisches Gedächtnis für Stellungen und Züge gehabt. Das ist ein starkes Wort, und es ist Bradys Urteil, nicht das Ergebnis eines Tests. Kein Psychologe hat Fischers Erinnerungsvermögen je so gemessen, wie es der Spiegel später bei Garri Kasparow tat."
+        ]
+      },
+      {
+        "heading": "Ein Blick auf ein fremdes Brett",
+        "paragraphs": [
+          "Bradys persönlichstes Beispiel betrifft seine eigene Partie. 1963 gewann Fischer die New York State Open in Poughkeepsie. In der letzten Runde steckte Brady in einem verwickelten Endspiel gegen Frank S. Meyer fest, einen leitenden Redakteur der National Review. Im Vorbeigehen blieb Fischer etwa fünf Sekunden am Brett stehen und ging dann weiter.",
+          "Ein paar Monate später besuchte Fischer Brady in seinem Büro, das damals im Marshall Chess Club in Manhattan lag. Er stellte Bradys Endspiel aus dem Gedächtnis auf und zeigte ihm einen ökonomischeren Gewinnweg. Laut Brady erinnerte er sich sowohl an die Stellung als auch an die kurze Analyse, die er im Vorbeigehen angestellt hatte.",
+          "Brady erzählt eine zweite Geschichte aus dem Jahr 1971. Kurz vor seinem Kandidatenwettkampf gegen Mark Taimanow in Vancouver traf Fischer den sowjetischen Großmeister Jewgeni Wassjukow. Er zeigte Wassjukow Zug für Zug eine Schnellpartie, die die beiden fünfzehn Jahre zuvor in Moskau gespielt hatten.",
+          "Das sind Anekdoten eines wohlwollenden Biografen, und heute sind sie schwer zu überprüfen. Sie passen trotzdem zu einem Muster, das Laborstudien mit Schachexperten immer wieder gefunden haben. Ein starker Spieler speichert eine Stellung selten als 32 einzelne Figuren. Die Figuren kommen in vertrauten Gruppen, und jede Gruppe wird als eine Einheit behalten."
+        ]
+      },
+      {
+        "heading": "Russische Zeitschriften und ein perfektes 11 aus 11",
+        "paragraphs": [
+          "Fischers Eröffnungswissen war berühmt, lange bevor er Weltmeister wurde. Er brachte sich selbst mehrere Sprachen bei, darunter Russisch, um ausländische Schachzeitschriften lesen zu können.",
+          "Als Junge verbrachte er außerdem viele Stunden bei Jack Collins, einem Schachlehrer in Brooklyn. Fischer spielte dort Tausende Blitz- und freie Partien und arbeitete die Bücher in Collins' Bibliothek durch. Bradys Biografie von 1973 ist die Hauptquelle für diese Jahre.",
+          "Die Arbeit zahlte sich schnell aus. Fischer wurde 1958 mit 15 Jahren und 6 Monaten Großmeister. Bei der US-Meisterschaft 1963/64 gewann er alle 11 Partien. Das ist bis heute das einzige perfekte Ergebnis in der Geschichte dieses Turniers.",
+          "1969 veröffentlichte er My 60 Memorable Games, seine eigene kommentierte Auswahl. Das Buch gilt bis heute als Vorbild klarer Analyse. 1971 schlug er in den Kandidatenwettkämpfen Taimanow und dann Bent Larsen jeweils mit 6:0. Ein Jahr später nahm er Boris Spasski in Reykjavík den Weltmeistertitel ab.",
+          "Er verteidigte ihn nicht. 1975 konnten er und die FIDE sich nicht auf die Wettkampfbedingungen einigen, und Anatoli Karpow wurde kampflos Weltmeister. Fischer zog sich danach für den größten Teil seines restlichen Lebens aus dem öffentlichen Schach zurück."
+        ]
+      },
+      {
+        "heading": "Warum Fischer das Eröffnungsbuch abschaffen wollte",
+        "paragraphs": [
+          "Am 19. Juni 1996 stellte Fischer in Buenos Aires eine neue Form des Schachs vor. Er nannte sie Fischerandom. Die Figuren der Grundreihe beginnen in gemischter Reihenfolge, wobei zwei Regeln erhalten bleiben. Die Läufer stehen auf verschiedenfarbigen Feldern, und der König beginnt irgendwo zwischen den beiden Türmen, damit die Rochade weiterhin funktioniert.",
+          "Diese Regeln erlauben genau 960 Ausgangsstellungen, weshalb das Spiel heute Chess960 heißt. Laut der Geschichte der Variante, die die FIDE veröffentlicht hat, wollte er beenden, was er als völlige Vorherrschaft der Eröffnungsvorbereitung sah. Bradys spätere Biografie beschreibt es als einen Wettstreit des Verständnisses statt auswendig gelernter Varianten.",
+          "Darin liegt eine Ironie, die die Quellen stützen. Der Spieler, dessen Erinnerungsvermögen alle beeindruckte und der Russisch las, um in der Theorie vorn zu bleiben, sah auswendig gelernte Eröffnungen schließlich als Problem. Er wollte, dass das Brett die Arbeit belohnt, die während der Partie geleistet wird.",
+          "Ganz neu war die Idee nicht. Die FIDE vermerkt, dass David Bronstein Ende der 1940er-Jahre für eine ähnliche gemischte Ausgangsstellung warb. Fischers Version mit ihren zwei Einschränkungen ist die, die sich durchsetzte. Die FIDE nahm sie 2008 in die Schachregeln auf und richtete 2019 ihre erste offizielle Weltmeisterschaft aus."
+        ]
+      },
+      {
+        "heading": "Was zufällige Stellungen mit dem Gedächtnis von Experten machen",
+        "paragraphs": [
+          "Die Forschung zum Schachgedächtnis hilft zu erklären, warum Fischers Idee funktioniert. 1996 werteten Fernand Gobet und Herbert Simon viele Studien zum Wiedergeben von Stellungen nach kurzer Betrachtung aus. Bei Stellungen aus echten Partien geben stärkere Spieler weit mehr Figuren richtig wieder als schwächere.",
+          "Wenn die Figuren zufällig verteilt sind, verschwindet der größte Teil dieses Vorsprungs. Starke Spieler behalten einen kleinen Vorteil, doch er ist nur ein Bruchteil des Abstands bei Partiestellungen. Ohne vertraute Gruppen, auf die es sich stützen kann, wirkt das Gedächtnis eines Meisters viel gewöhnlicher.",
+          "Eine Chess960-Ausgangsstellung ist in diesem Sinn nicht zufällig, denn jede Seite hat eine vollständige, regelgerechte Armee. Sie nimmt einem starken Spieler aber die ersten zehn oder fünfzehn Züge, die er eingeübt hat. Vom ersten Zug an müssen die Spieler eine unbekannte Stellung lesen, statt sich an eine bekannte zu erinnern.",
+          "Fischers späteres Leben gehört zur ehrlichen Darstellung. Er machte viele antisemitische Äußerungen, darunter die Leugnung des Holocaust, und wurde 2004 in Japan wegen eines entzogenen US-Reisepasses festgehalten. Im März 2005 verlieh ihm das isländische Parlament die volle Staatsbürgerschaft, und er starb im Januar 2008 im Alter von 64 Jahren in Reykjavík."
+        ]
+      },
+      {
+        "heading": "Probiere ein Brett, das kein Buch kennt",
+        "paragraphs": [
+          "Memory Chess stellt seine Figuren per Programm auf, also hat kein Eröffnungsbuch dein Brett je gesehen. Das ist das Problem, vor das Fischer jeden Spieler stellen wollte. Beginne mit 10 Figuren und 10 Sekunden. Versuche nicht, ein geistiges Foto zu machen. Suche zuerst nach kleinen Gruppen, etwa zwei Figuren auf einer Linie oder einer Figur, die eine andere deckt, und gib ihnen einen Namen. Setze dann die übrigen. Wenn 10 Figuren sicher sitzen, verkürze die Zeit auf 8 Sekunden, bevor du weitere Figuren hinzunimmst."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "title": "The Mind of Bobby Fischer, excerpt from Frank Brady, The Chess of Bobby Fischer (1975), Chess.com",
+        "note": "Belegt: Bradys Behauptung eines eidetischen Gedächtnisses für Stellungen und Züge, Fischers Aufsagen der Partienotationen aller 22 Partien von Herceg Novi und von mehr als 1.000 Zügen aus dem Gedächtnis, die Blitzpartien mit fünf Minuten, die Aussage von Meistern, er habe nach einem Blick von ein oder zwei Sekunden drei oder vier Züge vorausgesehen, das Endspiel in der letzten Runde von Poughkeepsie 1963 zwischen Brady und Frank S. Meyer, Fischers Pause von fünf Sekunden und seine Rekonstruktion einige Monate später in Bradys Büro im Marshall Chess Club, die fünfzehn Jahre ältere Schnellpartie aus Moskau, die er Wassjukow vor dem Wettkampf gegen Taimanow in Vancouver Zug für Zug zeigte."
+      },
+      {
+        "title": "The blitz tournament Herceg Novi 1970 and the Fischer papers, ChessBase",
+        "note": "Belegt: das Blitzturnier im April 1970 in Herceg Novi, zwölf Spieler in einem doppelrundigen Turnier, Fischers 19 von 22 Punkten, Tal als Zweiter mit viereinhalb Punkten Rückstand."
+      },
+      {
+        "title": "Bobby Fischer, Wikipedia",
+        "note": "Belegt: Geburts- und Sterbedatum und -ort, Großmeister 1958 mit 15 Jahren und 6 Monaten, die höchste Wertungszahl von 2785 im Juli 1972, Weltmeister von 1972 bis 1975, das selbst beigebrachte Russisch, um ausländische Schachzeitschriften zu lesen, die Jahre bei Jack Collins nach Bradys Biografie von 1973, 11 aus 11 bei der US-Meisterschaft 1963/64 als einziges perfektes Ergebnis, My 60 Memorable Games im Jahr 1969, die Siege mit 6:0 gegen Taimanow und Larsen in den Kandidatenwettkämpfen, der kampflose Titelverlust an Karpow 1975, die Ankündigung in Buenos Aires am 19. Juni 1996 und das Ziel eines Wettstreits des Verständnisses (Brady 2011), die antisemitischen Äußerungen und die Leugnung des Holocaust, die Inhaftierung in Japan 2004 wegen eines entzogenen Reisepasses, die volle Staatsbürgerschaft durch das Althing Ende März 2005, der Tod mit 64 Jahren."
+      },
+      {
+        "title": "History of Chess960, FIDE",
+        "note": "Belegt: die öffentliche Vorstellung am 19. Juni 1996 in Buenos Aires, das Ziel, die Vorherrschaft der Eröffnungsvorbereitung zu beenden, die 960 Ausgangsstellungen, Läufer auf verschiedenfarbigen Feldern und der König zwischen den Türmen, Bronsteins Werben für eine ähnliche Idee Ende der 1940er-Jahre, die Aufnahme von Chess960 in die Schachregeln 2008, die erste FIDE-Weltmeisterschaft 2019."
+      },
+      {
+        "title": "Recall of rapidly presented random chess positions is a function of skill, Fernand Gobet and Herbert A. Simon, 1996, Brunel author preprint",
+        "note": "Belegt: der große Vorsprung starker Spieler beim Wiedergeben von Partiestellungen und der viel kleinere, aber echte Vorsprung bei zufälligen Stellungen, und die Erklärung eines Gedächtnisses, das auf vertrauten Figurengruppen aufbaut."
+      }
+    ]
+  }
+}

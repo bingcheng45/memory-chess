@@ -51,7 +51,10 @@
     "support": {
       "footer": "支持这款游戏",
       "line": "免费游玩，由一个人开发。",
-      "link": "支持这款游戏"
+      "link": "支持这款游戏",
+      "hide": "隐藏",
+      "done": "我已支持过",
+      "thanks": "谢谢。你不会再看到这条提示。"
     },
     "about": {
       "facts": "Memory Chess 由一位开发者 Bing Cheng 独立开发和运营。它于 2025 年 3 月首次上线，支持 {languages} 种语言。",

@@ -10,6 +10,7 @@ Every money event goes to both GA4 (property 483086308) and PostHog (project 675
 | --- | --- | --- | --- |
 | `support_view` | A Ko-fi link is at least half on screen in a visible tab. Once per page view per link. | `placement`: `result`, `dashboard` or `footer` | `src/components/community/SupportLink.tsx` |
 | `support_click` | A Ko-fi link is clicked or middle-clicked. | `placement` | same |
+| `support_dismiss` | The player presses "Hide this" or "I already did" beside the result or dashboard ask. At most once per device. | `reason`: `hide` or `supported`; `placement`: `result` or `dashboard` | same |
 | `affiliate_block_view` | An Amazon link or shelf is at least half on screen in a visible tab. Once per page view. | `store`: `amazon`; `placement`: `block`, `inline` or `shelf` | `src/components/learn/LearnAffiliateLink.tsx`, `LearnShelf.tsx` |
 | `affiliate_click` | An Amazon link is clicked or middle-clicked. | `store`, `placement`, and `item` (the shelf entry id) for `shelf` | same |
 | `lab_backup_interest` | A player asks for a backup of their record. The closest signal to "would pay for Pro" that exists today. | `rounds`; `surface`: `result_screen` from the result screen, absent from the home tools | `ResultSaveLine.tsx`, `LabRecordTools.tsx` |
@@ -54,6 +55,7 @@ In GA4: Admin, then Data display, then Custom definitions, then Create custom di
 | Store | Event | `store` |
 | Shelf item | Event | `item` |
 | Button surface | Event | `surface` |
+| Dismiss reason | Event | `reason` |
 | Rounds played | Event | `rounds_played` |
 
 The free property allows 50 event-scoped dimensions. It has 9 now.

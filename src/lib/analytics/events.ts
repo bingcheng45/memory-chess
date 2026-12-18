@@ -4,7 +4,7 @@ import type { SearchOutcome } from "@/lib/seo/learn/search";
 import type { ShareNetwork } from "@/lib/shareIntents";
 import type { ResultView } from "@/lib/store/gameStore";
 import type { BeatId } from "@/lib/home/intro/introBeats";
-import type { SupportPlacement } from "@/lib/support";
+import type { SupportAskPlacement, SupportDismissReason, SupportPlacement } from "@/lib/support";
 
 /** Where a round was started from. `link` is a round link that names no known source. */
 export const ROUND_SOURCES = [
@@ -222,6 +222,11 @@ export type FunnelEvent =
   | {
       name: "support_view";
       params: { placement: SupportPlacement };
+    }
+  /** The player turned the support ask off on this device: "hide" or "I already did". Only which and where, never who. */
+  | {
+      name: "support_dismiss";
+      params: { reason: SupportDismissReason; placement: SupportAskPlacement };
     }
   /** The daily board's calendar file was downloaded. Only where the button was, never the visitor's time zone. */
   | {

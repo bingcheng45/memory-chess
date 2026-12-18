@@ -51,6 +51,8 @@ const EVENTS: FunnelEvent[] = [
   { name: "support_click", params: { placement: "footer" } },
   { name: "support_view", params: { placement: "result" } },
   { name: "support_view", params: { placement: "footer" } },
+  { name: "support_dismiss", params: { reason: "hide", placement: "result" } },
+  { name: "support_dismiss", params: { reason: "supported", placement: "dashboard" } },
   { name: "reminder_set", params: { surface: "result" } },
   { name: "reminder_set", params: { surface: "dashboard" } },
   { name: "reminder_set", params: { surface: "daily" } },

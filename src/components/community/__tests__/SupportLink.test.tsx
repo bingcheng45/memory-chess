@@ -4,6 +4,7 @@ import { SupportAsk, SupportLink } from "@/components/community/SupportLink";
 import Footer from "@/components/ui/Footer";
 import { LabPaperFooter } from "@/components/lab-paper/LabPaperFooter";
 import { SUPPORT, SUPPORT_MIN_ROUNDS, SUPPORT_PLACEMENTS, isSupportAsk } from "@/lib/support";
+import { supportAskRecord } from "@/components/community/supportAskStore";
 import { trackEvent } from "@/lib/analytics/events";
 
 jest.mock("@/lib/articles/translatedLocales");
@@ -13,6 +14,10 @@ jest.mock("@/lib/analytics/events", () => ({ ...jest.requireActual("@/lib/analyt
 
 const URL = "https://ko-fi.com/example";
 const original = SUPPORT.url;
+beforeEach(() => {
+  window.localStorage.clear();
+  supportAskRecord.reset();
+});
 afterEach(() => {
   SUPPORT.url = original;
   jest.clearAllMocks();

@@ -51,7 +51,10 @@
     "support": {
       "footer": "Stöd spelet",
       "line": "Gratis att spela, gjort av en person.",
-      "link": "Stöd spelet"
+      "link": "Stöd spelet",
+      "hide": "Dölj det här",
+      "done": "Det har jag redan gjort",
+      "thanks": "Tack. Du ser inte det här igen."
     },
     "about": {
       "facts": "Memory Chess byggs och drivs av en enda utvecklare, Bing Cheng. Det lanserades i mars 2025 och kan spelas på {languages} språk.",

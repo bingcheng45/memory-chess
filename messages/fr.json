@@ -51,7 +51,10 @@
     "support": {
       "footer": "Soutenir le jeu",
       "line": "Gratuit, créé par une seule personne.",
-      "link": "Soutenir le jeu"
+      "link": "Soutenir le jeu",
+      "hide": "Masquer",
+      "done": "C’est déjà fait",
+      "thanks": "Merci. Ceci ne s’affichera plus."
     },
     "about": {
       "facts": "Memory Chess est conçu et géré par un seul développeur, Bing Cheng. Le site a été mis en ligne en mars 2025 et se joue en {languages} langues.",

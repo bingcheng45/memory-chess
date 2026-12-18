@@ -51,7 +51,10 @@
     "support": {
       "footer": "Spiel unterstützen",
       "line": "Kostenlos spielbar, von einer Person gebaut.",
-      "link": "Spiel unterstützen"
+      "link": "Spiel unterstützen",
+      "hide": "Ausblenden",
+      "done": "Habe ich schon",
+      "thanks": "Danke. Das siehst du nicht mehr."
     },
     "about": {
       "facts": "Memory Chess wird von einem einzigen Entwickler, Bing Cheng, gebaut und betrieben. Es ging im März 2025 erstmals online und lässt sich in {languages} Sprachen spielen.",

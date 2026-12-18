@@ -51,7 +51,10 @@
     "support": {
       "footer": "Ủng hộ trò chơi",
       "line": "Chơi miễn phí, do một người làm ra.",
-      "link": "Ủng hộ trò chơi"
+      "link": "Ủng hộ trò chơi",
+      "hide": "Ẩn mục này",
+      "done": "Tôi đã ủng hộ rồi",
+      "thanks": "Cảm ơn bạn. Bạn sẽ không thấy mục này nữa."
     },
     "about": {
       "facts": "Memory Chess do một nhà phát triển duy nhất, Bing Cheng, xây dựng và vận hành. Trang ra mắt lần đầu vào tháng 3 năm 2025 và có thể chơi bằng {languages} ngôn ngữ.",

@@ -1,7 +1,7 @@
 "use client";
 
 import { DEFAULT_WEEK_GOAL, parseWeekGoal, type WeekGoal } from "@/lib/lab/week";
-import { choiceStore } from "./labChoices";
+import { choiceStore } from "./choiceStore";
 
 export const WEEK_GOAL_KEY = "memory-chess-lab-goal";
 

@@ -51,7 +51,10 @@
     "support": {
       "footer": "Támogasd a játékot",
       "line": "Ingyen játszható, egyetlen ember készítette.",
-      "link": "Támogasd a játékot"
+      "link": "Támogasd a játékot",
+      "hide": "Elrejtés",
+      "done": "Már megtettem",
+      "thanks": "Köszönöm. Ezt többé nem látod."
     },
     "about": {
       "facts": "A Memory Chesst egyetlen fejlesztő, Bing Cheng készíti és üzemelteti. 2025 márciusában indult, és {languages} nyelven játszható.",

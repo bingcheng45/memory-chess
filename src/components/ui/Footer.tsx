@@ -1,6 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
+import { TIKTOK_URL, X_URL } from "@/lib/socialLinks";
 
 import { CommunityLink } from "@/components/community/CommunityLink";
 import { SupportLink } from "@/components/community/SupportLink";
@@ -23,8 +24,7 @@ export const PRODUCT_HUNT_DAY_URL =
   "https://www.producthunt.com/products/memory-chess/launches/memory-chess?embed=true&utm_source=badge-top-post-badge&utm_medium=badge&utm_campaign=badge-memory-chess";
 export const PRODUCT_HUNT_WEEK_URL =
   "https://www.producthunt.com/products/memory-chess/launches/memory-chess?embed=true&utm_source=badge-top-post-topic-badge&utm_medium=badge&utm_campaign=badge-memory-chess";
-export const X_URL = "https://x.com/TheMemoryChess";
-export const TIKTOK_URL = "https://www.tiktok.com/@thememorychess.com";
+export { X_URL, TIKTOK_URL };
 
 type BadgeTheme = "dark" | "light";
 

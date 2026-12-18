@@ -1,3 +1,5 @@
+import { SUPPORT } from "@/lib/support";
+import { TIKTOK_URL, X_URL } from "@/lib/socialLinks";
 import { isAnnouncementActive } from "./announcement";
 
 export {
@@ -73,9 +75,23 @@ export const CHANGELOG_ENTRIES: readonly ChangelogEntry[] = [
         title: "Support and follow the game",
         changes: [
           "Memory Chess is free to play and made by one person. If you enjoy it, your support helps keep it free.",
-          "If you would like to chip in, Support us at the bottom of the site takes you to a tip page on Ko-fi. Tipping is optional, and nothing in the game changes either way.",
+          {
+            segments: [
+              "If you would like to chip in, the ",
+              { text: "Support us", href: SUPPORT.url },
+              " link at the bottom of the site takes you to a tip page on Ko-fi. Tipping is optional, and nothing in the game changes either way.",
+            ],
+          },
           "Once you have finished 10 rounds, you will also see a short line with the same link after each round and on your dashboard.",
-          "You can now follow Memory Chess on TikTok too. The link sits beside X at the bottom of the site.",
+          {
+            segments: [
+              "You can now follow Memory Chess on ",
+              { text: "TikTok", href: TIKTOK_URL },
+              " too. The link sits beside ",
+              { text: "X", href: X_URL },
+              " at the bottom of the site.",
+            ],
+          },
         ],
       },
     ],

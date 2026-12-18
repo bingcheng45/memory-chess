@@ -7,6 +7,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { fontsOf } from "@/components/share/cardCanvas";
 import { useCardImage } from "@/components/share/useCardImage";
 import ErrorBoundary from "@/components/ui/ErrorBoundary";
+import { usePortal } from "@/lib/portal";
 import { resultCaption, resultCardCopy, type RoundShare } from "./roundShare";
 
 const FILE_NAME = "memory-chess-result.png";
@@ -22,6 +23,8 @@ const prefetch = () => {
 
 /** The result screen's Share result icon button and its dialog. The card is drawn the first time the dialog opens, and kept for the round. */
 export default function ShareResult({ share }: { share: RoundShare }) {
+  // Sharing opens other sites, which a portal build never does.
+  const portal = usePortal();
   const t = useTranslations("game.result.share");
   const locale = useLocale();
   const button = useRef<HTMLButtonElement>(null);
@@ -37,6 +40,8 @@ export default function ShareResult({ share }: { share: RoundShare }) {
     setOpen(next);
     if (next) setOpened(true);
   };
+
+  if (portal) return null;
 
   return (
     <Dialog.Root open={open} onOpenChange={changeOpen}>

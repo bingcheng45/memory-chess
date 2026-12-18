@@ -1,0 +1,8 @@
+/*
+ * The portal build shows the game and nothing that leads out of it. A link to any other page of the site is hidden
+ * here, and the click guard in PortalProvider stops one that is missed. A link to /game stays: the game opens it
+ * itself, as the result card's "play this next" suggestion.
+ */
+html[data-portal] a[href]:not([href^="/game"]) {
+  display: none !important;
+}

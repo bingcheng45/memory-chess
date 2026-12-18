@@ -257,5 +257,6 @@ export const config = {
    * admits `.md` and `.txt` files, robots.txt included, so AI crawler reads
    * of them are counted; the middleware passes them through untouched.
    */
-  matcher: ["/((?!api|_next|_vercel|sitemap\\.xml|robots\\.txt|.*\\..*).*)", "/((?!_next/).*\\.(?:md|txt))"],
+  // `portal` is the game portals' build: English only, answered at its own address with no locale routing.
+  matcher: ["/((?!api|portal|_next|_vercel|sitemap\\.xml|robots\\.txt|.*\\..*).*)", "/((?!_next/).*\\.(?:md|txt))"],
 };

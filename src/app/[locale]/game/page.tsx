@@ -23,6 +23,7 @@ import { roundSourceFrom, type RoundSource } from '@/lib/analytics/events';
 import { isBlindfoldSearch, ROUND_PARAM_NAMES, ROUND_PARAMS, roundSourceParam } from '@/lib/game/roundLink';
 import { GAME_CONFIG_RULES, parseGameSettings } from '@/lib/game/configPrefill';
 import { webApplicationNode } from '@/lib/seo/webApplication';
+import { usePortal } from '@/lib/portal';
 import '@/components/game/game-lab.css';
 // Loaded with the page, not with the result figures the round warms: Next commits a stylesheet a lazy chunk brings
 // through React, which holds the round's next render, the one that sizes the board, until the file arrives.
@@ -126,7 +127,26 @@ const todayGate = (): GateFacts => {
   return { kind: 'daily', day, ...dailySettingOf(day) };
 };
 
+/** The portal's header: the name and the sound control, with nowhere to go. */
+function PortalBar() {
+  return (
+    <header className="lab-header">
+      <div className="lab-wrap">
+        <div className="lab-header-row">
+          <span className="lab-wordmark">
+            Memory <span className="lab-wordmark-chess">Chess</span>
+          </span>
+          <div className="lab-header-tools">
+            <SoundSettings className="lab-sound" />
+          </div>
+        </div>
+      </div>
+    </header>
+  );
+}
+
 function GamePageContent() {
+  const portal = usePortal();
   const t = useTranslations('daily.round');
   const router = useRouter();
   const round = useGameStore((state) => state.round);
@@ -357,7 +377,7 @@ function GamePageContent() {
   return (
     <div className={`${LAB_PAPER_CLASS} lab-game`}>
       {isActivePhase && <PinnedPage />}
-      <LabPaperHeader showPlay={false} tools={<SoundSettings className="lab-sound" />} />
+      {portal ? <PortalBar /> : <LabPaperHeader showPlay={false} tools={<SoundSettings className="lab-sound" />} />}
       <main
         className={
           isActivePhase

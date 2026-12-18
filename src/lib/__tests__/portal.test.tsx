@@ -1,3 +1,4 @@
+/* eslint-disable @next/next/no-html-link-for-pages -- the guard is tested on the plain anchors a page can contain */
 import { fireEvent, render, screen } from "@testing-library/react";
 import { leavesGame, PortalProvider, usePortal } from "../portal";
 

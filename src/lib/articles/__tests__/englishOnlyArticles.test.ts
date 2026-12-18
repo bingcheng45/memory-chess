@@ -6,7 +6,7 @@ import { markEveryString } from "./fixtures";
 
 jest.mock("@/lib/articles/translatedLocales", () => ({
   TRANSLATED_ARTICLE_LOCALES: ["de"],
-  ENGLISH_ONLY_ARTICLE_SLUGS: ["adriaan-de-groot", "miguel-najdorf", "garry-kasparov", "dominic-obrien"],
+  ENGLISH_ONLY_ARTICLE_SLUGS: ["adriaan-de-groot", "miguel-najdorf", "garry-kasparov", "dominic-obrien", "george-koltanowski", "jose-raul-capablanca", "bobby-fischer"],
 }));
 jest.mock("@/lib/articles/translations", () => ({
   loadArticleText: jest.fn(async (slug: string, locale: string, english: unknown) => markEveryString(english, "DE ")),
@@ -28,6 +28,9 @@ describe("an article published in English before its translations", () => {
 
   it("is listed in English and left out of the German list and tiles", async () => {
     expect(slugsOf(await getArticleSummaries("en"))).toEqual([
+      "george-koltanowski",
+      "jose-raul-capablanca",
+      "bobby-fischer",
       "miguel-najdorf",
       "garry-kasparov",
       "dominic-obrien",
@@ -57,6 +60,9 @@ describe("an article published in English before its translations", () => {
 
   it("is prerendered in English and not in German", () => {
     expect(generateStaticParams({ params: { locale: "en" } })).toEqual([
+      { slug: "george-koltanowski" },
+      { slug: "jose-raul-capablanca" },
+      { slug: "bobby-fischer" },
       { slug: "miguel-najdorf" },
       { slug: "garry-kasparov" },
       { slug: "dominic-obrien" },

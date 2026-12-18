@@ -114,9 +114,9 @@ describe("ArticlesPage", () => {
       expect.objectContaining({ articles: await getArticleSummaries("en"), stats: STATS }),
     );
     expect(listProps().articles[0]).toMatchObject({
-      slug: "miguel-najdorf",
-      title: "How Miguel Najdorf played 45 blindfold games at once",
-      publishedLabel: "Oct 28, 2026",
+      slug: "george-koltanowski",
+      title: "How George Koltanowski played 34 blindfold games",
+      publishedLabel: "Dec 18, 2026",
     });
     expect(Object.keys(listProps()).sort()).toEqual(["articles", "heading", "stats"]);
   });
@@ -256,8 +256,8 @@ describe("ArticlesPage in a locale the articles are translated into", () => {
           {
             "@type": "ListItem",
             position: 1,
-            url: "https://thememorychess.com/de/articles/miguel-najdorf",
-            name: "DE How Miguel Najdorf played 45 blindfold games at once",
+            url: "https://thememorychess.com/de/articles/george-koltanowski",
+            name: "DE How George Koltanowski played 34 blindfold games",
           },
         ]),
       },
@@ -295,7 +295,7 @@ describe("the list page's metadata", () => {
     expect(metadata).not.toHaveProperty("robots");
     expect(metadata.openGraph).toMatchObject({
       url: "https://thememorychess.com/articles",
-      images: [{ alt: "Miguel Najdorf at the closing banquet of the 1950 Amsterdam chess tournament" }],
+      images: [{ alt: "George Koltanowski studying a chessboard at Oak Ridge, Tennessee, in January 1948" }],
     });
   });
 
@@ -308,7 +308,7 @@ describe("the list page's metadata", () => {
     expect(metadata.robots).toStrictEqual(NOINDEX_FOLLOW);
     expect(metadata.openGraph).toMatchObject({
       url: "https://thememorychess.com/de/articles",
-      images: [{ alt: "DE Miguel Najdorf at the closing banquet of the 1950 Amsterdam chess tournament" }],
+      images: [{ alt: "DE George Koltanowski studying a chessboard at Oak Ridge, Tennessee, in January 1948" }],
     });
   });
 

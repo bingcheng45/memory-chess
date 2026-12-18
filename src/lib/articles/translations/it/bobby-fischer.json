@@ -1,0 +1,108 @@
+{
+  "sourceHash": "8d7ae65c2297c89abd7e6eb91847d38a819075aa40d68cb1b6b904d1e8dec3f8",
+  "approvedHash": "b507b5c634317f3ffd92649def51594355da4ce7e913e582a2e078558024e2cd",
+  "sameAsEnglish": [],
+  "text": {
+    "title": "La memoria di Bobby Fischer: 22 partite blitz recitate a mente",
+    "description": "Bobby Fischer sapeva ripetere a memoria un intero torneo blitz, scrisse il suo biografo. In seguito inventò Chess960 per spezzare il dominio delle aperture memorizzate.",
+    "person": {
+      "name": "Bobby Fischer",
+      "role": "Campione del mondo di scacchi dal 1972 al 1975"
+    },
+    "photo": {
+      "alt": "Bobby Fischer sorridente ad Amsterdam nel gennaio 1972",
+      "author": "Bert Verhoeff, Anefo, Nationaal Archief",
+      "license": "CC0 1.0",
+      "changes": "Ritagliata e ridimensionata"
+    },
+    "facts": {
+      "born": "9 mar 1943, Chicago, Illinois",
+      "died": "17 gen 2008, Reykjavík, Islanda",
+      "country": "Stati Uniti, poi Islanda",
+      "title": "Gran maestro, 1958",
+      "peakRating": "2785 (luglio 1972)",
+      "worldChampion": "Dal 1972 al 1975",
+      "knownFor": "L’invenzione degli scacchi Fischer Random, oggi chiamati Chess960",
+      "memoryFeat": "Ripeté a memoria tutte le 22 partite di un torneo blitz del 1970"
+    },
+    "drill": {
+      "why": "Fischer creò Chess960 perché nessuna apertura memorizzata potesse aiutare. Una scacchiera casuale di Memory Chess ti chiede la stessa cosa, quindi 10 pezzi in 10 secondi sono un buon punto di partenza."
+    },
+    "sections": [
+      {
+        "heading": "Più di 1.000 mosse dopo un torneo blitz",
+        "paragraphs": [
+          "Nell’aprile 1970 dodici dei giocatori più forti del mondo si riunirono a Herceg Novi, in Jugoslavia, per un torneo blitz. Ogni coppia giocò due volte, quindi ogni giocatore disputò 22 partite. Bobby Fischer fece 19 punti su 22. Michail Tal arrivò secondo, con quattro punti e mezzo di distacco.",
+          "Il risultato è ben documentato. Ciò che accadde dopo lo racconta Frank Brady, che conosceva Fischer personalmente e in seguito gli dedicò diversi libri. Nel suo libro del 1975 The Chess of Bobby Fischer, Brady scrisse che Fischer ripeté poi a memoria le mosse di tutte le 22 partite. Secondo il conto di Brady, erano più di 1.000 mosse.",
+          "Nel blitz ogni giocatore ha circa cinque minuti per l’intera partita. Brady aggiunse che i maestri che affrontavano Fischer a quella velocità si accorgevano che vedeva tre o quattro mosse avanti dopo un’occhiata di un secondo o due.",
+          "Da storie come questa Brady trasse una conclusione netta. Scrisse che Fischer aveva una memoria eidetica per le posizioni e le mosse. È una parola forte, ed è un giudizio di Brady, non il risultato di un test. Nessuno psicologo misurò mai la memoria di Fischer come Der Spiegel misurò in seguito quella di Garri Kasparov."
+        ]
+      },
+      {
+        "heading": "Un’occhiata alla scacchiera di uno sconosciuto",
+        "paragraphs": [
+          "L’esempio più personale di Brady riguarda una sua partita. Nel 1963 Fischer vinse il New York State Open a Poughkeepsie. All’ultimo turno Brady era bloccato in un finale complicato contro Frank S. Meyer, uno dei principali redattori della National Review. Passando, Fischer si fermò davanti alla scacchiera per circa cinque secondi e poi proseguì.",
+          "Qualche mese dopo Fischer andò a trovare Brady nel suo ufficio, che allora si trovava al Marshall Chess Club di Manhattan. Ricostruì a memoria il finale di Brady e gli mostrò una vittoria più economica. Secondo Brady, ricordava sia la posizione sia la breve analisi fatta passando.",
+          "Brady racconta una seconda storia del 1971. Poco prima del match dei Candidati contro Mark Tajmanov a Vancouver, Fischer incontrò il gran maestro sovietico Evgenij Vasjukov. Gli mostrò, mossa per mossa, una partita lampo che i due avevano giocato a Mosca quindici anni prima.",
+          "Sono aneddoti, scritti da un biografo amico, e oggi è difficile verificarli. Si accordano comunque con uno schema che gli studi di laboratorio sugli esperti di scacchi hanno trovato molte volte. Un giocatore forte raramente memorizza una posizione come 32 pezzi sparsi. I pezzi arrivano in gruppi familiari, e ogni gruppo viene ricordato come un solo blocco."
+        ]
+      },
+      {
+        "heading": "Riviste russe e un perfetto 11 su 11",
+        "paragraphs": [
+          "La conoscenza delle aperture di Fischer era famosa molto prima che diventasse campione. Imparò da solo diverse lingue, tra cui il russo, per poter leggere le riviste di scacchi straniere.",
+          "Da ragazzo passò anche lunghe ore con Jack Collins, un insegnante di scacchi di Brooklyn. Lì Fischer giocò migliaia di partite blitz e amichevoli e studiò i libri della biblioteca di Collins. La biografia di Brady del 1973 è la fonte principale per questi anni.",
+          "Il lavoro diede presto i suoi frutti. Fischer diventò gran maestro nel 1958, a 15 anni e 6 mesi. Al campionato degli Stati Uniti 1963/64 vinse tutte le sue 11 partite. Resta l’unico punteggio pieno nella storia di quel torneo.",
+          "Nel 1969 pubblicò My 60 Memorable Games, una sua selezione di partite commentate. Il libro è ancora letto come un modello di analisi chiara. Nel 1971 batté Tajmanov e poi Bent Larsen per 6 a 0 ciascuno nei match dei Candidati. Un anno dopo strappò il titolo mondiale a Boris Spasskij a Reykjavík.",
+          "Non lo difese. Nel 1975 lui e la FIDE non trovarono un accordo sulle condizioni del match, e Anatolij Karpov diventò campione per forfait. Fischer si ritirò poi dalla scena scacchistica pubblica per gran parte del resto della sua vita."
+        ]
+      },
+      {
+        "heading": "Perché Fischer cercò di mandare in pensione la teoria delle aperture",
+        "paragraphs": [
+          "Il 19 giugno 1996, a Buenos Aires, Fischer presentò una nuova forma di scacchi. La chiamò Fischerandom. I pezzi della prima traversa partono in un ordine mescolato, nel rispetto di due regole. Gli alfieri stanno su case di colore opposto, e il re parte da una casa compresa tra le due torri, così l’arrocco resta possibile.",
+          "Queste regole consentono esattamente 960 posizioni di partenza, ed è per questo che oggi il gioco si chiama Chess960. Secondo la storia della variante pubblicata dalla FIDE, il suo obiettivo era porre fine a quello che considerava il dominio assoluto della preparazione in apertura. Nella sua biografia successiva Brady parla di una sfida di comprensione più che di varianti memorizzate.",
+          "C’è un’ironia che i fatti confermano. Il giocatore la cui memoria impressionava tutti, e che leggeva il russo per restare avanti nella teoria, finì per considerare un problema le aperture memorizzate. Voleva che la scacchiera premiasse il lavoro fatto al tavolo.",
+          "L’idea non era del tutto nuova. La storia della FIDE osserva che David Bronstein aveva proposto una partenza mescolata simile alla fine degli anni Quaranta. La versione di Fischer, con i suoi due vincoli, è quella che si è affermata. La FIDE la inserì nel Regolamento degli scacchi nel 2008 e organizzò il suo primo campionato del mondo ufficiale nel 2019."
+        ]
+      },
+      {
+        "heading": "Che cosa fanno le posizioni casuali alla memoria degli esperti",
+        "paragraphs": [
+          "La ricerca sulla memoria scacchistica aiuta a spiegare perché l’idea di Fischer funziona. Nel 1996 Fernand Gobet e Herbert Simon passarono in rassegna molti studi sul richiamo dopo brevi esposizioni. Sulle posizioni tratte da partite vere, i giocatori più forti ricordano molti più pezzi di quelli più deboli.",
+          "Quando i pezzi sono sparsi a caso, la maggior parte di quel vantaggio scompare. I giocatori forti conservano un piccolo margine, ma è una frazione del divario osservato sulle posizioni di partita. Senza gruppi familiari su cui contare, la memoria di un maestro appare molto più ordinaria.",
+          "Una posizione iniziale di Chess960 non è casuale in quel senso, perché ogni parte ha un esercito completo e regolare. Però elimina le prime dieci o quindici mosse che un giocatore forte ha studiato e ripassato. Dalla prima mossa i giocatori devono leggere una posizione sconosciuta invece di richiamarne una nota.",
+          "Anche gli ultimi anni di Fischer fanno parte di un resoconto onesto. Fece molte dichiarazioni antisemite, tra cui la negazione dell’Olocausto, e nel 2004 fu detenuto in Giappone per un passaporto statunitense revocato. Nel marzo 2005 il parlamento islandese gli concesse la piena cittadinanza, e morì a Reykjavík nel gennaio 2008, a 64 anni."
+        ]
+      },
+      {
+        "heading": "Prova una scacchiera che nessun libro ha mai visto",
+        "paragraphs": [
+          "Memory Chess dispone i pezzi tramite un programma, quindi nessun manuale di aperture ha mai visto la tua scacchiera. È proprio il problema che Fischer voleva far affrontare a ogni giocatore. Comincia con 10 pezzi e 10 secondi. Non cercare di scattare una fotografia mentale. Cerca prima piccoli gruppi, come due pezzi sulla stessa colonna o un pezzo che ne protegge un altro, e dai loro un nome. Poi colloca i pezzi rimasti. Quando con 10 pezzi ti senti sicuro, scendi a 8 secondi prima di aggiungere altri pezzi."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "title": "The Mind of Bobby Fischer, excerpt from Frank Brady, The Chess of Bobby Fischer (1975), Chess.com",
+        "note": "Fonte per: l’affermazione di Brady su una memoria eidetica per le posizioni e le mosse, Fischer che ripete a memoria le mosse di tutte le 22 partite di Herceg Novi, più di 1.000 mosse, le partite blitz da cinque minuti, i maestri secondo cui vedeva tre o quattro mosse avanti con un’occhiata di un secondo o due, il finale dell’ultimo turno di Poughkeepsie 1963 tra Brady e Frank S. Meyer, la pausa di cinque secondi di Fischer e la sua ricostruzione qualche mese dopo nell’ufficio di Brady al Marshall Chess Club, la partita lampo giocata a Mosca quindici anni prima e mostrata mossa per mossa a Vasjukov prima del match con Tajmanov a Vancouver."
+      },
+      {
+        "title": "The blitz tournament Herceg Novi 1970 and the Fischer papers, ChessBase",
+        "note": "Fonte per: il torneo blitz di Herceg Novi dell’aprile 1970, dodici giocatori in un doppio girone all’italiana, i 19 punti su 22 di Fischer, Tal secondo a quattro punti e mezzo di distacco."
+      },
+      {
+        "title": "Bobby Fischer, Wikipedia",
+        "note": "Fonte per: date e luoghi di nascita e di morte, gran maestro nel 1958 a 15 anni e 6 mesi, rating massimo di 2785 nel luglio 1972, campione dal 1972 al 1975, il russo imparato da autodidatta per leggere le riviste di scacchi straniere, gli anni con Jack Collins secondo la biografia di Brady del 1973, l’11 su 11 al campionato degli Stati Uniti 1963/64 come unico punteggio pieno, My 60 Memorable Games nel 1969, le vittorie per 6 a 0 su Tajmanov e Larsen nei Candidati, la rinuncia del 1975 a favore di Karpov, l’annuncio di Buenos Aires del 19 giugno 1996 e l’obiettivo di una sfida di comprensione (Brady 2011), le dichiarazioni antisemite e la negazione dell’Olocausto, la detenzione in Giappone nel 2004 per un passaporto revocato, la piena cittadinanza concessa dall’Althing alla fine di marzo 2005, la morte a 64 anni."
+      },
+      {
+        "title": "History of Chess960, FIDE",
+        "note": "Fonte per: la presentazione pubblica del 19 giugno 1996 a Buenos Aires, l’obiettivo di porre fine al dominio della preparazione in apertura, le 960 posizioni di partenza, gli alfieri su case di colore opposto e il re tra le torri, Bronstein che promosse un’idea simile alla fine degli anni Quaranta, l’inserimento di Chess960 nel Regolamento degli scacchi nel 2008, il primo campionato del mondo FIDE nel 2019."
+      },
+      {
+        "title": "Recall of rapidly presented random chess positions is a function of skill, Fernand Gobet and Herbert A. Simon, 1996, Brunel author preprint",
+        "note": "Fonte per: il grande vantaggio dei giocatori più forti nel richiamo di posizioni di partita e quello molto più piccolo ma reale sulle posizioni casuali, e la descrizione di una memoria fondata su gruppi familiari di pezzi."
+      }
+    ]
+  }
+}

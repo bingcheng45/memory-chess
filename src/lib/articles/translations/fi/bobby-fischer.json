@@ -1,0 +1,108 @@
+{
+  "sourceHash": "8d7ae65c2297c89abd7e6eb91847d38a819075aa40d68cb1b6b904d1e8dec3f8",
+  "approvedHash": "c297e8003708089dd595d500edafb9e592f8ad5914338e520a454de9f6cec4ba",
+  "sameAsEnglish": [],
+  "text": {
+    "title": "Bobby Fischerin muisti: 22 pikapeliä ulkomuistista",
+    "description": "Bobby Fischer pystyi elämäkerturinsa mukaan toistamaan kokonaisen pikashakkiturnauksen ulkomuistista. Myöhemmin hän kehitti Chess960:n murtaakseen ulkoa opeteltujen avausten vallan.",
+    "person": {
+      "name": "Bobby Fischer",
+      "role": "Shakin maailmanmestari 1972-1975"
+    },
+    "photo": {
+      "alt": "Hymyilevä Bobby Fischer Amsterdamissa tammikuussa 1972",
+      "author": "Bert Verhoeff, Anefo, Nationaal Archief",
+      "license": "CC0 1.0",
+      "changes": "Rajattu ja kokoa muutettu"
+    },
+    "facts": {
+      "born": "9. maaliskuuta 1943, Chicago, Illinois",
+      "died": "17. tammikuuta 2008, Reykjavík, Islanti",
+      "country": "Yhdysvallat, myöhemmin Islanti",
+      "title": "Suurmestari, 1958",
+      "peakRating": "2785 (heinäkuu 1972)",
+      "worldChampion": "1972-1975",
+      "knownFor": "Fischer Random -shakin, nykyään Chess960:n, keksiminen",
+      "memoryFeat": "Toisti ulkomuistista kaikki 22 peliä vuoden 1970 pikashakkiturnauksesta"
+    },
+    "drill": {
+      "why": "Fischer rakensi Chess960:n niin, ettei mikään opeteltu avaus auttaisi. Satunnainen Memory Chess -lauta vaatii sinulta samaa, joten 10 nappulaa 10 sekunnissa on reilu alku."
+    },
+    "sections": [
+      {
+        "heading": "Yli 1 000 siirtoa pikashakkiturnauksen jälkeen",
+        "paragraphs": [
+          "Huhtikuussa 1970 kaksitoista maailman vahvinta pelaajaa kokoontui Herceg Noviin Jugoslaviaan pikashakkiturnaukseen. Jokainen pari pelasi kahdesti, joten jokaisella pelaajalla oli 22 peliä. Bobby Fischer sai 19 pistettä 22:sta. Mihail Tal tuli toiseksi neljä ja puoli pistettä perässä.",
+          "Tulos on hyvin dokumentoitu. Se, mitä tapahtui sen jälkeen, on peräisin Frank Bradylta, joka tunsi Fischerin henkilökohtaisesti ja kirjoitti myöhemmin hänestä useita kirjoja. Vuonna 1975 ilmestyneessä kirjassaan The Chess of Bobby Fischer Brady kirjoitti, että Fischer toisti sen jälkeen kaikkien 22 pelin siirrot ulkomuistista. Bradyn laskujen mukaan siirtoja oli yli 1 000.",
+          "Pikashakissa kummallakin pelaajalla on koko peliin noin viisi minuuttia. Brady lisäsi, että mestarit, jotka pelasivat Fischeriä vastaan tällä tahdilla, huomasivat hänen näkevän kolme tai neljä siirtoa eteenpäin sekunnin tai kahden silmäyksellä.",
+          "Brady teki tällaisista tarinoista varman johtopäätöksen. Hän kirjoitti, että Fischerillä oli eideettinen muisti asemille ja siirroille. Se on vahva sana, ja se on Bradyn arvio, ei minkään testin tulos. Yksikään psykologi ei koskaan mitannut Fischerin muistia samaan tapaan kuin Der Spiegel myöhemmin mittasi Garri Kasparovin muistin."
+        ]
+      },
+      {
+        "heading": "Silmäys vieraan pelaajan lautaan",
+        "paragraphs": [
+          "Bradyn henkilökohtaisin esimerkki koskee hänen omaa peliään. Vuonna 1963 Fischer voitti New York State Openin Poughkeepsiessa. Viimeisellä kierroksella Brady oli juuttunut monimutkaiseen loppupeliin Frank S. Meyeriä vastaan, joka oli National Review -lehden vanhempi toimittaja. Ohi kulkiessaan Fischer pysähtyi laudan ääreen noin viideksi sekunniksi ja jatkoi matkaansa.",
+          "Muutamaa kuukautta myöhemmin Fischer kävi Bradyn toimistossa, joka sijaitsi silloin Marshall Chess Clubilla Manhattanilla. Hän asetti Bradyn loppupelin laudalle ulkomuistista ja näytti tälle taloudellisemman voittotien. Bradyn mukaan hän muisti sekä aseman että lyhyen analyysin, jonka oli tehnyt ohi kulkiessaan.",
+          "Brady kertoo toisen tarinan vuodelta 1971. Vähän ennen Vancouverissa pelattua ehdokasotteluaan Mark Taimanovia vastaan Fischer tapasi neuvostoliittolaisen suurmestarin Jevgeni Vasjukovin. Hän näytti Vasjukoville siirto siirrolta pikapelin, jonka he olivat pelanneet Moskovassa viisitoista vuotta aiemmin.",
+          "Nämä ovat anekdootteja, jotka on kirjoittanut myötämielinen elämäkerturi, ja niitä on nykyään vaikea tarkistaa. Ne sopivat silti kaavaan, jonka laboratoriotutkimus shakin asiantuntijoista on löytänyt monta kertaa. Vahva pelaaja tallentaa aseman harvoin 32 irrallisena nappulana. Nappulat tulevat tuttuina ryhminä, ja kukin ryhmä muistetaan yhtenä kokonaisuutena."
+        ]
+      },
+      {
+        "heading": "Venäläiset lehdet ja täydelliset 11 pistettä 11:stä",
+        "paragraphs": [
+          "Fischerin avaustuntemus oli kuuluisa jo kauan ennen kuin hänestä tuli maailmanmestari. Hän opetteli itse useita kieliä, muun muassa venäjää, voidakseen lukea ulkomaisia shakkilehtiä.",
+          "Poikana hän vietti myös pitkiä tunteja brooklynilaisen shakinopettajan Jack Collinsin luona. Fischer pelasi siellä tuhansia pika- ja vapaapelejä ja kävi läpi Collinsin kirjaston kirjoja. Bradyn vuonna 1973 ilmestynyt elämäkerta on näiden vuosien päälähde.",
+          "Työ kantoi hedelmää nopeasti. Fischeristä tuli suurmestari vuonna 1958 15 vuoden ja 6 kuukauden iässä. Vuosien 1963/64 Yhdysvaltain mestaruuskilpailuissa hän voitti kaikki 11 peliään. Se on yhä ainoa täydellinen tulos kilpailun historiassa.",
+          "Vuonna 1969 hän julkaisi kirjan My 60 Memorable Games, oman kommentoidun valikoimansa. Kirjaa luetaan yhä selkeän analyysin esikuvana. Vuonna 1971 hän voitti ehdokasotteluissa Taimanovin ja sitten Bent Larsenin kummankin 6-0. Vuotta myöhemmin hän vei maailmanmestaruuden Boris Spasskilta Reykjavíkissa.",
+          "Hän ei puolustanut sitä. Vuonna 1975 hän ja FIDE eivät päässeet sopuun otteluehdoista, ja Anatoli Karpovista tuli mestari ilman ottelua. Sen jälkeen Fischer pysyi poissa julkisesta shakista suurimman osan loppuelämästään."
+        ]
+      },
+      {
+        "heading": "Miksi Fischer yritti siirtää avauskirjat syrjään",
+        "paragraphs": [
+          "Fischer esitteli 19. kesäkuuta 1996 Buenos Airesissa uuden shakkimuodon. Hän kutsui sitä nimellä Fischerandom. Takarivin nappulat aloittavat sekoitetussa järjestyksessä, mutta kaksi sääntöä säilyy. Lähetit ovat eri värisillä ruuduilla, ja kuningas aloittaa jostakin kahden tornin välistä, jotta linnoittautuminen toimii edelleen.",
+          "Nämä säännöt sallivat täsmälleen 960 alkuasemaa, minkä vuoksi peliä kutsutaan nykyään nimellä Chess960. FIDEn historiikin mukaan hänen tavoitteenaan oli lopettaa se, mitä hän piti avausvalmistelun täydellisenä ylivaltana. Bradyn myöhempi elämäkerta kuvaa sitä ymmärryksen eikä ulkoa opeteltujen muunnelmien kilpailuna.",
+          "Tässä on ironiaa, jota lähteet tukevat. Pelaaja, jonka muisti teki vaikutuksen kaikkiin ja joka luki venäjää pysyäkseen teoriassa muiden edellä, alkoi pitää opeteltuja avauksia ongelmana. Hän halusi laudan palkitsevan laudan ääressä tehdyn työn.",
+          "Ajatus ei ollut täysin uusi. FIDEn historiikki mainitsee, että David Bronstein ajoi samankaltaista sekoitettua alkuasemaa 1940-luvun lopulla. Elämään jäi kuitenkin Fischerin versio kahdella rajoituksellaan. FIDE lisäsi sen shakin sääntöihin vuonna 2008 ja järjesti sen ensimmäiset viralliset maailmanmestaruuskilpailut vuonna 2019."
+        ]
+      },
+      {
+        "heading": "Mitä satunnaiset asemat tekevät asiantuntijan muistille",
+        "paragraphs": [
+          "Shakkimuistin tutkimus auttaa selittämään, miksi Fischerin ajatus toimii. Vuonna 1996 Fernand Gobet ja Herbert Simon kävivät läpi monia tutkimuksia siitä, miten asemat muistetaan lyhyen katselun jälkeen. Oikeiden pelien asemista vahvemmat pelaajat muistavat paljon enemmän nappuloita kuin heikommat.",
+          "Kun nappulat on siroteltu satunnaisesti, suurin osa tästä edusta katoaa. Vahvat pelaajat säilyttävät yhä pienen etumatkan, mutta se on vain murto-osa peliasemissa nähdystä erosta. Ilman tuttuja ryhmiä, joihin nojata, mestarin muisti näyttää paljon tavallisemmalta.",
+          "Chess960:n alkuasema ei ole tässä mielessä satunnainen, koska kummallakin puolella on täysi, sääntöjen mukainen armeija. Se kuitenkin vie pois ne ensimmäiset kymmenen tai viisitoista siirtoa, jotka vahva pelaaja on harjoitellut. Ensimmäisestä siirrosta lähtien pelaajien on luettava vierasta asemaa sen sijaan, että he palauttaisivat mieleen tutun.",
+          "Fischerin myöhempi elämä kuuluu rehelliseen kokonaiskuvaan. Hän esitti monia antisemitistisiä lausuntoja ja muun muassa kiisti holokaustin, ja hänet otettiin Japanissa säilöön vuonna 2004 peruutetun Yhdysvaltain passin vuoksi. Maaliskuussa 2005 Islannin parlamentti myönsi hänelle täyden kansalaisuuden, ja hän kuoli Reykjavíkissa tammikuussa 2008 64-vuotiaana."
+        ]
+      },
+      {
+        "heading": "Kokeile lautaa, jota mikään kirja ei ole nähnyt",
+        "paragraphs": [
+          "Memory Chess asettaa nappulansa ohjelmallisesti, joten mikään avauskirja ei ole nähnyt lautaasi. Juuri tämän ongelman eteen Fischer halusi jokaisen pelaajan joutuvan. Aloita 10 nappulalla ja 10 sekunnilla. Älä yritä ottaa mielessäsi valokuvaa. Etsi ensin pieniä ryhmiä, kuten kaksi nappulaa samalla linjalla tai nappula, joka suojaa toista, ja nimeä ne. Sijoita sitten loput. Kun 10 nappulaa tuntuu varmalta, lyhennä aika 8 sekuntiin ennen kuin lisäät nappuloita."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "title": "The Mind of Bobby Fischer, excerpt from Frank Brady, The Chess of Bobby Fischer (1975), Chess.com",
+        "note": "Tukee kohtia: Bradyn väite eideettisestä muistista asemille ja siirroille, Fischer toistamassa ulkomuistista kaikkien 22 Herceg Novin pelin siirrot ja yli 1 000 siirtoa, viiden minuutin pikapelit, mestarien kertomus, että hän näki kolme tai neljä siirtoa eteenpäin sekunnin tai kahden silmäyksellä, Bradyn ja Frank S. Meyerin loppupeli Poughkeepsien viimeisellä kierroksella vuonna 1963, Fischerin viiden sekunnin pysähdys ja aseman rakentaminen uudelleen muutamaa kuukautta myöhemmin Bradyn toimistossa Marshall Chess Clubilla sekä viisitoista vuotta aiemmin Moskovassa pelattu pikapeli, jonka hän näytti siirto siirrolta Vasjukoville ennen Taimanov-ottelua Vancouverissa."
+      },
+      {
+        "title": "The blitz tournament Herceg Novi 1970 and the Fischer papers, ChessBase",
+        "note": "Tukee kohtia: huhtikuun 1970 pikashakkiturnaus Herceg Novissa, kaksitoista pelaajaa kaksinkertaisessa kaikki kaikkia vastaan -turnauksessa, Fischerin 19 pistettä 22:sta ja Tal toisena neljä ja puoli pistettä perässä."
+      },
+      {
+        "title": "Bobby Fischer, Wikipedia",
+        "note": "Tukee kohtia: syntymä- ja kuolinaika ja -paikka, suurmestari vuonna 1958 15 vuoden ja 6 kuukauden iässä, huippurating 2785 heinäkuussa 1972, mestari vuosina 1972-1975, itse opeteltu venäjä ulkomaisten shakkilehtien lukemiseksi, Jack Collinsin vuodet Bradyn vuoden 1973 elämäkerran mukaan, 11/11 vuosien 1963/64 Yhdysvaltain mestaruuskilpailuissa ainoana täydellisenä tuloksena, My 60 Memorable Games vuonna 1969, ehdokasotteluiden 6-0-voitot Taimanovista ja Larsenista, vuoden 1975 luovutusvoitto Karpoville, ilmoitus Buenos Airesissa 19. kesäkuuta 1996 ja tavoite ymmärryksen kilpailusta (Brady 2011), antisemitistiset lausunnot ja holokaustin kiistäminen, säilöönotto Japanissa vuonna 2004 peruutetun passin vuoksi, Althingin myöntämä täysi kansalaisuus maaliskuun 2005 lopussa sekä kuolema 64-vuotiaana."
+      },
+      {
+        "title": "History of Chess960, FIDE",
+        "note": "Tukee kohtia: julkinen esittely 19. kesäkuuta 1996 Buenos Airesissa, tavoite lopettaa avausvalmistelun ylivalta, 960 alkuasemaa, lähetit eri värisillä ruuduilla ja kuningas tornien välissä, Bronstein samankaltaisen ajatuksen ajajana 1940-luvun lopulla, Chess960 shakin sääntöihin vuonna 2008 sekä ensimmäinen FIDEn maailmanmestaruuskilpailu vuonna 2019."
+      },
+      {
+        "title": "Recall of rapidly presented random chess positions is a function of skill, Fernand Gobet and Herbert A. Simon, 1996, Brunel author preprint",
+        "note": "Tukee kohtia: taitavien pelaajien suuri etu peliasemien muistamisessa ja paljon pienempi mutta todellinen etu satunnaisissa asemissa sekä selitys muistista, joka rakentuu tuttujen nappularyhmien varaan."
+      }
+    ]
+  }
+}

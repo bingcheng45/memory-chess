@@ -24,7 +24,7 @@ const CSP_REPORT_GROUP = "csp-endpoint";
  * nonce would force to render on every request. img-src admits any https image
  * because Google's tags fetch pixels from country domains such as google.com.sg.
  */
-const REPORT_ONLY_POLICY = [
+const reportOnlyPolicy = (frameAncestors: string) => [
   "default-src 'self'",
   `script-src 'self' 'unsafe-inline' ${[...GOOGLE_ADS, ...GOOGLE_ANALYTICS, AHREFS, YOUTUBE].join(" ")}`,
   "style-src 'self' 'unsafe-inline'",
@@ -32,13 +32,31 @@ const REPORT_ONLY_POLICY = [
   "font-src 'self' data:",
   `connect-src 'self' ${[...GOOGLE_ADS, ...GOOGLE_ANALYTICS, AHREFS].join(" ")}`,
   `frame-src ${[...GOOGLE_ADS, YOUTUBE, YOUTUBE_NOCOOKIE].join(" ")}`,
-  "frame-ancestors 'none'",
+  `frame-ancestors ${frameAncestors}`,
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'self'",
   `report-uri ${CSP_REPORT_PATH}`,
   `report-to ${CSP_REPORT_GROUP}`,
 ].join("; ");
+
+const REPORT_ONLY_POLICY = reportOnlyPolicy("'none'");
+
+/**
+ * The game portals' build, the one path a page on another site may frame. Every other path stays unframeable.
+ * Any https site may frame it, because each portal serves its games from its own domains and a list of them
+ * would block the next portal; the page holds no account, form or setting a framing site could trick a player into.
+ * A browser obeys frame-ancestors over X-Frame-Options when both are sent, and the gateway serves this
+ * path from the app, never from its stored pages (scripts/cf-static-page-cache.mjs), so these headers reach the player.
+ */
+export const PORTAL_PATH = "/portal";
+const PORTAL_FRAME_ANCESTORS = "https:";
+const PORTAL_HEADERS = [
+  // Next cannot drop a header another rule sets, so the site-wide DENY is replaced by a value no browser enforces.
+  { key: "X-Frame-Options", value: "ALLOWALL" },
+  { key: "Content-Security-Policy", value: `frame-ancestors ${PORTAL_FRAME_ANCESTORS}` },
+  { key: "Content-Security-Policy-Report-Only", value: reportOnlyPolicy(PORTAL_FRAME_ANCESTORS) },
+];
 
 /** Piece and sound file names are not hashed, so a day is fresh and a week may be served stale while it revalidates. */
 const UNHASHED_ASSET_CACHE_CONTROL = "public, max-age=86400, stale-while-revalidate=604800";
@@ -71,6 +89,7 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       { source: "/:path*", headers: SECURITY_HEADERS },
+      { source: PORTAL_PATH, headers: PORTAL_HEADERS },
       { source: "/pieces/:path*", headers: [{ key: "Cache-Control", value: UNHASHED_ASSET_CACHE_CONTROL }] },
       { source: "/sounds/:path*", headers: [{ key: "Cache-Control", value: UNHASHED_ASSET_CACHE_CONTROL }] },
     ];

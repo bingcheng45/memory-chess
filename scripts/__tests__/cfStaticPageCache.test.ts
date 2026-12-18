@@ -41,6 +41,8 @@ describe("gatewayPage", () => {
   it("leaves out error pages, internal routes, routes and partly prerendered pages", () => {
     expect(gatewayPage("/de/about", { ...page, meta: { status: 404 } })).toBeNull();
     expect(gatewayPage("/_not-found", page)).toBeNull();
+    // The portal build may be framed, so the app answers it with its own headers, never the stored every-path ones.
+    expect(gatewayPage("/portal", page)).toBeNull();
     expect(gatewayPage("/sitemap.xml", { type: "route", body: "<xml/>", meta: {} })).toBeNull();
     expect(gatewayPage("/de/about", { ...page, meta: { postponed: "state" } })).toBeNull();
   });

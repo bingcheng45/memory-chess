@@ -44,7 +44,8 @@ export function staticPageCacheFiles(files, manifest) {
 
 /** The HTML and page headers the gateway may serve for a cache entry, or null for anything but a plain 200 page. */
 export function gatewayPage(route, entry) {
-  if (route.startsWith("/_") || entry.type !== "app" || typeof entry.html !== "string") return null;
+  // The portal build may be framed by other sites, so the app answers it with its own headers instead of the stored ones.
+  if (route === "/portal" || route.startsWith("/_") || entry.type !== "app" || typeof entry.html !== "string") return null;
   const meta = entry.meta ?? {};
   if (meta.postponed !== undefined || (meta.status !== undefined && meta.status !== 200)) return null;
   const headers = Object.fromEntries(Object.entries(meta.headers ?? {}).filter(([name]) => name !== "x-next-cache-tags"));

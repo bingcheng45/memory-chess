@@ -66,6 +66,7 @@ export const CHANGELOG_ENTRIES: readonly ChangelogEntry[] = [
             ],
           },
           "Each pick comes with one line on why it helps, and a link to it on Amazon.",
+          "Read three new articles on George Koltanowski, José Raúl Capablanca and Bobby Fischer, in all 24 languages. Each ends with a drill you can play.",
         ],
       },
       {

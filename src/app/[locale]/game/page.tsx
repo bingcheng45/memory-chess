@@ -128,6 +128,9 @@ const todayGate = (): GateFacts => {
 };
 
 /** The portal's header: the name and the sound control, with nowhere to go. */
+// Portal builds are English only, so this line is not translated.
+const PORTAL_LEGAL_LINE = "By playing you accept our Terms and Privacy Policy at thememorychess.com/terms and thememorychess.com/privacy.";
+
 function PortalBar() {
   return (
     <header className="lab-header">
@@ -140,6 +143,8 @@ function PortalBar() {
             <SoundSettings className="lab-sound" />
           </div>
         </div>
+        {/* Plain text, no links: the portal build must not lead players away from the game. */}
+        <p className="pb-1 text-xs text-[var(--lp-muted)]">{PORTAL_LEGAL_LINE}</p>
       </div>
     </header>
   );

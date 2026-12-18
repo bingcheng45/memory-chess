@@ -234,6 +234,7 @@ describe("what the intro reports to analytics", () => {
     fireEvent.click(replay);
     await advance(100);
     fireEvent.keyDown(window, { key: "Escape" });
+    await advance(32);
     expect(events()).toEqual([
       ["home_intro_replayed", {}],
       ["home_intro_skipped", { beat: "one", play: "replay" }],

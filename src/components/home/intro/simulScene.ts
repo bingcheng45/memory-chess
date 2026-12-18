@@ -80,6 +80,36 @@ function trackOf(board: SimulBoard, times: readonly number[]): Track {
 
 // MARK: - Drawing
 
+/** The glyph bitmaps come in two sizes, so a piece is never shrunk far: a small one for grid boards, a large one for the zoomed board. */
+const SPRITE_SIZES = [48, 128] as const;
+const spriteSets: Partial<Record<number, Record<string, HTMLCanvasElement>>> = {};
+
+/**
+ * One bitmap per piece, drawn once with the same glyph, size ratio and offset the board used to give fillText. Drawing
+ * a bitmap costs a fraction of shaping text, which a phone repeated for every piece on every frame while the camera moved.
+ */
+function glyphSprites(devicePixels: number): Record<string, HTMLCanvasElement> {
+  const size = SPRITE_SIZES.find((candidate) => candidate >= devicePixels) ?? SPRITE_SIZES[SPRITE_SIZES.length - 1]!;
+  const known = spriteSets[size];
+  if (known) return known;
+  const made: Record<string, HTMLCanvasElement> = {};
+  for (const [piece, glyph] of Object.entries(GLYPH)) {
+    const sprite = document.createElement("canvas");
+    sprite.width = sprite.height = size;
+    const ctx = sprite.getContext("2d");
+    if (ctx) {
+      ctx.font = `${size * 0.86}px "Segoe UI Symbol", "Apple Symbols", "Noto Sans Symbols 2", serif`;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillStyle = piece === piece.toUpperCase() ? COLOR.white : COLOR.black;
+      ctx.fillText(glyph + TEXT, size / 2, size / 2 + size * 0.04);
+    }
+    made[piece] = sprite;
+  }
+  spriteSets[size] = made;
+  return made;
+}
+
 function paintBoard(ctx: CanvasRenderingContext2D, x: number, y: number, size: number, position: Position, moved: readonly number[], flash: number, devicePx: number) {
   const square = size / 8;
   for (let index = 0; index < 64; index++) {
@@ -90,21 +120,16 @@ function paintBoard(ctx: CanvasRenderingContext2D, x: number, y: number, size: n
     ctx.fillStyle = `rgba(${COLOR.moved}, ${0.18 + 0.32 * flash})`;
     moved.forEach((index) => ctx.fillRect(x + (index % 8) * square, y + Math.floor(index / 8) * square, square, square));
   }
-  const glyphs = square * devicePx >= GLYPH_MIN_PX;
-  if (glyphs) {
-    ctx.font = `${square * 0.86}px "Segoe UI Symbol", "Apple Symbols", "Noto Sans Symbols 2", serif`;
-    ctx.textAlign = "center";
-    ctx.textBaseline = "middle";
-  }
+  const sprites = square * devicePx >= GLYPH_MIN_PX ? glyphSprites(square * devicePx) : null;
   for (let index = 0; index < 64; index++) {
     const piece = position[index]!;
     if (piece === ".") continue;
     const cx = x + (index % 8) * square + square / 2;
     const cy = y + Math.floor(index / 8) * square + square / 2;
-    ctx.fillStyle = piece === piece.toUpperCase() ? COLOR.white : COLOR.black;
-    if (glyphs) {
-      ctx.fillText(GLYPH[piece]! + TEXT, cx, cy + square * 0.04);
+    if (sprites) {
+      ctx.drawImage(sprites[piece]!, cx - square / 2, cy - square / 2, square, square);
     } else {
+      ctx.fillStyle = piece === piece.toUpperCase() ? COLOR.white : COLOR.black;
       ctx.beginPath();
       ctx.arc(cx, cy, square * (piece.toLowerCase() === "p" ? 0.22 : 0.34), 0, Math.PI * 2);
       ctx.fill();

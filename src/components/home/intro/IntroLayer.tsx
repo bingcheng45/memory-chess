@@ -23,6 +23,11 @@ const JUMP_KEYS = new Set([" ", "Enter", "ArrowRight", "ArrowDown"]);
 
 type Phase = "idle" | "playing" | "ending";
 
+/** Runs a report once the frame a tap caused has painted, so the report is not part of how long the tap takes to answer. */
+function afterNextPaint(task: () => void): void {
+  requestAnimationFrame(() => window.setTimeout(task, 0));
+}
+
 /** Everything beside the layer or beside one of its ancestors: the page the layer covers. */
 function coveredBy(layer: Element): Element[] {
   const covered: Element[] = [];
@@ -126,6 +131,9 @@ export function IntroLayer() {
   const playKind = useRef<IntroPlay>("first");
   /** The clock's last reading, so a skip can report the beat it left. */
   const clock = useRef(0);
+  /** The page under the layer, kept inert through the fade, so a tap's frame does not also restyle all of it. */
+  const covered = useRef<Element[]>([]);
+  const ending = useRef(false);
   const [phase, setPhase] = useState<Phase>("idle");
   const [caption, setCaption] = useState<CaptionId>("one");
   const [boards, setBoards] = useState(1);
@@ -144,8 +152,10 @@ export function IntroLayer() {
 
   useEffect(() => {
     if (phase !== "playing" || !layer.current || !canvas.current) return;
-    const covered = coveredBy(layer.current);
-    covered.forEach((element) => element.setAttribute("inert", ""));
+    const underLayer = coveredBy(layer.current);
+    underLayer.forEach((element) => element.setAttribute("inert", ""));
+    covered.current = underLayer;
+    ending.current = false;
     skip.current?.focus({ preventScroll: true });
     setCaption("one");
     setBoards(1);
@@ -155,8 +165,10 @@ export function IntroLayer() {
     trackEvent(played === "first" ? { name: "home_intro_shown", params: {} } : { name: "home_intro_replayed", params: {} });
 
     const skipped = () => {
-      trackEvent({ name: "home_intro_skipped", params: { beat: beatAt(clock.current), play: played } });
+      const beat = beatAt(clock.current);
+      ending.current = true;
       setPhase("ending");
+      afterNextPaint(() => trackEvent({ name: "home_intro_skipped", params: { beat, play: played } }));
     };
     const playback = play(
       canvas.current,
@@ -170,6 +182,7 @@ export function IntroLayer() {
       },
       () => {
         trackEvent({ name: "home_intro_completed", params: { play: played } });
+        ending.current = true;
         setPhase("ending");
       },
     );
@@ -209,7 +222,10 @@ export function IntroLayer() {
       jump.current = () => {};
       skipNow.current = () => {};
       stopNow.current = () => {};
-      covered.forEach((element) => element.removeAttribute("inert"));
+      if (!ending.current) {
+        underLayer.forEach((element) => element.removeAttribute("inert"));
+        covered.current = [];
+      }
       section.removeEventListener("wheel", onWheel);
       section.removeEventListener("touchstart", onTouchStart);
       section.removeEventListener("touchend", onTouchEnd);
@@ -223,7 +239,12 @@ export function IntroLayer() {
       document.querySelector(`script[${INTRO_MARK}]`)?.removeAttribute(INTRO_MARK);
       setPhase("idle");
     }, FADE_MS);
-    return () => window.clearTimeout(timer);
+    return () => {
+      window.clearTimeout(timer);
+      covered.current.forEach((element) => element.removeAttribute("inert"));
+      covered.current = [];
+      ending.current = false;
+    };
   }, [phase]);
 
   useEffect(() => {

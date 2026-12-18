@@ -15,6 +15,7 @@ import SoundSettings from '@/components/ui/SoundSettings';
 import { LabPaperHeader } from '@/components/lab-paper/LabPaperHeader';
 import { LAB_PAPER_CLASS } from '@/components/lab-paper/shell';
 import { playSound, stopTimerSound } from '@/lib/utils/soundEffects';
+import { afterNextPaint } from '@/lib/utils/afterNextPaint';
 import { useRoundSounds } from '@/hooks/useRoundSounds';
 import { PAGE_BELOW_BANNER_MIN_HEIGHT } from '@/lib/layout';
 import { warmLeaderboardCutoffs } from '@/lib/leaderboard/cutoffsClient';
@@ -180,6 +181,10 @@ function GamePageContent() {
   const startedByHandRef = useRef(false);
   // The day's try is spent on Start, not on opening the page.
   const markOpenedRef = useRef<(() => void) | null>(null);
+  // A tap that swaps the screen paints first and builds the new screen after (see afterNextPaint). A second tap in
+  // that gap would land on a button that is about to go, so it is dropped, as it was when the swap was immediate.
+  const switchingRef = useRef(false);
+  const mountedRef = useRef(true);
   const addressUnread = hydrated && urlRound === undefined;
   const dailyPending = hydrated && urlRound?.source === 'daily' && !dailyRead && round.phase === 'idle' && !refused;
   // A try already spent today is refused whatever the record says, so the board is never shown before the notice.
@@ -202,8 +207,10 @@ function GamePageContent() {
   }, [hydrated, urlRound]);
 
   useEffect(() => {
+    mountedRef.current = true;
     // Clean up game state when leaving
     return () => {
+      mountedRef.current = false;
       stopTimerSound(); // Stop any timer sound when leaving the page
       resetGame();
     };
@@ -253,6 +260,15 @@ function GamePageContent() {
     warmResultDeltas();
   }, [round.phase]);
 
+  const switchScreen = (change: () => void) => {
+    if (switchingRef.current) return;
+    switchingRef.current = true;
+    afterNextPaint(() => {
+      switchingRef.current = false;
+      if (mountedRef.current) change();
+    });
+  };
+
   const handleStart = () => {
     markOpenedRef.current?.();
     markOpenedRef.current = null;
@@ -261,26 +277,32 @@ function GamePageContent() {
   };
 
   const handleSubmitSolution = () => {
+    // The placing time stops at the tap, not when the result is built.
+    const submittedAt = performance.now();
     stopTimerSound();
     playSound('click');
-    const daily = gameState.board?.kind === 'daily';
-    setSavingDaily(daily);
-    void submitSolution().then((kept) => {
-      if (!daily) return;
-      // Without a saved round /daily has nothing to show or join, so the result stays here.
-      if (kept) router.replace({ pathname: '/daily', query: { [DAILY_PLAYED_PARAM]: '1' } });
-      else setSavingDaily(false);
+    switchScreen(() => {
+      const daily = gameState.board?.kind === 'daily';
+      setSavingDaily(daily);
+      void submitSolution(submittedAt).then((kept) => {
+        if (!daily) return;
+        // Without a saved round /daily has nothing to show or join, so the result stays here.
+        if (kept) router.replace({ pathname: '/daily', query: { [DAILY_PLAYED_PARAM]: '1' } });
+        else setSavingDaily(false);
+      });
     });
   };
 
   const replay = (begin: () => void) => {
     startedByHandRef.current = true;
-    setRefused(null);
-    setSavingDaily(false);
     stopTimerSound();
     playSound('click');
-    resetGame();
-    begin();
+    switchScreen(() => {
+      setRefused(null);
+      setSavingDaily(false);
+      resetGame();
+      begin();
+    });
   };
 
   // Next round and the lab card's suggestions keep the mode of the round just played.
@@ -299,17 +321,19 @@ function GamePageContent() {
   const handleNewGame = () => {
     stopTimerSound(); // Stop any playing timer sound
     playSound('click');
-    setSavingDaily(false);
-    // The link's round is spent; still held, it would keep the page blank where the form goes.
-    urlRoundRef.current = null;
-    setUrlRound(null);
-    resetGame();
+    switchScreen(() => {
+      setSavingDaily(false);
+      // The link's round is spent; still held, it would keep the page blank where the form goes.
+      urlRoundRef.current = null;
+      setUrlRound(null);
+      resetGame();
+    });
   };
 
   const handleStartGame = (pieceCount: number, memorizeTime: number, source: RoundSource, blindfold = false) => {
     playSound('click');
     startedByHandRef.current = true;
-    startAs(countInGame, blindfold, pieceCount, memorizeTime, source);
+    switchScreen(() => startAs(countInGame, blindfold, pieceCount, memorizeTime, source));
   };
 
   const renderGameContent = () => {

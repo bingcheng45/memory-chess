@@ -40,6 +40,8 @@ const historyOf = (rounds: number) => Array.from({ length: rounds }, (_, index) 
 let mockResultView: "side" | "overlay" = "side";
 const mockSetResultView = jest.fn();
 
+// Saving the result view waits for the next paint in the browser (afterNextPaint.test.ts); here it runs at once.
+jest.mock("@/lib/utils/afterNextPaint", () => ({ afterNextPaint: (task: () => void) => task() }));
 jest.mock("@/lib/store/gameStore", () => ({
   useGameStore: () => ({
     gameState: mockGameState,

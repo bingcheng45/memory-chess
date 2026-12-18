@@ -1,6 +1,9 @@
 import { fireEvent, render, screen, within } from "@/test-utils/intl";
 import ResultBoards from "@/components/game/ResultBoards";
 import { scoredRound } from "@/test-utils/round";
+import { afterNextPaint } from "@/lib/utils/afterNextPaint";
+
+jest.mock("@/lib/utils/afterNextPaint", () => ({ afterNextPaint: jest.fn((task: () => void) => task()) }));
 
 const TARGET = "4k3/8/8/8/3q4/8/PP6/4K3";
 const YOUR_BOARD = "Your board, with correct and wrong pieces marked";
@@ -27,6 +30,20 @@ describe("ResultBoards", () => {
 
     expect(pressedView()).toEqual(["One board"]);
     expect(screen.queryByRole("group", { name: YOUR_BOARD })).toBeNull();
+  });
+
+  it("swaps the boards at once and saves the choice only after that paints", () => {
+    const later: Array<() => void> = [];
+    jest.mocked(afterNextPaint).mockImplementationOnce((task) => later.push(task));
+    const onViewChange = jest.fn();
+    render(<ResultBoards round={scoredRound(TARGET, "4k3/8/8/8/8/8/PP6/4K3")} view="side" onViewChange={onViewChange} />);
+
+    fireEvent.click(screen.getByRole("button", { name: "One board" }));
+
+    expect(pressedView()).toEqual(["One board"]);
+    expect(onViewChange).not.toHaveBeenCalled();
+    later.forEach((task) => task());
+    expect(onViewChange.mock.calls).toEqual([["overlay"]]);
   });
 
   it("still lets the player switch a perfect round to side by side", () => {

@@ -9,6 +9,8 @@ import GamePage from "@/app/[locale]/game/page";
 // jsdom has no structuredClone, which fake-indexeddb copies records with.
 globalThis.structuredClone ??= (value) => deserialize(serialize(value));
 
+// Screen swaps wait for the next paint in the browser (afterNextPaint.test.ts); here they run at once.
+jest.mock("@/lib/utils/afterNextPaint", () => ({ afterNextPaint: (task: () => void) => task() }));
 jest.mock("@/lib/utils/soundEffects", () => ({
   ...jest.requireActual("@/lib/utils/soundEffects"),
   playSound: jest.fn(),

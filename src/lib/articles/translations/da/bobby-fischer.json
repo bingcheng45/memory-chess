@@ -1,0 +1,108 @@
+{
+  "sourceHash": "8d7ae65c2297c89abd7e6eb91847d38a819075aa40d68cb1b6b904d1e8dec3f8",
+  "approvedHash": "a9e6e089eefafb90e80df8fb2ef0026e17b990d61e5813a9bdb6f49f687ba645",
+  "sameAsEnglish": [],
+  "text": {
+    "title": "Bobby Fischers hukommelse: 22 lynpartier gengivet udenad",
+    "description": "Bobby Fischer kunne gengive en hel lynturnering efter hukommelsen, skrev hans biograf. Senere opfandt han Chess960 for at bryde de udenadslærte åbningers magt.",
+    "person": {
+      "name": "Bobby Fischer",
+      "role": "Verdensmester i skak, 1972-1975"
+    },
+    "photo": {
+      "alt": "Bobby Fischer smiler i Amsterdam i januar 1972",
+      "author": "Bert Verhoeff, Anefo, Nationaal Archief",
+      "license": "CC0 1.0",
+      "changes": "Beskåret og ændret i størrelse"
+    },
+    "facts": {
+      "born": "9. marts 1943, Chicago, Illinois",
+      "died": "17. januar 2008, Reykjavík, Island",
+      "country": "USA, senere Island",
+      "title": "Stormester, 1958",
+      "peakRating": "2785 (juli 1972)",
+      "worldChampion": "1972-1975",
+      "knownFor": "Opfandt Fischer Random-skak, som i dag hedder Chess960",
+      "memoryFeat": "Gengav alle 22 partier fra en lynturnering i 1970"
+    },
+    "drill": {
+      "why": "Fischer skabte Chess960, så ingen indlært åbning kunne hjælpe. Et tilfældigt bræt i Memory Chess kræver det samme af dig, så 10 brikker på 10 sekunder er en rimelig start."
+    },
+    "sections": [
+      {
+        "heading": "Mere end 1.000 træk efter en lynturnering",
+        "paragraphs": [
+          "I april 1970 mødtes tolv af verdens stærkeste spillere i Herceg Novi i Jugoslavien til en lynturnering. Hvert par spillede to gange, så hver spiller fik 22 partier. Bobby Fischer fik 19 af 22 point. Mikhail Tal blev nummer to, fire og et halvt point efter.",
+          "Resultatet er veldokumenteret. Det, der skete bagefter, stammer fra Frank Brady, der kendte Fischer personligt og senere skrev flere bøger om ham. I sin bog The Chess of Bobby Fischer fra 1975 skrev Brady, at Fischer derefter gengav notationen til alle 22 partier efter hukommelsen. Efter Bradys optælling var det mere end 1.000 træk.",
+          "I lynskak har hver spiller omkring fem minutter til hele partiet. Brady tilføjede, at mestre, der spillede mod Fischer i det tempo, oplevede, at han så tre eller fire træk frem efter et blik på et eller to sekunder.",
+          "Brady drog en klar konklusion af historier som denne. Han skrev, at Fischer havde en eidetisk hukommelse for stillinger og træk. Det er et stærkt ord, og det er Bradys vurdering, ikke resultatet af en test. Ingen psykolog målte nogensinde Fischers genkaldelse på den måde, som Der Spiegel senere målte Garri Kasparovs."
+        ]
+      },
+      {
+        "heading": "Et blik på en fremmeds bræt",
+        "paragraphs": [
+          "Bradys mest personlige eksempel handler om hans eget parti. I 1963 vandt Fischer New York State Open i Poughkeepsie. I sidste runde sad Brady fast i et kompliceret slutspil mod Frank S. Meyer, der var seniorredaktør på National Review. På vej forbi standsede Fischer ved brættet i omkring fem sekunder og gik videre.",
+          "Nogle måneder senere besøgte Fischer Brady på hans kontor, der dengang lå i Marshall Chess Club på Manhattan. Han stillede Bradys slutspil op efter hukommelsen og viste ham en mere økonomisk gevinstvej. Ifølge Brady huskede han både stillingen og den korte analyse, han havde lavet i forbifarten.",
+          "Brady fortæller en anden historie fra 1971. Kort før sin kandidatmatch mod Mark Tajmanov i Vancouver mødte Fischer den sovjetiske stormester Jevgenij Vasjukov. Han viste Vasjukov et lynparti, som de to havde spillet i Moskva femten år tidligere, træk for træk.",
+          "Det er anekdoter, skrevet af en velvillig biograf, og de er svære at efterprøve i dag. De passer alligevel til et mønster, som laboratorieforsøg med skakeksperter har fundet mange gange. En stærk spiller gemmer sjældent en stilling som 32 løse brikker. Brikkerne kommer i velkendte grupper, og hver gruppe huskes som én enhed."
+        ]
+      },
+      {
+        "heading": "Russiske tidsskrifter og 11 sejre ud af 11",
+        "paragraphs": [
+          "Fischers åbningskendskab var berømt længe før, han blev verdensmester. Han lærte sig selv flere sprog, deriblandt russisk, så han kunne læse udenlandske skakblade.",
+          "Som dreng tilbragte han også mange timer hos Jack Collins, en skaklærer i Brooklyn. Fischer spillede tusindvis af lynpartier og uformelle partier der og arbejdede sig igennem bøgerne i Collins' bibliotek. Bradys biografi fra 1973 er hovedkilden til de år.",
+          "Arbejdet gav hurtigt resultater. Fischer blev stormester i 1958, 15 år og 6 måneder gammel. Ved det amerikanske mesterskab 1963/64 vandt han alle sine 11 partier. Det er stadig den eneste fejlfrie score i mesterskabets historie.",
+          "I 1969 udgav han My 60 Memorable Games, sit eget udvalg af partier med kommentarer. Bogen læses stadig som et forbillede for klar analyse. I 1971 slog han Tajmanov og derefter Bent Larsen med 6-0 hver i kandidatmatcherne. Et år senere tog han VM-titlen fra Boris Spasskij i Reykjavík.",
+          "Han forsvarede den ikke. I 1975 kunne han og FIDE ikke blive enige om matchbetingelserne, og Anatolij Karpov blev verdensmester uden kamp. Fischer trak sig derefter tilbage fra offentlig skak i det meste af resten af sit liv."
+        ]
+      },
+      {
+        "heading": "Hvorfor Fischer ville gøre åbningsbøgerne overflødige",
+        "paragraphs": [
+          "Den 19. juni 1996 præsenterede Fischer en ny form for skak i Buenos Aires. Han kaldte den Fischerandom. Brikkerne på bagerste række starter i en blandet rækkefølge, men to regler bevares. Løberne står på felter af modsat farve, og kongen starter et sted mellem de to tårne, så rokade stadig er mulig.",
+          "De regler giver præcis 960 udgangsstillinger, og derfor hedder spillet i dag Chess960. Ifølge FIDE's historik om varianten var hans mål at gøre en ende på det, han så som åbningsforberedelsens totale dominans. Bradys senere biografi beskriver det som en kamp om forståelse frem for udenadslærte varianter.",
+          "Der ligger en ironi her, som kilderne bakker op. Spilleren, hvis hukommelse imponerede alle, og som læste russisk for at være foran i teorien, kom til at se indlærte åbninger som et problem. Han ville have, at brættet skulle belønne det arbejde, der blev gjort ved bordet.",
+          "Idéen var ikke helt ny. FIDE's historik bemærker, at David Bronstein slog til lyd for en lignende blandet startopstilling i slutningen af 1940'erne. Fischers version med de to begrænsninger er den, der slog igennem. FIDE optog den i skakreglerne i 2008 og holdt sit første officielle verdensmesterskab i den i 2019."
+        ]
+      },
+      {
+        "heading": "Hvad tilfældige stillinger gør ved eksperters hukommelse",
+        "paragraphs": [
+          "Forskningen i skakhukommelse hjælper med at forklare, hvorfor Fischers idé virker. I 1996 gennemgik Fernand Gobet og Herbert Simon mange undersøgelser af genkaldelse efter kortvarig visning. I stillinger fra virkelige partier husker stærkere spillere langt flere brikker end svagere spillere.",
+          "Når brikkerne er spredt tilfældigt, forsvinder det meste af den fordel. Stærke spillere beholder et lille forspring, men det er kun en brøkdel af forskellen i partistillinger. Uden velkendte grupper at støtte sig til ser en mesters hukommelse langt mere almindelig ud.",
+          "En startstilling i Chess960 er ikke tilfældig i den forstand, for hver side har en fuld og lovlig hær. Men den fjerner de første ti eller femten træk, som en stærk spiller har indøvet. Fra første træk skal spillerne læse en ukendt stilling i stedet for at genkalde sig en kendt.",
+          "Fischers senere liv hører med til en ærlig fremstilling. Han kom med mange antisemitiske udtalelser, herunder benægtelse af Holocaust, og han blev tilbageholdt i Japan i 2004 på grund af et inddraget amerikansk pas. I marts 2005 gav Islands parlament ham fuldt statsborgerskab, og han døde i Reykjavík i januar 2008, 64 år gammel."
+        ]
+      },
+      {
+        "heading": "Prøv et bræt, som ingen bog har set",
+        "paragraphs": [
+          "Memory Chess lader et program stille brikkerne op, så ingen åbningsbog har set dit bræt. Det er det problem, Fischer ville have alle spillere til at stå over for. Begynd med 10 brikker og 10 sekunder. Prøv ikke at tage et mentalt fotografi. Se først efter små grupper, for eksempel to brikker på samme linje eller en brik, der dækker en anden, og giv dem navne. Placer derefter resten. Når 10 brikker sidder sikkert, så skær tiden ned til 8 sekunder, før du tilføjer flere brikker."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "title": "The Mind of Bobby Fischer, excerpt from Frank Brady, The Chess of Bobby Fischer (1975), Chess.com",
+        "note": "Belæg for: Bradys påstand om en eidetisk hukommelse for stillinger og træk, at Fischer gengav notationen til alle 22 partier fra Herceg Novi og mere end 1.000 træk efter hukommelsen, lynpartierne på fem minutter, mestre, der sagde, at han så tre eller fire træk frem efter et blik på et eller to sekunder, slutspillet i sidste runde i Poughkeepsie i 1963 mellem Brady og Frank S. Meyer, Fischers pause på fem sekunder og hans rekonstruktion nogle måneder senere på Bradys kontor i Marshall Chess Club, lynpartiet fra Moskva femten år tidligere, som han viste Vasjukov træk for træk før Tajmanov-matchen i Vancouver."
+      },
+      {
+        "title": "The blitz tournament Herceg Novi 1970 and the Fischer papers, ChessBase",
+        "note": "Belæg for: lynturneringen i Herceg Novi i april 1970, tolv spillere i en dobbeltrundig turnering, Fischers 19 af 22 point, Tal som nummer to, fire og et halvt point efter."
+      },
+      {
+        "title": "Bobby Fischer, Wikipedia",
+        "note": "Belæg for: fødsels- og dødsdato og -sted, stormester i 1958 som 15 år og 6 måneder gammel, toppratingen 2785 i juli 1972, verdensmester fra 1972 til 1975, at han lærte sig selv russisk for at læse udenlandske skaktidsskrifter, årene hos Jack Collins fra Bradys biografi fra 1973, 11 af 11 ved det amerikanske mesterskab 1963/64 som den eneste fejlfrie score, My 60 Memorable Games i 1969, sejrene på 6-0 over Tajmanov og Larsen i kandidatmatcherne, at han i 1975 mistede titlen til Karpov uden kamp, præsentationen i Buenos Aires den 19. juni 1996 og målet om en kamp om forståelse (Brady 2011), de antisemitiske udtalelser og benægtelsen af Holocaust, tilbageholdelsen i Japan i 2004 på grund af et inddraget pas, fuldt statsborgerskab fra Altinget i slutningen af marts 2005, døden som 64-årig."
+      },
+      {
+        "title": "History of Chess960, FIDE",
+        "note": "Belæg for: den offentlige præsentation den 19. juni 1996 i Buenos Aires, målet om at gøre en ende på åbningsforberedelsens dominans, de 960 udgangsstillinger, løberne på felter af modsat farve og kongen mellem tårnene, at Bronstein slog til lyd for en lignende idé i slutningen af 1940'erne, at Chess960 blev optaget i skakreglerne i 2008, det første VM under FIDE i 2019."
+      },
+      {
+        "title": "Recall of rapidly presented random chess positions is a function of skill, Fernand Gobet and Herbert A. Simon, 1996, Brunel author preprint",
+        "note": "Belæg for: den store fordel ved dygtighed i genkaldelse af partistillinger og den meget mindre, men reelle fordel i tilfældige stillinger, og forklaringen på en hukommelse, der bygger på velkendte grupper af brikker."
+      }
+    ]
+  }
+}

@@ -1,0 +1,108 @@
+{
+  "sourceHash": "8d7ae65c2297c89abd7e6eb91847d38a819075aa40d68cb1b6b904d1e8dec3f8",
+  "approvedHash": "cc3f77599472b117945ab98e64325aba6dbb02125569b38620b6f2b6186ec27c",
+  "sameAsEnglish": [],
+  "text": {
+    "title": "La mémoire de Bobby Fischer : 22 parties de blitz récitées",
+    "description": "Bobby Fischer pouvait réciter de mémoire tout un tournoi de blitz, selon son biographe. Plus tard, il a inventé le Chess960 pour briser l’emprise des ouvertures apprises par cœur.",
+    "person": {
+      "name": "Bobby Fischer",
+      "role": "Champion du monde d’échecs, de 1972 à 1975"
+    },
+    "photo": {
+      "alt": "Bobby Fischer souriant à Amsterdam en janvier 1972",
+      "author": "Bert Verhoeff, Anefo, Nationaal Archief",
+      "license": "CC0 1.0",
+      "changes": "Photo recadrée et redimensionnée"
+    },
+    "facts": {
+      "born": "9 mars 1943, Chicago, Illinois",
+      "died": "17 janvier 2008, Reykjavík, Islande",
+      "country": "États-Unis, puis Islande",
+      "title": "Grand maître, 1958",
+      "peakRating": "2785 (juillet 1972)",
+      "worldChampion": "De 1972 à 1975",
+      "knownFor": "L’invention des échecs aléatoires Fischer, aujourd’hui appelés Chess960",
+      "memoryFeat": "A récité les 22 parties d’un tournoi de blitz de 1970"
+    },
+    "drill": {
+      "why": "Fischer a conçu le Chess960 pour qu’aucune ouverture apprise ne puisse aider. Un échiquier aléatoire de Memory Chess vous demande la même chose, et 10 pièces en 10 secondes sont donc un bon point de départ."
+    },
+    "sections": [
+      {
+        "heading": "Plus de 1 000 coups après un tournoi de blitz",
+        "paragraphs": [
+          "En avril 1970, douze des meilleurs joueurs du monde se sont réunis à Herceg Novi, en Yougoslavie, pour un tournoi de blitz. Chaque paire de joueurs s’affrontait deux fois, si bien que chacun disputait 22 parties. Bobby Fischer a marqué 19 points sur 22. Mikhaïl Tal a terminé deuxième, à quatre points et demi.",
+          "Le résultat est bien documenté. Ce qui s’est passé ensuite vient de Frank Brady, qui connaissait Fischer personnellement et lui a plus tard consacré plusieurs livres. Dans son livre de 1975, The Chess of Bobby Fischer, Brady a écrit que Fischer avait ensuite récité de mémoire la notation complète des 22 parties. Selon le décompte de Brady, cela représentait plus de 1 000 coups.",
+          "En blitz, chaque joueur dispose d’environ cinq minutes pour toute la partie. Brady ajoutait que les maîtres qui affrontaient Fischer à cette cadence constataient qu’il voyait trois ou quatre coups à l’avance après un coup d’œil d’une ou deux secondes.",
+          "Brady a tiré de ce genre d’histoires une conclusion tranchée. Il a écrit que Fischer avait une mémoire eidétique des positions et des coups. Le mot est fort, et c’est le jugement de Brady, non le résultat d’un test. Aucun psychologue n’a jamais mesuré la mémoire de Fischer comme Der Spiegel mesurerait plus tard celle de Garry Kasparov."
+        ]
+      },
+      {
+        "heading": "Un coup d’œil sur l’échiquier d’un autre",
+        "paragraphs": [
+          "L’exemple le plus personnel de Brady concerne sa propre partie. En 1963, Fischer a remporté le New York State Open à Poughkeepsie. À la dernière ronde, Brady était empêtré dans une finale compliquée contre Frank S. Meyer, rédacteur principal de la revue National Review. En passant, Fischer s’est arrêté devant l’échiquier pendant environ cinq secondes, puis il est reparti.",
+          "Quelques mois plus tard, Fischer a rendu visite à Brady à son bureau, qui se trouvait alors au Marshall Chess Club, à Manhattan. Il a reconstitué de mémoire la finale de Brady et lui a montré un gain plus économique. Selon Brady, il se souvenait à la fois de la position et de la brève analyse qu’il avait faite en passant.",
+          "Brady raconte une deuxième histoire, de 1971. Peu avant son match des Candidats contre Mark Taïmanov à Vancouver, Fischer a rencontré le grand maître soviétique Ievgueni Vassioukov. Il lui a montré, coup par coup, une partie rapide que les deux hommes avaient jouée à Moscou quinze ans plus tôt.",
+          "Ce sont des anecdotes, écrites par un biographe bienveillant, et elles sont difficiles à vérifier aujourd’hui. Elles correspondent pourtant à un schéma que les travaux de laboratoire sur les experts des échecs ont mis en évidence à maintes reprises. Un joueur fort mémorise rarement une position comme 32 pièces isolées. Les pièces arrivent en groupes familiers, et chaque groupe est retenu comme une seule unité."
+        ]
+      },
+      {
+        "heading": "Des revues russes et un parfait 11 sur 11",
+        "paragraphs": [
+          "La connaissance des ouvertures de Fischer était célèbre bien avant qu’il devienne champion. Il a appris seul plusieurs langues, dont le russe, pour pouvoir lire les revues d’échecs étrangères.",
+          "Enfant, il a aussi passé de longues heures chez Jack Collins, un professeur d’échecs de Brooklyn. Fischer y a joué des milliers de parties de blitz et de parties amicales, et il a étudié les livres de la bibliothèque de Collins. La biographie de Brady parue en 1973 est la principale source sur ces années.",
+          "Ce travail a vite porté ses fruits. Fischer est devenu grand maître en 1958, à 15 ans et 6 mois. Au championnat des États-Unis 1963/64, il a gagné ses 11 parties. Cela reste le seul score parfait de l’histoire de cette compétition.",
+          "En 1969, il a publié My 60 Memorable Games, sa propre sélection de parties commentées. Le livre est encore lu comme un modèle d’analyse claire. En 1971, il a battu Taïmanov puis Bent Larsen, chacun par 6 à 0, lors des matchs des Candidats. Un an plus tard, il a pris le titre mondial à Boris Spassky à Reykjavík.",
+          "Il ne l’a pas défendu. En 1975, lui et la FIDE n’ont pas réussi à s’entendre sur les conditions du match, et Anatoli Karpov est devenu champion par forfait. Fischer s’est ensuite retiré de la scène échiquéenne pour la plus grande partie du reste de sa vie."
+        ]
+      },
+      {
+        "heading": "Pourquoi Fischer a voulu mettre la théorie des ouvertures à la retraite",
+        "paragraphs": [
+          "Le 19 juin 1996, à Buenos Aires, Fischer a présenté une nouvelle forme d’échecs. Il l’a appelée Fischerandom. Les pièces de la première rangée commencent dans un ordre mélangé, en respectant deux règles. Les fous se trouvent sur des cases de couleurs opposées, et le roi commence quelque part entre les deux tours, pour que le roque reste possible.",
+          "Ces règles permettent exactement 960 positions de départ, d’où le nom actuel du jeu, Chess960. Selon l’historique de cette variante publié par la FIDE, son but était de mettre fin à ce qu’il considérait comme la domination totale de la préparation des ouvertures. La biographie plus tardive de Brady parle d’une confrontation fondée sur la compréhension plutôt que sur des variantes apprises par cœur.",
+          "Il y a là une ironie que les faits confirment. Le joueur dont la mémoire impressionnait tout le monde, et qui lisait le russe pour garder une longueur d’avance en théorie, en est venu à considérer les ouvertures apprises comme un problème. Il voulait que l’échiquier récompense le travail fourni devant l’échiquier.",
+          "L’idée n’était pas entièrement nouvelle. L’historique de la FIDE note que David Bronstein défendait un départ mélangé semblable à la fin des années 1940. C’est la version de Fischer, avec ses deux contraintes, qui s’est imposée. La FIDE l’a intégrée aux Règles du jeu d’échecs en 2008 et a organisé son premier championnat du monde officiel en 2019."
+        ]
+      },
+      {
+        "heading": "Ce que les positions aléatoires font à la mémoire des experts",
+        "paragraphs": [
+          "Les recherches sur la mémoire aux échecs aident à comprendre pourquoi l’idée de Fischer fonctionne. En 1996, Fernand Gobet et Herbert Simon ont passé en revue de nombreuses études sur le rappel après une brève présentation. Sur des positions issues de vraies parties, les joueurs les plus forts retiennent bien plus de pièces que les plus faibles.",
+          "Quand les pièces sont dispersées au hasard, la plus grande partie de cet avantage disparaît. Les joueurs forts conservent un léger avantage, mais il ne représente qu’une fraction de l’écart observé sur des positions de parties. Sans groupes familiers sur lesquels s’appuyer, la mémoire d’un maître paraît beaucoup plus ordinaire.",
+          "Une position de départ du Chess960 n’est pas aléatoire en ce sens, car chaque camp dispose d’une armée complète et légale. Mais elle supprime les dix ou quinze premiers coups qu’un joueur fort a longuement travaillés. Dès le premier coup, les joueurs doivent lire une position inconnue au lieu de se rappeler une position connue.",
+          "Un portrait honnête doit aussi évoquer la fin de sa vie. Il a tenu de nombreux propos antisémites, notamment négationnistes, et il a été détenu au Japon en 2004 à cause d’un passeport américain révoqué. En mars 2005, le Parlement islandais lui a accordé la citoyenneté islandaise à part entière, et il est mort à Reykjavík en janvier 2008, à 64 ans."
+        ]
+      },
+      {
+        "heading": "Essayez un échiquier qu’aucun livre n’a vu",
+        "paragraphs": [
+          "Dans Memory Chess, c’est un programme qui place les pièces, si bien qu’aucun livre d’ouvertures n’a vu votre échiquier. C’est le problème que Fischer voulait poser à tous les joueurs. Commencez avec 10 pièces et 10 secondes. N’essayez pas de prendre une photographie mentale. Cherchez d’abord de petits groupes, comme deux pièces sur une même colonne ou une pièce qui en protège une autre, et nommez-les. Placez ensuite les pièces restantes. Quand vous maîtrisez bien 10 pièces, réduisez le temps à 8 secondes avant d’ajouter des pièces."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "title": "The Mind of Bobby Fischer, excerpt from Frank Brady, The Chess of Bobby Fischer (1975), Chess.com",
+        "note": "Étaye : l’affirmation de Brady sur une mémoire eidétique des positions et des coups, Fischer récitant de mémoire la notation des 22 parties de Herceg Novi et plus de 1 000 coups, les parties de blitz de cinq minutes, les maîtres disant qu’il voyait trois ou quatre coups à l’avance après un coup d’œil d’une ou deux secondes, la finale de la dernière ronde de Poughkeepsie en 1963 entre Brady et Frank S. Meyer, la pause de cinq secondes de Fischer et sa reconstitution quelques mois plus tard au bureau de Brady au Marshall Chess Club, la partie rapide de Moscou jouée quinze ans plus tôt et montrée coup par coup à Vassioukov avant le match contre Taïmanov à Vancouver."
+      },
+      {
+        "title": "The blitz tournament Herceg Novi 1970 and the Fischer papers, ChessBase",
+        "note": "Étaye : le tournoi de blitz d’avril 1970 à Herceg Novi, douze joueurs en double tournoi toutes rondes, les 19 points sur 22 de Fischer, Tal deuxième, à quatre points et demi."
+      },
+      {
+        "title": "Bobby Fischer, Wikipedia",
+        "note": "Étaye : les dates et lieux de naissance et de décès, grand maître en 1958 à 15 ans et 6 mois, le meilleur classement Elo, 2785, en juillet 1972, champion de 1972 à 1975, le russe appris seul pour lire les revues d’échecs étrangères, les années chez Jack Collins d’après la biographie de Brady de 1973, le 11 sur 11 au championnat des États-Unis 1963/64 comme seul score parfait, My 60 Memorable Games en 1969, les victoires 6 à 0 contre Taïmanov et Larsen lors des matchs des Candidats, le forfait de 1975 au profit de Karpov, l’annonce du 19 juin 1996 à Buenos Aires et le but d’une confrontation fondée sur la compréhension (Brady 2011), les propos antisémites et le négationnisme, la détention au Japon en 2004 à cause d’un passeport révoqué, la pleine citoyenneté accordée par l’Althing fin mars 2005, la mort à 64 ans."
+      },
+      {
+        "title": "History of Chess960, FIDE",
+        "note": "Étaye : la présentation publique du 19 juin 1996 à Buenos Aires, le but de mettre fin à la domination de la préparation des ouvertures, les 960 positions de départ, les fous sur des couleurs opposées et le roi entre les tours, Bronstein défendant une idée semblable à la fin des années 1940, l’intégration du Chess960 aux Règles du jeu d’échecs en 2008, le premier championnat du monde de la FIDE en 2019."
+      },
+      {
+        "title": "Recall of rapidly presented random chess positions is a function of skill, Fernand Gobet and Herbert A. Simon, 1996, Brunel author preprint",
+        "note": "Étaye : le grand avantage lié au niveau pour le rappel des positions de parties et l’avantage bien plus faible mais réel sur des positions aléatoires, ainsi que l’explication d’une mémoire fondée sur des groupes familiers de pièces."
+      }
+    ]
+  }
+}

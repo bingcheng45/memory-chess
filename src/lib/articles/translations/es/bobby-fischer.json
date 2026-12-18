@@ -1,0 +1,108 @@
+{
+  "sourceHash": "8d7ae65c2297c89abd7e6eb91847d38a819075aa40d68cb1b6b904d1e8dec3f8",
+  "approvedHash": "6bde2a93ed059d50545c2037bb597b4eafc7e6bb95aa22db6e18efd007e45754",
+  "sameAsEnglish": [],
+  "text": {
+    "title": "La memoria de Bobby Fischer: 22 partidas relámpago recitadas",
+    "description": "Bobby Fischer podía recitar de memoria un torneo relámpago entero, según escribió su biógrafo. Más tarde inventó el Chess960 para romper el dominio de las aperturas memorizadas.",
+    "person": {
+      "name": "Bobby Fischer",
+      "role": "Campeón del mundo de ajedrez, de 1972 a 1975"
+    },
+    "photo": {
+      "alt": "Bobby Fischer sonríe en Ámsterdam en enero de 1972",
+      "author": "Bert Verhoeff, Anefo, Nationaal Archief",
+      "license": "CC0 1.0",
+      "changes": "Imagen recortada y redimensionada"
+    },
+    "facts": {
+      "born": "9 de marzo de 1943, Chicago, Illinois",
+      "died": "17 de enero de 2008, Reikiavik, Islandia",
+      "country": "Estados Unidos, después Islandia",
+      "title": "Gran maestro, 1958",
+      "peakRating": "2785 (julio de 1972)",
+      "worldChampion": "De 1972 a 1975",
+      "knownFor": "Inventar el ajedrez aleatorio de Fischer, hoy llamado Chess960",
+      "memoryFeat": "Recitó las 22 partidas de un torneo relámpago de 1970"
+    },
+    "drill": {
+      "why": "Fischer creó el Chess960 para que ninguna apertura memorizada sirviera de ayuda. Un tablero aleatorio de Memory Chess te exige lo mismo, así que 10 piezas en 10 segundos es un buen comienzo."
+    },
+    "sections": [
+      {
+        "heading": "Más de 1.000 jugadas después de un torneo relámpago",
+        "paragraphs": [
+          "En abril de 1970, doce de los jugadores más fuertes del mundo se reunieron en Herceg Novi, Yugoslavia, para un torneo relámpago. Cada pareja jugó dos veces, así que cada jugador disputó 22 partidas. Bobby Fischer sumó 19 de 22 puntos. Mijaíl Tal quedó segundo, a cuatro puntos y medio.",
+          "El resultado está bien documentado. Lo que ocurrió después procede de Frank Brady, que conocía a Fischer personalmente y más tarde escribió varios libros sobre él. En su libro de 1975, The Chess of Bobby Fischer, Brady escribió que Fischer recitó después de memoria las 22 partidas completas. Según la cuenta de Brady, eran más de 1.000 jugadas.",
+          "En las partidas relámpago cada jugador tiene unos cinco minutos para toda la partida. Brady añadió que los maestros que jugaron con Fischer a ese ritmo comprobaron que veía tres o cuatro jugadas por delante con un vistazo de uno o dos segundos.",
+          "Brady sacó una conclusión firme de historias como esta. Escribió que Fischer tenía una memoria eidética para las posiciones y las jugadas. Es una palabra fuerte, y es un juicio de Brady, no el resultado de ninguna prueba. Ningún psicólogo midió nunca la memoria de Fischer como Der Spiegel midió más tarde la de Garri Kaspárov."
+        ]
+      },
+      {
+        "heading": "Un vistazo al tablero de otro",
+        "paragraphs": [
+          "El ejemplo más personal de Brady tiene que ver con una partida suya. En 1963 Fischer ganó el Abierto del Estado de Nueva York en Poughkeepsie. En la última ronda, Brady estaba atascado en un final complicado contra Frank S. Meyer, uno de los editores principales de National Review. Al pasar, Fischer se detuvo ante el tablero unos cinco segundos y siguió su camino.",
+          "Unos meses después, Fischer visitó a Brady en su despacho, que entonces estaba en el Marshall Chess Club de Manhattan. Colocó de memoria el final de Brady y le mostró una forma más económica de ganar. Según Brady, recordaba tanto la posición como el breve análisis que había hecho al pasar.",
+          "Brady cuenta una segunda historia de 1971. Poco antes de su match de candidatos contra Mark Taimánov en Vancouver, Fischer se encontró con el gran maestro soviético Yevgueni Vasiukov. Le mostró, jugada a jugada, una partida rápida que ambos habían jugado en Moscú quince años antes.",
+          "Son anécdotas, escritas por un biógrafo cercano a él, y hoy es difícil comprobarlas. Aun así, encajan con un patrón que los estudios de laboratorio con expertos en ajedrez han encontrado muchas veces. Un jugador fuerte rara vez guarda una posición como 32 piezas sueltas. Las piezas llegan en grupos conocidos, y cada grupo se recuerda como una sola unidad."
+        ]
+      },
+      {
+        "heading": "Revistas rusas y un 11 de 11 perfecto",
+        "paragraphs": [
+          "El conocimiento de las aperturas de Fischer era famoso mucho antes de que fuera campeón. Aprendió por su cuenta varios idiomas, entre ellos el ruso, para poder leer revistas de ajedrez extranjeras.",
+          "De niño también pasó muchas horas con Jack Collins, un profesor de ajedrez de Brooklyn. Allí Fischer jugó miles de partidas relámpago y amistosas y estudió los libros de la biblioteca de Collins. La biografía de Brady de 1973 es la principal fuente sobre esos años.",
+          "El trabajo dio fruto pronto. Fischer se convirtió en gran maestro en 1958, a los 15 años y 6 meses. En el Campeonato de Estados Unidos de 1963/64 ganó sus 11 partidas. Sigue siendo el único resultado perfecto en la historia de esa competición.",
+          "En 1969 publicó My 60 Memorable Games, su propia selección comentada. El libro aún se lee como un modelo de análisis claro. En 1971 venció a Taimánov y después a Bent Larsen por 6 a 0 en ambos matches de candidatos. Un año después arrebató el título mundial a Borís Spaski en Reikiavik.",
+          "No lo defendió. En 1975 él y la FIDE no se pusieron de acuerdo sobre las condiciones del match, y Anatoli Kárpov se convirtió en campeón por incomparecencia. Fischer se retiró entonces del ajedrez público durante la mayor parte del resto de su vida."
+        ]
+      },
+      {
+        "heading": "Por qué Fischer intentó jubilar la teoría de aperturas",
+        "paragraphs": [
+          "El 19 de junio de 1996, en Buenos Aires, Fischer presentó una nueva forma de ajedrez. La llamó Fischerandom. Las piezas de la primera fila empiezan en un orden mezclado, con dos reglas que se mantienen. Los alfiles se colocan en casillas de distinto color, y el rey empieza en algún lugar entre las dos torres para que el enroque siga siendo posible.",
+          "Esas reglas permiten exactamente 960 posiciones iniciales, y por eso el juego se llama hoy Chess960. La historia de la variante que publica la FIDE dice que su objetivo era acabar con lo que él veía como el dominio absoluto de la preparación de aperturas. La biografía posterior de Brady lo describe como una competición de comprensión y no de variantes memorizadas.",
+          "Hay aquí una ironía que los hechos respaldan. El jugador cuya memoria impresionaba a todos, y que leía ruso para ir por delante en la teoría, acabó viendo las aperturas memorizadas como un problema. Quería que el tablero premiara el trabajo hecho durante la partida.",
+          "La idea no era del todo nueva. La historia de la FIDE señala que David Bronstein promovió una salida mezclada parecida a finales de los años 40. La versión de Fischer, con sus dos restricciones, es la que se impuso. La FIDE la incorporó a las Leyes del Ajedrez en 2008 y celebró su primer campeonato del mundo oficial en 2019."
+        ]
+      },
+      {
+        "heading": "Lo que hacen las posiciones aleatorias con la memoria de los expertos",
+        "paragraphs": [
+          "La investigación sobre la memoria ajedrecística ayuda a explicar por qué funciona la idea de Fischer. En 1996 Fernand Gobet y Herbert Simon revisaron muchos estudios sobre el recuerdo tras una exposición breve. En posiciones de partidas reales, los jugadores más fuertes recuerdan muchas más piezas que los más débiles.",
+          "Cuando las piezas están repartidas al azar, la mayor parte de esa ventaja desaparece. Los jugadores fuertes siguen conservando una pequeña ventaja, pero es una fracción de la diferencia que se ve en las posiciones de partida. Sin grupos conocidos en los que apoyarse, la memoria de un maestro parece mucho más corriente.",
+          "Una posición inicial de Chess960 no es aleatoria en ese sentido, porque cada bando tiene un ejército completo y legal. Pero elimina las primeras diez o quince jugadas que un jugador fuerte tiene ensayadas. Desde la primera jugada, los jugadores tienen que leer una posición desconocida en lugar de recordar una conocida.",
+          "Los últimos años de Fischer también forman parte de un relato honesto. Hizo muchas declaraciones antisemitas, entre ellas la negación del Holocausto, y en 2004 fue detenido en Japón por un pasaporte estadounidense revocado. En marzo de 2005 el Parlamento de Islandia le concedió la ciudadanía plena, y murió en Reikiavik en enero de 2008, a los 64 años."
+        ]
+      },
+      {
+        "heading": "Prueba un tablero que ningún libro ha visto",
+        "paragraphs": [
+          "Memory Chess coloca sus piezas mediante un programa, así que ningún libro de aperturas ha visto tu tablero. Ese es el problema al que Fischer quería que se enfrentara todo jugador. Empieza con 10 piezas y 10 segundos. No intentes sacar una fotografía mental. Busca primero grupos pequeños, como dos piezas en una misma columna o una pieza que protege a otra, y ponles nombre. Después coloca las que sobran. Cuando las 10 piezas te salgan con seguridad, baja el tiempo a 8 segundos antes de añadir más piezas."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "title": "The Mind of Bobby Fischer, excerpt from Frank Brady, The Chess of Bobby Fischer (1975), Chess.com",
+        "note": "Respalda: la afirmación de Brady sobre una memoria eidética para las posiciones y las jugadas, que Fischer recitara de memoria las 22 partidas de Herceg Novi y más de 1.000 jugadas, las partidas relámpago de cinco minutos, los maestros que decían que veía tres o cuatro jugadas por delante con un vistazo de uno o dos segundos, el final de la última ronda de Poughkeepsie en 1963 entre Brady y Frank S. Meyer, la pausa de cinco segundos de Fischer y su reconstrucción unos meses después en el despacho de Brady en el Marshall Chess Club, la partida rápida de Moscú de quince años antes que mostró jugada a jugada a Vasiukov antes del match con Taimánov en Vancouver."
+      },
+      {
+        "title": "The blitz tournament Herceg Novi 1970 and the Fischer papers, ChessBase",
+        "note": "Respalda: el torneo relámpago de abril de 1970 en Herceg Novi, doce jugadores a doble vuelta, los 19 de 22 puntos de Fischer, Tal segundo, a cuatro puntos y medio."
+      },
+      {
+        "title": "Bobby Fischer, Wikipedia",
+        "note": "Respalda: las fechas y los lugares de nacimiento y muerte, gran maestro en 1958 a los 15 años y 6 meses, el rating máximo de 2785 en julio de 1972, campeón de 1972 a 1975, el ruso aprendido por su cuenta para leer revistas de ajedrez extranjeras, los años con Jack Collins según la biografía de Brady de 1973, el 11 de 11 en el Campeonato de Estados Unidos de 1963/64 como único resultado perfecto, My 60 Memorable Games en 1969, las victorias por 6 a 0 sobre Taimánov y Larsen en los candidatos, la pérdida del título ante Kárpov por incomparecencia en 1975, la presentación del 19 de junio de 1996 en Buenos Aires y el objetivo de una competición de comprensión (Brady, 2011), las declaraciones antisemitas y la negación del Holocausto, la detención en Japón en 2004 por un pasaporte revocado, la ciudadanía plena concedida por el Althing a finales de marzo de 2005, su muerte a los 64 años."
+      },
+      {
+        "title": "History of Chess960, FIDE",
+        "note": "Respalda: la presentación pública del 19 de junio de 1996 en Buenos Aires, el objetivo de acabar con el dominio de la preparación de aperturas, las 960 posiciones iniciales, los alfiles en casillas de distinto color y el rey entre las torres, que Bronstein promoviera una idea parecida a finales de los años 40, la incorporación del Chess960 a las Leyes del Ajedrez en 2008, el primer campeonato del mundo de la FIDE en 2019."
+      },
+      {
+        "title": "Recall of rapidly presented random chess positions is a function of skill, Fernand Gobet and Herbert A. Simon, 1996, Brunel author preprint",
+        "note": "Respalda: la gran ventaja de los jugadores fuertes al recordar posiciones de partida y su ventaja mucho menor pero real en posiciones aleatorias, y la explicación de una memoria basada en grupos de piezas conocidos."
+      }
+    ]
+  }
+}

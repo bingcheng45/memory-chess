@@ -1,0 +1,109 @@
+{
+  "sourceHash": "43aadf3a6e81644d276e5ae398f3f6ec73ec18472aa385b039ece69ece6079e0",
+  "approvedHash": "0a0d188749eadf54157ae5f65f216279317c0961d0b0063d2510b0e13924fe27",
+  "sameAsEnglish": [
+    "facts.country"
+  ],
+  "text": {
+    "title": "Capablanca, le champion qui ne connaissait pas les ouvertures",
+    "description": "José Raúl Capablanca battait des rivaux qui connaissaient les ouvertures par cœur. Ce que ses propres livres disent de la mémoire, la phrase qu’il n’a peut-être jamais prononcée, et un exercice.",
+    "person": {
+      "name": "José Raúl Capablanca",
+      "role": "Joueur d’échecs cubain, champion du monde de 1921 à 1927"
+    },
+    "photo": {
+      "alt": "Portrait de José Raúl Capablanca en costume et cravate à motifs, photographie de presse de 1921",
+      "author": "Agence Rol, via Gallica, Bibliothèque nationale de France",
+      "license": "Domaine public",
+      "changes": "Photo recadrée au format 4:5 et redimensionnée"
+    },
+    "facts": {
+      "born": "19 novembre 1888, La Havane, Cuba",
+      "died": "8 mars 1942, New York, États-Unis",
+      "country": "Cuba",
+      "worldChampion": "De 1921 à 1927",
+      "knownFor": "Un jeu positionnel clair et simple, et sa maîtrise des finales",
+      "memoryFeat": "103 adversaires en simultanée à Cleveland, 1922 : 102 victoires, 1 nulle"
+    },
+    "drill": {
+      "why": "Chess Fundamentals commence par des mats simples avec très peu de pièces, et Capablanca conseillait aux élèves d’apprendre à les exécuter rapidement."
+    },
+    "sections": [
+      {
+        "heading": "Un cavalier sur la mauvaise couleur",
+        "paragraphs": [
+          "José Raúl Capablanca raconte lui-même l’histoire dans My Chess Career, paru en 1920. Il n’avait pas encore cinq ans quand il est entré par hasard dans le bureau de son père, à La Havane. Son père jouait aux échecs avec un ami. L’enfant n’avait jamais vu ce jeu.",
+          "Il est revenu le lendemain pour regarder, puis le jour suivant. Le troisième jour, son père a déplacé un cavalier d’une case blanche à une autre case blanche. Un cavalier change de couleur de case à chaque coup, le coup était donc illégal. Aucun des deux joueurs ne l’a remarqué. Son père a gagné, et l’enfant l’a traité de tricheur.",
+          "Son père lui a répondu qu’il ne savait même pas placer les pièces. Ils ont joué, et l’enfant a gagné. Capablanca ajoute que les meilleurs joueurs du Club d’échecs de La Havane ne pouvaient pas lui rendre la dame. Wikipédia lui donne quatre ans. Lui écrit simplement qu’il n’avait pas encore cinq ans.",
+          "L’histoire est son propre récit, écrit environ 30 ans plus tard, et on ne lui connaît aucun autre témoin. Elle vaut d’être lue pour ce qu’il affirme avoir remarqué. Il n’a pas mémorisé une partie. Il a remarqué qu’un schéma était rompu."
+        ]
+      },
+      {
+        "heading": "Battre un rival qui connaissait la théorie",
+        "paragraphs": [
+          "En 1901, un match a été organisé contre Juan Corzo, le champion de Cuba. Le premier à gagner quatre parties l’emporterait, et les nulles ne comptaient pas. Capablanca décrit l’écart sans détour. Corzo connaissait toutes les ouvertures et de nombreuses parties de maîtres par cœur. L’enfant n’en connaissait aucune.",
+          "Des admirateurs lui avaient offert quelques livres, dont un sur les finales. Les finales lui plaisaient, et il en avait étudié quelques-unes. Corzo a gagné les deux premières parties. Après une troisième partie nulle, raconte Capablanca, il a vu que son adversaire avait des faiblesses. Corzo n’a plus gagné. Cinq autres nulles ont suivi avant que Capablanca ne remporte ses quatre parties.",
+          "Il écrit qu’il avait alors douze ans. Wikipédia fait commencer le match le 17 novembre 1901, deux jours avant son 13e anniversaire, si bien qu’il a eu 13 ans pendant le match. Selon les souvenirs de Capablanca, Corzo choisissait exprès des gambits, parce qu’il savait que l’enfant n’avait aucune connaissance théorique pour y répondre."
+        ]
+      },
+      {
+        "heading": "Jouer vite sur de nombreux échiquiers",
+        "paragraphs": [
+          "Pendant l’hiver 1908-1909, Capablanca a fait une tournée d’environ huit semaines aux États-Unis. Selon son propre récit, après avoir quitté New York, il a gagné 168 parties en dix séances d’affilée avant d’en perdre une à Minneapolis. À Hoboken, dit-il, il a joué 28 parties en une heure et quarante minutes, et en a perdu une.",
+          "Fred Reinfeld a plus tard compté pour l’ensemble de la tournée 602 parties dans 27 villes, avec un score de 96,4 %, selon Wikipédia. À Cleveland, au début de 1922, il a affronté 103 adversaires en même temps. Il a gagné 102 parties et en a annulé une.",
+          "Ses résultats au plus haut niveau étaient à la hauteur de cette vitesse. Il a battu Emanuel Lasker à La Havane en 1921, avec quatre victoires, aucune défaite et dix nulles, pour devenir champion du monde. Du début de 1916 à mars 1924, il n’a perdu aucune partie sérieuse, une série de 63 parties. Alexandre Alekhine lui a pris le titre à Buenos Aires en 1927."
+        ]
+      },
+      {
+        "heading": "La phrase célèbre sans source",
+        "paragraphs": [
+          "Une remarque souvent attribuée à Capablanca dit qu’il ne voit qu’un coup à l’avance, mais toujours le bon. Elle résume joliment son style. L’historien des échecs Edward Winter en a retracé l’origine, et la piste ne mène pas à Capablanca.",
+          "La plus ancienne version que Winter a trouvée figure dans Chess Review, en mai 1946. I. A. Horowitz y raconte qu’un journaliste a demandé à Capablanca combien de coups il calculait à l’avance, et que Capablanca a répondu environ dix. La réponse « un seul coup » venait de Charles Jaffe, un joueur new-yorkais qui avait battu Capablanca. Le livre de Garry Kasparov paru en 2007, How Life Imitates Chess, utilise la phrase comme titre de chapitre. Winter note qu’aucune source n’est donnée, et qu’on n’en connaît aucune.",
+          "Cet article laisse donc la citation là où Winter la laisse. Ce n’est peut-être qu’une plaisanterie qui a fini par s’attacher au nom le plus célèbre du lot. Ce que Capablanca a écrit sous son propre nom est de toute façon plus utile."
+        ]
+      },
+      {
+        "heading": "La compréhension plutôt que la mémoire des parties",
+        "paragraphs": [
+          "En 1919, Capablanca a joué un match à La Havane contre le maître serbe Borislav Kostić. Dans My Chess Career, il décrit Kostić comme doté d’une mémoire extraordinaire. Il affirme que Kostić connaissait par cœur toutes les parties jouées par un maître au cours des vingt années précédentes. Capablanca a gagné cinq parties d’affilée, et Kostić a abandonné le match.",
+          "Dans la troisième partie, écrit Capablanca, il a choisi une variante où son adversaire ne pouvait pas s’appuyer sur cette mémoire. Kostić serait livré à ses propres ressources. Ses combinaisons devraient sortir de sa propre tête, et non des parties des autres.",
+          "Son enseignement suivait la même ligne. Chess Fundamentals, publié pour la première fois en 1921, commence par des mats simples, et non par les ouvertures. Capablanca dit que la première chose qu’un élève doit faire est d’apprendre la force des pièces. Le meilleur moyen, écrit-il, est d’apprendre à exécuter rapidement quelques mats simples. Plus loin, il note que les champions du monde des soixante années précédentes étaient tous très forts en finale.",
+          "Les recherches sur la mémoire concordent en partie avec cette idée. Dans les expériences de rappel, les joueurs forts retiennent bien mieux que les joueurs faibles les positions issues de vraies parties. Sur des échiquiers aux pièces placées au hasard, leur avantage se réduit fortement. La force d’un joueur semble tenir à la reconnaissance de structures porteuses de sens, et non à une mémoire photographique générale.",
+          "Le point suivant est l’interprétation propre à cet article, et non un résultat établi par l’expérience. L’habitude de Capablanca d’étudier de petites positions claires aurait rempli sa mémoire précisément de ces structures porteuses de sens. Cela pourrait expliquer comment il pouvait jouer vite sur une centaine d’échiquiers."
+        ]
+      },
+      {
+        "heading": "Essayez une finale en trois secondes",
+        "paragraphs": [
+          "Dans Memory Chess, choisissez 5 pièces et 3 secondes. C’est à peu près la taille des finales par lesquelles commence Chess Fundamentals, et à peu près la durée d’un coup d’œil. N’essayez pas de photographier l’échiquier. Posez-vous les questions que Capablanca se posait enfant. Où sont les rois, quel camp a la pièce en plus, et une pièce se trouve-t-elle sur une case inhabituelle ? Reconstituez la position à partir de ces réponses. Si vous placez les cinq pièces, réduisez le temps à 2 secondes ou ajoutez une sixième pièce."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "title": "My Chess Career, José Raúl Capablanca, 1920, Wikisource transcription (chapters 1, 2, 3 and 10)",
+        "note": "Étaye : pas encore cinq ans quand il a regardé son père jouer, le cavalier déplacé entre deux cases blanches, sa victoire contre son père, les joueurs du Club d’échecs de La Havane incapables de lui rendre la dame, les conditions du match contre Corzo (chapitre 2) et son déroulement (deux défaites au début, une nulle, cinq autres nulles, quatre victoires), son âge donné comme douze ans, son absence de connaissances théoriques et le livre sur les finales, le choix des gambits par Corzo, la tournée d’environ huit semaines avec 168 victoires en dix séances après New York avant une défaite à Minneapolis (chapitre 3), 28 parties en une heure et quarante minutes à Hoboken, le match de 1919 contre Kostić à La Havane (chapitre 10), perdu par Kostić après cinq défaites d’affilée, la mémoire de Kostić pour les parties de maîtres et le choix par Capablanca d’une variante pour l’en éloigner."
+      },
+      {
+        "title": "Chess Fundamentals, José Raúl Capablanca, 1921, revised 1934, Project Gutenberg",
+        "note": "Étaye : le copyright de 1921, le livre qui commence par des mats simples, en premier le roi et la tour contre le roi, le conseil d’apprendre la force des pièces en apprenant à exécuter rapidement des mats simples, la remarque selon laquelle les champions des soixante années précédentes étaient très forts en finale."
+      },
+      {
+        "title": "How Many Moves Ahead?, Edward Winter, Chess Notes",
+        "note": "Étaye : le récit d’I. A. Horowitz dans Chess Review, en mai 1946, avec Capablanca répondant environ dix coups et Jaffe donnant la réponse « un seul coup », la victoire de Jaffe contre Capablanca à New York, le titre de chapitre de Kasparov en 2007 attribuant la phrase à Capablanca sans source donnée ni connue."
+      },
+      {
+        "title": "José Raúl Capablanca, Wikipedia",
+        "note": "Étaye : les dates et lieux de naissance et de décès, l’apprentissage du jeu à quatre ans en regardant son père, le début du match contre Corzo le 17 novembre 1901, deux jours avant son 13e anniversaire, la tournée de 1909, 602 parties dans 27 villes à 96,4 % selon le décompte de Fred Reinfeld en 1942, 103 adversaires à Cleveland en 1922 avec 102 victoires et une nulle, le match de 1921 contre Lasker à La Havane avec quatre victoires et dix nulles, aucune défaite de février 1916 à mars 1924 sur 63 parties, la perte du titre face à Alekhine à Buenos Aires en 1927, sa maîtrise des finales."
+      },
+      {
+        "title": "Capablanca's simultaneous displays, Edward Winter, Chess Notes",
+        "note": "Étaye : la simultanée de Cleveland contre 103 adversaires au début de 1922, rapportée par The Times le 22 février 1922, avec 102 victoires, aucune défaite et une nulle."
+      },
+      {
+        "title": "Recall of rapidly presented random chess positions is a function of skill, Fernand Gobet and Herbert A. Simon, 1996, Brunel author preprint",
+        "note": "Étaye : les joueurs forts retenant bien mieux que les joueurs faibles les positions issues de vraies parties, et leur avantage se réduisant fortement avec des pièces placées au hasard."
+      }
+    ]
+  }
+}

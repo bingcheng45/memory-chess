@@ -51,7 +51,10 @@
     "support": {
       "footer": "Wesprzyj grę",
       "line": "Gra za darmo, stworzona przez jedną osobę.",
-      "link": "Wesprzyj grę"
+      "link": "Wesprzyj grę",
+      "hide": "Ukryj",
+      "done": "Już wsparte",
+      "thanks": "Dziękuję. Nie zobaczysz tego ponownie."
     },
     "about": {
       "facts": "Memory Chess tworzy i prowadzi jeden programista, Bing Cheng. Serwis wystartował w marcu 2025 roku i działa w {languages} językach.",

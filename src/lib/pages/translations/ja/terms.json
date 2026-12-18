@@ -1,6 +1,6 @@
 {
-  "sourceHash": "63f327541468f221197d487da4206ee6b5ac43e05b17bc5e8d58bd77ecfd7676",
-  "approvedHash": "ab8e09f1993931ad41dc966bd253a9bd09ee63c3cf7f1b08bad1249d5510a90f",
+  "sourceHash": "06d7385da94dd89f730bf3a9ba4c8ca6073218e2d473c6a7078b25c71d9e6a18",
+  "approvedHash": "02fd3d0b6a3a1aee3d4893cd226ace70afb2825a9bd7864106049102dee25556",
   "sameAsEnglish": [],
   "text": {
     "meta": {
@@ -70,7 +70,7 @@
         "title": "第三者のサービス",
         "blocks": [
           {
-            "p": "このサイトは少数の外部サービスの上で動いています。Google AdSense は、サイトを無料に保つ広告を配信しています。Google Analytics、PostHog、Ahrefs Analytics は、アクセス状況とパフォーマンスを測定しています。Supabase は、ゲームの統計とランキングへの登録を保存しています。それぞれに独自の規約があり、<privacy>プライバシーポリシー</privacy>では、それぞれがどのデータに関わるか、そしてあなたにどんな選択肢があるかを説明しています。"
+            "p": "このサイトは少数の外部サービスの上で動いています。Google Analytics、PostHog、Ahrefs Analytics は、アクセス状況とパフォーマンスを測定しています。Supabase は、ゲームの統計とランキングへの登録を保存しています。それぞれに独自の規約があり、<privacy>プライバシーポリシー</privacy>では、それぞれがどのデータに関わるか、そしてあなたにどんな選択肢があるかを説明しています。"
           }
         ]
       },

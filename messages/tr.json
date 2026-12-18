@@ -51,7 +51,10 @@
     "support": {
       "footer": "Oyunu destekle",
       "line": "Oynaması ücretsiz, tek bir kişi yaptı.",
-      "link": "Oyunu destekle"
+      "link": "Oyunu destekle",
+      "hide": "Gizle",
+      "done": "Zaten destekledim",
+      "thanks": "Teşekkürler. Bunu bir daha görmeyeceksin."
     },
     "about": {
       "facts": "Memory Chess, tek bir geliştirici olan Bing Cheng tarafından geliştiriliyor ve yönetiliyor. İlk kez Mart 2025'te yayına girdi ve {languages} dilde oynanabiliyor.",

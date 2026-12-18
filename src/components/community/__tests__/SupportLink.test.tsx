@@ -4,13 +4,20 @@ import { SupportAsk, SupportLink } from "@/components/community/SupportLink";
 import Footer from "@/components/ui/Footer";
 import { LabPaperFooter } from "@/components/lab-paper/LabPaperFooter";
 import { SUPPORT, SUPPORT_MIN_ROUNDS, SUPPORT_PLACEMENTS, isSupportAsk } from "@/lib/support";
+import { supportAskRecord } from "@/components/community/supportAskStore";
 import { trackEvent } from "@/lib/analytics/events";
 
 jest.mock("@/lib/articles/translatedLocales");
+let pathname = "/learn";
+jest.mock("@/i18n/navigation", () => ({ ...jest.requireActual("@/i18n/navigation"), usePathname: () => pathname }));
 jest.mock("@/lib/analytics/events", () => ({ ...jest.requireActual("@/lib/analytics/events"), trackEvent: jest.fn() }));
 
 const URL = "https://ko-fi.com/example";
 const original = SUPPORT.url;
+beforeEach(() => {
+  window.localStorage.clear();
+  supportAskRecord.reset();
+});
 afterEach(() => {
   SUPPORT.url = original;
   jest.clearAllMocks();
@@ -101,6 +108,20 @@ describe("with a support page set", () => {
       sight(1);
 
       expect(jest.mocked(trackEvent).mock.calls).toEqual([[{ name: "support_view", params: { placement } }]]);
+    });
+
+    it("counts the footer seen again on each page it stays mounted through", () => {
+      const { rerender } = render(<SupportLink placement="footer">Support</SupportLink>);
+      sight(1);
+
+      pathname = "/contact-us";
+      rerender(<SupportLink placement="footer">Support</SupportLink>);
+      sight(1);
+
+      expect(jest.mocked(trackEvent).mock.calls).toEqual([
+        [{ name: "support_view", params: { placement: "footer" } }],
+        [{ name: "support_view", params: { placement: "footer" } }],
+      ]);
     });
 
     it("waits for a tab opened in the background to be shown", () => {

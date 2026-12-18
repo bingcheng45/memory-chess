@@ -17,6 +17,13 @@ const STATUS_MEANING = {
 const XML_ENTITIES = { "&amp;": "&", "&lt;": "<", "&gt;": ">", "&quot;": '"', "&apos;": "'" };
 
 const decodeXml = (text) => text.replace(/&(?:amp|lt|gt|quot|apos);/g, (entity) => XML_ENTITIES[entity]);
+const XML_ESCAPES = Object.fromEntries(Object.entries(XML_ENTITIES).map(([entity, char]) => [char, entity]));
+const encodeXml = (text) => text.replace(/[&<>"']/g, (char) => XML_ESCAPES[char]);
+
+export function renderSitemap(entries) {
+  const urls = entries.map(({ url, lastmod }) => `<url><loc>${encodeXml(url)}</loc>${lastmod ? `<lastmod>${lastmod}</lastmod>` : ""}</url>`);
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join("\n")}\n</urlset>\n`;
+}
 
 export function parseSitemap(xml) {
   const seen = new Set();

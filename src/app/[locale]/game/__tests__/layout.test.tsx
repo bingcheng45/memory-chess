@@ -6,7 +6,10 @@ import { useTileArticles } from "@/components/game/TileArticlesProvider";
 import { ARTICLES } from "@/lib/articles";
 import germanCarlsen from "@/lib/articles/translations/de/magnus-carlsen.json";
 
-jest.mock("@/lib/articles/translatedLocales");
+jest.mock("@/lib/articles/translatedLocales", () => ({
+  TRANSLATED_ARTICLE_LOCALES: ["de"],
+  ENGLISH_ONLY_ARTICLE_SLUGS: ["george-koltanowski", "jose-raul-capablanca", "bobby-fischer"],
+}));
 
 jest.mock("next-intl/server", () => ({
   ...jest.requireActual("next-intl/server"),
@@ -79,7 +82,7 @@ describe("the game layout's articles for the result screen's tile", () => {
   it("hands a page whose locale serves the articles the translated titles, and no English one", async () => {
     const titles = await titlesGivenTo("de");
 
-    expect(titles).toHaveLength(ARTICLES.length);
+    expect(titles).toHaveLength(ARTICLES.length - 3);
     expect(titles).toContain(germanCarlsen.text.title);
     expect(titles).not.toContain(ENGLISH_CARLSEN_TITLE);
   });

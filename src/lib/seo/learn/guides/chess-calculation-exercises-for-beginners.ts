@@ -9,7 +9,7 @@ const guide: LearnDocument = {
     group: "visualization",
     level: "improver",
     publishedAt: "2026-03-24T00:00:00.000Z",
-    updatedAt: "2026-10-13T00:00:00.000Z",
+    updatedAt: "2026-12-17T00:00:00.000Z",
     questions: [
       "What are good chess calculation exercises for beginners?",
       "How do I calculate moves ahead in chess?",

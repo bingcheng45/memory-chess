@@ -1,6 +1,7 @@
 // Writes the sitemap of the checked-out commit, built from src/app/sitemap.ts, to the path given.
 // The IndexNow workflow reads this instead of the live sitemap, which Bot Fight Mode answers with 403 on GitHub's runners.
-import { writeFile } from "node:fs/promises";
+import { mkdir, writeFile } from "node:fs/promises";
+import { dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { build } from "esbuild";
 import { renderSitemap } from "./indexnow-lib.mjs";
@@ -25,5 +26,6 @@ const entries = (await sitemap()).map(({ url, lastModified }) => ({
   url,
   lastmod: lastModified instanceof Date ? lastModified.toISOString() : lastModified,
 }));
+await mkdir(dirname(outfile), { recursive: true });
 await writeFile(outfile, renderSitemap(entries));
 console.log(`Wrote ${entries.length} URLs to ${outfile}.`);

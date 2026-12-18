@@ -1,0 +1,108 @@
+{
+  "sourceHash": "8d7ae65c2297c89abd7e6eb91847d38a819075aa40d68cb1b6b904d1e8dec3f8",
+  "approvedHash": "714db4cb3d69ef4ed5ec64c21d7cb50f394fcfe08acf3f3c3f970fa93c54852d",
+  "sameAsEnglish": [],
+  "text": {
+    "title": "Bobby Fischers minne: 22 blixtpartier återgivna",
+    "description": "Bobby Fischer kunde återge en hel blixtturnering ur minnet, skrev hans biograf. Senare uppfann han Chess960 för att bryta de inlärda öppningarnas grepp.",
+    "person": {
+      "name": "Bobby Fischer",
+      "role": "Världsmästare i schack, 1972-1975"
+    },
+    "photo": {
+      "alt": "Bobby Fischer ler i Amsterdam i januari 1972",
+      "author": "Bert Verhoeff, Anefo, Nationaal Archief",
+      "license": "CC0 1.0",
+      "changes": "Beskuren och storleksändrad"
+    },
+    "facts": {
+      "born": "9 mars 1943, Chicago, Illinois",
+      "died": "17 januari 2008, Reykjavík, Island",
+      "country": "USA, senare Island",
+      "title": "Stormästare, 1958",
+      "peakRating": "2785 (juli 1972)",
+      "worldChampion": "1972-1975",
+      "knownFor": "Uppfann Fischer Random, i dag kallat Chess960",
+      "memoryFeat": "Återgav alla 22 partier från en blixtturnering 1970"
+    },
+    "drill": {
+      "why": "Fischer skapade Chess960 så att ingen inlärd öppning skulle kunna hjälpa. Ett slumpat bräde i Memory Chess kräver samma sak av dig, så 10 pjäser på 10 sekunder är en rimlig start."
+    },
+    "sections": [
+      {
+        "heading": "Mer än 1 000 drag efter en blixtturnering",
+        "paragraphs": [
+          "I april 1970 möttes tolv av världens starkaste spelare i Herceg Novi i Jugoslavien för en blixtturnering. Alla mötte alla två gånger, så varje spelare fick 22 partier. Bobby Fischer tog 19 av 22 poäng. Michail Tal kom tvåa, fyra och en halv poäng efter.",
+          "Resultatet är väl dokumenterat. Vad som hände efteråt kommer från Frank Brady, som kände Fischer personligen och senare skrev flera böcker om honom. I sin bok The Chess of Bobby Fischer från 1975 skrev Brady att Fischer sedan återgav notationen för alla 22 partierna ur minnet. Enligt Bradys räkning var det mer än 1 000 drag.",
+          "I blixtschack har varje spelare ungefär fem minuter för hela partiet. Brady tillade att mästare som spelade mot Fischer i den takten upplevde att han såg tre eller fyra drag framåt efter en blick på en eller två sekunder.",
+          "Brady drog en bestämd slutsats av historier som den här. Han skrev att Fischer hade ett eidetiskt minne för ställningar och drag. Det är ett starkt ord, och det är Bradys bedömning, inte resultatet av något test. Ingen psykolog mätte någonsin Fischers minne på det sätt som Der Spiegel senare mätte Garri Kasparovs."
+        ]
+      },
+      {
+        "heading": "En blick på en främlings bräde",
+        "paragraphs": [
+          "Bradys mest personliga exempel gäller hans eget parti. 1963 vann Fischer New York State Open i Poughkeepsie. I sista ronden satt Brady fast i ett komplicerat slutspel mot Frank S. Meyer, en av de ledande redaktörerna på National Review. När Fischer gick förbi stannade han vid brädet i ungefär fem sekunder och gick sedan vidare.",
+          "Några månader senare besökte Fischer Brady på hans kontor, som då låg på Marshall Chess Club på Manhattan. Han ställde upp Bradys slutspel ur minnet och visade honom en mer ekonomisk vinst. Enligt Brady mindes han både ställningen och den korta analys han hade gjort när han gick förbi.",
+          "Brady berättar en andra historia från 1971. Strax före kandidatmatchen mot Mark Tajmanov i Vancouver träffade Fischer den sovjetiske stormästaren Jevgenij Vasjukov. Han visade Vasjukov ett snabbschackparti som de två hade spelat i Moskva femton år tidigare, drag för drag.",
+          "Det här är anekdoter, nedskrivna av en välvillig biograf, och de är svåra att kontrollera i dag. De passar ändå ett mönster som laboratoriestudier av schackexperter har funnit många gånger. En stark spelare lagrar sällan en ställning som 32 lösa pjäser. Pjäserna kommer i välbekanta grupper, och spelaren minns varje grupp som en enhet."
+        ]
+      },
+      {
+        "heading": "Ryska tidskrifter och full pott med 11 av 11",
+        "paragraphs": [
+          "Fischers öppningskunskaper var berömda långt innan han blev världsmästare. Han lärde sig själv flera språk, bland dem ryska, så att han kunde läsa utländska schacktidskrifter.",
+          "Som pojke tillbringade han också långa timmar hos Jack Collins, en schacklärare i Brooklyn. Fischer spelade tusentals blixtpartier och vänskapspartier där och arbetade sig igenom böckerna i Collins bibliotek. Bradys biografi från 1973 är den viktigaste källan för de här åren.",
+          "Arbetet gav snabbt resultat. Fischer blev stormästare 1958, 15 år och 6 månader gammal. I det amerikanska mästerskapet 1963/64 vann han alla sina 11 partier. Det är fortfarande den enda gången någon har tagit full pott i mästerskapets historia.",
+          "1969 gav han ut My 60 Memorable Games, sitt eget kommenterade urval. Boken läses fortfarande som ett föredöme i klar analys. 1971 besegrade han Tajmanov och sedan Bent Larsen med 6-0 vardera i kandidatmatcherna. Ett år senare tog han världsmästartiteln från Boris Spasskij i Reykjavík.",
+          "Han försvarade den inte. 1975 kunde han och FIDE inte enas om matchvillkoren, och Anatolij Karpov blev världsmästare på walkover. Fischer drog sig sedan tillbaka från offentligt schack under större delen av sitt återstående liv."
+        ]
+      },
+      {
+        "heading": "Varför Fischer ville göra öppningsboken överflödig",
+        "paragraphs": [
+          "Den 19 juni 1996 presenterade Fischer i Buenos Aires en ny form av schack. Han kallade den Fischerandom. Pjäserna på grundraden ställs upp i blandad ordning, men två regler gäller fortfarande. Löparna står på olika färger, och kungen börjar någonstans mellan de två tornen så att man fortfarande kan rockera.",
+          "De reglerna ger exakt 960 utgångsställningar, och därför kallas spelet i dag Chess960. Enligt FIDE:s historik över varianten var hans mål att få slut på vad han såg som öppningsförberedelsernas totala dominans. Bradys senare biografi beskriver det som en tävling i förståelse i stället för inlärda varianter.",
+          "Det finns en ironi här som källorna stöder. Spelaren vars minne imponerade på alla, och som läste ryska för att ligga steget före i teorin, kom att se inlärda öppningar som ett problem. Han ville att brädet skulle belöna arbetet vid bordet.",
+          "Idén var inte helt ny. FIDE:s historik noterar att David Bronstein förespråkade en liknande blandad start i slutet av 1940-talet. Fischers version, med sina två villkor, är den som slog igenom. FIDE tog in den i schackreglerna 2008 och höll sitt första officiella världsmästerskap i den 2019."
+        ]
+      },
+      {
+        "heading": "Vad slumpade ställningar gör med experternas minne",
+        "paragraphs": [
+          "Forskningen om schackminne hjälper till att förklara varför Fischers idé fungerar. 1996 gick Fernand Gobet och Herbert Simon igenom många studier av hur spelare minns ställningar efter korta visningar. På ställningar från verkliga partier minns starkare spelare betydligt fler pjäser än svagare.",
+          "När pjäserna sprids ut slumpmässigt försvinner det mesta av det försprånget. Starka spelare behåller ett litet övertag, men det är en bråkdel av skillnaden på partiställningar. Utan välbekanta grupper att luta sig mot ser en mästares minne mycket mer vanligt ut.",
+          "En startställning i Chess960 är inte slumpad i den meningen, eftersom varje sida har en fullständig och laglig armé. Men den tar bort de första tio eller femton dragen som en stark spelare har övat in. Från första draget måste spelarna läsa en obekant ställning i stället för att minnas en känd.",
+          "Fischers senare liv hör till den ärliga bilden. Han gjorde många antisemitiska uttalanden, bland annat förnekade han Förintelsen, och han frihetsberövades i Japan 2004 på grund av ett återkallat amerikanskt pass. I mars 2005 gav Islands parlament honom fullt medborgarskap, och han dog i Reykjavík i januari 2008, 64 år gammal."
+        ]
+      },
+      {
+        "heading": "Prova ett bräde som ingen bok har sett",
+        "paragraphs": [
+          "I Memory Chess är det ett program som ställer upp pjäserna, så ingen öppningsbok har sett ditt bräde. Det är just det problem Fischer ville att varje spelare skulle ställas inför. Börja med 10 pjäser och 10 sekunder. Försök inte ta ett mentalt fotografi. Leta först efter små grupper, till exempel två pjäser på samma linje eller en pjäs som skyddar en annan, och ge dem namn. Placera sedan de pjäser som blir över. När 10 pjäser känns säkra, korta tiden till 8 sekunder innan du lägger till fler pjäser."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "title": "The Mind of Bobby Fischer, excerpt from Frank Brady, The Chess of Bobby Fischer (1975), Chess.com",
+        "note": "Stöder: Bradys påstående om ett eidetiskt minne för ställningar och drag, att Fischer ur minnet återgav notationen för alla 22 partierna från Herceg Novi och mer än 1 000 drag, blixtpartierna på fem minuter, att mästare sa att han såg tre eller fyra drag framåt efter en blick på en eller två sekunder, slutspelet mellan Brady och Frank S. Meyer i sista ronden i Poughkeepsie 1963, Fischers paus på fem sekunder och hans rekonstruktion några månader senare på Bradys kontor på Marshall Chess Club, snabbschackpartiet från Moskva femton år tidigare som han visade drag för drag för Vasjukov före matchen mot Tajmanov i Vancouver."
+      },
+      {
+        "title": "The blitz tournament Herceg Novi 1970 and the Fischer papers, ChessBase",
+        "note": "Stöder: blixtturneringen i Herceg Novi i april 1970, tolv spelare i en dubbelrondig turnering, Fischers 19 av 22 poäng, Tal på andra plats, fyra och en halv poäng efter."
+      },
+      {
+        "title": "Bobby Fischer, Wikipedia",
+        "note": "Stöder: födelse- och dödsdatum och orter, stormästare 1958 vid 15 år och 6 månader, högsta rating 2785 i juli 1972, världsmästare 1972-1975, att han lärde sig ryska på egen hand för att läsa utländska schacktidskrifter, åren hos Jack Collins enligt Bradys biografi från 1973, 11 av 11 i det amerikanska mästerskapet 1963/64 som det enda resultatet med full pott, My 60 Memorable Games 1969, segrarna med 6-0 över Tajmanov och Larsen i kandidatmatcherna, att han lämnade walkover till Karpov 1975, presentationen i Buenos Aires den 19 juni 1996 och målet med en tävling i förståelse (Brady 2011), de antisemitiska uttalandena och förnekandet av Förintelsen, frihetsberövandet i Japan 2004 på grund av ett återkallat pass, fullt medborgarskap från Alltinget i slutet av mars 2005, döden vid 64 års ålder."
+      },
+      {
+        "title": "History of Chess960, FIDE",
+        "note": "Stöder: den offentliga presentationen den 19 juni 1996 i Buenos Aires, målet att få slut på öppningsförberedelsernas dominans, de 960 utgångsställningarna, löparna på olika färger och kungen mellan tornen, att Bronstein förespråkade en liknande idé i slutet av 1940-talet, att Chess960 togs in i schackreglerna 2008, det första världsmästerskapet i FIDE:s regi 2019."
+      },
+      {
+        "title": "Recall of rapidly presented random chess positions is a function of skill, Fernand Gobet and Herbert A. Simon, 1996, Brunel author preprint",
+        "note": "Stöder: det stora försprånget för skickliga spelare när de minns partiställningar och det mycket mindre men verkliga försprånget på slumpade ställningar, samt förklaringen av minnet som byggt på välbekanta grupper av pjäser."
+      }
+    ]
+  }
+}

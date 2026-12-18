@@ -18,6 +18,8 @@ const ROUNDS = {
 } as const;
 let mockPhase: keyof typeof ROUNDS = "idle";
 
+// Screen swaps wait for the next paint in the browser (afterNextPaint.test.ts); here they run at once.
+jest.mock("@/lib/utils/afterNextPaint", () => ({ afterNextPaint: (task: () => void) => task() }));
 jest.mock("@/lib/store/gameStore", () => {
   const mockState = () => ({
     gameState: { pieceCount: 2, memorizeTime: 10 },

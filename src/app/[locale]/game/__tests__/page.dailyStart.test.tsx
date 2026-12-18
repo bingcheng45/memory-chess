@@ -8,6 +8,8 @@ const mockReplace = jest.fn();
 const OPENED_KEY = "memory-chess-lab-daily-opened";
 const BOARD = { kind: "daily", day: "2026-10-14", fen: "8/8/8/1pQ4k/P2p4/8/8/1K6 b - - 0 1" } as const;
 
+// Screen swaps wait for the next paint in the browser (afterNextPaint.test.ts); here they run at once.
+jest.mock("@/lib/utils/afterNextPaint", () => ({ afterNextPaint: (task: () => void) => task() }));
 jest.mock("@/lib/lab/dailyBoard", () => ({ ...jest.requireActual("@/lib/lab/dailyBoard"), openDaily: jest.fn() }));
 jest.mock("@/lib/lab/recordRound", () => ({ recordLabRound: jest.fn() }));
 jest.mock("@/lib/utils/soundEffects", () => ({

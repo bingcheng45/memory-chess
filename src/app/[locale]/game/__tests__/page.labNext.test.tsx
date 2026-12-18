@@ -3,6 +3,8 @@ import { playSound, stopTimerSound } from "@/lib/utils/soundEffects";
 import GamePage from "@/app/[locale]/game/page";
 import { useGameStore } from "@/lib/store/gameStore";
 
+// Screen swaps wait for the next paint in the browser (afterNextPaint.test.ts); here they run at once.
+jest.mock("@/lib/utils/afterNextPaint", () => ({ afterNextPaint: (task: () => void) => task() }));
 jest.mock("@/lib/utils/soundEffects", () => ({
   ...jest.requireActual("@/lib/utils/soundEffects"),
   playSound: jest.fn(),

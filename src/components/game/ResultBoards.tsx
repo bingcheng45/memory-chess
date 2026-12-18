@@ -6,6 +6,7 @@ import { RoundBoard } from "@/components/round/RoundBoard";
 import { OverlayLegend } from "@/components/round/ReadoutCard";
 import type { BoardAction, RoundState, ScoredLens } from "@/lib/round/round";
 import type { ResultView } from "@/lib/store/gameStore";
+import { afterNextPaint } from "@/lib/utils/afterNextPaint";
 
 // The scored boards only show the round: they take no input.
 const ignoreBoard: (action: BoardAction) => void = () => {};
@@ -36,7 +37,9 @@ export default function ResultBoards({ round, view: preferred, onViewChange }: R
   const pick = (option: ResultView) => {
     if (option === view) return;
     setPicked(option);
-    onViewChange(option);
+    // Saving the choice re-renders the whole result screen and sends it to analytics; neither needs to hold the
+    // boards' own swap off the screen.
+    afterNextPaint(() => onViewChange(option));
   };
 
   return (

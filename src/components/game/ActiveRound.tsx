@@ -13,6 +13,7 @@ import { clockFace, RoundHead } from '@/components/round/RoundHead';
 import { useCountdown } from '@/components/round/useCountdown';
 import { usePreloadPieces } from '@/components/round/usePreloadPieces';
 import { useStudyDeadline } from '@/components/round/useStudyDeadline';
+import { afterNextPaint } from '@/lib/utils/afterNextPaint';
 import ActiveGameLayout from './ActiveGameLayout';
 import { RoundGate, useGateDate, type GateFacts } from './RoundGate';
 
@@ -48,7 +49,12 @@ export default function ActiveRound({ round, gate, onStart, onRestart, onSubmit,
   const controlsPhase = round.phase === 'idle' ? 'ready' : round.phase;
   const notation = round.phase === 'study' && round.config.blindfold ? round.target : null;
   const boardHidden = veiled || notation !== null;
-  const press = { start: onRestart, endStudy: () => onStudyEnded(performance.now()), submit: onSubmit };
+  // The study time stops at the tap; the placing screen is built once the tap has painted (see afterNextPaint).
+  const endStudy = () => {
+    const endedAt = performance.now();
+    afterNextPaint(() => onStudyEnded(endedAt));
+  };
+  const press = { start: onRestart, endStudy, submit: onSubmit };
 
   const heading = veiled ? (gateDate ?? t('phaseStudy')) : round.phase === 'study' ? t('phaseStudy') : t('phaseRebuild');
   const announcement =

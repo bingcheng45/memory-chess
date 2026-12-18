@@ -1,0 +1,108 @@
+{
+  "sourceHash": "8d7ae65c2297c89abd7e6eb91847d38a819075aa40d68cb1b6b904d1e8dec3f8",
+  "approvedHash": "3198a59ca0f1c28f5458986ad6f442d458b3c09bd40eef4b12003734483f746a",
+  "sameAsEnglish": [],
+  "text": {
+    "title": "Trí nhớ của Bobby Fischer: đọc lại 22 ván cờ chớp",
+    "description": "Theo người viết tiểu sử của ông, Bobby Fischer có thể đọc lại cả một giải cờ chớp theo trí nhớ. Về sau ông sáng tạo Chess960 để phá thế độc tôn của khai cuộc học thuộc.",
+    "person": {
+      "name": "Bobby Fischer",
+      "role": "Nhà vô địch cờ vua thế giới, 1972-1975"
+    },
+    "photo": {
+      "alt": "Bobby Fischer mỉm cười tại Amsterdam vào tháng 1 năm 1972",
+      "author": "Bert Verhoeff, Anefo, Nationaal Archief",
+      "license": "CC0 1.0",
+      "changes": "Đã cắt ảnh và đổi kích thước"
+    },
+    "facts": {
+      "born": "9 tháng 3 năm 1943, Chicago, Illinois",
+      "died": "17 tháng 1 năm 2008, Reykjavík, Iceland",
+      "country": "Hoa Kỳ, sau đó là Iceland",
+      "title": "Đại kiện tướng, 1958",
+      "peakRating": "2785 (tháng 7 năm 1972)",
+      "worldChampion": "1972-1975",
+      "knownFor": "Sáng tạo cờ Fischer Random, nay gọi là Chess960",
+      "memoryFeat": "Đọc lại cả 22 ván của một giải cờ chớp năm 1970"
+    },
+    "drill": {
+      "why": "Fischer tạo ra Chess960 để không khai cuộc học sẵn nào giúp được người chơi. Một bàn cờ ngẫu nhiên của Memory Chess đòi hỏi bạn điều tương tự, nên 10 quân trong 10 giây là một khởi đầu hợp lý."
+    },
+    "sections": [
+      {
+        "heading": "Hơn 1.000 nước đi sau một giải cờ chớp",
+        "paragraphs": [
+          "Tháng 4 năm 1970, mười hai kỳ thủ mạnh nhất thế giới gặp nhau ở Herceg Novi, Nam Tư, trong một giải cờ chớp. Mỗi cặp đấu hai ván, nên mỗi kỳ thủ chơi 22 ván. Bobby Fischer giành 19 trên 22 điểm. Mikhail Tal đứng thứ hai, kém bốn điểm rưỡi.",
+          "Kết quả này được ghi chép đầy đủ. Những gì xảy ra sau đó đến từ Frank Brady, người quen biết Fischer và về sau viết nhiều cuốn sách về ông. Trong cuốn The Chess of Bobby Fischer năm 1975, Brady viết rằng sau giải, Fischer đã đọc lại biên bản của cả 22 ván theo trí nhớ. Theo cách đếm của Brady, đó là hơn 1.000 nước đi.",
+          "Cờ chớp cho mỗi kỳ thủ khoảng năm phút cho cả ván. Brady kể thêm rằng những kiện tướng từng đấu với Fischer ở tốc độ đó thấy ông nhìn trước được ba hoặc bốn nước chỉ sau một cái liếc mắt một hai giây.",
+          "Brady rút ra một kết luận chắc chắn từ những câu chuyện như thế. Ông viết rằng Fischer có trí nhớ hình ảnh (eidetic) về các thế cờ và nước đi. Đó là một từ mạnh, và đó là nhận định của Brady, không phải kết quả của bất kỳ bài kiểm tra nào. Chưa từng có nhà tâm lý học nào đo khả năng nhớ của Fischer theo cách Der Spiegel về sau đo khả năng nhớ của Garry Kasparov."
+        ]
+      },
+      {
+        "heading": "Một cái liếc qua bàn cờ của người khác",
+        "paragraphs": [
+          "Ví dụ mang tính cá nhân nhất của Brady liên quan đến chính ván cờ của ông. Năm 1963, Fischer vô địch giải New York State Open ở Poughkeepsie. Ở vòng cuối, Brady bị kẹt trong một thế tàn cuộc phức tạp trước Frank S. Meyer, một biên tập viên cao cấp của tạp chí National Review. Trên đường đi ngang qua, Fischer dừng lại ở bàn cờ khoảng năm giây rồi đi tiếp.",
+          "Vài tháng sau, Fischer đến thăm Brady tại văn phòng của ông, khi đó ở Câu lạc bộ cờ vua Marshall tại Manhattan. Ông bày lại thế tàn cuộc của Brady theo trí nhớ và chỉ cho Brady một cách thắng gọn hơn. Theo Brady, Fischer nhớ cả thế cờ lẫn phần phân tích ngắn mà ông đã làm khi đi ngang qua.",
+          "Brady kể một câu chuyện thứ hai từ năm 1971. Không lâu trước trận đấu Ứng viên với Mark Taimanov ở Vancouver, Fischer gặp đại kiện tướng Liên Xô Evgeni Vasiukov. Ông bày lại cho Vasiukov từng nước của một ván cờ nhanh mà hai người đã chơi ở Moskva mười lăm năm trước.",
+          "Đây là những giai thoại, do một người viết tiểu sử có thiện cảm ghi lại, và ngày nay rất khó kiểm chứng. Dù vậy, chúng vẫn khớp với một quy luật mà các nghiên cứu trong phòng thí nghiệm về các chuyên gia cờ vua đã nhiều lần phát hiện. Một kỳ thủ mạnh hiếm khi lưu một thế cờ như 32 quân rời rạc. Các quân đến theo những nhóm quen thuộc, và mỗi nhóm được nhớ như một đơn vị."
+        ]
+      },
+      {
+        "heading": "Tạp chí tiếng Nga và 11 trên 11 tuyệt đối",
+        "paragraphs": [
+          "Hiểu biết về khai cuộc của Fischer đã nổi tiếng từ lâu trước khi ông lên ngôi vô địch. Ông tự học nhiều ngoại ngữ, trong đó có tiếng Nga, để đọc được các tạp chí cờ vua nước ngoài.",
+          "Khi còn nhỏ, ông cũng dành nhiều giờ liền bên Jack Collins, một thầy dạy cờ ở Brooklyn. Fischer chơi hàng nghìn ván cờ chớp và ván giao hữu ở đó, và đọc hết các cuốn sách trong thư viện của Collins. Cuốn tiểu sử năm 1973 của Brady là nguồn chính về những năm này.",
+          "Công sức ấy nhanh chóng được đền đáp. Fischer trở thành đại kiện tướng năm 1958, khi mới 15 tuổi 6 tháng. Tại Giải vô địch Hoa Kỳ 1963/64, ông thắng cả 11 ván. Đến nay đó vẫn là thành tích toàn thắng duy nhất trong lịch sử giải đấu này.",
+          "Năm 1969, ông xuất bản My 60 Memorable Games, tuyển tập các ván cờ do chính ông bình giải. Cuốn sách đến nay vẫn được đọc như một hình mẫu về phân tích rõ ràng. Năm 1971, ông lần lượt đánh bại Taimanov rồi Bent Larsen, đều với tỷ số 6-0, trong các trận đấu Ứng viên. Một năm sau, ông giành ngôi vô địch thế giới từ tay Boris Spassky ở Reykjavík.",
+          "Ông không bảo vệ ngôi vị. Năm 1975, ông và FIDE không thống nhất được điều kiện thi đấu, và Anatoly Karpov trở thành nhà vô địch mà không phải thi đấu. Sau đó Fischer rút khỏi cờ vua công khai gần như suốt phần đời còn lại."
+        ]
+      },
+      {
+        "heading": "Vì sao Fischer muốn gác lại sách khai cuộc",
+        "paragraphs": [
+          "Ngày 19 tháng 6 năm 1996, tại Buenos Aires, Fischer giới thiệu một dạng cờ vua mới. Ông gọi nó là Fischerandom. Các quân ở hàng cuối bắt đầu theo thứ tự xáo trộn, nhưng giữ lại hai quy tắc. Hai quân tượng đứng trên hai ô khác màu, và quân vua bắt đầu ở đâu đó giữa hai quân xe để vẫn nhập thành được.",
+          "Những quy tắc đó cho phép đúng 960 thế cờ xuất phát, vì vậy trò chơi này nay được gọi là Chess960. Bài lịch sử về biến thể này của FIDE nói mục đích của ông là chấm dứt điều ông coi là sự thống trị hoàn toàn của việc chuẩn bị khai cuộc. Cuốn tiểu sử về sau của Brady mô tả nó là một cuộc đọ sức về hiểu biết thay vì những phương án học thuộc.",
+          "Có một nghịch lý ở đây, và tư liệu xác nhận điều đó. Kỳ thủ có trí nhớ khiến ai cũng phải nể, và từng đọc tiếng Nga để đi trước về lý thuyết, lại đi đến chỗ coi khai cuộc học sẵn là một vấn đề. Ông muốn bàn cờ tưởng thưởng cho công sức bỏ ra ngay tại bàn đấu.",
+          "Ý tưởng này không hoàn toàn mới. Bài lịch sử của FIDE ghi rằng David Bronstein đã cổ vũ một cách xuất phát xáo trộn tương tự vào cuối những năm 1940. Phiên bản của Fischer, với hai ràng buộc của nó, là phiên bản trụ lại. FIDE đưa nó vào Luật Cờ vua năm 2008 và tổ chức giải vô địch thế giới chính thức đầu tiên năm 2019."
+        ]
+      },
+      {
+        "heading": "Thế cờ ngẫu nhiên tác động thế nào đến trí nhớ chuyên gia",
+        "paragraphs": [
+          "Nghiên cứu về trí nhớ cờ vua giúp giải thích vì sao ý tưởng của Fischer có tác dụng. Năm 1996, Fernand Gobet và Herbert Simon tổng hợp nhiều nghiên cứu về khả năng nhớ lại sau khi xem nhanh. Với các thế cờ từ ván đấu thật, kỳ thủ mạnh hơn nhớ được nhiều quân hơn hẳn kỳ thủ yếu hơn.",
+          "Khi các quân bị rải ngẫu nhiên, phần lớn lợi thế đó biến mất. Kỳ thủ mạnh vẫn giữ một chút ưu thế, nhưng chỉ bằng một phần nhỏ khoảng cách thấy được ở thế cờ từ ván đấu. Không có những nhóm quen thuộc để dựa vào, trí nhớ của một kiện tướng trông bình thường hơn nhiều.",
+          "Một thế xuất phát Chess960 không ngẫu nhiên theo nghĩa đó, vì mỗi bên có một đạo quân đầy đủ và hợp lệ. Nhưng nó loại bỏ mười hay mười lăm nước đầu mà một kỳ thủ mạnh đã tập dượt. Ngay từ nước đầu tiên, người chơi phải đọc một thế cờ xa lạ thay vì nhớ lại một thế cờ đã biết.",
+          "Một bức chân dung trung thực cũng phải kể đến quãng đời về sau của Fischer. Ông đưa ra nhiều phát ngôn bài Do Thái, trong đó có việc phủ nhận Holocaust, và năm 2004 ông bị tạm giữ ở Nhật Bản vì hộ chiếu Mỹ bị thu hồi. Tháng 3 năm 2005, quốc hội Iceland cấp cho ông quyền công dân đầy đủ, và ông mất tại Reykjavík vào tháng 1 năm 2008, ở tuổi 64."
+        ]
+      },
+      {
+        "heading": "Thử một bàn cờ chưa cuốn sách nào thấy",
+        "paragraphs": [
+          "Memory Chess đặt quân bằng chương trình, nên chưa cuốn sách khai cuộc nào từng thấy bàn cờ của bạn. Đó chính là vấn đề Fischer muốn mọi kỳ thủ phải đối mặt. Hãy bắt đầu với 10 quân và 10 giây. Đừng cố chụp ảnh bàn cờ trong đầu. Trước hết hãy tìm những nhóm nhỏ, chẳng hạn hai quân trên cùng một cột hay một quân đang bảo vệ quân khác, và gọi tên chúng. Rồi đặt những quân còn lại. Khi 10 quân đã thấy vững, hãy giảm thời gian xuống 8 giây trước khi thêm quân."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "title": "The Mind of Bobby Fischer, excerpt from Frank Brady, The Chess of Bobby Fischer (1975), Chess.com",
+        "note": "Dẫn chứng cho: nhận định của Brady về trí nhớ hình ảnh đối với thế cờ và nước đi, việc Fischer đọc lại theo trí nhớ biên bản cả 22 ván ở Herceg Novi và hơn 1.000 nước đi, các ván cờ chớp năm phút, các kiện tướng nói ông nhìn trước ba hoặc bốn nước chỉ sau một cái liếc một hai giây, thế tàn cuộc ở vòng cuối giải Poughkeepsie năm 1963 giữa Brady và Frank S. Meyer, năm giây dừng lại của Fischer và việc ông bày lại thế cờ vài tháng sau tại văn phòng của Brady ở Câu lạc bộ cờ vua Marshall, ván cờ nhanh ở Moskva mười lăm năm trước được bày lại từng nước cho Vasiukov trước trận đấu với Taimanov ở Vancouver."
+      },
+      {
+        "title": "The blitz tournament Herceg Novi 1970 and the Fischer papers, ChessBase",
+        "note": "Dẫn chứng cho: giải cờ chớp tháng 4 năm 1970 ở Herceg Novi, mười hai kỳ thủ thi đấu vòng tròn hai lượt, 19 trên 22 điểm của Fischer, Tal đứng thứ hai, kém bốn điểm rưỡi."
+      },
+      {
+        "title": "Bobby Fischer, Wikipedia",
+        "note": "Dẫn chứng cho: ngày và nơi sinh, ngày và nơi mất, đại kiện tướng năm 1958 khi 15 tuổi 6 tháng, hệ số Elo cao nhất 2785 vào tháng 7 năm 1972, vô địch từ 1972 đến 1975, tự học tiếng Nga để đọc tạp chí cờ vua nước ngoài, những năm bên Jack Collins theo cuốn tiểu sử năm 1973 của Brady, 11 trên 11 tại Giải vô địch Hoa Kỳ 1963/64 là thành tích toàn thắng duy nhất, My 60 Memorable Games năm 1969, các chiến thắng 6-0 ở vòng Ứng viên trước Taimanov và Larsen, việc mất ngôi vào tay Karpov năm 1975 do bỏ cuộc, lời công bố ngày 19 tháng 6 năm 1996 tại Buenos Aires và mục đích về một cuộc đọ sức hiểu biết (Brady 2011), các phát ngôn bài Do Thái và việc phủ nhận Holocaust, việc bị tạm giữ ở Nhật Bản năm 2004 vì hộ chiếu bị thu hồi, quyền công dân đầy đủ do quốc hội Althing cấp vào cuối tháng 3 năm 2005, qua đời ở tuổi 64."
+      },
+      {
+        "title": "History of Chess960, FIDE",
+        "note": "Dẫn chứng cho: lần giới thiệu công khai ngày 19 tháng 6 năm 1996 tại Buenos Aires, mục đích chấm dứt sự thống trị của việc chuẩn bị khai cuộc, 960 thế cờ xuất phát, hai tượng trên hai ô khác màu và vua đứng giữa hai xe, việc Bronstein cổ vũ một ý tưởng tương tự vào cuối những năm 1940, Chess960 được đưa vào Luật Cờ vua năm 2008, giải vô địch thế giới đầu tiên của FIDE năm 2019."
+      },
+      {
+        "title": "Recall of rapidly presented random chess positions is a function of skill, Fernand Gobet and Herbert A. Simon, 1996, Brunel author preprint",
+        "note": "Dẫn chứng cho: lợi thế lớn theo trình độ khi nhớ lại thế cờ từ ván đấu và lợi thế nhỏ hơn nhiều nhưng có thật với thế cờ ngẫu nhiên, cùng cách giải thích trí nhớ được xây dựng trên những nhóm quân quen thuộc."
+      }
+    ]
+  }
+}

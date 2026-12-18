@@ -1,0 +1,108 @@
+{
+  "sourceHash": "8d7ae65c2297c89abd7e6eb91847d38a819075aa40d68cb1b6b904d1e8dec3f8",
+  "approvedHash": "9f0df1136fa60b5b67ce95a980e98aab0959a08bfca8bd6e5a5cc41d1b375c21",
+  "sameAsEnglish": [],
+  "text": {
+    "title": "A memória de Bobby Fischer: 22 partidas de blitz recitadas",
+    "description": "Bobby Fischer conseguia recitar de memória um torneio inteiro de blitz, escreveu seu biógrafo. Mais tarde, inventou o Chess960 para acabar com o peso das aberturas decoradas.",
+    "person": {
+      "name": "Bobby Fischer",
+      "role": "Campeão mundial de xadrez de 1972 a 1975"
+    },
+    "photo": {
+      "alt": "Bobby Fischer sorrindo em Amsterdã em janeiro de 1972",
+      "author": "Bert Verhoeff, Anefo, Nationaal Archief",
+      "license": "CC0 1.0",
+      "changes": "Recortada e redimensionada"
+    },
+    "facts": {
+      "born": "9 de março de 1943, Chicago, Illinois",
+      "died": "17 de janeiro de 2008, Reykjavík, Islândia",
+      "country": "Estados Unidos, depois Islândia",
+      "title": "Grande mestre, 1958",
+      "peakRating": "2785 (julho de 1972)",
+      "worldChampion": "1972-1975",
+      "knownFor": "A invenção do Fischer Random, hoje chamado Chess960",
+      "memoryFeat": "Recitou as 22 partidas de um torneio de blitz de 1970"
+    },
+    "drill": {
+      "why": "Fischer criou o Chess960 para que nenhuma abertura decorada pudesse ajudar. Um tabuleiro aleatório do Memory Chess exige o mesmo de você, então 10 peças em 10 segundos são um bom começo."
+    },
+    "sections": [
+      {
+        "heading": "Mais de 1.000 lances depois de um torneio de blitz",
+        "paragraphs": [
+          "Em abril de 1970, doze dos jogadores mais fortes do mundo se reuniram em Herceg Novi, na Iugoslávia, para um torneio de blitz. Cada dupla jogou duas vezes, então cada jogador teve 22 partidas. Bobby Fischer fez 19 de 22 pontos. Mikhail Tal ficou em segundo, quatro pontos e meio atrás.",
+          "O resultado está bem documentado. O que aconteceu depois vem de Frank Brady, que conheceu Fischer pessoalmente e mais tarde escreveu vários livros sobre ele. Em seu livro de 1975, The Chess of Bobby Fischer, Brady escreveu que Fischer recitou então de memória a notação de todas as 22 partidas. Pela conta de Brady, foram mais de 1.000 lances.",
+          "No blitz, cada jogador tem cerca de cinco minutos para a partida inteira. Brady acrescentou que os mestres que jogavam com Fischer nesse ritmo percebiam que ele enxergava três ou quatro lances à frente depois de olhar o tabuleiro por um ou dois segundos.",
+          "Brady tirou uma conclusão categórica de histórias como essa. Escreveu que Fischer tinha memória eidética para posições e lances. É uma palavra forte, e é um julgamento de Brady, não o resultado de algum teste. Nenhum psicólogo jamais mediu a memória de Fischer como a Der Spiegel mediu mais tarde a de Garry Kasparov."
+        ]
+      },
+      {
+        "heading": "Uma olhada no tabuleiro de um desconhecido",
+        "paragraphs": [
+          "O exemplo mais pessoal de Brady envolve uma partida dele mesmo. Em 1963, Fischer venceu o New York State Open, em Poughkeepsie. Na última rodada, Brady estava preso em um final complicado contra Frank S. Meyer, editor sênior da National Review. Ao passar, Fischer parou diante do tabuleiro por cerca de cinco segundos e seguiu em frente.",
+          "Alguns meses depois, Fischer visitou Brady no escritório dele, que na época ficava no Marshall Chess Club, em Manhattan. Montou de memória o final de Brady e mostrou a ele uma vitória mais econômica. Segundo Brady, ele se lembrava tanto da posição quanto da breve análise que tinha feito ao passar.",
+          "Brady conta uma segunda história, de 1971. Pouco antes de seu match de Candidatos contra Mark Taimanov em Vancouver, Fischer encontrou o grande mestre soviético Evgeni Vasiukov. Mostrou a Vasiukov, lance por lance, uma partida rápida que os dois tinham jogado em Moscou quinze anos antes.",
+          "São anedotas, escritas por um biógrafo simpático a ele, e hoje são difíceis de verificar. Mesmo assim, combinam com um padrão que os estudos de laboratório com especialistas em xadrez encontraram muitas vezes. Um jogador forte raramente guarda uma posição como 32 peças soltas. As peças chegam em grupos conhecidos, e cada grupo é lembrado como uma unidade."
+        ]
+      },
+      {
+        "heading": "Revistas russas e um 11 de 11 perfeito",
+        "paragraphs": [
+          "O conhecimento de aberturas de Fischer era famoso muito antes de ele se tornar campeão. Ele aprendeu sozinho vários idiomas, entre eles o russo, para poder ler revistas de xadrez estrangeiras.",
+          "Quando menino, também passou longas horas com Jack Collins, um professor de xadrez do Brooklyn. Fischer jogou ali milhares de partidas de blitz e partidas informais e estudou os livros da biblioteca de Collins. A biografia de Brady de 1973 é a principal fonte sobre esses anos.",
+          "O esforço deu resultado rápido. Fischer se tornou grande mestre em 1958, aos 15 anos e 6 meses. No Campeonato dos Estados Unidos de 1963/64, venceu todas as suas 11 partidas. Continua sendo o único placar perfeito da história da competição.",
+          "Em 1969, publicou My 60 Memorable Games, uma seleção comentada por ele mesmo. O livro ainda é lido como modelo de análise clara. Em 1971, venceu Taimanov e depois Bent Larsen por 6 a 0 cada um nos matches de Candidatos. Um ano depois, tirou o título mundial de Boris Spassky em Reykjavík.",
+          "Ele não o defendeu. Em 1975, ele e a FIDE não chegaram a um acordo sobre as condições do match, e Anatoly Karpov se tornou campeão por W.O. Depois disso, Fischer se afastou do xadrez público durante a maior parte do resto da vida."
+        ]
+      },
+      {
+        "heading": "Por que Fischer tentou aposentar os livros de aberturas",
+        "paragraphs": [
+          "Em 19 de junho de 1996, em Buenos Aires, Fischer apresentou uma nova forma de xadrez. Chamou-a de Fischerandom. As peças da primeira fileira começam em uma ordem embaralhada, mantendo duas regras. Os bispos ficam em casas de cores diferentes, e o rei começa em algum lugar entre as duas torres, para que o roque continue possível.",
+          "Essas regras permitem exatamente 960 posições iniciais, e é por isso que o jogo hoje se chama Chess960. A história da variante publicada pela FIDE diz que o objetivo dele era acabar com o que ele via como o domínio completo da preparação de aberturas. A biografia posterior de Brady fala em uma disputa de compreensão, e não de linhas decoradas.",
+          "Há aqui uma ironia que os registros confirmam. O jogador cuja memória impressionava todo mundo, e que lia russo para estar à frente na teoria, passou a ver as aberturas decoradas como um problema. Ele queria que o tabuleiro recompensasse o trabalho feito durante a partida.",
+          "A ideia não era totalmente nova. A história da FIDE registra que David Bronstein defendeu uma posição inicial embaralhada parecida no fim dos anos 1940. A versão de Fischer, com suas duas restrições, foi a que pegou. A FIDE a incluiu nas Leis do Xadrez em 2008 e realizou seu primeiro campeonato mundial oficial em 2019."
+        ]
+      },
+      {
+        "heading": "O que posições aleatórias fazem com a memória dos especialistas",
+        "paragraphs": [
+          "A pesquisa sobre memória no xadrez ajuda a explicar por que a ideia de Fischer funciona. Em 1996, Fernand Gobet e Herbert Simon revisaram muitos estudos sobre recordação depois de uma visão rápida. Em posições de partidas reais, jogadores mais fortes lembram muito mais peças do que os mais fracos.",
+          "Quando as peças são espalhadas ao acaso, a maior parte dessa vantagem desaparece. Os jogadores fortes ainda mantêm uma pequena vantagem, mas ela é uma fração da diferença vista nas posições de partidas. Sem grupos conhecidos em que se apoiar, a memória de um mestre parece muito mais comum.",
+          "Uma posição inicial de Chess960 não é aleatória nesse sentido, porque cada lado tem um exército completo e legal. Mas ela elimina os primeiros dez ou quinze lances que um jogador forte já traz bem treinados. Desde o primeiro lance, os jogadores precisam ler uma posição desconhecida em vez de lembrar uma conhecida.",
+          "Os últimos anos de Fischer fazem parte do registro honesto. Ele fez muitas declarações antissemitas, incluindo a negação do Holocausto, e foi detido no Japão em 2004 por causa de um passaporte americano revogado. Em março de 2005, o parlamento da Islândia lhe concedeu cidadania plena, e ele morreu em Reykjavík em janeiro de 2008, aos 64 anos."
+        ]
+      },
+      {
+        "heading": "Tente um tabuleiro que nenhum livro viu",
+        "paragraphs": [
+          "O Memory Chess posiciona as peças por programa, então nenhum livro de aberturas viu o seu tabuleiro. É o problema que Fischer queria que todo jogador enfrentasse. Comece com 10 peças e 10 segundos. Não tente tirar uma fotografia mental. Procure primeiro pequenos grupos, como duas peças na mesma coluna ou uma peça protegendo outra, e dê um nome a eles. Depois coloque as peças que sobraram. Quando 10 peças estiverem firmes, reduza o tempo para 8 segundos antes de acrescentar mais peças."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "title": "The Mind of Bobby Fischer, excerpt from Frank Brady, The Chess of Bobby Fischer (1975), Chess.com",
+        "note": "Sustenta: a afirmação de Brady sobre uma memória eidética para posições e lances, Fischer recitando de memória a notação das 22 partidas de Herceg Novi e mais de 1.000 lances, as partidas de blitz de cinco minutos, os mestres dizendo que ele enxergava três ou quatro lances à frente com uma olhada de um ou dois segundos, o final da última rodada de Poughkeepsie em 1963 entre Brady e Frank S. Meyer, a pausa de cinco segundos de Fischer e a reconstrução alguns meses depois no escritório de Brady no Marshall Chess Club, a partida rápida jogada em Moscou quinze anos antes e mostrada lance por lance a Vasiukov antes do match contra Taimanov em Vancouver."
+      },
+      {
+        "title": "The blitz tournament Herceg Novi 1970 and the Fischer papers, ChessBase",
+        "note": "Sustenta: o torneio de blitz de abril de 1970 em Herceg Novi, doze jogadores em sistema de todos contra todos em dois turnos, os 19 de 22 pontos de Fischer, Tal em segundo, quatro pontos e meio atrás."
+      },
+      {
+        "title": "Bobby Fischer, Wikipedia",
+        "note": "Sustenta: datas e locais de nascimento e morte, grande mestre em 1958 aos 15 anos e 6 meses, rating máximo de 2785 em julho de 1972, campeão de 1972 a 1975, o russo aprendido sozinho para ler revistas de xadrez estrangeiras, os anos com Jack Collins segundo a biografia de Brady de 1973, 11 de 11 no Campeonato dos Estados Unidos de 1963/64 como único placar perfeito, My 60 Memorable Games em 1969, as vitórias por 6 a 0 sobre Taimanov e Larsen nos Candidatos, a perda do título para Karpov por W.O. em 1975, o anúncio em Buenos Aires em 19 de junho de 1996 e o objetivo de uma disputa de compreensão (Brady 2011), as declarações antissemitas e a negação do Holocausto, a detenção no Japão em 2004 por causa de um passaporte revogado, a cidadania plena concedida pelo Althing no fim de março de 2005, a morte aos 64 anos."
+      },
+      {
+        "title": "History of Chess960, FIDE",
+        "note": "Sustenta: a apresentação pública em 19 de junho de 1996 em Buenos Aires, o objetivo de acabar com o domínio da preparação de aberturas, as 960 posições iniciais, os bispos em casas de cores diferentes e o rei entre as torres, Bronstein defendendo uma ideia parecida no fim dos anos 1940, o Chess960 incluído nas Leis do Xadrez em 2008, o primeiro campeonato mundial da FIDE em 2019."
+      },
+      {
+        "title": "Recall of rapidly presented random chess positions is a function of skill, Fernand Gobet and Herbert A. Simon, 1996, Brunel author preprint",
+        "note": "Sustenta: a grande vantagem dos mais habilidosos na recordação de posições de partidas e a vantagem muito menor, mas real, em posições aleatórias, e a explicação da memória baseada em grupos conhecidos de peças."
+      }
+    ]
+  }
+}

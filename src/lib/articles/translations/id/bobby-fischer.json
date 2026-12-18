@@ -1,0 +1,111 @@
+{
+  "sourceHash": "8d7ae65c2297c89abd7e6eb91847d38a819075aa40d68cb1b6b904d1e8dec3f8",
+  "approvedHash": "1b949ed8687d78cadcb8e4072c5a5684f0086662cfc7d5325d4f8680eddef2cd",
+  "sameAsEnglish": [
+    "facts.born",
+    "facts.title"
+  ],
+  "text": {
+    "title": "Ingatan Bobby Fischer: menyebutkan kembali 22 partai kilat",
+    "description": "Bobby Fischer bisa menyebutkan kembali seluruh turnamen catur kilat dari ingatan, tulis penulis biografinya. Belakangan ia menciptakan Chess960 untuk mematahkan dominasi pembukaan yang dihafal.",
+    "person": {
+      "name": "Bobby Fischer",
+      "role": "Juara dunia catur, 1972 sampai 1975"
+    },
+    "photo": {
+      "alt": "Bobby Fischer tersenyum di Amsterdam pada Januari 1972",
+      "author": "Bert Verhoeff, Anefo, Nationaal Archief",
+      "license": "CC0 1.0",
+      "changes": "Dipotong dan diubah ukurannya"
+    },
+    "facts": {
+      "born": "9 Mar 1943, Chicago, Illinois",
+      "died": "17 Jan 2008, Reykjavík, Islandia",
+      "country": "Amerika Serikat, kemudian Islandia",
+      "title": "Grandmaster, 1958",
+      "peakRating": "2785 (Juli 1972)",
+      "worldChampion": "1972 sampai 1975",
+      "knownFor": "Menciptakan catur Fischer Random, yang kini disebut Chess960",
+      "memoryFeat": "Menyebutkan kembali ke-22 partai sebuah turnamen kilat tahun 1970 dari ingatan"
+    },
+    "drill": {
+      "why": "Fischer merancang Chess960 agar tidak ada pembukaan hafalan yang bisa membantu. Papan acak Memory Chess menuntut hal yang sama dari Anda, jadi 10 bidak dalam 10 detik adalah awal yang wajar."
+    },
+    "sections": [
+      {
+        "heading": "Lebih dari 1.000 langkah setelah turnamen kilat",
+        "paragraphs": [
+          "Pada April 1970 dua belas pemain terkuat dunia berkumpul di Herceg Novi, Yugoslavia, untuk sebuah turnamen catur kilat. Setiap pasangan bertanding dua kali, jadi setiap pemain memainkan 22 partai. Bobby Fischer mengumpulkan 19 dari 22 poin. Mikhail Tal menempati posisi kedua, tertinggal empat setengah poin.",
+          "Hasil itu tercatat dengan baik. Apa yang terjadi sesudahnya berasal dari Frank Brady, yang mengenal Fischer secara pribadi dan belakangan menulis beberapa buku tentangnya. Dalam bukunya tahun 1975, The Chess of Bobby Fischer, Brady menulis bahwa Fischer kemudian menyebutkan kembali notasi ke-22 partai itu dari ingatan. Menurut hitungan Brady, jumlahnya lebih dari 1.000 langkah.",
+          "Dalam catur kilat, setiap pemain mendapat sekitar lima menit untuk seluruh partai. Brady menambahkan bahwa para master yang bermain melawan Fischer dengan kecepatan itu mendapati ia bisa melihat tiga atau empat langkah ke depan setelah memandang papan sedetik atau dua detik.",
+          "Brady menarik kesimpulan yang tegas dari cerita-cerita seperti ini. Ia menulis bahwa Fischer memiliki ingatan eidetik untuk posisi dan langkah. Itu kata yang kuat, dan itu penilaian Brady, bukan hasil tes apa pun. Tidak pernah ada psikolog yang mengukur daya ingat Fischer seperti Der Spiegel kemudian mengukur daya ingat Garry Kasparov."
+        ]
+      },
+      {
+        "heading": "Sekilas pandang ke papan orang lain",
+        "paragraphs": [
+          "Contoh Brady yang paling pribadi menyangkut partainya sendiri. Pada 1963 Fischer menjuarai New York State Open di Poughkeepsie. Di babak terakhir Brady terjebak dalam akhir permainan yang rumit melawan Frank S. Meyer, redaktur senior National Review. Saat lewat, Fischer berhenti di depan papan itu selama sekitar lima detik lalu berjalan lagi.",
+          "Beberapa bulan kemudian Fischer mengunjungi Brady di kantornya, yang saat itu berada di Marshall Chess Club di Manhattan. Ia menata akhir permainan Brady dari ingatan dan menunjukkan cara menang yang lebih hemat. Menurut Brady, ia ingat posisi itu sekaligus analisis singkat yang ia buat sambil lewat.",
+          "Brady menceritakan kisah kedua dari 1971. Tak lama sebelum pertandingan Kandidat melawan Mark Taimanov di Vancouver, Fischer bertemu grandmaster Soviet Evgeni Vasiukov. Ia memperlihatkan kepada Vasiukov sebuah partai cepat yang mereka mainkan di Moskwa lima belas tahun sebelumnya, langkah demi langkah.",
+          "Ini adalah anekdot yang ditulis oleh penulis biografi yang bersahabat dengannya, dan sulit diperiksa saat ini. Meski begitu, anekdot ini cocok dengan pola yang berulang kali ditemukan penelitian laboratorium terhadap para ahli catur. Pemain kuat jarang menyimpan sebuah posisi sebagai 32 bidak yang lepas-lepas. Bidak-bidak itu hadir dalam kelompok yang sudah dikenal, dan setiap kelompok diingat sebagai satu kesatuan."
+        ]
+      },
+      {
+        "heading": "Majalah Rusia dan skor sempurna 11 dari 11",
+        "paragraphs": [
+          "Pengetahuan Fischer tentang pembukaan sudah terkenal jauh sebelum ia menjadi juara. Ia belajar sendiri beberapa bahasa, salah satunya bahasa Rusia, agar bisa membaca majalah catur luar negeri.",
+          "Semasa kecil ia juga menghabiskan waktu berjam-jam bersama Jack Collins, seorang guru catur di Brooklyn. Di sana Fischer memainkan ribuan partai kilat dan partai santai, serta menekuni buku-buku di perpustakaan Collins. Biografi karya Brady tahun 1973 adalah sumber utama untuk tahun-tahun ini.",
+          "Kerja keras itu cepat membuahkan hasil. Fischer menjadi grandmaster pada 1958, pada usia 15 tahun 6 bulan. Di Kejuaraan Amerika Serikat 1963/64 ia memenangkan ke-11 partainya. Sampai kini itu satu-satunya skor sempurna dalam sejarah kejuaraan tersebut.",
+          "Pada 1969 ia menerbitkan My 60 Memorable Games, pilihan partainya sendiri beserta anotasinya. Buku itu masih dibaca sebagai contoh analisis yang jernih. Pada 1971 ia mengalahkan Taimanov lalu Bent Larsen, masing-masing 6-0, dalam pertandingan Kandidat. Setahun kemudian ia merebut gelar juara dunia dari Boris Spassky di Reykjavík.",
+          "Ia tidak mempertahankannya. Pada 1975 ia dan FIDE tidak bisa bersepakat soal syarat pertandingan, dan Anatoly Karpov menjadi juara tanpa bertanding. Fischer kemudian menarik diri dari catur di depan publik hampir sepanjang sisa hidupnya."
+        ]
+      },
+      {
+        "heading": "Mengapa Fischer ingin memensiunkan buku pembukaan",
+        "paragraphs": [
+          "Pada 19 Juni 1996, di Buenos Aires, Fischer memperkenalkan bentuk catur yang baru. Ia menamainya Fischerandom. Bidak-bidak di baris belakang memulai permainan dalam urutan acak, dengan dua aturan yang tetap dipertahankan. Kedua gajah berdiri di petak yang berlainan warna, dan raja mulai di suatu tempat di antara kedua benteng agar rokade tetap bisa dilakukan.",
+          "Aturan itu menghasilkan tepat 960 posisi awal, dan karena itulah permainan ini sekarang disebut Chess960. Menurut sejarah varian ini yang disusun FIDE, tujuannya adalah mengakhiri apa yang ia pandang sebagai dominasi penuh persiapan pembukaan. Biografi Brady yang terbit kemudian menggambarkannya sebagai adu pemahaman, bukan adu varian yang dihafal.",
+          "Ada ironi di sini yang didukung catatan sejarah. Pemain yang daya ingatnya membuat semua orang terkesan, dan yang membaca bahasa Rusia agar tetap unggul dalam teori, justru akhirnya menganggap pembukaan hafalan sebagai masalah. Ia ingin papan menghargai kerja yang dilakukan di meja permainan.",
+          "Gagasan itu tidak sepenuhnya baru. Sejarah FIDE mencatat bahwa David Bronstein sudah mempromosikan posisi awal acak yang serupa pada akhir 1940-an. Versi Fischer, dengan dua batasannya, yang akhirnya bertahan. FIDE memasukkannya ke dalam Peraturan Catur pada 2008 dan menggelar kejuaraan dunia resmi pertamanya pada 2019."
+        ]
+      },
+      {
+        "heading": "Apa pengaruh posisi acak terhadap ingatan para ahli",
+        "paragraphs": [
+          "Penelitian tentang ingatan catur membantu menjelaskan mengapa gagasan Fischer berhasil. Pada 1996 Fernand Gobet dan Herbert Simon meninjau banyak studi tentang kemampuan mengingat setelah melihat posisi sebentar. Pada posisi dari partai sungguhan, pemain yang lebih kuat mengingat jauh lebih banyak bidak daripada pemain yang lebih lemah.",
+          "Ketika bidak-bidak disebar secara acak, sebagian besar keunggulan itu lenyap. Pemain kuat masih sedikit unggul, tetapi hanya sebagian kecil dari selisih yang terlihat pada posisi partai. Tanpa kelompok-kelompok yang sudah dikenal sebagai pegangan, ingatan seorang master tampak jauh lebih biasa.",
+          "Posisi awal Chess960 tidak acak dalam pengertian itu, karena setiap pihak punya pasukan yang lengkap dan sah. Namun posisi itu menghapus sepuluh atau lima belas langkah pertama yang sudah dilatih seorang pemain kuat. Sejak langkah pertama, para pemain harus membaca posisi yang asing, bukan mengingat posisi yang sudah dikenal.",
+          "Kehidupan Fischer di kemudian hari adalah bagian dari catatan yang jujur. Ia melontarkan banyak pernyataan antisemit, termasuk penyangkalan Holocaust, dan ia ditahan di Jepang pada 2004 terkait paspor Amerika Serikat yang dicabut. Pada Maret 2005 parlemen Islandia memberinya kewarganegaraan penuh, dan ia meninggal di Reykjavík pada Januari 2008 dalam usia 64 tahun."
+        ]
+      },
+      {
+        "heading": "Coba papan yang belum pernah dilihat buku mana pun",
+        "paragraphs": [
+          "Memory Chess menempatkan bidaknya lewat program, jadi tidak ada buku pembukaan yang pernah melihat papan Anda. Itulah masalah yang ingin Fischer hadapkan kepada setiap pemain. Mulailah dengan 10 bidak dan 10 detik. Jangan mencoba memotret papan di kepala. Cari dulu kelompok-kelompok kecil, misalnya dua bidak di satu lajur atau satu bidak yang melindungi bidak lain, lalu beri nama. Setelah itu tempatkan sisanya. Ketika 10 bidak sudah terasa mantap, kurangi waktunya menjadi 8 detik sebelum Anda menambah bidak."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "title": "The Mind of Bobby Fischer, excerpt from Frank Brady, The Chess of Bobby Fischer (1975), Chess.com",
+        "note": "Mendukung: klaim Brady tentang ingatan eidetik untuk posisi dan langkah, Fischer yang menyebutkan kembali notasi ke-22 partai Herceg Novi dan lebih dari 1.000 langkah dari ingatan, partai kilat lima menit, para master yang mengatakan ia melihat tiga atau empat langkah ke depan dengan sekilas pandang sedetik atau dua detik, akhir permainan di babak terakhir Poughkeepsie 1963 antara Brady dan Frank S. Meyer, jeda lima detik Fischer dan rekonstruksinya beberapa bulan kemudian di kantor Brady di Marshall Chess Club, partai cepat di Moskwa lima belas tahun sebelumnya yang diperlihatkan langkah demi langkah kepada Vasiukov sebelum pertandingan melawan Taimanov di Vancouver."
+      },
+      {
+        "title": "The blitz tournament Herceg Novi 1970 and the Fischer papers, ChessBase",
+        "note": "Mendukung: turnamen catur kilat April 1970 di Herceg Novi, dua belas pemain dalam format round robin ganda, 19 dari 22 poin milik Fischer, Tal di posisi kedua dengan selisih empat setengah poin."
+      },
+      {
+        "title": "Bobby Fischer, Wikipedia",
+        "note": "Mendukung: tanggal dan tempat lahir serta wafat, grandmaster pada 1958 pada usia 15 tahun 6 bulan, rating puncak 2785 pada Juli 1972, juara dari 1972 sampai 1975, belajar bahasa Rusia sendiri untuk membaca majalah catur luar negeri, tahun-tahun bersama Jack Collins menurut biografi Brady tahun 1973, 11 dari 11 di Kejuaraan Amerika Serikat 1963/64 sebagai satu-satunya skor sempurna, My 60 Memorable Games pada 1969, kemenangan 6-0 di pertandingan Kandidat atas Taimanov dan Larsen, kehilangan gelar tanpa bertanding kepada Karpov pada 1975, pengumuman di Buenos Aires pada 19 Juni 1996 dan tujuan adu pemahaman (Brady 2011), pernyataan antisemit dan penyangkalan Holocaust, penahanan di Jepang pada 2004 terkait paspor yang dicabut, kewarganegaraan penuh dari Althing pada akhir Maret 2005, wafat pada usia 64 tahun."
+      },
+      {
+        "title": "History of Chess960, FIDE",
+        "note": "Mendukung: pengenalan publik pada 19 Juni 1996 di Buenos Aires, tujuan mengakhiri dominasi persiapan pembukaan, 960 posisi awal, gajah di petak berlainan warna dan raja di antara kedua benteng, Bronstein yang mempromosikan gagasan serupa pada akhir 1940-an, Chess960 yang dimasukkan ke dalam Peraturan Catur pada 2008, kejuaraan dunia FIDE pertama pada 2019."
+      },
+      {
+        "title": "Recall of rapidly presented random chess positions is a function of skill, Fernand Gobet and Herbert A. Simon, 1996, Brunel author preprint",
+        "note": "Mendukung: keunggulan keterampilan yang besar dalam mengingat posisi partai dan keunggulan yang jauh lebih kecil tetapi nyata pada posisi acak, serta penjelasan tentang ingatan yang dibangun dari kelompok bidak yang sudah dikenal."
+      }
+    ]
+  }
+}

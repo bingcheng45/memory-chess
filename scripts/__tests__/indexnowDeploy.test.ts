@@ -10,26 +10,24 @@ import { waitForDeployment } from "../indexnow-deploy.mjs";
 const SHA = "27be34ce4d99c594b072ab7dab427903b53e088c";
 const MINUTE = 60_000;
 
-type Listing = { id: number; environment: string };
-type Statuses = Record<number, string[]>;
+type Run = { status: string; conclusion: string | null };
 
-const production = (...ids: number[]): Listing[] => ids.map((id) => ({ id, environment: "Production" }));
+const building: Run = { status: "in_progress", conclusion: null };
+const done = (conclusion: string): Run => ({ status: "completed", conclusion });
+const CHECK_PATH = `/commits/${SHA}/check-runs?check_name=Workers%20Builds%3A%20memory-chess`;
 
-function harness({ listings, statuses }: { listings: Listing[][]; statuses: Statuses[] }) {
+function harness({ polls, mainSha = SHA }: { polls: Run[][]; mainSha?: string }) {
   let clock = 0;
   let poll = 0;
   const calls: string[] = [];
   const logs: string[] = [];
   const api = async (path: string) => {
     calls.push(path);
-    if (path.startsWith("/deployments?")) {
-      const environment = new URLSearchParams(path.split("?")[1]).get("environment");
-      const list = listings[Math.min(poll, listings.length - 1)];
-      poll += 1;
-      return list.filter((d) => d.environment === environment).map(({ id }) => ({ id }));
-    }
-    const id = Number(path.match(/^\/deployments\/(\d+)\/statuses$/)?.[1]);
-    return (statuses[Math.min(poll - 1, statuses.length - 1)][id] ?? []).map((state) => ({ state }));
+    if (path === "/git/ref/heads/main") return { object: { sha: mainSha } };
+    if (path !== CHECK_PATH) throw new Error(`unexpected ${path}`);
+    const runs = polls[Math.min(poll, polls.length - 1)];
+    poll += 1;
+    return { total_count: runs.length, check_runs: runs };
   };
   const options = {
     api,
@@ -47,109 +45,73 @@ function harness({ listings, statuses }: { listings: Listing[][]; statuses: Stat
 }
 
 describe("waitForDeployment", () => {
-  it("returns at once when the Production deployment of the sha already succeeded", async () => {
-    const h = harness({ listings: [production(11)], statuses: [{ 11: ["success"] }] });
-    expect(await waitForDeployment(h.options)).toEqual({ deployed: true });
+  it("returns at once when the Cloudflare build of the sha already succeeded", async () => {
+    const h = harness({ polls: [[done("success")]] });
+    expect(await waitForDeployment(h.options)).toEqual({ outcome: "live" });
     expect(h.elapsed()).toBe(0);
-    expect(h.calls).toEqual([`/deployments?sha=${SHA}&environment=Production`, "/deployments/11/statuses"]);
+    expect(h.calls).toEqual([CHECK_PATH]);
   });
 
-  it("waits through a 400 second build, where Vercel creates no deployment until it is ready", async () => {
-    const h = harness({ listings: [[], ...Array(19).fill([]), production(11)], statuses: [{ 11: [] }, { 11: ["success"] }] });
-    expect(await waitForDeployment(h.options)).toEqual({ deployed: true });
-    expect(h.elapsed()).toBe(400_000);
-  });
-
-  it("waits while a deployment exists but has no status yet", async () => {
-    const h = harness({ listings: [production(11)], statuses: [{ 11: [] }, { 11: [] }, { 11: ["success"] }] });
-    expect(await waitForDeployment(h.options)).toEqual({ deployed: true });
-    expect(h.elapsed()).toBe(40_000);
-  });
-
-  it("ignores a Preview deployment of the same sha", async () => {
-    const h = harness({
-      listings: [[{ id: 5, environment: "Preview" }], [{ id: 5, environment: "Preview" }, ...production(11)]],
-      statuses: [{ 5: ["success"], 11: ["success"] }],
-    });
-    expect(await waitForDeployment(h.options)).toEqual({ deployed: true });
-    expect(h.elapsed()).toBe(20_000);
-    expect(h.calls).not.toContain("/deployments/5/statuses");
-  });
-
-  it("skips at once when Vercel canceled the deployment, which ends with a single inactive status", async () => {
-    const h = harness({ listings: [production(11)], statuses: [{ 11: ["inactive"] }] });
-    expect(await waitForDeployment(h.options)).toEqual({
-      deployed: false,
-      reason: "the Production deployment of 27be34ce4d99 was canceled",
-    });
-    expect(h.elapsed()).toBe(0);
+  it("waits through a seven minute build that starts a minute after the push", async () => {
+    const h = harness({ polls: [...Array(3).fill([]), ...Array(18).fill([building]), [done("success")]] });
+    expect(await waitForDeployment(h.options)).toEqual({ outcome: "live" });
+    expect(h.elapsed()).toBe(420_000);
   });
 
   it.each([
-    ["failure", "ended with failure"],
-    ["error", "ended with error"],
-  ])("skips at once on %s", async (state, text) => {
-    const h = harness({ listings: [production(11)], statuses: [{ 11: [state] }] });
+    ["failure", "ended failure"],
+    ["cancelled", "ended cancelled"],
+  ])("fails at once when the build ends %s", async (conclusion, text) => {
+    const h = harness({ polls: [[done(conclusion)]] });
     expect(await waitForDeployment(h.options)).toEqual({
-      deployed: false,
-      reason: `the Production deployment of 27be34ce4d99 ${text}`,
+      outcome: "failed",
+      reason: `the Cloudflare build of 27be34ce4d99 ${text}`,
     });
     expect(h.elapsed()).toBe(0);
   });
 
-  it("keeps waiting for a redeploy that is still building when another deployment of the sha failed", async () => {
-    const h = harness({
-      listings: [production(11, 12)],
-      statuses: [{ 11: ["failure"], 12: [] }, { 11: ["failure"], 12: [] }, { 11: ["failure"], 12: ["success"] }],
-    });
-    expect(await waitForDeployment(h.options)).toEqual({ deployed: true });
+  it("keeps waiting for a retried build when an earlier build of the sha failed", async () => {
+    const h = harness({ polls: [[building, done("failure")], [building, done("failure")], [done("success"), done("failure")]] });
+    expect(await waitForDeployment(h.options)).toEqual({ outcome: "live" });
     expect(h.elapsed()).toBe(40_000);
   });
 
-  it("still counts a deployment as live when a newer inactive status sits on top of success", async () => {
-    const h = harness({ listings: [production(11)], statuses: [{ 11: ["inactive", "success"] }] });
-    expect(await waitForDeployment(h.options)).toEqual({ deployed: true });
+  it("reports superseded when main moved on and Cloudflare never started this build", async () => {
+    const h = harness({ polls: [[]], mainSha: "c5c5908f".padEnd(40, "0") });
+    expect(await waitForDeployment(h.options)).toEqual({
+      outcome: "superseded",
+      reason: "main moved past 27be34ce4d99 before Cloudflare started building it",
+    });
+    expect(h.calls).toEqual([CHECK_PATH, "/git/ref/heads/main"]);
   });
 
-  it("accepts a redeploy that succeeded after a failed first try", async () => {
-    const h = harness({ listings: [production(12, 11)], statuses: [{ 11: ["failure"], 12: ["success"] }] });
-    expect(await waitForDeployment(h.options)).toEqual({ deployed: true });
+  it("keeps waiting for a build already running when main moves on", async () => {
+    const h = harness({ polls: [[building], [done("success")]], mainSha: "c5c5908f".padEnd(40, "0") });
+    expect(await waitForDeployment(h.options)).toEqual({ outcome: "live" });
+    expect(h.calls).not.toContain("/git/ref/heads/main");
   });
 
-  it("gives up after 15 minutes when nothing succeeds, with no deployment or an unfinished one", async () => {
-    for (const listing of [[], production(11)]) {
-      const h = harness({ listings: [listing], statuses: [{ 11: [] }] });
+  it("times out after 15 minutes with no build or an unfinished one", async () => {
+    for (const runs of [[], [building]]) {
+      const h = harness({ polls: [runs] });
       expect(await waitForDeployment(h.options)).toEqual({
-        deployed: false,
-        reason: "no successful Production deployment of 27be34ce4d99 within 15 minutes",
+        outcome: "timeout",
+        reason: "no successful Cloudflare build of 27be34ce4d99 within 15 minutes",
       });
       expect(h.elapsed()).toBe(15 * MINUTE);
     }
   });
 
-  it("retries a failed API call until the deadline and still accepts a later success", async () => {
-    const h = harness({ listings: [production(11)], statuses: [{ 11: ["success"] }] });
+  it("retries a failed API call and still accepts a later success", async () => {
+    const h = harness({ polls: [[done("success")]] });
     let failures = 2;
     const api = async (path: string) => {
       if (failures-- > 0) throw new Error("GitHub answered 502.");
       return h.options.api(path);
     };
-    expect(await waitForDeployment({ ...h.options, api })).toEqual({ deployed: true });
+    expect(await waitForDeployment({ ...h.options, api })).toEqual({ outcome: "live" });
     expect(h.logs).toEqual(["GitHub answered 502.", "GitHub answered 502."]);
     expect(h.elapsed()).toBe(40_000);
-  });
-
-  it("does not stop early on API errors after a deployment was seen", async () => {
-    const h = harness({ listings: [production(11)], statuses: [{ 11: [] }] });
-    let calls = 0;
-    const api = async (path: string) => {
-      calls += 1;
-      if (calls === 3) throw new Error("GitHub answered 502.");
-      return h.options.api(path);
-    };
-    const result = await waitForDeployment({ ...h.options, api });
-    expect(result.deployed).toBe(false);
-    expect(h.elapsed()).toBe(15 * MINUTE);
   });
 });
 
@@ -163,7 +125,7 @@ describe("indexnow-wait-deploy command line", () => {
     expect(result.stderr).toBe("GITHUB_TOKEN and GITHUB_REPOSITORY are required.\n");
   });
 
-  it("writes deployed=false to GITHUB_OUTPUT and exits 0 when the API shows no deployment", () => {
+  it("writes deployed=false to GITHUB_OUTPUT and fails visibly when no build is found in time", () => {
     const dir = mkdtempSync(join(tmpdir(), "indexnow-wait-"));
     try {
       const output = join(dir, "out");
@@ -172,7 +134,10 @@ describe("indexnow-wait-deploy command line", () => {
         encoding: "utf8",
         env: { ...process.env, GITHUB_TOKEN: "t", GITHUB_REPOSITORY: "o/r", GITHUB_OUTPUT: output, GITHUB_API_URL: "http://127.0.0.1:9" },
       });
-      expect(result.status).toBe(0);
+      expect(result.status).toBe(1);
+      expect(result.stdout).toBe(
+        `fetch failed\n::error::IndexNow skipped: no successful Cloudflare build of 27be34ce4d99 within 0 minutes. Nothing was submitted; the next successful run sends these pages.\n`,
+      );
       expect(readFileSync(output, "utf8")).toBe("deployed=false\n");
     } finally {
       rmSync(dir, { recursive: true, force: true });

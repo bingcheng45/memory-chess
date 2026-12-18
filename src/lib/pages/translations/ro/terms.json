@@ -1,6 +1,6 @@
 {
-  "sourceHash": "63f327541468f221197d487da4206ee6b5ac43e05b17bc5e8d58bd77ecfd7676",
-  "approvedHash": "b922e7e1f981a1c19524e9cc16e5fbd847ea7d77043114fe22d4d4b3da37f1d5",
+  "sourceHash": "06d7385da94dd89f730bf3a9ba4c8ca6073218e2d473c6a7078b25c71d9e6a18",
+  "approvedHash": "d94f14b9301d352a411f7b07c76b55730332abaf431107593f56721a82818a14",
   "sameAsEnglish": [
     "sections.contact.title"
   ],
@@ -72,7 +72,7 @@
         "title": "Servicii terțe",
         "blocks": [
           {
-            "p": "Site-ul funcționează cu ajutorul unui set mic de servicii externe. Google AdSense afișează reclamele care îl mențin gratuit. Google Analytics, PostHog și Ahrefs Analytics măsoară traficul și performanța. Supabase stochează statisticile jocului și intrările din clasament. Fiecare are propriii termeni, iar <privacy>politica de confidențialitate</privacy> explică ce date atinge fiecare și ce opțiuni ai."
+            "p": "Site-ul funcționează cu ajutorul unui set mic de servicii externe. Google Analytics, PostHog și Ahrefs Analytics măsoară traficul și performanța. Supabase stochează statisticile jocului și intrările din clasament. Fiecare are propriii termeni, iar <privacy>politica de confidențialitate</privacy> explică ce date atinge fiecare și ce opțiuni ai."
           }
         ]
       },

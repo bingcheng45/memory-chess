@@ -1,6 +1,6 @@
 {
-  "sourceHash": "63f327541468f221197d487da4206ee6b5ac43e05b17bc5e8d58bd77ecfd7676",
-  "approvedHash": "66e3d6f742bb646e5bf2b527c9e504d7f06a8105d7be2e3311b9bedc2b3563fa",
+  "sourceHash": "06d7385da94dd89f730bf3a9ba4c8ca6073218e2d473c6a7078b25c71d9e6a18",
+  "approvedHash": "c3acb5ec84a4e868195df1ba10fc67be2e1480013d4a1ff16bcc86106b3783bc",
   "sameAsEnglish": [],
   "text": {
     "meta": {
@@ -70,7 +70,7 @@
         "title": "Üçüncü taraf hizmetleri",
         "blocks": [
           {
-            "p": "Site küçük bir dış hizmetler grubu üzerinde çalışır. Google AdSense, siteyi ücretsiz tutan reklamları sunar. Google Analytics, PostHog ve Ahrefs Analytics trafiği ve performansı ölçer. Supabase oyun istatistiklerini ve sıralama kayıtlarını saklar. Her birinin kendi koşulları vardır ve <privacy>gizlilik politikası</privacy> her birinin hangi verilere dokunduğunu ve hangi seçeneklere sahip olduğunu açıklar."
+            "p": "Site küçük bir dış hizmetler grubu üzerinde çalışır. Google Analytics, PostHog ve Ahrefs Analytics trafiği ve performansı ölçer. Supabase oyun istatistiklerini ve sıralama kayıtlarını saklar. Her birinin kendi koşulları vardır ve <privacy>gizlilik politikası</privacy> her birinin hangi verilere dokunduğunu ve hangi seçeneklere sahip olduğunu açıklar."
           }
         ]
       },

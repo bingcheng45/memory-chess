@@ -1,6 +1,6 @@
 {
-  "sourceHash": "63f327541468f221197d487da4206ee6b5ac43e05b17bc5e8d58bd77ecfd7676",
-  "approvedHash": "10975d8ccf1bdc889f3236d47257623f7b89d7bef829a0dd90dc4225dec51aa3",
+  "sourceHash": "06d7385da94dd89f730bf3a9ba4c8ca6073218e2d473c6a7078b25c71d9e6a18",
+  "approvedHash": "6884fe5d2169a663881860577e6e9ba0cc0f8fe27817ff1477b5fcdc467182c0",
   "sameAsEnglish": [],
   "text": {
     "meta": {
@@ -70,7 +70,7 @@
         "title": "Služby třetích stran",
         "blocks": [
           {
-            "p": "Web běží na malé sadě externích služeb. Google AdSense zobrazuje reklamy, díky kterým je web zdarma. Google Analytics, PostHog a Ahrefs Analytics měří návštěvnost a výkon. Supabase ukládá herní statistiky a záznamy v žebříčku. Každá z nich má vlastní podmínky a <privacy>zásady ochrany osobních údajů</privacy> vysvětlují, s jakými daty která z nich pracuje a jaké máte možnosti volby."
+            "p": "Web běží na malé sadě externích služeb. Google Analytics, PostHog a Ahrefs Analytics měří návštěvnost a výkon. Supabase ukládá herní statistiky a záznamy v žebříčku. Každá z nich má vlastní podmínky a <privacy>zásady ochrany osobních údajů</privacy> vysvětlují, s jakými daty která z nich pracuje a jaké máte možnosti volby."
           }
         ]
       },

@@ -1,6 +1,6 @@
 {
-  "sourceHash": "63f327541468f221197d487da4206ee6b5ac43e05b17bc5e8d58bd77ecfd7676",
-  "approvedHash": "fc8cc8dfbc095b3f40d4ddad26a21667f654d195c9f878aa67201bc1dda9288c",
+  "sourceHash": "06d7385da94dd89f730bf3a9ba4c8ca6073218e2d473c6a7078b25c71d9e6a18",
+  "approvedHash": "3de84da20ff76727ceabd7465a3f4804131fdd6fe10572c705e79ca84e36de40",
   "sameAsEnglish": [],
   "text": {
     "meta": {
@@ -70,7 +70,7 @@
         "title": "Usługi zewnętrzne",
         "blocks": [
           {
-            "p": "Strona działa w oparciu o niewielki zestaw usług zewnętrznych. Google AdSense wyświetla reklamy, dzięki którym strona jest darmowa. Google Analytics, PostHog i Ahrefs Analytics mierzą ruch i wydajność. Supabase przechowuje statystyki gier i wpisy w rankingu. Każda z tych usług ma własne warunki, a <privacy>polityka prywatności</privacy> wyjaśnia, z jakimi danymi ma do czynienia każda z nich i jakie masz możliwości wyboru."
+            "p": "Strona działa w oparciu o niewielki zestaw usług zewnętrznych. Google Analytics, PostHog i Ahrefs Analytics mierzą ruch i wydajność. Supabase przechowuje statystyki gier i wpisy w rankingu. Każda z tych usług ma własne warunki, a <privacy>polityka prywatności</privacy> wyjaśnia, z jakimi danymi ma do czynienia każda z nich i jakie masz możliwości wyboru."
           }
         ]
       },

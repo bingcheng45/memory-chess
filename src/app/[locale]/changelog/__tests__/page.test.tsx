@@ -11,6 +11,21 @@ jest.mock("@/i18n/navigation", () => ({
 jest.mock("@/lib/articles/translatedLocales");
 
 describe("ChangelogPage", () => {
+  it("links the Ko-fi, TikTok and X pages the support entry names, each opening in a new tab", () => {
+    render(<ChangelogPage />);
+
+    for (const [name, href] of [
+      ["Support us", "https://ko-fi.com/bingcheng45"],
+      ["TikTok", "https://www.tiktok.com/@thememorychess.com"],
+      ["X", "https://x.com/TheMemoryChess"],
+    ]) {
+      const link = screen.getByRole("link", { name });
+      expect(link).toHaveAttribute("href", href);
+      expect(link).toHaveAttribute("target", "_blank");
+      expect(link).toHaveAttribute("rel", "noopener noreferrer");
+    }
+  });
+
   it("renders every release in newest-first order", () => {
     render(<ChangelogPage />);
 

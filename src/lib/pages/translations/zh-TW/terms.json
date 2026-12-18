@@ -1,6 +1,6 @@
 {
-  "sourceHash": "63f327541468f221197d487da4206ee6b5ac43e05b17bc5e8d58bd77ecfd7676",
-  "approvedHash": "544417b4b7e95dc34c22856e20702b98d97eb05e9dce1fe97f5249ebacbdb465",
+  "sourceHash": "06d7385da94dd89f730bf3a9ba4c8ca6073218e2d473c6a7078b25c71d9e6a18",
+  "approvedHash": "c773b64d80ca0632c563deb684e31300de6a24de79b53a76b5d59d9e9e0fb1aa",
   "sameAsEnglish": [],
   "text": {
     "meta": {
@@ -70,7 +70,7 @@
         "title": "第三方服務",
         "blocks": [
           {
-            "p": "本網站仰賴少量外部服務運作。Google AdSense 刊登讓網站維持免費的廣告。Google Analytics、PostHog 和 Ahrefs Analytics 衡量流量與效能。Supabase 儲存遊戲統計資料和排行榜紀錄。它們各有自己的條款，<privacy>隱私權政策</privacy>說明了每項服務涉及哪些資料，以及你有哪些選擇。"
+            "p": "本網站仰賴少量外部服務運作。Google Analytics、PostHog 和 Ahrefs Analytics 衡量流量與效能。Supabase 儲存遊戲統計資料和排行榜紀錄。它們各有自己的條款，<privacy>隱私權政策</privacy>說明了每項服務涉及哪些資料，以及你有哪些選擇。"
           }
         ]
       },

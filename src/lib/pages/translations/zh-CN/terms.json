@@ -1,6 +1,6 @@
 {
-  "sourceHash": "63f327541468f221197d487da4206ee6b5ac43e05b17bc5e8d58bd77ecfd7676",
-  "approvedHash": "dba2eaddbe196c9a928456e849b3ebd0f706b2b883301f708963987967f7f2a7",
+  "sourceHash": "06d7385da94dd89f730bf3a9ba4c8ca6073218e2d473c6a7078b25c71d9e6a18",
+  "approvedHash": "75158991027ee398fad6f007bbb01be6195283e84c1880757b0c3e490bdc1281",
   "sameAsEnglish": [],
   "text": {
     "meta": {
@@ -70,7 +70,7 @@
         "title": "第三方服务",
         "blocks": [
           {
-            "p": "本网站依靠少量外部服务运行。Google AdSense 投放让网站保持免费的广告。Google Analytics、PostHog 和 Ahrefs Analytics 衡量流量和性能。Supabase 存储游戏统计数据和排行榜记录。它们各有自己的条款，<privacy>隐私政策</privacy>说明了每项服务涉及哪些数据，以及你有哪些选择。"
+            "p": "本网站依靠少量外部服务运行。Google Analytics、PostHog 和 Ahrefs Analytics 衡量流量和性能。Supabase 存储游戏统计数据和排行榜记录。它们各有自己的条款，<privacy>隐私政策</privacy>说明了每项服务涉及哪些数据，以及你有哪些选择。"
           }
         ]
       },

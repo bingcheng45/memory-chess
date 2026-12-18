@@ -1,6 +1,6 @@
 {
-  "sourceHash": "63f327541468f221197d487da4206ee6b5ac43e05b17bc5e8d58bd77ecfd7676",
-  "approvedHash": "9ca31caae6a7c6492888b3490ac45a450f5415313d31e753489c7e386081e091",
+  "sourceHash": "06d7385da94dd89f730bf3a9ba4c8ca6073218e2d473c6a7078b25c71d9e6a18",
+  "approvedHash": "19fff5561fc034b51560b326c8ff05909fd86fe10a73aadd100eeba50ad6a707",
   "sameAsEnglish": [
     "sections.contact.title"
   ],
@@ -72,7 +72,7 @@
         "title": "Diensten van derden",
         "blocks": [
           {
-            "p": "De site draait op een klein aantal externe diensten. Google AdSense toont de advertenties die de site gratis houden. Google Analytics, PostHog en Ahrefs Analytics meten verkeer en prestaties. Supabase slaat spelstatistieken en inzendingen voor de ranglijst op. Elke dienst heeft eigen voorwaarden, en het <privacy>privacybeleid</privacy> legt uit met welke gegevens elke dienst in aanraking komt en welke keuzes je hebt."
+            "p": "De site draait op een klein aantal externe diensten. Google Analytics, PostHog en Ahrefs Analytics meten verkeer en prestaties. Supabase slaat spelstatistieken en inzendingen voor de ranglijst op. Elke dienst heeft eigen voorwaarden, en het <privacy>privacybeleid</privacy> legt uit met welke gegevens elke dienst in aanraking komt en welke keuzes je hebt."
           }
         ]
       },

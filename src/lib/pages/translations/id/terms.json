@@ -1,6 +1,6 @@
 {
-  "sourceHash": "63f327541468f221197d487da4206ee6b5ac43e05b17bc5e8d58bd77ecfd7676",
-  "approvedHash": "f0e4f29095621382c23dc0c215defe6753d0f0f9129fe8a0abfdadb60c0a1cfa",
+  "sourceHash": "06d7385da94dd89f730bf3a9ba4c8ca6073218e2d473c6a7078b25c71d9e6a18",
+  "approvedHash": "7a765a6f0849bb195636dbd2e802f641030e375b1561b25860d208bd3b0d17b6",
   "sameAsEnglish": [],
   "text": {
     "meta": {
@@ -70,7 +70,7 @@
         "title": "Layanan pihak ketiga",
         "blocks": [
           {
-            "p": "Situs ini berjalan di atas sejumlah kecil layanan eksternal. Google AdSense menayangkan iklan yang membuatnya tetap gratis. Google Analytics, PostHog, dan Ahrefs Analytics mengukur lalu lintas dan kinerja. Supabase menyimpan statistik permainan dan entri papan peringkat. Masing-masing memiliki ketentuannya sendiri, dan <privacy>kebijakan privasi</privacy> menjelaskan data apa yang disentuh oleh masing-masing layanan dan pilihan yang Anda miliki."
+            "p": "Situs ini berjalan di atas sejumlah kecil layanan eksternal. Google Analytics, PostHog, dan Ahrefs Analytics mengukur lalu lintas dan kinerja. Supabase menyimpan statistik permainan dan entri papan peringkat. Masing-masing memiliki ketentuannya sendiri, dan <privacy>kebijakan privasi</privacy> menjelaskan data apa yang disentuh oleh masing-masing layanan dan pilihan yang Anda miliki."
           }
         ]
       },

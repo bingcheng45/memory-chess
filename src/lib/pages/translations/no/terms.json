@@ -1,6 +1,6 @@
 {
-  "sourceHash": "63f327541468f221197d487da4206ee6b5ac43e05b17bc5e8d58bd77ecfd7676",
-  "approvedHash": "1d791791f741dd626fb49a7fb6ccf0565a45d5063d0cc00991ed08d353a56a48",
+  "sourceHash": "06d7385da94dd89f730bf3a9ba4c8ca6073218e2d473c6a7078b25c71d9e6a18",
+  "approvedHash": "2f529fadbd3ad49766e2a4c4300f5e92c220b0e5114320a312f27a8bbcd7c8e9",
   "sameAsEnglish": [],
   "text": {
     "meta": {
@@ -70,7 +70,7 @@
         "title": "Tredjepartstjenester",
         "blocks": [
           {
-            "p": "Nettstedet kjører på et lite utvalg eksterne tjenester. Google AdSense viser annonsene som holder det gratis. Google Analytics, PostHog og Ahrefs Analytics måler trafikk og ytelse. Supabase lagrer spillstatistikk og oppføringer på topplisten. Hver av dem har egne vilkår, og <privacy>personvernerklæringen</privacy> forklarer hvilke data hver av dem berører og hvilke valg du har."
+            "p": "Nettstedet kjører på et lite utvalg eksterne tjenester. Google Analytics, PostHog og Ahrefs Analytics måler trafikk og ytelse. Supabase lagrer spillstatistikk og oppføringer på topplisten. Hver av dem har egne vilkår, og <privacy>personvernerklæringen</privacy> forklarer hvilke data hver av dem berører og hvilke valg du har."
           }
         ]
       },

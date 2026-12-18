@@ -99,7 +99,7 @@ const SITEMAP_ENTRIES: SitemapEntryConfig[] = [
   },
   {
     path: "/about",
-    lastModified: "2026-10-20T00:00:00.000Z",
+    lastModified: "2026-12-18T00:00:00.000+08:00",
     changeFrequency: "monthly",
     priority: 0.5,
   },

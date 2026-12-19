@@ -20,6 +20,7 @@ jest.mock("@/lib/server/googleAccessToken", () => ({
 }));
 
 import { POST } from "@/app/api/health/route";
+import { forgetKnownSheetTabs } from "@/lib/server/googleSheets";
 
 const TOKEN = "health-token-for-tests";
 const GOOD_KEY = JSON.stringify({
@@ -53,6 +54,7 @@ beforeEach(() => {
   supabaseState.serviceRoleWriter = mockServiceRoleClient;
   mockSupabaseRead.mockResolvedValue({ error: null });
   fetchMock.mockReset();
+  forgetKnownSheetTabs();
   sheetsAnswers();
   global.fetch = fetchMock as unknown as typeof fetch;
 });

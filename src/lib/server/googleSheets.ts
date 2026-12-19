@@ -81,3 +81,48 @@ export async function appendGoogleSheetRow({
     );
   }
 }
+
+const confirmedTabs = new Set<string>();
+
+/** Lets a test start from a cold server instance. */
+export function forgetKnownSheetTabs(): void {
+  confirmedTabs.clear();
+}
+
+/**
+ * Makes sure the spreadsheet has a tab with this title, creating it (with `header` as its first row)
+ * when it is missing. The tab and its header are made by one batchUpdate, which Sheets applies as a
+ * unit, so no request can see the tab without its header. Safe to repeat and to race: a creation that
+ * loses to another request counts as success. A tab seen once is remembered for the life of the server instance.
+ */
+export async function ensureSheetTab(title: string, header?: readonly SheetCell[]): Promise<void> {
+  if (confirmedTabs.has(title)) return;
+
+  const listing = await sheetsRequest("?fields=sheets.properties.title");
+  if (!listing.ok) throw new Error(`Sheets metadata read failed with status ${listing.status}`);
+  const body = (await listing.json()) as { sheets?: { properties?: { title?: string } }[] };
+
+  if (!body.sheets?.some((sheet) => sheet.properties?.title === title)) {
+    const created = await sheetsRequest(":batchUpdate", { method: "POST", body: JSON.stringify({ requests: createTabRequests(title, header) }) });
+    if (!created.ok && !(created.status === 400 && /name .* already exists/i.test(await created.text()))) {
+      throw new Error(`Creating the ${title} tab failed with status ${created.status}`);
+    }
+  }
+  confirmedTabs.add(title);
+}
+
+/** addSheet, plus the header written by an updateCells that names the new tab by an id chosen here. */
+function createTabRequests(title: string, header?: readonly SheetCell[]): object[] {
+  if (!header) return [{ addSheet: { properties: { title } } }];
+  const sheetId = 1 + Math.floor(Math.random() * 2_000_000_000);
+  return [
+    { addSheet: { properties: { sheetId, title } } },
+    {
+      updateCells: {
+        start: { sheetId, rowIndex: 0, columnIndex: 0 },
+        rows: [{ values: header.map((cell) => ({ userEnteredValue: typeof cell === "number" ? { numberValue: cell } : typeof cell === "boolean" ? { boolValue: cell } : { stringValue: cell } })) }],
+        fields: "userEnteredValue",
+      },
+    },
+  ];
+}

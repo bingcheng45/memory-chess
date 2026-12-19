@@ -1,6 +1,6 @@
 import "server-only";
 import { leaderboardWriter, serviceRoleWriter } from "@/lib/supabase";
-import { sheetsRequest } from "@/lib/server/googleSheets";
+import { ensureSheetTab, sheetsRequest } from "@/lib/server/googleSheets";
 
 /** The core features a player relies on. Each check proves the production setup can do the job, not just that code exists. */
 export const FEEDBACK_RANGE = "'Game Feedback'!A1:J1";
@@ -38,21 +38,8 @@ async function readRange(range: string): Promise<string> {
   return `read ${range}`;
 }
 
-async function ensureHealthTab(): Promise<void> {
-  const response = await sheetsRequest("?fields=sheets.properties.title");
-  if (!response.ok) throw new Error(`Sheets metadata read failed with status ${response.status}`);
-  const body = (await response.json()) as { sheets?: { properties?: { title?: string } }[] };
-  if (body.sheets?.some((sheet) => sheet.properties?.title === HEALTH_TAB)) return;
-
-  const created = await sheetsRequest(":batchUpdate", {
-    method: "POST",
-    body: JSON.stringify({ requests: [{ addSheet: { properties: { title: HEALTH_TAB } } }] }),
-  });
-  if (!created.ok) throw new Error(`Creating the ${HEALTH_TAB} tab failed with status ${created.status}`);
-}
-
 async function writeProbe(commit: string | null, checkedAt: string): Promise<string> {
-  await ensureHealthTab();
+  await ensureSheetTab(HEALTH_TAB);
   const range = `'${HEALTH_TAB}'!A:C`;
   const query = new URLSearchParams({ valueInputOption: "RAW", insertDataOption: "INSERT_ROWS" });
   const response = await sheetsRequest(`/values/${encodeURIComponent(range)}:append?${query}`, {

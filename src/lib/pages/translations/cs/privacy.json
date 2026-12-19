@@ -1,6 +1,6 @@
 {
-  "sourceHash": "9e03dd9f979c09a43d4ed0494615297aeb7caae755f6c328c38c33f612640254",
-  "approvedHash": "7ed638ac132ab1ac8cbe1797e26f2a5c1c754cbc70a53ae7eeb4cebedc1e4f07",
+  "sourceHash": "ed16a51c45331c58574ac81b086b8ce9a52f6921f790bcf4f8e5c3276d8a93cb",
+  "approvedHash": "ca579af73dafc07b22e83b05fa4d0a68f0fe2c8f94dbce928712c39e5c5fbfb3",
   "sameAsEnglish": [],
   "text": {
     "meta": {
@@ -72,7 +72,7 @@
             "p": "Kolo, které ve hře dokončíte, také sdělí službě Google Analytics, kolik dní uplynulo od vašeho prvního kola na tomto zařízení, přibližně kolik kol jste na něm odehráli (1, 2 až 5, nebo 6 a více) a zda šlo o desku dne. Aby to bylo možné spočítat, uchovává místní úložiště tohoto zařízení den vašeho prvního kola, jako datum a nikdy jako čas, a počet vašich kol. Nic z toho vás nejmenuje ani neidentifikuje a používáme to jen ke zjištění, kolik hráčů se vrací. Když na obrazovce s výsledkem hry požádáte o zálohu mezi zařízeními, tato událost také uvede, že přišla z obrazovky s výsledkem. Úvod na domovské stránce se sám přehraje nejvýše jednou a místní úložiště si poznamená, že už se přehrál. Google Analytics obdrží událost, když se úvod přehraje, přehraje znovu, přeskočí nebo skončí. Přeskočení uvede krok, kam úvod došel, přeskočení nebo konec uvede, zda šlo o opakované přehrání, a kolo spuštěné z úvodu jej uvede jako místo, kde kolo začalo."
           },
           {
-            "p": "Stránka pokroku čte stejný záznam ve vašem prohlížeči a nic neodesílá. Pouze když stisknete Sdílet můj pokrok, vykreslí prohlížeč obrázek s údaji, které záznam dokáže vyčíst: paměťový rozsah, hodnocení dovednosti, zapamatované figury, rychlost, nejlepší a nedávná přesnost, vítězná série, dny za sebou, odehraná kola a herní dny. Pouze když na obrazovce s výsledkem hry stisknete Sdílet výsledek, vykreslí prohlížeč obrázek daného kola: jeho přesnost, figury, které jste si vybavili, počet figur, povolenou a využitou dobu na zapamatování, dobu skládání a, kromě opakování, vaše hodnocení, jeho změnu a případnou vítěznou sérii, a kromě desky dne také šachovnici, kterou jste si prohlíželi, a šachovnici, kterou jste poskládali."
+            "p": "Stránka pokroku čte stejný záznam ve vašem prohlížeči a nic z něj neodesílá. Pouze když stisknete Sdílet můj pokrok, vykreslí prohlížeč obrázek s údaji, které záznam dokáže vyčíst: paměťový rozsah, hodnocení dovednosti, zapamatované figury, rychlost, nejlepší a nedávná přesnost, vítězná série, dny za sebou, odehraná kola a herní dny. Pouze když na obrazovce s výsledkem hry stisknete Sdílet výsledek, vykreslí prohlížeč obrázek daného kola: jeho přesnost, figury, které jste si vybavili, počet figur, povolenou a využitou dobu na zapamatování, dobu skládání a, kromě opakování, vaše hodnocení, jeho změnu a případnou vítěznou sérii, a kromě desky dne také šachovnici, kterou jste si prohlíželi, a šachovnici, kterou jste poskládali."
           },
           {
             "p": "Každé z tlačítek otevře okno sdílení a nic neopustí váš prohlížeč, dokud nezvolíte jednu z jeho akcí: předat obrázek, krátký popisek a odkaz do nabídky sdílení vašeho zařízení, stáhnout obrázek, zkopírovat obrázek, zkopírovat popisek s odkazem, nebo otevřít stránku pro publikování na X, Facebooku, LinkedInu, Redditu, WhatsAppu, Threads nebo Bluesky s vyplněným odkazem a u všech kromě Facebooku a LinkedInu i s vyplněným popiskem. S tím, co tam odešlete, se nakládá podle vlastních zásad ochrany soukromí dané služby."
@@ -85,6 +85,15 @@
           },
           {
             "p": "Tlačítko „Připomínat denně“ u dnešní šachovnice uloží denní událost kalendáře jako soubor do vašeho zařízení a tento soubor se do Memory Chess neodesílá. Google Analytics dostane událost reminder_set, když tlačítko stisknete. Uvádí jen to, kde tlačítko bylo, jako surface: result, dashboard nebo daily. Neobsahuje časové pásmo, čas ani šachovnici."
+          },
+          {
+            "p": "Po kole ve hře může obrazovka s výsledkem nabídnout dnešní šachovnici, nejvýše jednou denně. Místní úložiště v tomto zařízení uchová místní datum, kdy byla naposledy nabídnuta, jen datum a nikdy čas. Google Analytics dostane událost, když se nabídka zobrazí, s tím, zda přišla ve třetím kole vašeho prvního dne, nebo v pozdější den, a přibližně kolik kol jste v tomto zařízení odehráli (1, 2 až 5, nebo 6 a více), a událost, když nabídku přijmete, se stejným údajem o prvním nebo pozdějším dni. Když vás výsledek dnešní šachovnice vyzve, abyste se vrátili zítra, dostane Google Analytics událost, která nic dalšího nenese. Žádná z těchto událostí neuvádí šachovnici ani vaše skóre."
+          },
+          {
+            "p": "Když skládáte pozici, ve hře nebo na domovské stránce, dostane Google Analytics událost pokaždé, když se figura dostane na šachovnici. Uvádí jen, zda jste klepli na pole, nebo figuru přetáhli, a zda je hlavním ukazovacím zařízením vašeho zařízení dotyková obrazovka, nebo myš či touchpad. V každém kole dostane také jednu událost, když poprvé vyberete figuru z palety, se stejným typem zařízení. Tyto události nikdy nenesou figuru ani pole a nic z nich se ve vašem prohlížeči neuchovává."
+          },
+          {
+            "p": "Po 10 kolech ukáže vaše stránka pokroku řádek o Memory Chess Pro. Google Analytics dostane událost, když je řádek poprvé v relaci prohlížeče z poloviny na obrazovce, s přibližným počtem odehraných kol (10 až 24, 25 až 99, nebo 100 a více), a událost, když stisknete „Napište mi, až bude k dispozici“, se stejným počtem kol a údajem, že přišla ze stránky pokroku. Úložiště relace si poznamená, že byl řádek viděn, aby se za relaci započítal jen jednou, a místní úložiště si poznamená, že se toto zařízení přidalo na seznam, jakmile se váš e-mail uloží. E-mailový formulář je popsán výše."
           },
           {
             "p": "Když odešlete výsledek do žebříčku, místní úložiště v tomto zařízení uchová také identifikátor, který žebříček záznamu přidělí, spolu s obtížností, zemí, výsledkem a časem odeslání, a to pro váš nejlepší záznam v každé obtížnosti. Pouze když v laboratorním záznamu stisknete Zjistit moje pořadí, odešle prohlížeč tento identifikátor záznamu do Memory Chess spolu s tím, zda se má pořadí určit celosvětově, nebo v rámci země záznamu. Memory Chess přečte záznam ze žebříčku a odpoví jeho pořadím a počtem záznamů, mezi kterými byl seřazen. Odpověď se neukládá. Aby bylo omezeno, jak často lze pořadí zjišťovat, server ve své paměti po dobu jedné minuty počítá dotazy z každé IP adresy a adresu vyřadí při prvním dotazu po uplynutí její minuty. Pokud žebříček záznam už nemá, jeho identifikátor se z tohoto zařízení odstraní. Google Analytics dostane událost o tom, že bylo pořadí zjišťováno, bez identifikátoru záznamu a bez pořadí."

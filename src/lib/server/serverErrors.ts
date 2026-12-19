@@ -9,6 +9,7 @@ const ROUTES = [
   "GET /api/leaderboard/rank",
   "POST /api/feedback",
   "POST /api/contact",
+  "POST /api/pro-waitlist",
   "GET /api/game-stats",
   "POST /api/game-stats",
   "POST /api/articles/stats",

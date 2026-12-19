@@ -1482,10 +1482,15 @@
     },
     "proInterest": {
       "title": "Memory Chess Pro",
-      "body": "Statistik lebih mendalam, sinkronisasi antarperangkat, tanpa iklan. Belum dibuat. Beri tahu kami jika Anda menginginkannya.",
-      "button": "Saya mau ini",
+      "body": "Statistik lebih mendalam, sinkronisasi antarperangkat, tanpa iklan. Belum dibuat. Ingin satu email saat fitur ini dibuka?",
+      "button": "Kirimi saya email saat dibuka",
       "noted": "Tercatat",
-      "thanks": "Terima kasih. Fitur ini belum dibuat. Kami menghitung klik ini untuk memutuskan apakah akan membuatnya."
+      "thanks": "Terima kasih. Anda sudah ada di daftar. Kami akan mengirim email sekali, saat Pro dibuka.",
+      "emailLabel": "Email Anda",
+      "submit": "Beri tahu saya",
+      "promise": "Kami akan mengirim email sekali, saat Pro dibuka. Tidak ada yang lain. Dihapus jika Anda meminta.",
+      "invalid": "Masukkan alamat email, misalnya nama@example.com.",
+      "failed": "Gagal disimpan. Coba lagi dalam beberapa menit."
     },
     "need": {
       "rounds": "{count, plural, other {# ronde lagi}}",

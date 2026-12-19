@@ -1482,10 +1482,15 @@
     },
     "proInterest": {
       "title": "Memory Chess Pro",
-      "body": "Részletesebb statisztikák, szinkronizálás az eszközök között, reklámmentesen. Még nem készült el. Jelezd, ha kellene neked.",
-      "button": "Kellene nekem",
+      "body": "Részletesebb statisztikák, szinkronizálás az eszközök között, reklámmentesen. Még nem készült el. Kérsz egy e-mailt, amikor elindul?",
+      "button": "Írj nekem, amikor elindul",
       "noted": "Rögzítve",
-      "thanks": "Köszönjük. Ez még nem készült el. Ezeket a kattintásokat számoljuk, hogy eldöntsük, megépítsük-e."
+      "thanks": "Köszönjük. Rajta vagy a listán. Egyszer írunk neked, amikor a Pro elindul.",
+      "emailLabel": "E-mail-címed",
+      "submit": "Értesítést kérek",
+      "promise": "Egyszer írunk neked, amikor a Pro elindul. Mást nem küldünk. Kérésre töröljük.",
+      "invalid": "Adj meg egy e-mail-címet, például nev@example.com.",
+      "failed": "Nem sikerült menteni. Próbáld újra néhány perc múlva."
     },
     "need": {
       "rounds": "{count, plural, one {még # kör} other {még # kör}}",

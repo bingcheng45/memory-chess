@@ -1482,10 +1482,15 @@
     },
     "proInterest": {
       "title": "Memory Chess Pro",
-      "body": "更深入的统计、跨设备同步、无广告。尚未开发。如果你想要，请告诉我们。",
-      "button": "我想要",
+      "body": "更深入的统计、跨设备同步、无广告。尚未开发。想在上线时收到一封邮件吗？",
+      "button": "上线时给我发邮件",
       "noted": "已记录",
-      "thanks": "谢谢。这项功能尚未开发。我们会统计这些点击，来决定是否开发。"
+      "thanks": "谢谢。你已在名单上。Pro 上线时我们会给你发一次邮件。",
+      "emailLabel": "你的邮箱",
+      "submit": "通知我",
+      "promise": "Pro 上线时我们会给你发一次邮件。不会发其他内容。可应要求删除。",
+      "invalid": "请输入邮箱地址，例如 name@example.com。",
+      "failed": "未能保存。请几分钟后再试。"
     },
     "need": {
       "rounds": "{count, plural, other {# 回合}}",

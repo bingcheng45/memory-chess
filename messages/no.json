@@ -1482,10 +1482,15 @@
     },
     "proInterest": {
       "title": "Memory Chess Pro",
-      "body": "Dypere statistikk, synkronisering mellom enheter, uten reklame. Ikke bygget ennå. Si fra hvis du ville ha det.",
-      "button": "Dette vil jeg ha",
+      "body": "Dypere statistikk, synkronisering mellom enheter, uten reklame. Ikke bygget ennå. Vil du ha én e-post når det åpner?",
+      "button": "Send meg en e-post når det åpner",
       "noted": "Notert",
-      "thanks": "Takk. Dette er ikke bygget ennå. Vi teller disse klikkene for å avgjøre om vi skal bygge det."
+      "thanks": "Takk. Du står på listen. Vi sender deg én e-post når Pro åpner.",
+      "emailLabel": "E-postadressen din",
+      "submit": "Gi meg beskjed",
+      "promise": "Vi sender deg én e-post når Pro åpner. Ikke noe annet. Slettes på forespørsel.",
+      "invalid": "Skriv inn en e-postadresse, for eksempel navn@example.com.",
+      "failed": "Det ble ikke lagret. Prøv igjen om noen minutter."
     },
     "need": {
       "rounds": "{count, plural, one {# runde til} other {# runder til}}",

@@ -57,37 +57,39 @@ FROM (
 -- @query first_round_return
 -- @title First-round cohort: D1 and within-7-day return, iOS share, non-Safari rate
 -- @status live
--- Cohort: devices whose round_complete has rounds_played = '1' and
--- days_since_first_round = '0' inside the window. Return: a round_complete on a later
--- local day (D1 = the next day, 7d = any of the next 7 days). Only cohort members old
--- enough to be observed are counted (D1 needs 2 days, 7d needs 8 days).
+-- Cohort: devices whose round_complete has rounds_played = '1' and days_since_first_round = '0'.
+-- The cohort is the week BEFORE the review window ({{start}} and {{end}} shifted back 7 days),
+-- so on a Monday run every cohort member has had 7 full days to come back.
+-- Return uses the player's own local-day offset that the game sends on each round_complete
+-- (days_since_first_round), not the event timestamp, so time zones cannot move a round to the
+-- wrong day. D1 = a round at offset 1. 7d = a round at offset 1 to 7. Offsets of 'unknown' are ignored.
 -- ios_share = share of the cohort on iOS. non_safari = Chrome or Android devices, the
 -- cleaner read because Safari clears storage and hides returns.
--- baseline 28d (cohort 2026-11-21 to 2026-12-19): D1 6.0% of 849, within-7-day 10.1% of 632,
--- iOS share 14.2% of the cohort, non-Safari within-7-day 11.2% of 394.
+-- baseline, review window 2026-12-14 to 2026-12-21 (cohort 2026-12-07 to 2026-12-13, run 2026-12-19): 246 devices,
+-- D1 4.5%, within-7-day 7.3%, iOS share 8.9%, non-Safari within-7-day 8.9% of 169. One week of 246 devices is noisy,
+-- and the 28-day figures quoted elsewhere (D1 6.0%, 7-day 10.1%) used timestamp days, so do not compare them directly.
 SELECT
-  countIf(first_day <= today() - 2) AS d1_cohort,
-  round(100 * countIf(first_day <= today() - 2 AND has(days, first_day + 1)) / nullIf(countIf(first_day <= today() - 2), 0), 1) AS d1_pct,
-  countIf(first_day <= today() - 8) AS d7_cohort,
-  round(100 * countIf(first_day <= today() - 8 AND arrayExists(d -> d > first_day AND d <= first_day + 7, days)) / nullIf(countIf(first_day <= today() - 8), 0), 1) AS d7_pct,
+  count() AS cohort,
+  round(100 * countIf(has(offsets, 1)) / nullIf(count(), 0), 1) AS d1_pct,
+  round(100 * countIf(arrayExists(o -> o >= 1 AND o <= 7, offsets)) / nullIf(count(), 0), 1) AS d7_pct,
   round(100 * countIf(os = 'iOS') / nullIf(count(), 0), 1) AS ios_share_pct,
-  countIf(non_safari AND first_day <= today() - 8) AS d7_cohort_non_safari,
-  round(100 * countIf(non_safari AND first_day <= today() - 8 AND arrayExists(d -> d > first_day AND d <= first_day + 7, days)) / nullIf(countIf(non_safari AND first_day <= today() - 8), 0), 1) AS d7_non_safari_pct
+  countIf(non_safari) AS cohort_non_safari,
+  round(100 * countIf(non_safari AND arrayExists(o -> o >= 1 AND o <= 7, offsets)) / nullIf(countIf(non_safari), 0), 1) AS d7_non_safari_pct
 FROM (
   SELECT
     distinct_id,
     toDate(minIf(timestamp, properties.rounds_played = '1' AND properties.days_since_first_round = '0')) AS first_day,
     any(properties.$os) AS os,
     (any(properties.$browser) = 'Chrome' OR any(properties.$os) = 'Android') AS non_safari,
-    groupUniqArray(toDate(timestamp)) AS days
+    groupUniqArrayIf(toIntOrNull(properties.days_since_first_round), toIntOrNull(properties.days_since_first_round) IS NOT NULL) AS offsets
   FROM events
   WHERE event = 'round_complete'
-    AND timestamp >= toDateTime('{{start}}') AND timestamp < toDateTime('{{end}}') + INTERVAL 8 DAY
+    AND timestamp >= toDateTime('{{start}}') - INTERVAL 7 DAY AND timestamp < toDateTime('{{end}}') + INTERVAL 1 DAY
     AND properties.$host = 'thememorychess.com'
     AND coalesce(properties.$geoip_country_code, '') != 'CN'
     AND NOT (properties.$geoip_country_code = 'SG' AND properties.$os = 'iOS' AND properties.$browser = 'Mobile Safari')
   GROUP BY distinct_id
-  HAVING first_day >= toDate('{{start}}') AND first_day < toDate('{{end}}')
+  HAVING first_day >= toDate('{{start}}') - 7 AND first_day < toDate('{{end}}') - 7
 )
 
 -- @query daily_board

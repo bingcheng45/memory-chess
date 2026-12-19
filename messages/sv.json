@@ -1480,6 +1480,13 @@
       "cap": "Din journal sparar dina {cap, number} senaste rundor runda för runda, så varje ny runda ersätter nu din äldsta. Dina totaler, sviter och personbästa räknar fortfarande varje runda.",
       "gotIt": "Uppfattat"
     },
+    "proInterest": {
+      "title": "Memory Chess Pro",
+      "body": "Djupare statistik, synkronisering mellan enheter, utan reklam. Inte byggt ännu. Säg till om du skulle vilja ha det.",
+      "button": "Det vill jag ha",
+      "noted": "Noterat",
+      "thanks": "Tack. Det är inte byggt ännu. Vi räknar de här klicken för att avgöra om vi ska bygga det."
+    },
     "need": {
       "rounds": "{count, plural, one {# runda till} other {# rundor till}}",
       "days": "{count, plural, one {# speldag till} other {# speldagar till}}",

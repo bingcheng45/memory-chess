@@ -1480,6 +1480,13 @@
       "cap": "Din journal gemmer dine nyeste {cap, number} runder enkeltvis, så hver ny runde erstatter nu din ældste. Dine totaler, serier og rekorder tæller stadig alle runder.",
       "gotIt": "Forstået"
     },
+    "proInterest": {
+      "title": "Memory Chess Pro",
+      "body": "Dybere statistik, synkronisering mellem enheder, uden reklamer. Findes ikke endnu. Fortæl os, hvis du kunne tænke dig det.",
+      "button": "Det vil jeg gerne have",
+      "noted": "Noteret",
+      "thanks": "Tak. Det findes ikke endnu. Vi tæller disse klik for at afgøre, om vi skal bygge det."
+    },
     "need": {
       "rounds": "{count, plural, one {# runde mere} other {# runder mere}}",
       "days": "{count, plural, one {# spilledag mere} other {# spilledage mere}}",

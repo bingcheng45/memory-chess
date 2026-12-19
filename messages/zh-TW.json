@@ -1480,6 +1480,13 @@
       "cap": "你的紀錄逐回合保留最新的 {cap, number} 回合，因此現在每個新回合都會取代最早的一個。你的總計、連續紀錄和個人最佳仍會計入每一回合。",
       "gotIt": "知道了"
     },
+    "proInterest": {
+      "title": "Memory Chess Pro",
+      "body": "更深入的統計、跨裝置同步、無廣告。尚未開發。如果你想要，請告訴我們。",
+      "button": "我想要",
+      "noted": "已記錄",
+      "thanks": "謝謝。這項功能尚未開發。我們會統計這些點擊，來決定是否開發。"
+    },
     "need": {
       "rounds": "{count, plural, other {# 回合}}",
       "days": "{count, plural, other {# 天遊玩}}",

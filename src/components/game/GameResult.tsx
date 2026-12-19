@@ -32,6 +32,7 @@ import {
 import type { LeaderboardDifficulty } from "@/types/leaderboard";
 import { useSettingsStore } from "@/stores/settingsStore";
 import FirstGameFeedbackDialog from "@/components/game/FirstGameFeedbackDialog";
+import { useHasServer } from "@/lib/useHasServer";
 import { feedbackDue, isSessionFirstResult } from "@/components/game/feedbackSchedule";
 import { localDayOf } from "@/lib/lab/record";
 import type { LabRound } from "@/lib/lab/recordRound";
@@ -142,6 +143,7 @@ export default function GameResult({ onTryAgain, onNewGame, onPlay }: GameResult
   const locale = useLocale();
   const openerRef = useRef<HTMLElement | null>(null);
   const claimTextId = useId();
+  const hasServer = useHasServer();
   const leaderboardLinkRef = useRef<HTMLAnchorElement>(null);
   const claimedLinkRef = useRef<HTMLAnchorElement>(null);
   // The round warmed the cache, so the qualifying banner is usually known before the first paint. Waiting for the
@@ -174,7 +176,7 @@ export default function GameResult({ onTryAgain, onNewGame, onPlay }: GameResult
   // Update play count on component mount (runs once when game result is shown)
   useEffect(() => {
     // Skip if we've already counted this play
-    if (playsCountedRef.current) return;
+    if (playsCountedRef.current || !hasServer) return;
 
     // Set ref to true immediately to prevent duplicate calls
     playsCountedRef.current = true;
@@ -209,7 +211,7 @@ export default function GameResult({ onTryAgain, onNewGame, onPlay }: GameResult
     }
 
     incrementPlaysCounter();
-  }, []); // Empty dependency array since we're using a ref
+  }, [hasServer]);
 
   useEffect(() => {
     let active = true;
@@ -357,7 +359,7 @@ export default function GameResult({ onTryAgain, onNewGame, onPlay }: GameResult
           ).toFixed(1),
         })
       : t("piecesPerSecond", { value: "0.0" });
-  const leaderboardEligible = isEligibleForLeaderboard();
+  const leaderboardEligible = hasServer && isEligibleForLeaderboard();
   // The cutoffs are the board-study boards', so a blindfold round never claims it makes the board; it can still submit.
   const roundScore: RankingScore = {
     correctPieces: extendedGameState.correctPlacements || 0,
@@ -587,7 +589,7 @@ export default function GameResult({ onTryAgain, onNewGame, onPlay }: GameResult
         </div>
       )}
 
-      {painted && asksFeedback && (
+      {painted && asksFeedback && hasServer && (
         <FirstGameFeedbackDialog
           game={{
             accuracy: gameState.accuracy || 0,

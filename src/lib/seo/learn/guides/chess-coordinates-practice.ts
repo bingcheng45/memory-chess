@@ -4,7 +4,9 @@ const guide: LearnDocument = {
   meta: {
     slug: "chess-coordinates-practice",
     title: "Chess Coordinates Practice: Name Squares Faster",
-    searchTitle: "Chess Coordinates Practice: Free Trainer + Drills",
+    searchTitle: "Chess Coordinates Practice: No More Counting",
+    searchDescription:
+      "Chess coordinates practice without counting: learn eight anchor squares and a colour rule, then name squares in 12-second rounds until five are clean.",
     h1: "Chess coordinates practice, from counting squares to reading them",
     description: "For chess coordinates practice, learn eight anchor squares and a colour rule, then name squares aloud in 4-piece, 12-second rounds until five are clean.",
     group: "board-vision",

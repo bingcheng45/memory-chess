@@ -1480,6 +1480,13 @@
       "cap": "Twój dziennik przechowuje szczegółowo {cap, number} najnowszych rund, więc każda nowa runda zastępuje teraz najstarszą. Sumy, serie i rekordy nadal liczą każdą rundę.",
       "gotIt": "Rozumiem"
     },
+    "proInterest": {
+      "title": "Memory Chess Pro",
+      "body": "Pogłębione statystyki, synchronizacja między urządzeniami, bez reklam. Jeszcze tego nie ma. Daj nam znać, jeśli byłoby to dla Ciebie przydatne.",
+      "button": "Chcę tego",
+      "noted": "Zapisano",
+      "thanks": "Dziękujemy. Jeszcze tego nie ma. Liczymy te kliknięcia, żeby zdecydować, czy to zbudować."
+    },
     "need": {
       "rounds": "{count, plural, one {# kolejnej rundzie} few {# kolejnych rundach} many {# kolejnych rundach} other {# kolejnej rundy}}",
       "days": "{count, plural, one {# kolejnym dniu gry} few {# kolejnych dniach gry} many {# kolejnych dniach gry} other {# kolejnego dnia gry}}",

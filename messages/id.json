@@ -1480,6 +1480,13 @@
       "cap": "Catatanmu menyimpan rincian {cap, number} ronde terbarumu, jadi setiap ronde baru kini menggantikan ronde terlamamu. Total, rekor beruntun, dan rekor terbaikmu tetap menghitung setiap ronde.",
       "gotIt": "Mengerti"
     },
+    "proInterest": {
+      "title": "Memory Chess Pro",
+      "body": "Statistik lebih mendalam, sinkronisasi antarperangkat, tanpa iklan. Belum dibuat. Beri tahu kami jika Anda menginginkannya.",
+      "button": "Saya mau ini",
+      "noted": "Tercatat",
+      "thanks": "Terima kasih. Fitur ini belum dibuat. Kami menghitung klik ini untuk memutuskan apakah akan membuatnya."
+    },
     "need": {
       "rounds": "{count, plural, other {# ronde lagi}}",
       "days": "{count, plural, other {# hari bermain lagi}}",

@@ -1480,6 +1480,13 @@
       "cap": "Votre historique conserve en détail vos {cap, number} parties les plus récentes, donc chaque nouvelle partie remplace désormais la plus ancienne. Vos totaux, séries et records comptent toujours toutes les parties.",
       "gotIt": "Compris"
     },
+    "proInterest": {
+      "title": "Memory Chess Pro",
+      "body": "Statistiques plus poussées, synchronisation entre appareils, sans publicité. Pas encore développé. Dites-nous si cela vous intéresserait.",
+      "button": "Cela m'intéresse",
+      "noted": "Noté",
+      "thanks": "Merci. Ce n'est pas encore développé. Nous comptons ces clics pour décider si nous le créons."
+    },
     "need": {
       "rounds": "{count, plural, one {# partie de plus} many {# parties de plus} other {# parties de plus}}",
       "days": "{count, plural, one {# jour de jeu de plus} many {# jours de jeu de plus} other {# jours de jeu de plus}}",

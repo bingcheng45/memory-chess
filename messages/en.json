@@ -1480,6 +1480,13 @@
       "cap": "Your record keeps your newest {cap, number} rounds one by one, so each new round now replaces your oldest. Your totals, streaks and bests still count every round.",
       "gotIt": "Got it"
     },
+    "proInterest": {
+      "title": "Memory Chess Pro",
+      "body": "Deeper stats, sync across devices, ad-free. Not built yet. Tell us you would want it.",
+      "button": "I'd want this",
+      "noted": "Noted",
+      "thanks": "Thanks. This isn't built yet. We count these clicks to decide whether to build it."
+    },
     "need": {
       "rounds": "{count, plural, one {# more round} other {# more rounds}}",
       "days": "{count, plural, one {# more day of play} other {# more days of play}}",

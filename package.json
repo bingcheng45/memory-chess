@@ -30,6 +30,7 @@
     "lab:cls-dashboard": "node scripts/lab/cls-dashboard.mjs",
     "lab:fallback-widths": "node scripts/lab/fallback-widths.mjs",
     "indexnow:submit": "node scripts/indexnow-submit.mjs",
+    "build:crazygames": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/build-crazygames.mjs",
     "cf:build": "opennextjs-cloudflare build",
     "cf:deploy": "node scripts/cf-static-page-cache.mjs && opennextjs-cloudflare deploy && npm run cf:deploy:gateway",
     "cf:deploy:gateway": "env -u WRANGLER_CI_OVERRIDE_NAME -u WRANGLER_CI_MATCH_TAG wrangler deploy -c cloudflare/gateway/wrangler.jsonc",

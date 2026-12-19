@@ -1480,6 +1480,13 @@
       "cap": "A jegyzőkönyved körönként a legújabb {cap, number} körödet őrzi meg, így mostantól minden új kör a legrégebbit váltja fel. Az összesítéseid, sorozataid és csúcsaid továbbra is minden kört beszámítanak.",
       "gotIt": "Értem"
     },
+    "proInterest": {
+      "title": "Memory Chess Pro",
+      "body": "Részletesebb statisztikák, szinkronizálás az eszközök között, reklámmentesen. Még nem készült el. Jelezd, ha kellene neked.",
+      "button": "Kellene nekem",
+      "noted": "Rögzítve",
+      "thanks": "Köszönjük. Ez még nem készült el. Ezeket a kattintásokat számoljuk, hogy eldöntsük, megépítsük-e."
+    },
     "need": {
       "rounds": "{count, plural, one {még # kör} other {még # kör}}",
       "days": "{count, plural, one {még # játéknap} other {még # játéknap}}",

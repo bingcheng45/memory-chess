@@ -1480,6 +1480,13 @@
       "cap": "Tu registro guarda una a una tus {cap, number} rondas más recientes, así que cada ronda nueva reemplaza ahora a la más antigua. Tus totales, rachas y mejores marcas siguen contando todas las rondas.",
       "gotIt": "Entendido"
     },
+    "proInterest": {
+      "title": "Memory Chess Pro",
+      "body": "Estadísticas más detalladas, sincronización entre dispositivos y sin anuncios. Aún no existe. Cuéntanos si te interesaría.",
+      "button": "Me interesaría",
+      "noted": "Anotado",
+      "thanks": "Gracias. Aún no existe. Contamos estos clics para decidir si lo creamos."
+    },
     "need": {
       "rounds": "{count, plural, one {# ronda más} many {# rondas más} other {# rondas más}}",
       "days": "{count, plural, one {# día más de juego} many {# días más de juego} other {# días más de juego}}",

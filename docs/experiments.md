@@ -43,20 +43,37 @@ Baselines were read on 2026-12-19 from GA4 (property 483086308), PostHog (projec
 
 <!-- E1 starts -->
 
+### E1. Search titles and descriptions for three guides
+- Status: planned
+- Principle served: 1 (more users). The pages already rank (average positions 9.4, 12.2 and 8.8) and show up 4,284 times in 28 days, but few searchers click. This changes only what the search result says.
+- Hypothesis: If we rewrite the English title and meta description of the blindfold, calculation and coordinates guides to match the wording searchers use and to name a concrete outcome, then their combined Search Console click rate moves from 1.9% to 3.0% or more, because the result will read as the answer to the query instead of a generic guide name.
+- Metric and source: Search Console, Pages report, clicks divided by impressions for the three URLs combined (query-independent), 28-day window. Baseline 28 days to 2026-12-18:
 
+  | Page (`/learn/...`) | Clicks | Impressions | CTR | Position |
+  | --- | --- | --- | --- | --- |
+  | `blindfold-chess-training-for-beginners` | 42 | 2,033 | 2.1% | 9.4 |
+  | `chess-calculation-exercises-for-beginners` | 25 | 1,154 | 2.2% | 12.2 |
+  | `chess-coordinates-practice` | 16 | 1,097 | 1.5% | 8.8 |
+  | Combined | 83 | 4,284 | 1.9% | |
 
-
-
-
-
-
-
-
-
-
-
-
-
+- Pass: combined CTR >= 3.0% (about +50 clicks a month at today's impressions)   Fail: combined CTR <= 2.2%   Minimum sample: 3,500 combined impressions in the window. Under 2,500 is "not enough data". Between 2.2% and 3.0% is also not a pass: extend once by 28 days.
+- Live from: deploy date, fill in   Check back: early read 14 days after deploy, decision 28 days after deploy. Google needs about 2 to 4 weeks to recrawl and show new titles, so the 14-day read is a direction check only and does not decide anything.
+- Decision, pass: copy the winning pattern (query wording first, then a concrete count or time in the title, outcome in the description) to the other low-CTR guides, in this order of impressions: `how-to-stop-blundering-in-chess` (2,059 impressions, 3 clicks, 0.1%), `how-to-see-the-whole-board-in-chess` (935, 0.9%), `memory-chess-vs-lichess-coordinate-trainer` (894, 0.4%), `how-many-chess-puzzles-a-day` (641, 0%), `how-to-get-better-at-chess-for-beginners` (623, 0.2%), `how-to-analyze-chess-games-for-beginners` (495, 0%), `how-to-think-in-chess-for-beginners` (406, 1%). Each is its own small metadata change, checked the same way. The rewrites go through the same `searchTitle` and `searchDescription` fields.
+- Decision, fail: revert the metadata commit. Run `git revert <merge-or-commit-sha>` on the three guide files and `learnMetadata.test.ts` (the commit is titled "feat(seo): rewrite search titles for three guides"), or paste the old strings below back by hand. Do not rewrite the titles a third time on a guess. The remaining low-CTR guides stay as they are and we look at their snippets (rich results, sitelinks) instead.
+- Old strings (kept here and in git):
+  - Blindfold: title "Blindfold Chess Training: 5-Week Plan + Trainer"; description "Blindfold chess training in about five weeks: 3 to 6 minutes of drills a day, a pass mark for each of four stages, and a free browser trainer to practise on."
+  - Calculation: title "Chess Calculation Exercises for Beginners"; description "Chess calculation exercises for beginners: compare two candidate moves two plies deep, ask who can capture on each landing square, then check on a board." (no separate search copy, the page title and description were used)
+  - Coordinates: title "Chess Coordinates Practice: Free Trainer + Drills"; description "For chess coordinates practice, learn eight anchor squares and a colour rule, then name squares aloud in 4-piece, 12-second rounds until five are clean."
+- New strings (title is shown with the " | Memory Chess" suffix, so each stays under 49 characters; descriptions are under 155):
+  - Blindfold: "Blindfold Chess Training: How to Learn in 5 Weeks"; "How to learn blindfold chess in about five weeks: 3 to 6 minutes of drills a day, four stages with a pass mark each, and a free trainer to practise on."
+  - Calculation: "Chess Calculation Exercises: 3 Beginner Drills"; "How to calculate in chess: compare two candidate moves two plies deep, check who can capture where you land, then do three drills in 20 minutes."
+  - Coordinates: "Chess Coordinates Practice: No More Counting"; "Chess coordinates practice without counting: learn eight anchor squares and a colour rule, then name squares in 12-second rounds until five are clean."
+- Why these words: Search Console names the query for only part of the clicks, so this is the visible part. Blindfold: "blindfold chess training" (62 impressions), "how long does it take to learn blindfold chess" (31), "blind chess practice" (23), "how to learn blindfold chess" (20). Calculation: "chess calculation exercises" (40), "chess formula" (25), "how to calculate in chess" (22), "plies in chess" (10). Coordinates: "chess coordinate training" (70), "chess coordinates practice" (42), "chess coordinates" (32), "chess square names practice" (31). Every claim (five weeks, three drills in 20 minutes, 12-second rounds, eight anchor squares) is in the guide body, which is unchanged.
+- Tracking added: none. Search Console is the source and no analytics event applies. Canonical, Open Graph, X card and JSON-LD all read the same `searchTitle` and `searchDescription`, so they change together (pinned by `learnMetadata.test.ts`).
+- Safari and storage note: not applicable. This is a click-through metric measured by Google, with no return-visit measure.
+- Scope and caveats: English only. The `searchTitle` and `searchDescription` fields are English-only by design (see `searchTitleOf` in `src/lib/seo/learn/text.ts`). Only the blindfold guide has translations (de, es, fr, pt-BR, ru) and those keep their own titles, because Search Console shows almost no non-English impressions for these three URLs. Position drifts over four weeks and also moves CTR, so a read near the 3.0% line is checked against the position column before it is called.
+- Note, "memory chess game" query (16 clicks, 1,614 impressions, 1.0%): the ranking page is the home page (14 clicks, 1,552 impressions, 0.9%, position 4.1), and `/game` takes 2 clicks from 274 impressions. The home title is not changed here, because the home page brings 728 of the 1,290 clicks. A separate entry is needed before anyone touches it.
+- Result: filled in on the check-back date.
 
 <!-- E1 ends -->
 
@@ -80,58 +97,52 @@ Baselines were read on 2026-12-19 from GA4 (property 483086308), PostHog (projec
 <!-- E2 ends -->
 
 <!-- E3 starts -->
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+### E3. Memory Chess on CrazyGames
+- Status: planned. The upload is built (`npm run build:crazygames`, see docs/plans/crazygames-submission/BUILD.md). Nothing is submitted. The owner makes the account and submits.
+- Principle served: 1 (more users) and 3 (monetization, through CrazyGames' revenue share), and only if CrazyGames accepts the game. Acceptance odds are unknown: we have no signal from their QA, and a quiet memory puzzle may miss their quality bar. If they reject it, it serves none of the three, and the cost so far is one build script.
+- Hypothesis: If we get accepted and live on CrazyGames, then monthly rounds from portal players move from 0 to 5,000 or more a month within 8 weeks, because portals bring people who are looking for a game to play (our own site plays about 11,000 rounds a month today, a guess). Revenue, a guess: 5 to 40 USD a month, and only once the game is in Full Launch, because Basic Launch shows no ads and pays nothing.
+- Metric and source: plays, day-1 return and revenue on the CrazyGames developer dashboard, read by the owner. Not in GA4 or PostHog. Baseline today: 0 plays. A CrazyGames play is one game opened, which holds one round or more, so plays are a floor on rounds.
+- Pass: 3,000 plays or more in the first 4 weeks live, and day-1 return of 10% or more on their dashboard.   Fail: under 800 plays in the first 4 weeks.   Minimum sample: 800 plays. Between 800 and 3,000 plays, or 3,000 plays with day-1 under 10%, is not a pass: extend once by 4 weeks, then decide.
+- Live from: not live (the owner writes the date CrazyGames publishes it).   Check back: 28 days after go-live.
+- Decision, pass: build the second portal (Y8, per docs/plans/game-portals.md) and a portal-only first round that picks the difficulty for the player instead of showing the settings form. Then the Full Launch work CrazyGames needs for revenue: the SDK's mute setting, its Data module for saves, and its ad calls.
+- Decision, fail: stop portal work. Leave `npm run build:crazygames` and its SDK hook in place, since neither costs anything (the site never loads the SDK, and the hook does nothing without it). Remove nothing else. The owner may unlist the game on the CrazyGames dashboard.
+- Tracking added: none in our analytics. The /portal page loads neither GA4 nor PostHog, and the upload has no server, so it has no /relay to send events through; a `portal` property would never arrive. This is a known gap: we see portal players only through the CrazyGames dashboard. The build does report to CrazyGames' SDK: `loadingStart` once the SDK is ready, `loadingStop` when the game is on screen, `gameplayStart` when a round starts (countdown, study, rebuild) and `gameplayStop` when its score shows. CrazyGames uses these for play time and for the initial download size.
+- Safari and storage note: portal players' rating and history live in `localStorage` on CrazyGames' game domain, and CrazyGames counts its own day-1 and day-7 return with its own accounts and tracking. Our first-round-day key plays no part, so the floor rule above does not apply here. Use their dashboard's day-1 and day-7 only, and never compare them with our 6 to 7% day-1 floor.
+- Result:
 
 <!-- E3 ends -->
 
 <!-- E4 starts -->
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+### E4. Pro interest button (fake door)
+- Status: planned (built, not deployed)
+- Principle served: 3. It also decides whether a paid tier is worth building at all.
+- Hypothesis: If we show one quiet "Memory Chess Pro, not built yet, I'd want this" row on the dashboard to players with 10 or more rounds, then distinct devices that click move from 0 to at least 20 in 28 days, because heavy players already value stats, backup and export (score_submit reaches 27% of returners, the dashboard is viewed by 30% of returners).
+- Metric and source: `pro_interest_click` and `pro_interest_view`, PostHog, distinct devices (anonymous id). Baseline today 0 clicks, 0 views (the row does not exist). Eligible pool: about 225 devices with 10+ rounds per 28 days, plus returning ones. Guess, not measured: 5 to 10% of viewers click.
+- Pass: at least 20 click devices AND click devices / view devices >= 5%, with at least 200 viewing devices.
+- Fail: fewer than 8 click devices, or click / view < 2%, with at least 200 viewing devices.
+- Minimum sample: 200 viewing devices. Under 200 viewers on day 28 is "not enough data": extend once by 28 days, then decide.
+- Live from: the deploy date (not yet deployed; approval needed). Early read: 14 days after deploy. Check back: 28 days after deploy.
+- Decision, pass: write a one-page Pro scope and price test (still no payment, no email capture) and decide the first paid feature from the heaviest-used items (stats depth, sync, ad-free).
+- Decision, fail: set `PRO_INTEREST_ENABLED = false` in `src/lib/proInterest.ts` (one line; it removes the row and both events), then delete `DashboardProInterest` and the `dashboard.proInterest` strings in the next cleanup. Drop the Pro idea until traffic doubles.
+- Tracking added: `pro_interest_view { rounds_played: 10-24 | 25-99 | 100+ }` once per browser session when the row is half on screen; `pro_interest_click { rounds_played, surface: dashboard }`. Documented in docs/analytics.md. `surface` replaces the requested `source` because GA4 reads `source` as traffic source.
+- Safari and storage note: the "Noted" state and the 10-round gate live in `localStorage`. When Safari clears it after about a week idle, a clicker may see the button again and press it a second time (small over-count of click events), and a heavy player drops below 10 rounds and may never see the row (under-count of eligible viewers). Count distinct anonymous ids, not events. The two errors are small against thresholds of 20 devices and 5%, so thresholds are unchanged. Read iOS and Safari share next to the result.
+- Honesty rule: the row says it is not built, never mentions a price, never asks for email or money, and the thank-you line says the click is only counted. If wording ever implies availability, that is a bug.
+- Result: (fill in on the check-back date)
 
 <!-- E4 ends -->
 
 <!-- E5 starts -->
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+### E5. Weekly scorecard and Monday review
+- Status: planned
+- Principle served: none directly. It serves all three by making every other decision measurable, and it is kept only while it does. Honest label: process, not product.
+- Hypothesis: If we run a 30 minute Monday review from one scorecard, then dated funnel decisions move from 0 recorded to at least 1 per week for 6 weeks, because the numbers are in one place and the review ends in a written decision.
+- Metric and source: count of weeks with a dated decision entry in `docs/weekly-review/` (the repo), plus experiments checked on their check-back date. Baseline today: 0 recorded decisions, 0 weekly files other than the draft `2026-12-21.md`.
+- Pass: decisions in at least 5 of 6 weeks, and every experiment checked on its check-back date.   Fail: decisions in fewer than 3 of 6 weeks.   Minimum sample: 6 weeks (weeks of 2026-12-21 to 2027-01-25).
+- Live from: 2026-12-21   Check back: 2027-02-01
+- Decision, pass: schedule a Monday scheduled task that runs `scripts/weekly-scorecard.mjs` and drafts the week's file automatically, so the review is only reading and deciding.
+- Decision, fail: cut the review to monthly and delete `scripts/weekly-scorecard.mjs`, `scripts/weekly-scorecard-lib.mjs` and its test, keeping `scorecard-queries.sql` as reference. Between 3 and 4 of 6 weeks: extend once by 4 weeks, then apply the same rule.
+- Tracking added: none. It reads existing PostHog events. Events from sibling tests (`daily_prompt_shown`, `daily_prompt_click`, `pro_interest_view`, `pro_interest_click`) appear on the scorecard after E2 and E4 deploy.
+- Safari and storage note: the scorecard return numbers (first-round D1 and within 7 days) are floors, because Safari clears storage after about 7 days idle. They are always printed beside the iOS share and a non-Safari rate, and only compared with our own earlier reads.
+- Result:
 
 <!-- E5 ends -->

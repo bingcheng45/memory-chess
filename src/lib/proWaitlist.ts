@@ -3,9 +3,6 @@ import { z } from "zod";
 /** The longest an email address can be. */
 export const PRO_WAITLIST_EMAIL_MAX_LENGTH = 254;
 
-/** What a signup is called in the contact sheet's type column, beside the contact form's own types. */
-export const PRO_WAITLIST_TYPE = "pro_waitlist";
-
 /** A field people never see. A script that fills every input fills it too. */
 export const PRO_WAITLIST_HONEYPOT = "website";
 

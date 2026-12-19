@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { PRO_INTEREST_ENABLED } from "@/lib/proInterest";
-import { PRO_WAITLIST_TYPE, parseWaitlistSignup } from "@/lib/proWaitlist";
-import { appendGoogleSheetRow, SheetsConfigError } from "@/lib/server/googleSheets";
+import { parseWaitlistSignup } from "@/lib/proWaitlist";
+import { appendGoogleSheetRow, ensureSheetTab, SheetsConfigError } from "@/lib/server/googleSheets";
 import { clientAddress, fixedWindowLimiter } from "@/lib/server/rateLimit";
 import { isJson, readBodyWithinLimit } from "@/lib/server/requestBody";
 import { reportServerError } from "@/lib/server/serverErrors";
@@ -11,13 +11,16 @@ export const runtime = "nodejs";
 /** An address of 254 characters and an empty honeypot fit with room to spare. */
 const MAX_BODY_BYTES = 1024;
 
+const WAITLIST_TAB = "Pro waitlist";
+const WAITLIST_HEADER = ["Signed up (UTC)", "Email"] as const;
+
 /** A person signs up once; more than this from one address is a script filling the sheet. */
 const SIGNUPS_PER_WINDOW = 3;
 const allowSignup = fixedWindowLimiter({ limit: SIGNUPS_PER_WINDOW, windowMs: 10 * 60_000, maxKeys: 5_000 });
 
 const refuse = (error: string, status: number, headers?: HeadersInit) => NextResponse.json({ error }, { status, headers });
 
-/** Stores one address in the contact sheet, typed pro_waitlist. The address is never logged or reported. */
+/** Stores one address in its own tab of the contact spreadsheet. The address is never logged or reported. */
 export async function POST(request: Request) {
   if (!PRO_INTEREST_ENABLED) return refuse("closed", 404);
   const verdict = allowSignup(clientAddress(request.headers), Date.now());
@@ -40,9 +43,10 @@ export async function POST(request: Request) {
   if (signup.kind === "bot") return NextResponse.json({ success: true });
 
   try {
+    await ensureSheetTab(WAITLIST_TAB, WAITLIST_HEADER);
     await appendGoogleSheetRow({
-      range: "Sheet1!A:E",
-      row: [new Date().toISOString(), "", signup.email, PRO_WAITLIST_TYPE, ""],
+      range: `'${WAITLIST_TAB}'!A:B`,
+      row: [new Date().toISOString(), signup.email],
       valueInputOption: "RAW",
     });
   } catch (error: unknown) {

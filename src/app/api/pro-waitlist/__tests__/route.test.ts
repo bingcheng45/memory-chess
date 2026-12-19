@@ -1,16 +1,18 @@
 /** @jest-environment node */
 
 import { POST } from "@/app/api/pro-waitlist/route";
-import { appendGoogleSheetRow, SheetsConfigError } from "@/lib/server/googleSheets";
+import { appendGoogleSheetRow, ensureSheetTab, SheetsConfigError } from "@/lib/server/googleSheets";
 import { reportServerError } from "@/lib/server/serverErrors";
 
 jest.mock("@/lib/server/googleSheets", () => ({
   ...jest.requireActual("@/lib/server/googleSheets"),
   appendGoogleSheetRow: jest.fn(),
+  ensureSheetTab: jest.fn(),
 }));
 jest.mock("@/lib/server/serverErrors", () => ({ reportServerError: jest.fn() }));
 
 const mockAppend = jest.mocked(appendGoogleSheetRow);
+const mockEnsure = jest.mocked(ensureSheetTab);
 const mockReport = jest.mocked(reportServerError);
 const ADDRESS = "verify@example.com";
 
@@ -26,18 +28,21 @@ describe("POST /api/pro-waitlist", () => {
   beforeEach(() => {
     mockAppend.mockReset();
     mockAppend.mockResolvedValue();
+    mockEnsure.mockReset();
+    mockEnsure.mockResolvedValue();
     mockReport.mockReset();
     consoleError = jest.spyOn(console, "error").mockImplementation(() => {});
   });
   afterEach(() => jest.restoreAllMocks());
 
-  it("writes the address to the contact sheet under the pro_waitlist type, as plain text", async () => {
+  it("writes the signup time and address to the Pro waitlist tab, as plain text, after making sure the tab exists", async () => {
     const response = await post(JSON.stringify({ email: ` ${ADDRESS} `, website: "" }));
 
     expect([response.status, await response.json()]).toEqual([200, { success: true }]);
+    expect(mockEnsure).toHaveBeenCalledWith("Pro waitlist", ["Signed up (UTC)", "Email"]);
     expect(mockAppend).toHaveBeenCalledWith({
-      range: "Sheet1!A:E",
-      row: [expect.stringMatching(/^\d{4}-\d{2}-\d{2}T/), "", ADDRESS, "pro_waitlist", ""],
+      range: "'Pro waitlist'!A:B",
+      row: [expect.stringMatching(/^\d{4}-\d{2}-\d{2}T/), ADDRESS],
       valueInputOption: "RAW",
     });
   });
@@ -79,7 +84,7 @@ describe("POST /api/pro-waitlist", () => {
   });
 
   it("says the list is unavailable when the sheet is not set up, and never logs the address", async () => {
-    mockAppend.mockRejectedValue(new SheetsConfigError("Google Sheet ID is missing"));
+    mockEnsure.mockRejectedValue(new SheetsConfigError("Google Sheet ID is missing"));
     const response = await post(JSON.stringify({ email: ADDRESS }));
 
     expect([response.status, await response.json()]).toEqual([503, { error: "unavailable" }]);

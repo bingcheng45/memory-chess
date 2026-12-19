@@ -81,3 +81,40 @@ export async function appendGoogleSheetRow({
     );
   }
 }
+
+const confirmedTabs = new Set<string>();
+
+/** Lets a test start from a cold server instance. */
+export function forgetKnownSheetTabs(): void {
+  confirmedTabs.clear();
+}
+
+/**
+ * Makes sure the spreadsheet has a tab with this title, creating it (and writing `header` into it)
+ * when it is missing. Safe to repeat and to race: a creation that loses to another request counts
+ * as success. A tab seen once is remembered for the life of the server instance.
+ */
+export async function ensureSheetTab(title: string, header?: readonly SheetCell[]): Promise<void> {
+  if (confirmedTabs.has(title)) return;
+
+  const listing = await sheetsRequest("?fields=sheets.properties.title");
+  if (!listing.ok) throw new Error(`Sheets metadata read failed with status ${listing.status}`);
+  const body = (await listing.json()) as { sheets?: { properties?: { title?: string } }[] };
+
+  if (!body.sheets?.some((sheet) => sheet.properties?.title === title)) {
+    const created = await sheetsRequest(":batchUpdate", {
+      method: "POST",
+      body: JSON.stringify({ requests: [{ addSheet: { properties: { title } } }] }),
+    });
+    if (created.ok) {
+      if (header) await appendGoogleSheetRow({ range: `'${title}'!A:${columnLetter(header.length)}`, row: header, valueInputOption: "RAW" });
+    } else if (created.status !== 400 || !/already exists/i.test(await created.text())) {
+      throw new Error(`Creating the ${title} tab failed with status ${created.status}`);
+    }
+  }
+  confirmedTabs.add(title);
+}
+
+function columnLetter(count: number): string {
+  return String.fromCharCode(64 + count);
+}

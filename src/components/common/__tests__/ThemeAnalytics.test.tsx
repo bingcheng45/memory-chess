@@ -1,6 +1,6 @@
 import { render } from "@testing-library/react";
 import ThemeAnalytics from "@/components/common/ThemeAnalytics";
-import { THEME_STORAGE_KEY } from "@/lib/theme";
+import { THEME_STORAGE_KEY, chooseTheme } from "@/lib/theme";
 
 let gtag: jest.Mock;
 
@@ -51,4 +51,14 @@ it("sends theme_view once per session", () => {
 
   const views = gtag.mock.calls.filter(([, name]) => name === "theme_view");
   expect(views).toHaveLength(1);
+});
+
+it("retags later events when the theme changes", () => {
+  render(<ThemeAnalytics />);
+  gtag.mockClear();
+
+  chooseTheme("light");
+
+  expect(gtag).toHaveBeenCalledWith("set", "user_properties", { theme: "light", theme_source: "manual" });
+  expect(gtag).not.toHaveBeenCalledWith("event", "theme_change", expect.anything());
 });

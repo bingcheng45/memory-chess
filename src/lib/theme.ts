@@ -39,11 +39,32 @@ export interface ThemeState {
   readonly system: Theme;
 }
 
-/** The theme on screen now and why: read from the stored choice, else from the system setting. */
+/**
+ * The theme on screen now and why. A choice counts when it is stored or, if storage refused it, when it is on <html>:
+ * chooseTheme puts it there either way, so the toggle and analytics still agree with the page.
+ */
 export function readThemeState(): ThemeState {
   const system = systemTheme();
-  const stored = readStoredTheme();
-  return stored ? { theme: stored, source: "manual", system } : { theme: system, source: "system", system };
+  const chosen = readStoredTheme() ?? appliedTheme();
+  return chosen ? { theme: chosen, source: "manual", system } : { theme: system, source: "system", system };
+}
+
+function appliedTheme(): Theme | null {
+  const applied = document.documentElement.dataset.theme;
+  return isTheme(applied) ? applied : null;
+}
+
+const THEME_CHANGE_EVENT = "mc-theme-change";
+
+/** Calls back when the theme on screen may have changed: a choice made anywhere on the page, or the system setting moving. Returns the unsubscribe. */
+export function subscribeToTheme(callback: () => void): () => void {
+  const query = typeof window.matchMedia === "function" ? window.matchMedia(DARK_QUERY) : null;
+  window.addEventListener(THEME_CHANGE_EVENT, callback);
+  query?.addEventListener("change", callback);
+  return () => {
+    window.removeEventListener(THEME_CHANGE_EVENT, callback);
+    query?.removeEventListener("change", callback);
+  };
 }
 
 /** Puts a theme on <html> and on the browser chrome. */
@@ -64,6 +85,7 @@ export function chooseTheme(theme: Theme): void {
     // Private windows and blocked site data: the choice lasts until the page closes.
   }
   applyTheme(theme);
+  window.dispatchEvent(new Event(THEME_CHANGE_EVENT));
 }
 
 /**

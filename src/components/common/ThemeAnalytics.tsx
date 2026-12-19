@@ -2,7 +2,7 @@
 
 import { useEffect } from "react";
 import { trackEvent } from "@/lib/analytics/events";
-import { readThemeState } from "@/lib/theme";
+import { readThemeState, subscribeToTheme } from "@/lib/theme";
 
 const SESSION_KEY = "mc-theme-view";
 
@@ -17,6 +17,9 @@ export function setThemeUserProperties(): void {
  * session with the system preference beside it: that is the share of visitors who would be in dark by default.
  */
 export default function ThemeAnalytics() {
+  // Retags later events whenever the theme changes: a manual choice, or the system setting moving for a visitor who chose none.
+  useEffect(() => subscribeToTheme(setThemeUserProperties), []);
+
   useEffect(() => {
     setThemeUserProperties();
     try {

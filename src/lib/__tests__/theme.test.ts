@@ -6,6 +6,7 @@ import {
   chooseTheme,
   readStoredTheme,
   readThemeState,
+  subscribeToTheme,
 } from "@/lib/theme";
 
 function setSystemDark(dark: boolean) {
@@ -78,5 +79,29 @@ describe("THEME_INIT_SNIPPET", () => {
     window.localStorage.setItem(THEME_STORAGE_KEY, "dark");
     new Function(THEME_INIT_SNIPPET)();
     expect(document.documentElement.dataset.theme).toBe("dark");
+  });
+});
+
+describe("when storage refuses the choice", () => {
+  it("still reads the theme on the page as a manual choice", () => {
+    setSystemDark(false);
+    jest.spyOn(Storage.prototype, "setItem").mockImplementation(() => {
+      throw new Error("blocked");
+    });
+    chooseTheme("dark");
+    expect(readThemeState()).toEqual({ theme: "dark", source: "manual", system: "light" });
+    jest.restoreAllMocks();
+  });
+});
+
+describe("subscribeToTheme", () => {
+  it("calls back on a choice and stops after unsubscribing", () => {
+    const callback = jest.fn();
+    const unsubscribe = subscribeToTheme(callback);
+    chooseTheme("dark");
+    expect(callback).toHaveBeenCalledTimes(1);
+    unsubscribe();
+    chooseTheme("light");
+    expect(callback).toHaveBeenCalledTimes(1);
   });
 });

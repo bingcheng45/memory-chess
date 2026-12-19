@@ -2,9 +2,8 @@
 
 import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
-import { setThemeUserProperties } from "@/components/common/ThemeAnalytics";
 import { trackEvent } from "@/lib/analytics/events";
-import { chooseTheme, readThemeState, type Theme } from "@/lib/theme";
+import { chooseTheme, readThemeState, subscribeToTheme, type Theme } from "@/lib/theme";
 
 const MOON_PATH = "M13.5 9.6A5.8 5.8 0 0 1 6.4 2.5a5.8 5.8 0 1 0 7.1 7.1Z";
 
@@ -20,20 +19,17 @@ export function ThemeToggle({ className, showLabel = false }: ThemeToggleProps) 
   // Unknown until the browser reports it, so the server markup and the first client render agree.
   const [theme, setTheme] = useState<Theme | null>(null);
 
+  // Every toggle on the page (header, menu, footer) follows a choice made on any of them, and the system setting.
   useEffect(() => {
-    setTheme(readThemeState().theme);
-    const query = window.matchMedia("(prefers-color-scheme: dark)");
-    const onSystemChange = () => setTheme(readThemeState().theme);
-    query.addEventListener("change", onSystemChange);
-    return () => query.removeEventListener("change", onSystemChange);
+    const sync = () => setTheme(readThemeState().theme);
+    sync();
+    return subscribeToTheme(sync);
   }, []);
 
   const onClick = () => {
     const from = readThemeState().theme;
     const to: Theme = from === "dark" ? "light" : "dark";
     chooseTheme(to);
-    setTheme(to);
-    setThemeUserProperties();
     trackEvent({ name: "theme_change", params: { from, to, theme_source: "manual" } });
   };
 

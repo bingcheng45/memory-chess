@@ -1781,6 +1781,10 @@
     "remindTitle": "Codzienna plansza Memory Chess",
     "remindDescription": "Nowa plansza otwiera się codziennie o północy UTC. Wszyscy grają na tej samej planszy, a ty masz jedną próbę."
   },
+  "dailyPrompt": {
+    "open": "Dzisiejsza szachownica dnia jest otwarta.",
+    "comeBack": "Wróć jutro po następną szachownicę."
+  },
   "daily": {
     "meta": {
       "title": "Szachownica dnia do zapamiętania: jedna pozycja dla wszystkich",

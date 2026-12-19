@@ -1781,6 +1781,10 @@
     "remindTitle": "Memory Chess Tagesbrett",
     "remindDescription": "Ein neues Brett öffnet jeden Tag um Mitternacht UTC. Alle spielen dasselbe Brett, und du hast einen Versuch."
   },
+  "dailyPrompt": {
+    "open": "Das heutige Tagesbrett ist offen.",
+    "comeBack": "Komm morgen für das nächste Brett wieder."
+  },
   "daily": {
     "meta": {
       "title": "Tägliches Schach-Gedächtnisbrett: eine Stellung für alle",

@@ -1781,6 +1781,10 @@
     "remindTitle": "Memory Chessin päivän lauta",
     "remindDescription": "Uusi lauta avautuu joka päivä keskiyöllä UTC. Kaikki pelaavat samaa lautaa, ja sinulla on yksi yritys."
   },
+  "dailyPrompt": {
+    "open": "Päivän lauta on auki.",
+    "comeBack": "Palaa huomenna seuraavan laudan pariin."
+  },
   "daily": {
     "meta": {
       "title": "Päivän shakkimuistilauta: yksi asetelma kaikille",

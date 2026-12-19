@@ -154,7 +154,7 @@ body:has(#changelog-banner:not([hidden])) .lab-game { --banner-h: 56px; }
   --pair-below: calc(54px + var(--next-h));
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  grid-template-areas: "title" "summary" "claim" "toggle" "board" "notes" "readout" "tomorrow" "save" "next" "actions" "invite";
+  grid-template-areas: "title" "summary" "claim" "toggle" "board" "notes" "readout" "daily" "tomorrow" "save" "next" "actions" "invite";
   padding: var(--card-pad);
 }
 .lab-game .lab-result-card:has(> [data-result-claim]) { --claim-h: 122px; }
@@ -279,7 +279,7 @@ body:has(#changelog-banner:not([hidden])) .lab-game { --banner-h: 56px; }
     --board-fit: clamp(240px, 100svh - var(--chrome-h) - var(--scroll-pad-y) - var(--card-pad) - 1px - var(--plate-pad) - var(--head-h) - 8px, 480px);
     grid-template-columns: calc(var(--board-fit) + 2 * var(--plate-pad) + 2px) minmax(0, 1fr);
     grid-template-rows: repeat(8, auto) 1fr auto;
-    grid-template-areas: "toggle title" "board claim" "board notes" "board next" "board readout" "board tomorrow" "board save" "board actions" "board ." "invite invite";
+    grid-template-areas: "toggle title" "board claim" "board notes" "board next" "board readout" "board daily" "board tomorrow" "board save" "board actions" "board ." "invite invite";
     column-gap: 32px;
     align-items: start;
   }
@@ -302,7 +302,7 @@ body:has(#changelog-banner:not([hidden])) .lab-game { --banner-h: 56px; }
     --pair-below: 8px;
     grid-template-columns: minmax(0, 1fr) auto;
     grid-template-rows: none;
-    grid-template-areas: "toggle toggle" "title next" "claim claim" "board board" "notes notes" "readout readout" "tomorrow tomorrow" "save save" "actions actions" "invite invite";
+    grid-template-areas: "toggle toggle" "title next" "claim claim" "board board" "notes notes" "readout readout" "daily daily" "tomorrow tomorrow" "save save" "actions actions" "invite invite";
   }
   .lab-game .lab-result-card:has(> [data-result-view="side"]) .lab-result-title { align-self: center; justify-content: flex-start; }
   .lab-game .lab-result-card:has(> [data-result-view="side"]) .lab-result-score { display: inline; font-size: 34px; line-height: 1.15; }
@@ -322,6 +322,9 @@ body:has(#changelog-banner:not([hidden])) .lab-game { --banner-h: 56px; }
 .lab-game .lab-tomorrow-link { display: inline-flex; align-items: center; min-height: 44px; margin-top: 4px; font: 600 15px/1.4 var(--lp-ui); color: var(--lp-accent); text-underline-offset: 4px; }
 .lab-game .lab-tomorrow-link:hover { text-decoration: underline; }
 .lab-game .lab-result-card > .lab-tomorrow { grid-area: tomorrow; margin-top: 16px; }
+.lab-game .lab-result-daily { grid-area: daily; display: flex; flex-wrap: wrap; align-items: center; column-gap: 12px; margin: 16px 0 0; font: 400 16px/1.5 var(--lp-body); color: var(--lp-ink); }
+.lab-game .lab-result-daily-link { display: inline-flex; align-items: center; min-height: 44px; font: 600 15px/1.4 var(--lp-ui); color: var(--lp-accent); text-underline-offset: 4px; }
+.lab-game .lab-result-daily-link:hover { text-decoration: underline; }
 
 /* the save line, from a player's second rated round: the record is in this browser alone */
 .lab-game .lab-result-save { grid-area: save; margin-top: 16px; padding: 4px 4px 12px 16px; border: 1px solid var(--lp-line); border-radius: var(--lp-r-md, 10px); }

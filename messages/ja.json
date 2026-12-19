@@ -1781,6 +1781,10 @@
     "remindTitle": "Memory Chess デイリー盤面",
     "remindDescription": "新しい盤面は毎日UTCの午前0時に公開されます。全員が同じ盤面に挑戦し、チャンスは1回です。"
   },
+  "dailyPrompt": {
+    "open": "今日のデイリー盤面が開いています。",
+    "comeBack": "明日、次の盤面でまたお会いしましょう。"
+  },
   "daily": {
     "meta": {
       "title": "デイリー記憶チェス盤面：全員が同じ局面",

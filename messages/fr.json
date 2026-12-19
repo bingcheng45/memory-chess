@@ -1781,6 +1781,10 @@
     "remindTitle": "Plateau du jour Memory Chess",
     "remindDescription": "Un nouveau plateau ouvre chaque jour à minuit UTC. Tout le monde joue le même plateau, et vous avez un seul essai."
   },
+  "dailyPrompt": {
+    "open": "Le plateau du jour est ouvert.",
+    "comeBack": "Revenez demain pour le prochain plateau."
+  },
   "daily": {
     "meta": {
       "title": "Plateau quotidien de mémoire aux échecs : une position pour tous",

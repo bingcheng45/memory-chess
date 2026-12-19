@@ -1781,6 +1781,10 @@
     "remindTitle": "Tabla zilnică Memory Chess",
     "remindDescription": "O tablă nouă se deschide în fiecare zi la miezul nopții UTC. Toată lumea joacă aceeași tablă și ai o singură încercare."
   },
+  "dailyPrompt": {
+    "open": "Tabla zilei de azi este deschisă.",
+    "comeBack": "Revino mâine pentru următoarea tablă."
+  },
   "daily": {
     "meta": {
       "title": "Tabla zilnică de memorie la șah: o poziție pentru toți",

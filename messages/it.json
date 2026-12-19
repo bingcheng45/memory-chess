@@ -1781,6 +1781,10 @@
     "remindTitle": "Scacchiera giornaliera di Memory Chess",
     "remindDescription": "Una nuova scacchiera si apre ogni giorno a mezzanotte UTC. Tutti giocano la stessa scacchiera e hai un solo tentativo."
   },
+  "dailyPrompt": {
+    "open": "La scacchiera del giorno è aperta.",
+    "comeBack": "Torna domani per la prossima scacchiera."
+  },
   "daily": {
     "meta": {
       "title": "Scacchiera quotidiana di memoria: una posizione per tutti",

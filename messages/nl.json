@@ -1781,6 +1781,10 @@
     "remindTitle": "Dagelijks bord van Memory Chess",
     "remindDescription": "Een nieuw bord opent elke dag om middernacht UTC. Iedereen speelt hetzelfde bord en je hebt één poging."
   },
+  "dailyPrompt": {
+    "open": "Het dagelijkse bord van vandaag is open.",
+    "comeBack": "Kom morgen terug voor het volgende bord."
+  },
   "daily": {
     "meta": {
       "title": "Dagelijks schaakgeheugenbord: één stelling voor iedereen",

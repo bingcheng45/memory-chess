@@ -1781,6 +1781,10 @@
     "remindTitle": "Memory Chess 데일리 보드",
     "remindDescription": "새 보드는 매일 UTC 자정에 열립니다. 모두가 같은 보드를 플레이하며, 기회는 한 번입니다."
   },
+  "dailyPrompt": {
+    "open": "오늘의 데일리 보드가 열렸어요.",
+    "comeBack": "내일 다음 보드에서 만나요."
+  },
   "daily": {
     "meta": {
       "title": "데일리 기억 체스 보드: 모두에게 같은 포지션",

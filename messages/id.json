@@ -1781,6 +1781,10 @@
     "remindTitle": "Papan harian Memory Chess",
     "remindDescription": "Papan baru dibuka setiap hari pada tengah malam UTC. Semua orang memainkan papan yang sama, dan Anda punya satu kesempatan."
   },
+  "dailyPrompt": {
+    "open": "Papan harian hari ini sudah dibuka.",
+    "comeBack": "Kembalilah besok untuk papan berikutnya."
+  },
   "daily": {
     "meta": {
       "title": "Papan Memori Catur Harian: Satu Posisi untuk Semua",

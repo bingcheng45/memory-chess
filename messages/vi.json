@@ -1781,6 +1781,10 @@
     "remindTitle": "Bàn cờ hằng ngày của Memory Chess",
     "remindDescription": "Bàn cờ mới mở mỗi ngày vào nửa đêm UTC. Mọi người chơi cùng một bàn cờ, và bạn có một lượt thử."
   },
+  "dailyPrompt": {
+    "open": "Bàn cờ hằng ngày hôm nay đã mở.",
+    "comeBack": "Hãy quay lại vào ngày mai để chơi bàn tiếp theo."
+  },
   "daily": {
     "meta": {
       "title": "Bàn Cờ Ghi Nhớ Hằng Ngày: Một Thế Cờ Cho Mọi Người",

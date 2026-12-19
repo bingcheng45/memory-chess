@@ -1781,6 +1781,10 @@
     "remindTitle": "Memory Chess günlük tahtası",
     "remindDescription": "Yeni bir tahta her gün gece yarısı UTC'de açılır. Herkes aynı tahtayı oynar ve tek bir deneme hakkın var."
   },
+  "dailyPrompt": {
+    "open": "Bugünün günlük tahtası açık.",
+    "comeBack": "Sıradaki tahta için yarın tekrar gel."
+  },
   "daily": {
     "meta": {
       "title": "Günlük Satranç Hafıza Tahtası: Herkes İçin Tek Konum",

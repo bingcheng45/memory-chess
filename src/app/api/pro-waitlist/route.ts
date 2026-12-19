@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { PRO_INTEREST_ENABLED } from "@/lib/proInterest";
 import { PRO_WAITLIST_TYPE, parseWaitlistSignup } from "@/lib/proWaitlist";
 import { appendGoogleSheetRow, SheetsConfigError } from "@/lib/server/googleSheets";
 import { clientAddress, fixedWindowLimiter } from "@/lib/server/rateLimit";
@@ -18,6 +19,7 @@ const refuse = (error: string, status: number, headers?: HeadersInit) => NextRes
 
 /** Stores one address in the contact sheet, typed pro_waitlist. The address is never logged or reported. */
 export async function POST(request: Request) {
+  if (!PRO_INTEREST_ENABLED) return refuse("closed", 404);
   const verdict = allowSignup(clientAddress(request.headers), Date.now());
   if (!verdict.allowed) return refuse("busy", 429, { "Retry-After": String(verdict.retryAfterSeconds) });
 

@@ -94,4 +94,17 @@ describe("POST /api/pro-waitlist", () => {
     expect([response.status, await response.json()]).toEqual([502, { error: "notSaved" }]);
     expect(mockReport).toHaveBeenCalledWith("POST /api/pro-waitlist", "failed", "Google Sheets append failed with status 500");
   });
+
+  it("takes nothing once the Pro switch is off", async () => {
+    jest.resetModules();
+    jest.doMock("@/lib/proInterest", () => ({ PRO_INTEREST_ENABLED: false }));
+    const { POST: closedPost } = await import("@/app/api/pro-waitlist/route");
+    const { appendGoogleSheetRow: append } = await import("@/lib/server/googleSheets");
+    const response = await closedPost(
+      new Request("http://localhost/api/pro-waitlist", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email: ADDRESS }) }),
+    );
+
+    expect([response.status, await response.json()]).toEqual([404, { error: "closed" }]);
+    expect(append).not.toHaveBeenCalled();
+  });
 });

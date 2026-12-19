@@ -1,6 +1,6 @@
 {
-  "sourceHash": "f260b577b05e2e71f6c724e36103144f0f203d4f93e76f8466d3b2810bb812a8",
-  "approvedHash": "dfe1e40ce6fc340d141dbcced38385934d73e56391eb9d39d1ffa90ef6398a68",
+  "sourceHash": "9e03dd9f979c09a43d4ed0494615297aeb7caae755f6c328c38c33f612640254",
+  "approvedHash": "55e2a66d11d3ceab5ecb404f44e2314a1f7b6beb6c34fc1744d6018343db2e94",
   "sameAsEnglish": [],
   "text": {
     "meta": {
@@ -35,6 +35,7 @@
           {
             "ul": [
               "<b>Tin nhắn liên hệ:</b> tên, địa chỉ email, loại yêu cầu và nội dung tin nhắn của bạn khi bạn dùng biểu mẫu liên hệ.",
+              "<b>Danh sách đăng ký sớm Pro:</b> địa chỉ email của bạn, chỉ khi bạn nhập nó vào dòng Pro trên trang tiến độ của bạn. Chúng tôi chỉ dùng nó cho một việc: gửi email cho bạn một lần, khi Memory Chess Pro ra mắt. Nó được lưu trong Google Sheets cạnh các tin nhắn liên hệ và không bao giờ được gửi tới các công cụ phân tích của chúng tôi. Chúng tôi xóa nó khi bạn yêu cầu qua biểu mẫu liên hệ hoặc qua email tới <mail>{email}</mail>. Google Analytics và PostHog nhận một sự kiện khi biểu mẫu mở ra và khi được gửi, chỉ cho biết nó đã được lưu hay chưa.",
               "<b>Góp ý về trò chơi:</b> số sao bạn đánh giá, nhận xét không bắt buộc và thông tin chi tiết về ván chơi như độ chính xác, độ khó, số quân và thời gian hoàn thành. Biểu mẫu góp ý này không hỏi tên hay địa chỉ email của bạn.",
               "<b>Lượt gửi lên bảng xếp hạng:</b> tên người chơi bạn chọn, thông tin điểm số bạn gửi, điểm kỹ năng của bạn tại thời điểm đó và quốc gia bạn chọn, nếu có. Những thông tin này được hiển thị công khai, vì vậy xin đừng dùng tên thật nếu bạn muốn giữ kín tên mình. Khi bạn tham gia bàn cờ hằng ngày, biểu mẫu sẽ gợi ý một quốc gia dựa trên quốc gia nơi kết nối của bạn xuất phát, do nhà cung cấp dịch vụ lưu trữ của chúng tôi báo lại; chúng tôi không lưu phỏng đoán đó, và quốc gia bạn chọn mới là quốc gia được lưu."
             ]
@@ -131,7 +132,7 @@
             "p": "Chúng tôi sử dụng thông tin để cung cấp và bảo mật Memory Chess, tính kết quả, công bố điểm đã gửi lên bảng xếp hạng, trả lời tin nhắn liên hệ, xem xét góp ý, đo lường hiệu năng trang web, ngăn chặn lạm dụng và hỗ trợ trang web bằng quảng cáo. Chúng tôi không bán thông tin liên hệ hay góp ý mà bạn gửi."
           },
           {
-            "p": "Dữ liệu chỉ được các nhà cung cấp dịch vụ xử lý khi cần thiết: Google Sheets cho tin nhắn liên hệ và góp ý về trò chơi, Supabase cho số liệu thống kê trò chơi, các lượt gửi lên bảng xếp hạng và tổng số lượt xem và lượt thích của bài viết, Cloudflare cho lưu trữ, Ahrefs và PostHog cho phân tích, và Google cho phân tích, sự đồng ý và quảng cáo. Các nhà cung cấp này có thể xử lý dữ liệu ở các quốc gia khác theo điều khoản quyền riêng tư của riêng họ."
+            "p": "Dữ liệu chỉ được các nhà cung cấp dịch vụ xử lý khi cần thiết: Google Sheets cho tin nhắn liên hệ, góp ý về trò chơi và danh sách đăng ký sớm Pro, Supabase cho số liệu thống kê trò chơi, các lượt gửi lên bảng xếp hạng và tổng số lượt xem và lượt thích của bài viết, Cloudflare cho lưu trữ, Ahrefs và PostHog cho phân tích, và Google cho phân tích, sự đồng ý và quảng cáo. Các nhà cung cấp này có thể xử lý dữ liệu ở các quốc gia khác theo điều khoản quyền riêng tư của riêng họ."
           },
           {
             "p": "Khi bạn mở hoặc thích một bài viết, Supabase chỉ lưu tổng số lượt xem và tổng số lượt thích cho mỗi bài viết, cùng thời điểm thay đổi gần nhất và không có mã nhận dạng khách truy cập nào."

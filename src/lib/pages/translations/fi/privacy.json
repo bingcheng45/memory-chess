@@ -1,6 +1,6 @@
 {
-  "sourceHash": "f260b577b05e2e71f6c724e36103144f0f203d4f93e76f8466d3b2810bb812a8",
-  "approvedHash": "4e607355e117e6fcf5912c9b5bba3fb449b371e717ea04cb62fd9134b1d33856",
+  "sourceHash": "9e03dd9f979c09a43d4ed0494615297aeb7caae755f6c328c38c33f612640254",
+  "approvedHash": "d772f4ccce875e2acc174f4509c706323a8b51d65000aa4167de98d1d40dab47",
   "sameAsEnglish": [],
   "text": {
     "meta": {
@@ -35,6 +35,7 @@
           {
             "ul": [
               "<b>Yhteydenottoviestit:</b> nimesi, sähköpostiosoitteesi, yhteydenoton tyyppi ja viestisi, kun käytät yhteydenottolomaketta.",
+              "<b>Pron ennakkolista:</b> sähköpostiosoitteesi, vain jos kirjoitat sen edistymissivusi Pro-riville. Käytämme sitä vain yhteen asiaan: lähetämme sinulle yhden sähköpostin, kun Memory Chess Pro avautuu. Se tallennetaan Google Sheetsiin yhteydenottoviestien rinnalle, eikä sitä koskaan lähetetä analytiikkatyökaluillemme. Poistamme sen, kun pyydät sitä yhteydenottolomakkeella tai sähköpostitse osoitteeseen <mail>{email}</mail>. Google Analytics ja PostHog saavat tapahtuman, kun lomake avautuu ja kun se lähetetään, ja se kertoo vain, tallentuiko se.",
               "<b>Palaute pelistä:</b> tähtiarviosi, vapaaehtoiset kommentit ja pelin tiedot, kuten tarkkuus, vaikeustaso, nappuloiden määrä ja suoritusajat. Tämä palautelomake ei kysy nimeäsi eikä sähköpostiosoitettasi.",
               "<b>Tulostaulukon merkinnät:</b> valitsemasi pelaajanimi, lähettämäsi pistetiedot, taitolukusi sillä hetkellä ja valitsemasi maa, jos valitset sellaisen. Nämä näytetään julkisesti, joten älä käytä oikeaa nimeäsi, jos haluat mieluummin pitää sen yksityisenä. Kun liityt päivän laudalle, lomake ehdottaa maata sen maan perusteella, josta yhteytesi tulee ja jonka sivustomme palvelintilan tarjoaja ilmoittaa; emme tallenna tätä arvausta, ja tallennetuksi tulee valitsemasi maa."
             ]
@@ -131,7 +132,7 @@
             "p": "Käytämme tietoja Memory Chessin tarjoamiseen ja suojaamiseen, tulosten laskemiseen, lähetettyjen tulostaulukon pisteiden julkaisemiseen, yhteydenottoviesteihin vastaamiseen, palautteen läpikäyntiin, sivuston suorituskyvyn mittaamiseen, väärinkäytön estämiseen ja sivuston tukemiseen mainonnalla. Emme myy lähettämiäsi yhteystietoja emmekä palautetta."
           },
           {
-            "p": "Palveluntarjoajat käsittelevät tietoja vain tarpeen mukaan: Google Sheets yhteydenottoviestien ja pelipalautteen osalta, Supabase pelitilastojen, tulostaulukon merkintöjen sekä artikkelien katselu- ja tykkäysmäärien osalta, Cloudflare palvelintilan osalta, Ahrefs ja PostHog analytiikan osalta ja Google analytiikan, suostumusten ja mainonnan osalta. Nämä palveluntarjoajat voivat käsitellä tietoja muissa maissa omien tietosuojaehtojensa mukaisesti."
+            "p": "Palveluntarjoajat käsittelevät tietoja vain tarpeen mukaan: Google Sheets yhteydenottoviestien, pelipalautteen ja Pron ennakkolistan osalta, Supabase pelitilastojen, tulostaulukon merkintöjen sekä artikkelien katselu- ja tykkäysmäärien osalta, Cloudflare palvelintilan osalta, Ahrefs ja PostHog analytiikan osalta ja Google analytiikan, suostumusten ja mainonnan osalta. Nämä palveluntarjoajat voivat käsitellä tietoja muissa maissa omien tietosuojaehtojensa mukaisesti."
           },
           {
             "p": "Kun avaat artikkelin tai tykkäät siitä, Supabase tallentaa kustakin artikkelista vain katselukertojen kokonaismäärän ja tykkäysten kokonaismäärän sekä viimeisimmän muutoksen ajan, ilman kävijän tunnistetta."

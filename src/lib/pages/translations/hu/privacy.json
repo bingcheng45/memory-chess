@@ -1,6 +1,6 @@
 {
-  "sourceHash": "f260b577b05e2e71f6c724e36103144f0f203d4f93e76f8466d3b2810bb812a8",
-  "approvedHash": "f9b04d84d665d19b692c9ba7361d8ae196a1ff75c4b90dccfb930c026d0cf014",
+  "sourceHash": "9e03dd9f979c09a43d4ed0494615297aeb7caae755f6c328c38c33f612640254",
+  "approvedHash": "287faac7b77c85f64b6527362c0434cb97b1832917ed2b84b2cbb7c345f818c7",
   "sameAsEnglish": [],
   "text": {
     "meta": {
@@ -35,6 +35,7 @@
           {
             "ul": [
               "<b>Kapcsolatfelvételi üzenetek:</b> a neved, az e-mail-címed, a megkeresés típusa és az üzeneted, amikor a kapcsolatfelvételi űrlapot használod.",
+              "<b>A Pro korai hozzáférési listája:</b> az e-mail-címed, csak ha beírod a fejlődési oldalad Pro sorába. Egyetlen dologra használjuk: hogy egyszer írjunk neked, amikor a Memory Chess Pro elindul. A Google Sheetsben tároljuk a kapcsolatfelvételi üzenetek mellett, és soha nem küldjük el az analitikai eszközeinknek. Töröljük, ha kéred a kapcsolatfelvételi űrlapon vagy e-mailben a(z) <mail>{email}</mail> címen. A Google Analytics és a PostHog eseményt kap, amikor az űrlap megnyílik és amikor elküldöd, és ez csak azt jelzi, hogy sikerült-e menteni.",
               "<b>Visszajelzés a játékról:</b> a csillagos értékelésed, a nem kötelező megjegyzéseid és a játék adatai, például a pontosság, a nehézség, a bábuk száma és a teljesítési idők. Ez a visszajelzési űrlap nem kéri a neved vagy az e-mail-címed.",
               "<b>Ranglista-bejegyzések:</b> a választott játékosneved, a beküldött pontszám adatai, az akkori képességpontszámod és a választott ország, ha választasz. Ezek nyilvánosan megjelennek, ezért kérjük, ne használd a valódi neved, ha inkább titokban tartanád. Amikor csatlakozol a napi táblához, az űrlap országot javasol abból az országból, ahonnan a kapcsolatod érkezik, és amelyet a tárhelyszolgáltatónk jelez; ezt a becslést nem tároljuk, és az általad választott ország kerül mentésre."
             ]
@@ -131,7 +132,7 @@
             "p": "Az adatokat arra használjuk, hogy biztosítsuk és védjük a Memory Chess-t, kiszámítsuk az eredményeket, közzétegyük a ranglistára beküldött pontszámokat, válaszoljunk a kapcsolatfelvételi üzenetekre, áttekintsük a visszajelzéseket, mérjük az oldal teljesítményét, megelőzzük a visszaéléseket, és hirdetésekkel támogassuk az oldalt. Az általad beküldött elérhetőségeket és visszajelzéseket nem adjuk el."
           },
           {
-            "p": "Az adatokat szolgáltatók csak ott kezelik, ahol szükséges: a Google Sheets a kapcsolatfelvételi üzenetekhez és a játékról szóló visszajelzésekhez, a Supabase a játékstatisztikákhoz, a ranglista-bejegyzésekhez, valamint a cikkek megtekintési és kedvelési összesítéseihez, a Cloudflare a tárhelyszolgáltatáshoz, az Ahrefs és a PostHog az analitikához, a Google pedig az analitikához, a hozzájárulás kezeléséhez és a hirdetésekhez. Ezek a szolgáltatók más országokban is kezelhetnek adatokat, saját adatvédelmi feltételeik szerint."
+            "p": "Az adatokat szolgáltatók csak ott kezelik, ahol szükséges: a Google Sheets a kapcsolatfelvételi üzenetekhez, a játékról szóló visszajelzésekhez és a Pro korai hozzáférési listájához, a Supabase a játékstatisztikákhoz, a ranglista-bejegyzésekhez, valamint a cikkek megtekintési és kedvelési összesítéseihez, a Cloudflare a tárhelyszolgáltatáshoz, az Ahrefs és a PostHog az analitikához, a Google pedig az analitikához, a hozzájárulás kezeléséhez és a hirdetésekhez. Ezek a szolgáltatók más országokban is kezelhetnek adatokat, saját adatvédelmi feltételeik szerint."
           },
           {
             "p": "Amikor megnyitsz vagy kedvelsz egy cikket, a Supabase cikkenként csak a megtekintések és a kedvelések összesített számát tárolja, az utolsó változás időpontjával, látogatóazonosító nélkül."

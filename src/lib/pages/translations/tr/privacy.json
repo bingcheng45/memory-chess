@@ -1,6 +1,6 @@
 {
-  "sourceHash": "f260b577b05e2e71f6c724e36103144f0f203d4f93e76f8466d3b2810bb812a8",
-  "approvedHash": "5b3328eb43c0af038ba00cc695b637eee343baa21935dd5eeb2ac94f109fe51f",
+  "sourceHash": "9e03dd9f979c09a43d4ed0494615297aeb7caae755f6c328c38c33f612640254",
+  "approvedHash": "5c0efda1a4da200ca7a8f056fc05741149d2ee070ba2e0955e32eee54788560a",
   "sameAsEnglish": [],
   "text": {
     "meta": {
@@ -35,6 +35,7 @@
           {
             "ul": [
               "<b>İletişim mesajları:</b> iletişim formunu kullandığında adın, e-posta adresin, konu türü ve mesajın.",
+              "<b>Pro erken erişim listesi:</b> e-posta adresin, yalnızca ilerleme sayfandaki Pro satırına yazarsan. Onu tek bir iş için kullanırız: Memory Chess Pro açıldığında sana bir kez e-posta göndermek. İletişim mesajlarının yanında Google Sheets içinde saklanır ve analiz araçlarımıza asla gönderilmez. İletişim formu üzerinden ya da <mail>{email}</mail> adresine e-posta göndererek istediğinde onu sileriz. Form açıldığında ve gönderildiğinde Google Analytics ve PostHog, yalnızca kaydedilip kaydedilmediğini söyleyen bir olay alır.",
               "<b>Oyun görüşleri:</b> yıldız puanın, isteğe bağlı yorumların ve isabet, zorluk, taş sayısı ve tamamlama süreleri gibi oyun ayrıntıları. Bu görüş formu adını veya e-posta adresini istemez.",
               "<b>Sıralama kayıtları:</b> seçtiğin oyuncu adı, gönderdiğin skor ayrıntıları, o andaki beceri puanın ve bir ülke seçtiysen seçtiğin ülke. Bunlar herkese açık olarak gösterilir; bu yüzden gizli tutmayı tercih ediyorsan lütfen gerçek adını kullanma. Günlük tahtaya katıldığında form, bağlantının geldiği ve barındırma sağlayıcımızın bildirdiği ülkeye göre bir ülke önerir; bu tahmini saklamıyoruz ve kaydedilen ülke senin seçtiğin ülkedir."
             ]
@@ -131,7 +132,7 @@
             "p": "Bilgileri Memory Chess'i sunmak ve güvenliğini sağlamak, sonuçları hesaplamak, gönderilen sıralama skorlarını yayımlamak, iletişim mesajlarına yanıt vermek, görüşleri incelemek, site performansını ölçmek, kötüye kullanımı önlemek ve siteyi reklamlarla desteklemek için kullanırız. Gönderdiğin iletişim bilgilerini veya görüşleri satmayız."
           },
           {
-            "p": "Veriler yalnızca gerektiğinde hizmet sağlayıcılar tarafından işlenir: iletişim mesajları ve oyun görüşleri için Google Sheets; oyun istatistikleri, sıralama kayıtları ve makale görüntüleme ve beğeni toplamları için Supabase; barındırma için Cloudflare; analitik için Ahrefs ve PostHog; analitik, rıza ve reklam için Google. Bu sağlayıcılar verileri kendi gizlilik koşulları kapsamında başka ülkelerde işleyebilir."
+            "p": "Veriler yalnızca gerektiğinde hizmet sağlayıcılar tarafından işlenir: iletişim mesajları, oyun görüşleri ve Pro erken erişim listesi için Google Sheets; oyun istatistikleri, sıralama kayıtları ve makale görüntüleme ve beğeni toplamları için Supabase; barındırma için Cloudflare; analitik için Ahrefs ve PostHog; analitik, rıza ve reklam için Google. Bu sağlayıcılar verileri kendi gizlilik koşulları kapsamında başka ülkelerde işleyebilir."
           },
           {
             "p": "Bir makaleyi açtığında veya beğendiğinde Supabase, her makale için yalnızca toplam görüntüleme ve toplam beğeni sayısını, son değişikliğin zamanıyla birlikte ve hiçbir ziyaretçi tanımlayıcısı olmadan saklar."

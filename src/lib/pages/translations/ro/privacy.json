@@ -1,6 +1,6 @@
 {
-  "sourceHash": "f260b577b05e2e71f6c724e36103144f0f203d4f93e76f8466d3b2810bb812a8",
-  "approvedHash": "1b960bae1805598ea033dc7cbd73565aaac0205082d3cdba497c9e89fbc65779",
+  "sourceHash": "9e03dd9f979c09a43d4ed0494615297aeb7caae755f6c328c38c33f612640254",
+  "approvedHash": "d86636aac5f0a48050da4db0b5b5dc90f0f33787bec9bc9a259fe6690e36afb5",
   "sameAsEnglish": [],
   "text": {
     "meta": {
@@ -35,6 +35,7 @@
           {
             "ul": [
               "<b>Mesaje de contact:</b> numele tău, adresa de e-mail, tipul solicitării și mesajul, atunci când folosești formularul de contact.",
+              "<b>Lista de acces anticipat la Pro:</b> adresa ta de e-mail, doar dacă o introduci în rândul Pro de pe pagina ta de progres. O folosim pentru un singur lucru: să îți scriem o dată, când se lansează Memory Chess Pro. Este păstrată în Google Sheets lângă mesajele de contact și nu este trimisă niciodată instrumentelor noastre de analiză. O ștergem când ne ceri acest lucru prin formularul de contact sau prin e-mail la <mail>{email}</mail>. Google Analytics și PostHog primesc un eveniment când formularul se deschide și când este trimis, care spune doar dacă a fost salvat.",
               "<b>Păreri despre joc:</b> numărul de stele pe care îl acorzi, comentariile opționale și detalii despre joc, precum precizia, dificultatea, numărul de piese și timpii de finalizare. Acest formular de păreri nu îți cere numele sau adresa de e-mail.",
               "<b>Intrări în clasament:</b> numele de jucător pe care îl alegi, detaliile scorului pe care îl trimiți, ratingul tău de abilitate din acel moment și țara pe care o alegi, dacă alegi una. Acestea sunt afișate public, așa că te rugăm să nu folosești numele tău real dacă preferi să rămână privat. Când intri în tabla zilei, formularul îți sugerează o țară pe baza țării din care provine conexiunea ta, raportată de furnizorul nostru de găzduire; nu stocăm această estimare, iar țara salvată este cea pe care o alegi tu."
             ]
@@ -131,7 +132,7 @@
             "p": "Folosim informațiile pentru a oferi și a securiza Memory Chess, a calcula rezultatele, a publica scorurile trimise în clasament, a răspunde la mesajele de contact, a analiza părerile primite, a măsura performanța site-ului, a preveni abuzurile și a susține site-ul prin publicitate. Nu vindem datele de contact sau părerile pe care ni le trimiți."
           },
           {
-            "p": "Datele sunt gestionate de furnizori de servicii doar acolo unde este nevoie: Google Sheets pentru mesajele de contact și părerile despre joc, Supabase pentru statisticile jocului, intrările din clasament și totalurile de vizualizări și aprecieri ale articolelor, Cloudflare pentru găzduire, Ahrefs și PostHog pentru analiza traficului și Google pentru analiza traficului, consimțământ și publicitate. Acești furnizori pot prelucra date în alte țări, conform propriilor termeni de confidențialitate."
+            "p": "Datele sunt gestionate de furnizori de servicii doar acolo unde este nevoie: Google Sheets pentru mesajele de contact, părerile despre joc și lista de acces anticipat la Pro, Supabase pentru statisticile jocului, intrările din clasament și totalurile de vizualizări și aprecieri ale articolelor, Cloudflare pentru găzduire, Ahrefs și PostHog pentru analiza traficului și Google pentru analiza traficului, consimțământ și publicitate. Acești furnizori pot prelucra date în alte țări, conform propriilor termeni de confidențialitate."
           },
           {
             "p": "Când deschizi sau apreciezi un articol, Supabase stochează doar un total al vizualizărilor și un total al aprecierilor pentru fiecare articol, cu momentul ultimei modificări și fără niciun identificator al vizitatorului."

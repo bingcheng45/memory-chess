@@ -339,6 +339,20 @@ describe("GameResult", () => {
     expect(screen.getByLabelText("Player name")).toBeInTheDocument();
   });
 
+  it("offers no leaderboard and sends nothing to the server in the CrazyGames build, which has none", async () => {
+    window.memoryChessCrazyGames = Promise.resolve(null);
+    try {
+      render(<GameResult onTryAgain={jest.fn()} onNewGame={jest.fn()} onPlay={jest.fn()} />);
+      await act(async () => {});
+
+      expect(screen.queryByRole("button", { name: "Submit your score" })).not.toBeInTheDocument();
+      expect(claimBanner()).toBeNull();
+      expect(global.fetch).not.toHaveBeenCalled();
+    } finally {
+      delete window.memoryChessCrazyGames;
+    }
+  });
+
   describe("the article tile", () => {
     const TILE_ARTICLES = [0, 1, 2].map((index) => tileArticleOf(makeArticle(index)));
     const shownSlug = () =>

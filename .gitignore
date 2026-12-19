@@ -20,6 +20,9 @@
 # production
 /build
 
+# CrazyGames upload (npm run build:crazygames)
+/dist
+
 # misc
 .DS_Store
 *.pem

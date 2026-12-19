@@ -11,8 +11,8 @@ describe("feedbackDue", () => {
     expect(feedbackDue(before(0), TODAY, NOW)).toBe(false);
   });
 
-  it("waits through the fourth round of the first day and asks on the fifth", () => {
-    expect(feedbackDue(before(3, "2026-10-18"), TODAY, NOW)).toBe(false);
+  it("asks from the second round of the first day", () => {
+    expect(feedbackDue(before(1, "2026-10-18"), TODAY, NOW)).toBe(true);
     expect(feedbackDue(before(4, "2026-10-18"), TODAY, NOW)).toBe(true);
   });
 

@@ -6,6 +6,13 @@ import type { PieceColor, PieceType } from "@/types/chess";
 import type { GameHistory, GameState } from "@/lib/types/game";
 import { localDayOf } from "@/lib/lab/record";
 
+let mockDisclosed = true;
+jest.mock("@/lib/analytics/returnVisitDisclosure", () => ({
+  get RETURN_VISIT_DISCLOSED() {
+    return mockDisclosed;
+  },
+}));
+
 const store = () => useGameStore.getState();
 const boardPlacement = (fen: string) => fen.split(" ")[0];
 
@@ -31,7 +38,8 @@ describe("starting a round", () => {
   afterEach(() => store().resetGame());
 
   it("studies a validated position with the requested piece count, at the round's own settings", () => {
-    store().startGame(12, 8, "game_form");
+    store().countInGame(12, 8, "game_form");
+    store().endCountdown();
 
     const { gameState, round } = store();
     expect(round.phase).toBe("study");
@@ -42,33 +50,38 @@ describe("starting a round", () => {
   });
 });
 
-describe("a first round's intro", () => {
+describe("starting a round", () => {
   afterEach(() => {
     store().resetGame();
     Reflect.deleteProperty(window, "gtag");
     jest.restoreAllMocks();
   });
 
-  it("sends round_intro_view when the intro shows and round_start when Start is pressed, not again when study begins", () => {
+  it("counts a round from a link in for three seconds with no Start, and sends round_start once as study begins", () => {
     const gtag = jest.fn();
     window.gtag = gtag;
     let clock = 1_000;
     jest.spyOn(performance, "now").mockImplementation(() => clock);
 
-    store().prepareGame(3, 10, "home_quick");
-    const atIntro = [...gtag.mock.calls];
-    store().beginRound();
-    const atStart = [...gtag.mock.calls];
+    store().countInGame(3, 10, "home_quick");
+    const counting = store().round;
+    const atCountIn = gtag.mock.calls.length;
     clock = 4_050;
     store().endCountdown();
 
-    expect(atIntro).toEqual([["event", "round_intro_view", { piece_count: 3, memorize_time: 10, round_source: "home_quick" }]]);
-    expect(atStart).toEqual([
-      ["event", "round_intro_view", { piece_count: 3, memorize_time: 10, round_source: "home_quick" }],
-      ["event", "round_start", { piece_count: 3, memorize_time: 10, round_source: "home_quick" }],
-    ]);
+    expect(counting.phase === "countdown" && counting.endsAt).toBe(4_000);
+    expect(atCountIn).toBe(0);
     expect(store().round.phase).toBe("study");
-    expect(gtag.mock.calls).toHaveLength(2);
+    expect(gtag.mock.calls).toEqual([["event", "round_start", { piece_count: 3, memorize_time: 10, round_source: "home_quick" }]]);
+  });
+
+  it("counts a review board in on its own position", () => {
+    const board = { kind: "review", fen: "4k3/8/8/3q4/8/5N2/8/4K3 w - - 0 1", reviewOf: "first-round", firstDay: "2026-10-06", step: 1 } as const;
+
+    store().countInGame(3, 10, "review", board);
+    store().endCountdown();
+
+    expect(store().gameState.originalPosition).toBe(board.fen);
   });
 
   it("keeps a daily board's round_start at the end of its countdown, with no intro event", () => {
@@ -141,14 +154,17 @@ describe("reporting a round", () => {
     const gtag = jest.fn();
     window.gtag = gtag;
 
-    store().startGame(6, 10, "home_quick");
+    store().countInGame(6, 10, "home_quick");
+    store().endCountdown();
 
     expect(gtag.mock.calls).toEqual([["event", "round_start", { piece_count: 6, memorize_time: 10, round_source: "home_quick" }]]);
   });
 
   it("sends round_complete once when the round is scored, with what the player got right, and no other event", () => {
     const gtag = jest.fn();
-    store().startGame(6, 10, "plan");
+    useGameStore.setState({ firstRoundDay: null, roundsPlayed: 0, certainty: { rd: 350, rounds: 0 }, history: [] });
+    store().countInGame(6, 10, "plan");
+    store().endCountdown();
     const [square, piece] = Object.entries(target())[0] as [SquareName, LabPiece];
     store().dispatch({ type: "studyEnded", now: performance.now() });
     place(square, piece.type, piece.color);
@@ -158,14 +174,30 @@ describe("reporting a round", () => {
     store().submitSolution();
 
     expect(gtag.mock.calls).toEqual([
-      ["event", "round_complete", { piece_count: 6, memorize_time: 10, correct_pieces: 1, accuracy: 17, round_source: "plan" }],
+      ["set", "user_properties", { result_view: "side" }],
+      [
+        "event",
+        "round_complete",
+        {
+          piece_count: 6,
+          memorize_time: 10,
+          correct_pieces: 1,
+          accuracy: 17,
+          round_source: "plan",
+          result_view: "side",
+          days_since_first_round: 0,
+          rounds_played: "1",
+          board_type: "free",
+        },
+      ],
     ]);
   });
 });
 
 describe("the player's rebuild", () => {
   beforeEach(() => {
-    store().startGame(6, 10, "game_form");
+    store().countInGame(6, 10, "game_form");
+    store().endCountdown();
     store().dispatch({ type: "studyEnded", now: performance.now() });
   });
 
@@ -216,11 +248,13 @@ describe("ending study early", () => {
   it("keeps the time the player actually looked, and never more than the round gave", () => {
     let clock = 0;
     jest.spyOn(performance, "now").mockImplementation(() => clock);
-    store().startGame(6, 10, "game_form");
+    store().countInGame(6, 10, "game_form");
+    store().endCountdown();
     store().dispatch({ type: "studyEnded", now: 3250 });
     store().submitSolution(5250);
     const early = store().gameState;
-    store().startGame(6, 10, "try_again");
+    store().countInGame(6, 10, "try_again");
+    store().endCountdown();
     clock = 100;
     store().dispatch({ type: "studyEnded", now: 60000 });
     store().submitSolution(64000);
@@ -240,7 +274,8 @@ describe("scoring and the skill rating", () => {
   it("scores a new player's perfect rebuild as a provisional round, raises the rating and the streak, and leaves the round on its score", () => {
     jest.spyOn(performance, "now").mockReturnValue(0);
     useGameStore.setState(({ gameState }) => ({ history: [], certainty: { rd: 350, rounds: 0 }, gameState: { ...gameState, skillRating: 1000, streak: 0 } }));
-    store().startGame(6, 10, "game_form");
+    store().countInGame(6, 10, "game_form");
+    store().endCountdown();
     store().dispatch({ type: "studyEnded", now: 10000 });
     for (const [square, piece] of Object.entries(target()) as [SquareName, LabPiece][]) place(square, piece.type, piece.color, 11000);
     store().submitSolution(14000);
@@ -263,7 +298,8 @@ describe("scoring and the skill rating", () => {
 
   it("restarts a placement with a new position at the same settings after a count-in, rating untouched", () => {
     useGameStore.setState(({ gameState }) => ({ gameState: { ...gameState, skillRating: 1234, streak: 3 } }));
-    store().startGame(6, 10, "game_form");
+    store().countInGame(6, 10, "game_form");
+    store().endCountdown();
     store().dispatch({ type: "studyEnded", now: performance.now() });
     store().countInGame(6, 10, "try_again");
     const counting = store().round.phase;
@@ -294,20 +330,23 @@ describe("remembering the last settings played", () => {
   });
 
   it("records the settings a round was started with", () => {
-    useGameStore.getState().startGame(12, 8, "game_form");
+    useGameStore.getState().countInGame(12, 8, "game_form");
+    useGameStore.getState().endCountdown();
 
     expect(useGameStore.getState().lastSettings).toEqual({ pieceCount: 12, memorizeTime: 8 });
   });
 
   it("keeps the last settings through a new-game reset", () => {
-    useGameStore.getState().startGame(12, 8, "game_form");
+    useGameStore.getState().countInGame(12, 8, "game_form");
+    useGameStore.getState().endCountdown();
     useGameStore.getState().resetGame();
 
     expect(useGameStore.getState().lastSettings).toEqual({ pieceCount: 12, memorizeTime: 8 });
   });
 
   it("keeps custom settings of 3 pieces at 18 seconds through a new-game reset", () => {
-    useGameStore.getState().startGame(3, 18, "game_form");
+    useGameStore.getState().countInGame(3, 18, "game_form");
+    useGameStore.getState().endCountdown();
     expect(useGameStore.getState().lastSettings).toEqual({ pieceCount: 3, memorizeTime: 18 });
 
     useGameStore.getState().resetGame();
@@ -316,7 +355,8 @@ describe("remembering the last settings played", () => {
   });
 
   it("persists the last settings", () => {
-    useGameStore.getState().startGame(7, 9, "game_form");
+    useGameStore.getState().countInGame(7, 9, "game_form");
+    useGameStore.getState().endCountdown();
 
     const { partialize } = useGameStore.persist.getOptions();
     expect(partialize!(useGameStore.getState())).toMatchObject({
@@ -361,12 +401,55 @@ describe("remembering the last settings played", () => {
   });
 });
 
+describe("remembering how the result is shown", () => {
+  const STORAGE_KEY = "memory-chess-storage";
+
+  const rehydrateFrom = async (resultView: unknown) => {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({ state: { resultView }, version: 3 }));
+    await useGameStore.persist.rehydrate();
+    return useGameStore.getState().resultView;
+  };
+
+  afterEach(() => {
+    useGameStore.setState({ resultView: "side" });
+    localStorage.clear();
+  });
+
+  it("keeps the chosen view in storage and reads it back", async () => {
+    useGameStore.getState().setResultView("overlay");
+
+    expect(JSON.parse(localStorage.getItem(STORAGE_KEY)!).state.resultView).toBe("overlay");
+    await expect(rehydrateFrom("overlay")).resolves.toBe("overlay");
+  });
+
+  it("sends result_view_select and sets the user property when the player switches views", () => {
+    const gtag = jest.fn();
+    window.gtag = gtag;
+
+    useGameStore.getState().setResultView("overlay");
+    useGameStore.getState().setResultView("overlay");
+
+    expect(gtag.mock.calls).toEqual([
+      ["set", "user_properties", { result_view: "overlay" }],
+      ["event", "result_view_select", { result_view: "overlay" }],
+    ]);
+    Reflect.deleteProperty(window, "gtag");
+  });
+
+  it.each([undefined, "sideways", 3])("shows the boards side by side when storage holds %p", async (stored) => {
+    useGameStore.setState({ resultView: "overlay" });
+
+    await expect(rehydrateFrom(stored)).resolves.toBe("side");
+  });
+});
+
 const STORAGE_KEY = "memory-chess-storage";
 const storedState = () => JSON.parse(localStorage.getItem(STORAGE_KEY)!).state;
 
 /** Plays a round from a clock at 0: studies for `studyMs`, rebuilds `correct` of the pieces and submits `solveMs` later. */
 function playRound({ pieceCount, solveMs, correct = pieceCount, studyMs = 10000 }: { pieceCount: number; solveMs: number; correct?: number; studyMs?: number }) {
-  store().startGame(pieceCount, 10, "game_form");
+  store().countInGame(pieceCount, 10, "game_form");
+  store().endCountdown();
   store().dispatch({ type: "studyEnded", now: studyMs });
   for (const [square, piece] of (Object.entries(target()) as [SquareName, LabPiece][]).slice(0, correct)) {
     place(square, piece.type, piece.color, studyMs);
@@ -386,6 +469,8 @@ const SETTLED = { rd: 47, rounds: 100 };
 const freshPlayer = () =>
   useGameStore.setState({
     freeSkipDay: null,
+    firstRoundDay: null,
+    roundsPlayed: 0,
     certainty: NEW_CERTAINTY,
     history: [],
     gameState: { pieceCount: 8, memorizeTime: 10, currentLevel: 1, level: 1, skillRating: 1000, streak: 0 },
@@ -774,7 +859,8 @@ describe("the day's free skip", () => {
   it("leaves an empty review unrated without spending the free skip", () => {
     jest.spyOn(Date, "now").mockReturnValue(TODAY);
     const fen = "8/8/8/8/8/8/8/K6k w - - 0 1";
-    store().startGame(2, 10, "review", { kind: "review", fen, reviewOf: "first", firstDay: "2026-10-01", step: 0 });
+    store().countInGame(2, 10, "review", { kind: "review", fen, reviewOf: "first", firstDay: "2026-10-01", step: 0 });
+    store().endCountdown();
     store().dispatch({ type: "studyEnded", now: 10000 });
     store().submitSolution(12000);
     const review = store().gameState;
@@ -839,5 +925,191 @@ describe("giving a stored rating its uncertainty", () => {
 
   it("starts a player with no rated rounds as a new player", async () => {
     await expect(rehydrateFrom(1300, [row(0, 83, false)])).resolves.toEqual({ rating: 1000, certainty: { rd: 350, rounds: 0 }, history: 1 });
+  });
+});
+
+describe("marking a return visit on round_complete", () => {
+  let gtag: jest.Mock;
+  const sent = () => gtag.mock.calls.filter(([, name]) => name === "round_complete").map(([, , params]) => params);
+  const returnParams = () => sent().map(({ days_since_first_round, rounds_played, board_type }) => [days_since_first_round, rounds_played, board_type]);
+  const playedOn = (at: number) => {
+    jest.spyOn(Date, "now").mockReturnValue(at);
+    playRound({ pieceCount: 2, solveMs: 4000 });
+  };
+  const HOUR_MS = 60 * 60 * 1000;
+
+  beforeEach(() => {
+    gtag = jest.fn();
+    window.gtag = gtag;
+    jest.spyOn(performance, "now").mockReturnValue(0);
+    localStorage.clear();
+    freshPlayer();
+  });
+
+  afterEach(() => {
+    mockDisclosed = true;
+    store().resetGame();
+    Reflect.deleteProperty(window, "gtag");
+    jest.restoreAllMocks();
+    freshPlayer();
+    localStorage.clear();
+  });
+
+  it("sends no return-visit params and saves no day or count while the privacy page does not name them", () => {
+    mockDisclosed = false;
+    playedOn(TODAY);
+    playedOn(TODAY + DAY_MS);
+
+    expect(sent().map((params) => Object.keys(params).filter((key) => ["days_since_first_round", "rounds_played", "board_type"].includes(key)))).toEqual([[], []]);
+    expect([storedState().firstRoundDay, storedState().roundsPlayed]).toEqual([null, 0]);
+  });
+
+  it("counts the days from the first round's day: 0 later the same day, 1 the next day and 7 a week on", () => {
+    playedOn(TODAY);
+    playedOn(TODAY + 6 * HOUR_MS);
+    playedOn(TODAY + DAY_MS);
+    playedOn(TODAY + 7 * DAY_MS);
+
+    expect(returnParams()).toEqual([
+      [0, "1", "free"],
+      [0, "2-5", "free"],
+      [1, "2-5", "free"],
+      [7, "2-5", "free"],
+    ]);
+    expect(storedState()).toMatchObject({ firstRoundDay: "2026-10-14", roundsPlayed: 4 });
+  });
+
+  it("groups the rounds played as 1, 2-5 and 6+", () => {
+    for (let i = 0; i < 6; i++) playedOn(TODAY);
+
+    expect(sent().map(({ rounds_played }) => rounds_played)).toEqual(["1", "2-5", "2-5", "2-5", "2-5", "6+"]);
+  });
+
+  it("marks today's daily board as daily and a review or a random board as free", () => {
+    jest.spyOn(Date, "now").mockReturnValue(TODAY);
+    store().countInGame(3, 10, "daily", { kind: "daily", day: "2026-10-14", fen: "4k3/8/8/8/8/8/8/R3K3 w - - 0 1" });
+    store().endCountdown();
+    store().dispatch({ type: "studyEnded", now: 10000 });
+    store().submitSolution(12000);
+    store().countInGame(2, 10, "review", { kind: "review", fen: "8/8/8/8/8/8/8/K6k w - - 0 1", reviewOf: "first", firstDay: "2026-10-01", step: 0 });
+    store().endCountdown();
+    store().dispatch({ type: "studyEnded", now: 10000 });
+    store().submitSolution(12000);
+    playRound({ pieceCount: 2, solveMs: 4000 });
+
+    expect(sent().map(({ round_source, board_type }) => [round_source, board_type])).toEqual([
+      ["daily", "daily"],
+      ["review", "free"],
+      ["game_form", "free"],
+    ]);
+  });
+
+  it("sends unknown days, never a guess, for a record saved before the first round's day was kept, and counts on from its rated rounds", async () => {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({ state: { gameState: { skillRating: 1300, streak: 2 }, certainty: { rd: 120, rounds: 4 } }, version: 3 }));
+    await useGameStore.persist.rehydrate();
+    const restored = { rating: store().gameState.skillRating, certainty: store().certainty, firstRoundDay: store().firstRoundDay, roundsPlayed: store().roundsPlayed };
+
+    playedOn(TODAY);
+    playedOn(TODAY + 7 * DAY_MS);
+
+    expect(restored).toEqual({ rating: 1300, certainty: { rd: 120, rounds: 4 }, firstRoundDay: null, roundsPlayed: 0 });
+    expect(returnParams()).toEqual([
+      ["unknown", "2-5", "free"],
+      ["unknown", "6+", "free"],
+    ]);
+    expect([storedState().firstRoundDay, storedState().roundsPlayed]).toEqual(["unknown", 6]);
+  });
+
+  it("sends unknown days, never today, for rounds played while the privacy page did not name them", async () => {
+    localStorage.setItem(
+      STORAGE_KEY,
+      JSON.stringify({ state: { gameState: { skillRating: 1100, streak: 0 }, certainty: { rd: 200, rounds: 3 }, firstRoundDay: null, roundsPlayed: 0 }, version: 4 }),
+    );
+    await useGameStore.persist.rehydrate();
+
+    playedOn(TODAY);
+
+    expect(returnParams()).toEqual([["unknown", "2-5", "free"]]);
+  });
+
+  it("saves no day or count for a record saved before the first round's day was kept, while the privacy page does not name them", async () => {
+    mockDisclosed = false;
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({ state: { gameState: { skillRating: 1300, streak: 2 }, certainty: { rd: 120, rounds: 4 } }, version: 3 }));
+    await useGameStore.persist.rehydrate();
+
+    expect([storedState().firstRoundDay ?? null, storedState().roundsPlayed ?? 0]).toEqual([null, 0]);
+  });
+
+  it.each([
+    ["no history key", { gameState: { skillRating: 1000, streak: 0 }, certainty: { rd: 350, rounds: 0 } }],
+    ["an empty history", { gameState: { skillRating: 1000, streak: 0 }, certainty: { rd: 350, rounds: 0 }, history: [] }],
+    ["no certainty yet", { gameState: { skillRating: 1000, streak: 0 } }],
+  ])("starts the count at the first finished round of a version 3 record with no rounds, %s, rather than leaving it unknown", async (_case, state) => {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({ state, version: 3 }));
+    await useGameStore.persist.rehydrate();
+    const restored = [store().firstRoundDay, store().roundsPlayed];
+
+    playedOn(TODAY);
+    playedOn(TODAY + 7 * DAY_MS);
+
+    expect(restored).toEqual([null, 0]);
+    expect(returnParams()).toEqual([
+      [0, "1", "free"],
+      [7, "2-5", "free"],
+    ]);
+    expect(storedState()).toMatchObject({ firstRoundDay: "2026-10-14", roundsPlayed: 2 });
+  });
+
+  it("keeps the first round's day unknown for a version 3 record whose only rounds are unrated history rows", async () => {
+    const unrated = { id: "r1", date: new Date(TODAY).toISOString(), pieceCount: 6, accuracy: 50, duration: 15 };
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({ state: { gameState: { skillRating: 1000, streak: 0 }, certainty: { rd: 350, rounds: 0 }, history: [unrated] }, version: 3 }));
+    await useGameStore.persist.rehydrate();
+
+    playedOn(TODAY);
+
+    expect(returnParams()).toEqual([["unknown", "1", "free"]]);
+  });
+
+  it.each([
+    ["a time instead of a day", "2026-10-14T09:00:00.000Z", null],
+    ["a number", 20261014, null],
+    ["kept", "2026-10-07", "2026-10-07"],
+  ])("restores a stored first round's day, %s", async (_case, stored, restored) => {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({ state: { firstRoundDay: stored, roundsPlayed: 3 }, version: 4 }));
+    await useGameStore.persist.rehydrate();
+
+    expect([store().firstRoundDay, store().roundsPlayed]).toEqual([restored, 3]);
+  });
+
+  it("adds only the first round's day and a count to the saved record, and no id, time or day to the event", () => {
+    playedOn(TODAY);
+    const [params] = sent();
+    const event = JSON.stringify(params);
+
+    expect(Object.keys(params).sort()).toEqual([
+      "accuracy",
+      "board_type",
+      "correct_pieces",
+      "days_since_first_round",
+      "memorize_time",
+      "piece_count",
+      "result_view",
+      "round_source",
+      "rounds_played",
+    ]);
+    expect(event).not.toContain(store().gameState.labRound!.facts.id);
+    expect(event).not.toContain(String(TODAY));
+    expect(event).not.toContain("2026-10-14");
+    expect(Object.keys(storedState()).sort()).toEqual([
+      "certainty",
+      "firstRoundDay",
+      "freeSkipDay",
+      "gameState",
+      "history",
+      "lastSettings",
+      "resultView",
+      "roundsPlayed",
+    ]);
+    expect([storedState().firstRoundDay, storedState().roundsPlayed]).toEqual(["2026-10-14", 1]);
   });
 });

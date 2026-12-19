@@ -4,12 +4,15 @@ const guide: LearnDocument = {
   meta: {
     slug: "how-to-see-the-whole-board-in-chess",
     title: "How to See the Whole Board in Chess",
+    searchTitle: "How to See the Whole Board in Chess: 5-Step Sweep",
     h1: "How to see the whole board in chess",
     description: "Learn how to see the whole board in chess by naming every piece on the four edges before each move. Then trace enemy lines after a capture or pawn move.",
+    searchDescription:
+      "To see the whole board in chess, sweep from the edges in before each move: name every piece on the a-file, h-file and back ranks, then trace enemy lines.",
     group: "board-vision",
     level: "beginner",
     publishedAt: "2026-03-24T00:00:00.000Z",
-    updatedAt: "2026-10-20T00:00:00.000Z",
+    updatedAt: "2026-12-17T00:00:00.000Z",
     questions: [
       "How do I see the whole board?",
       "How do I stop tunnel vision in chess?",
@@ -199,10 +202,10 @@ const guide: LearnDocument = {
           drills: [
             {
               title: "Edge-first recall round",
-              description: "Play 3 rounds of 12 pieces with 8 seconds to look, pressing Try again between rounds. During the look, read the edges first, then the middle. Place the edge pieces first. The result board rings each square you missed. You pass when no ring lands on an edge square.",
-              duration: "3 rounds, about 5 minutes",
+              description: "Play 3 rounds of 6 pieces with 15 seconds to look, pressing Try again between rounds. During the look, read the edges first, then the middle. Place the edge pieces first. The result board rings each square you missed. You pass when no ring lands on an edge square. Once you pass, try the 12-piece round at the end of this guide.",
+              duration: "3 rounds, about 3 minutes",
               goal: "Hold the edges and the middle at once instead of one cluster.",
-              play: { label: "Play 12 pieces, 8 seconds", pieceCount: 12, memorizeTime: 8 },
+              play: { label: "Play 6 pieces, 15 seconds", pieceCount: 6, memorizeTime: 15 },
             },
             {
               title: "Edge inventory",

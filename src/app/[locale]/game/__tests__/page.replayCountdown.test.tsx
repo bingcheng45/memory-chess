@@ -4,6 +4,8 @@ import { useGameStore } from "@/lib/store/gameStore";
 import { stopTimerSound } from "@/lib/utils/soundEffects";
 import GamePage from "@/app/[locale]/game/page";
 
+// Screen swaps wait for the next paint in the browser (afterNextPaint.test.ts); here they run at once.
+jest.mock("@/lib/utils/afterNextPaint", () => ({ afterNextPaint: (task: () => void) => task() }));
 jest.mock("@/lib/lab/recordRound", () => ({ recordLabRound: jest.fn() }));
 jest.mock("@/lib/utils/soundEffects", () => ({
   ...jest.requireActual("@/lib/utils/soundEffects"),
@@ -53,7 +55,6 @@ afterEach(() => {
 async function playToRebuild() {
   render(<GamePage />);
   await act(async () => {});
-  fireEvent.click(screen.getByText("Start", { selector: "button" }));
   act(() => useGameStore.getState().endCountdown());
   fireEvent.click(screen.getByText("Hide board", { selector: "button" }));
 }

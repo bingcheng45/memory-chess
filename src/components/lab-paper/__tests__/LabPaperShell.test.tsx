@@ -2,6 +2,7 @@ import type { AnchorHTMLAttributes } from "react";
 import { fireEvent, renderWithIntl, screen, within } from "@/test-utils/intl";
 import SiteFooter from "@/components/lab-paper/SiteFooter";
 import ChangelogBanner from "@/components/ui/ChangelogBanner";
+import { GAME_STORAGE_KEY } from "@/lib/game/configPrefill";
 import { CHANGELOG_DISMISSAL_STORAGE_KEY, LATEST_CHANGELOG_ENTRY } from "@/lib/changelog";
 import deMessages from "../../../../messages/de.json";
 
@@ -25,6 +26,7 @@ beforeEach(() => {
   jest.useFakeTimers();
   jest.setSystemTime(new Date(Date.parse(LATEST_CHANGELOG_ENTRY.publishedAt) + 24 * 60 * 60 * 1000));
   window.localStorage.clear();
+  window.localStorage.setItem(GAME_STORAGE_KEY, JSON.stringify({ state: { history: [{ id: "round-1" }] } }));
 });
 
 afterEach(() => {
@@ -47,11 +49,13 @@ describe("the footer the locale layout renders", () => {
       ["Learn", "/learn"],
       ["Articles", "/articles"],
       ["About", "/about"],
+      ["Blindfold chess", "/blindfold"],
       ["Changelog", "/changelog"],
       ["Contact us", "/contact-us"],
       ["Privacy", "/privacy"],
       ["Terms", "/terms"],
       ["Telegram", "https://t.me/TheMemoryChess"],
+      ["Support us", "https://ko-fi.com/bingcheng45"],
     ]);
     expect(within(footer).getByText("Recognition")).toBeInTheDocument();
     expect(within(footer).getAllByRole("img").map((badge) => new URL(badge.getAttribute("src")!).searchParams.get("theme"))).toEqual([
@@ -59,6 +63,7 @@ describe("the footer the locale layout renders", () => {
       "light",
     ]);
     expect(within(footer).getByRole("link", { name: "Follow us on Twitter/X" })).toHaveAttribute("href", "https://x.com/TheMemoryChess");
+    expect(within(footer).getByRole("link", { name: "TikTok" })).toHaveAttribute("href", "https://www.tiktok.com/@thememorychess.com");
     expect(within(footer).getByText(`© ${new Date().getFullYear()} Memory Chess. All rights reserved.`)).toBeInTheDocument();
   });
 

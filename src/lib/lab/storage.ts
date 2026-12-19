@@ -1,5 +1,6 @@
 import { withoutPlacements, type RoundRecord } from "./record";
 import { addToSummary, parseSummary, summarize, type LabSummary } from "./summary";
+import { seededSummary } from "./seed";
 import { browserIndexedDB } from "./support";
 
 const DB_NAME = "memory-chess-lab";
@@ -7,6 +8,8 @@ const DB_VERSION = 1;
 const STORE = "rounds";
 const BY_END = "endedAt";
 export const SUMMARY_KEY = "memory-chess-lab-summary";
+/** Set the first time the home page decides to play the 45-board intro, so it plays once per browser. */
+export const INTRO_SEEN_KEY = "memory-chess-home-intro-seen";
 const BACKUP_KEY = "memory-chess-lab-last-backup";
 const PERSIST_ASKED_KEY = "memory-chess-lab-persist-asked";
 const SUMMARY_LOCK = "memory-chess-lab";
@@ -306,19 +309,36 @@ export function createLabStore(deps: LabStoreDeps): LabStore {
 
 let browserStore: LabStore | null = null;
 
+function browserLocalStorage(): Storage | undefined {
+  try {
+    return window.localStorage;
+  } catch {
+    return undefined;
+  }
+}
+
+/** A `?lab-seed=` address replaces the summary before this page reads it; see seededSummary for where that is allowed. */
+function writeSeed(storage: Storage | undefined): void {
+  const seeded = seededSummary(new URL(window.location.href), new Date());
+  if (!seeded) return;
+  try {
+    storage?.setItem(SUMMARY_KEY, JSON.stringify(seeded));
+  } catch {
+    // A browser that refuses the write shows its own record, as without the seed.
+  }
+}
+
 export function labStore(): LabStore | null {
   if (typeof window === "undefined") return null;
-  browserStore ??= createLabStore({
-    indexedDB: browserIndexedDB(),
-    localStorage: (() => {
-      try {
-        return window.localStorage;
-      } catch {
-        return undefined;
-      }
-    })(),
-    storageManager: typeof navigator === "undefined" ? undefined : navigator.storage,
-    locks: typeof navigator === "undefined" ? undefined : navigator.locks,
-  });
+  if (!browserStore) {
+    const storage = browserLocalStorage();
+    writeSeed(storage);
+    browserStore = createLabStore({
+      indexedDB: browserIndexedDB(),
+      localStorage: storage,
+      storageManager: typeof navigator === "undefined" ? undefined : navigator.storage,
+      locks: typeof navigator === "undefined" ? undefined : navigator.locks,
+    });
+  }
   return browserStore;
 }

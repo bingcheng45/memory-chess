@@ -4,6 +4,9 @@ import { BOARD_SQUARES, type SquareName } from "@/lib/game/board";
 import { labPositionFromFen, roundReducer, type RoundAction, type RoundState } from "@/lib/round/round";
 import { RefusalAnnouncement, RoundBoard, RoundPalette } from "@/components/round/RoundBoard";
 import { ReadoutCard } from "@/components/round/ReadoutCard";
+import { trackEvent } from "@/lib/analytics/events";
+
+jest.mock("@/lib/analytics/events", () => ({ ...jest.requireActual("@/lib/analytics/events"), trackEvent: jest.fn() }));
 
 if (!("PointerEvent" in window)) {
   class PointerEventPolyfill extends MouseEvent {
@@ -205,6 +208,38 @@ describe("drag and drop", () => {
     expect(palette("black rook")).toHaveAccessibleName("black rook, 2 left");
   });
 
+  describe("released on the board's own border", () => {
+    const ON_BORDER = { clientX: -1, clientY: 5 };
+    afterEach(() => jest.restoreAllMocks());
+    beforeEach(() => {
+      const squares = document.elementFromPoint.bind(document);
+      jest.spyOn(Element.prototype, "getBoundingClientRect").mockImplementation(function (this: Element) {
+        const board = this.matches(".lab-board");
+        return { left: 0, top: 0, right: board ? 80 : 0, bottom: board ? 10 : 0, width: 0, height: 0, x: 0, y: 0, toJSON: () => ({}) };
+      });
+      Object.assign(document, {
+        elementFromPoint: (x: number, y: number) => (x < 0 && y < 10 ? document.querySelector(".lab-board") : squares(x, y)),
+      });
+    });
+
+    it("places a palette piece on the nearest square instead of dropping it", () => {
+      renderWithIntl(<Round initial={rebuilding()} />);
+
+      drag(palette("white knight"), [{ clientX: 300, clientY: 600 }, { clientX: 20, clientY: 40 }, ON_BORDER]);
+
+      expect(cell("a8")).toHaveAccessibleName("a8, white knight");
+    });
+
+    it("keeps a placed piece on the board instead of removing it", () => {
+      renderWithIntl(<Round initial={rebuilding({ type: "place", piece: { color: "black", type: "rook" }, square: "d8", now: 2000 })} />);
+
+      drag(cell("d8"), [pointOf("d8"), pointOf("b8"), ON_BORDER]);
+
+      expect(cell("a8")).toHaveAccessibleName("a8, black rook");
+      expect(palette("black rook")).toHaveAccessibleName("black rook, 1 left");
+    });
+  });
+
   it("puts everything back when Escape cancels the drag, and the release is not a tap", () => {
     renderWithIntl(<Round initial={rebuilding({ type: "place", piece: { color: "black", type: "rook" }, square: "a8", now: 2000 })} />);
     const init = { pointerId: 3, isPrimary: true, button: 0 };
@@ -238,7 +273,8 @@ describe("drag and drop", () => {
   it("with a finger, drops the piece where its ghost rides, above the finger", () => {
     renderWithIntl(<Round initial={rebuilding()} />);
     const init = { pointerId: 9, isPrimary: true, button: 0, pointerType: "touch" };
-    const fingerBelow = (square: SquareName) => ({ clientX: pointOf(square).clientX, clientY: pointOf(square).clientY + 36 });
+    // jsdom lays out nothing, so the ghost takes its 48px fallback and rides about 55px above the finger.
+    const fingerBelow = (square: SquareName) => ({ clientX: pointOf(square).clientX, clientY: pointOf(square).clientY + 55 });
 
     fireEvent.pointerDown(palette("white queen"), { ...init, clientX: 300, clientY: 600 });
     fireEvent.pointerMove(palette("white queen"), { ...init, ...fingerBelow("d1") });
@@ -247,17 +283,35 @@ describe("drag and drop", () => {
     expect(cell("d1")).toHaveAccessibleName("d1, white queen");
   });
 
-  it("cancels when the pointer capture is lost mid-drag, and the next press drags again", () => {
+  it("cancels when the pointer capture is lost mid-drag and no release follows, and the next press drags again", () => {
+    jest.useFakeTimers();
     renderWithIntl(<Round initial={rebuilding({ type: "place", piece: { color: "black", type: "rook" }, square: "a8", now: 2000 })} />);
     const init = { pointerId: 5, isPrimary: true, button: 0 };
 
     fireEvent.pointerDown(cell("a8"), { ...init, ...pointOf("a8") });
     fireEvent.pointerMove(cell("a8"), { ...init, ...pointOf("d8") });
     fireEvent.lostPointerCapture(cell("a8"), init);
+    act(() => {
+      jest.advanceTimersByTime(300);
+    });
     expect(document.querySelector(".lab-drag-ghost")).toBeNull();
     drag(cell("a8"), [pointOf("a8"), pointOf("e8")]);
 
     expect(cell("e8")).toHaveAccessibleName("e8, black rook");
+    jest.useRealTimers();
+  });
+
+  it("drops a piece whose release arrives just after the browser reported the capture lost", () => {
+    renderWithIntl(<Round initial={rebuilding()} />);
+    const init = { pointerId: 6, isPrimary: true, button: 0, pointerType: "mouse" };
+
+    fireEvent.pointerDown(palette("white king"), { ...init, clientX: 300, clientY: 600 });
+    fireEvent.pointerMove(palette("white king"), { ...init, ...pointOf("c3") });
+    fireEvent.lostPointerCapture(palette("white king"), init);
+    fireEvent.pointerUp(palette("white king"), { ...init, ...pointOf("c3") });
+
+    expect(cell("c3")).toHaveAccessibleName("c3, white king");
+    expect(document.querySelector(".lab-drag-ghost")).toBeNull();
   });
 
   it("treats a press on a placed piece that barely moves as a tap, which lifts it", () => {
@@ -397,6 +451,25 @@ describe("the scored board", () => {
     expect(cell("e2")).toHaveAccessibleName("e2, white king");
   });
 
+  it("shows each side of the round on its own named board, with no ghost or split square", () => {
+    const state = scored(["black", "rook", "a6"], ["white", "king", "e2"]);
+    renderWithIntl(
+      <>
+        <RoundBoard state={state} dispatch={() => {}} copy="game.round" lens="placed" label="Your board" />
+        <RoundBoard state={state} dispatch={() => {}} copy="game.round" lens="target" label="The position" />
+      </>,
+    );
+    const marks = (board: string) =>
+      ["a6", "e1", "e2"].map((square) => {
+        const node = screen.getByRole("group", { name: board }).querySelector(`[data-coordinate="${square}"]`);
+        return [node?.getAttribute("data-mark") ?? null, [...(node?.querySelectorAll(".lab-piece") ?? [])].map((piece) => piece.getAttribute("data-state"))];
+      });
+
+    expect(marks("Your board")).toEqual([["wrong", ["on"]], [null, []], ["wrong", ["on"]]]);
+    expect(marks("The position")).toEqual([["miss", ["on"]], ["miss", ["on"]], [null, []]]);
+    expect(document.querySelector("[data-split]")).toBeNull();
+  });
+
   it("adds the split square to the legend only when the board has one", () => {
     const expected = { pieceCount: 3, studyMs: 5000 };
     const { unmount } = renderWithIntl(
@@ -407,5 +480,53 @@ describe("the scored board", () => {
 
     renderWithIntl(<ReadoutCard state={scored(["white", "king", "e1"])} copy="game.round" expected={expected} />);
     expect(screen.queryByText("wrong piece: yours top left, correct bottom right")).toBeNull();
+  });
+});
+
+describe("placement events", () => {
+  const sent = () => jest.mocked(trackEvent).mock.calls.map(([event]) => event);
+  beforeEach(() => jest.mocked(trackEvent).mockClear());
+
+  it("sends how each piece reached the board, and nothing for a lift", () => {
+    renderWithIntl(<Round initial={rebuilding()} />);
+
+    fireEvent.click(palette("white knight"));
+    fireEvent.click(cell("b1"));
+    fireEvent.click(cell("c3"));
+    fireEvent.click(palette("white knight"));
+    fireEvent.click(cell("b1"));
+    drag(palette("black queen"), [{ clientX: 300, clientY: 600 }, { clientX: 320, clientY: 560 }, pointOf("d8")]);
+
+    expect(sent().filter((event) => event.name === "piece_place")).toEqual([
+      { name: "piece_place", params: { method: "tap", device: "pointer" } },
+      { name: "piece_place", params: { method: "tap", device: "pointer" } },
+      { name: "piece_place", params: { method: "drag", device: "pointer" } },
+    ]);
+    expect(cell("b1")).toHaveAccessibleName("b1, empty");
+  });
+
+  it("names a touch screen as touch", () => {
+    const coarse = jest.mocked(window.matchMedia).getMockImplementation();
+    jest.mocked(window.matchMedia).mockImplementation((query) => ({ ...coarse!(query), matches: query === "(pointer: coarse)" }));
+    renderWithIntl(<Round initial={rebuilding()} />);
+
+    fireEvent.click(palette("white rook"));
+    fireEvent.click(cell("a1"));
+    jest.mocked(window.matchMedia).mockImplementation(coarse);
+
+    expect(sent()).toEqual([
+      { name: "tap_to_place_select", params: { device: "touch" } },
+      { name: "piece_place", params: { method: "tap", device: "touch" } },
+    ]);
+  });
+
+  it("sends the first selection of a round once, however many pieces are picked after it", () => {
+    renderWithIntl(<Round initial={rebuilding()} />);
+
+    fireEvent.click(palette("white knight"));
+    fireEvent.click(palette("white knight"));
+    fireEvent.click(palette("black queen"));
+
+    expect(sent()).toEqual([{ name: "tap_to_place_select", params: { device: "pointer" } }]);
   });
 });

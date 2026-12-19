@@ -8,7 +8,7 @@ The core loop on `/game`. A player picks a difficulty, memorizes a random positi
 - `round-memorize` shows the position with a millisecond countdown and a meter; `Hide board` ends it early.
 - `round-place` recreates the position: pick one of the 12 palette pieces, tap squares; tapping a square with that piece, or with none selected, removes it. The eraser (`Clear board`) empties the board, and `Restart` starts a new position at the same setting. Pieces also drag (Pointer Events, mouse and touch): a palette piece onto a square places it, a placed piece onto another square moves it and replaces what stood there, and off the board removes it. A piece with every copy on the board is refused with a message over the palette, also spoken by the live region.
 - `round-submit` scores at once.
-- `round-result` shows accuracy, pieces correct, timings, `Try again`, `New game`, and `Submit to leaderboard`.
+- `round-result` shows accuracy, pieces correct, timings, `Try again`, `New game`, and, under the score, a claim line whose button reads `Claim it` or `Submit it` (`[data-result-claim] button`). The line is absent when the study was shorter than the study floor.
 - `round-article-tile` ends the result screen with one article set beside the round just played, with `Read the article` and `Try that drill`. Every locale that serves the articles shows it in its own language, which today is all 24.
 - `round-persist` updates the persisted skill rating and last-used configuration in localStorage.
 
@@ -53,7 +53,7 @@ node .claude/skills/verify-memory-chess/helpers/cdp.mjs \
 - Study auto-advances after `memorizeTime` seconds; read the position before the timer ends or use `Hide board` deterministically.
 - Wait for `#game-result-heading` after Submit, never a fixed sleep.
 - Sounds play on every phase change (`src/hooks/useRoundSounds.ts`); cdp.mjs launches Chrome with `--mute-audio`, so no action needed unless you bring your own browser.
-- A feedback dialog opens 800ms after a result screen from the fifth round of the player's first day, or the first round of a later day, and then not again for 24 hours (`feedbackDue` in `src/components/game/feedbackSchedule.ts`). It never opens on a first result. Without a lab record (blocked storage) it waits for the session's second result instead. It covers the page, the tile included. Close it with Escape, or set `localStorage["memory-chess-feedback-next-eligible-at"]` to a future time before the page loads.
+- A feedback dialog opens 800ms after a result screen from a player's second round, and then not again for 24 hours (`feedbackDue` in `src/components/game/feedbackSchedule.ts`). It never opens on a first result. Without a lab record (blocked storage) it waits for the session's second result instead. It covers the page, the tile included. Close it with Escape, or set `localStorage["memory-chess-feedback-next-eligible-at"]` to a future time before the page loads.
 - The tile is not in the served HTML. Its articles ride in the page's script payload, the 12 newest at most (`MAX_TILE_ARTICLES`), and it renders only on the result screen, so `ssr-words.sh` and the audit do not see it. `/game` serves the same word count with and without it.
 - The tile's article is random among the unopened ones, so a script that needs one article must open the others first. A fresh `cdp.mjs` run starts with nothing opened.
 - The result screen POSTs to `/api/game-stats`; without Supabase credentials that fails silently in the console and the round still scores. Do not treat that console error as a defect.

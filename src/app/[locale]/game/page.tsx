@@ -1,7 +1,7 @@
 'use client';
 
 import { lazy, Suspense, useState, useEffect, useLayoutEffect, useRef, useSyncExternalStore } from 'react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { useRouter } from '@/i18n/navigation';
 import { useGameStore } from '@/lib/store/gameStore';
 import GameConfig from '@/components/game/GameConfig';
@@ -15,13 +15,16 @@ import SoundSettings from '@/components/ui/SoundSettings';
 import { LabPaperHeader } from '@/components/lab-paper/LabPaperHeader';
 import { LAB_PAPER_CLASS } from '@/components/lab-paper/shell';
 import { playSound, stopTimerSound } from '@/lib/utils/soundEffects';
+import { afterNextPaint } from '@/lib/utils/afterNextPaint';
 import { useRoundSounds } from '@/hooks/useRoundSounds';
 import { PAGE_BELOW_BANNER_MIN_HEIGHT } from '@/lib/layout';
 import { warmLeaderboardCutoffs } from '@/lib/leaderboard/cutoffsClient';
 import { warmResultDeltas } from '@/components/game/resultDeltasWarm';
 import { roundSourceFrom, type RoundSource } from '@/lib/analytics/events';
-import { isBlindfoldSearch, ROUND_PARAMS } from '@/lib/game/roundLink';
+import { isBlindfoldSearch, ROUND_PARAM_NAMES, ROUND_PARAMS, roundSourceParam } from '@/lib/game/roundLink';
 import { GAME_CONFIG_RULES, parseGameSettings } from '@/lib/game/configPrefill';
+import { webApplicationNode } from '@/lib/seo/webApplication';
+import { usePortal } from '@/lib/portal';
 import '@/components/game/game-lab.css';
 // Loaded with the page, not with the result figures the round warms: Next commits a stylesheet a lazy chunk brings
 // through React, which holds the round's next render, the one that sizes the board, until the file arrives.
@@ -91,7 +94,7 @@ function readUrlRound(): UrlRound | null {
   const memorizeTimeParam = params.get(ROUND_PARAMS.memorizeTime);
   if (!pieceCountParam && !memorizeTimeParam) return null;
 
-  const source = roundSourceFrom(params.get(ROUND_PARAMS.source));
+  const source = roundSourceFrom(roundSourceParam(params));
   const settings = parseGameSettings(
     {
       pieceCount: pieceCountParam ? parseInt(pieceCountParam) : 8,
@@ -106,14 +109,13 @@ function readUrlRound(): UrlRound | null {
 /** A refresh then opens the configuration screen instead of restarting the round. */
 function clearRoundParams(): void {
   const params = new URLSearchParams(window.location.search);
-  if (!Object.values(ROUND_PARAMS).some((name) => params.has(name))) return;
-  Object.values(ROUND_PARAMS).forEach((name) => params.delete(name));
+  if (!ROUND_PARAM_NAMES.some((name) => params.has(name))) return;
+  ROUND_PARAM_NAMES.forEach((name) => params.delete(name));
   const query = params.toString();
   window.history.replaceState(window.history.state, '', `${window.location.pathname}${query ? `?${query}` : ''}${window.location.hash}`);
 }
 
 /** A board round is started with the same arguments it always was; only a blindfold round adds the mode. */
-const blindfoldArg = (blindfold: boolean | undefined) => (blindfold ? ([true] as const) : ([] as const));
 type StartRound = (pieceCount: number, memorizeTime: number, source: RoundSource, board?: SetBoard, blindfold?: boolean) => void;
 const startAs = (start: StartRound, blindfold: boolean | undefined, pieceCount: number, memorizeTime: number, source: RoundSource) =>
   blindfold ? start(pieceCount, memorizeTime, source, undefined, true) : start(pieceCount, memorizeTime, source);
@@ -126,12 +128,35 @@ const todayGate = (): GateFacts => {
   return { kind: 'daily', day, ...dailySettingOf(day) };
 };
 
+/** The portal's header: the name and the sound control, with nowhere to go. */
+// Portal builds are English only, so this line is not translated.
+const PORTAL_LEGAL_LINE = "By playing you accept our Terms and Privacy Policy at thememorychess.com/terms and thememorychess.com/privacy.";
+
+function PortalBar() {
+  return (
+    <header className="lab-header">
+      <div className="lab-wrap">
+        <div className="lab-header-row">
+          <span className="lab-wordmark">
+            Memory <span className="lab-wordmark-chess">Chess</span>
+          </span>
+          <div className="lab-header-tools">
+            <SoundSettings className="lab-sound" />
+          </div>
+        </div>
+        {/* Plain text, no links: the portal build must not lead players away from the game. */}
+        <p className="pb-1 text-xs text-[var(--lp-muted)]">{PORTAL_LEGAL_LINE}</p>
+      </div>
+    </header>
+  );
+}
+
 function GamePageContent() {
+  const portal = usePortal();
   const t = useTranslations('daily.round');
   const router = useRouter();
   const round = useGameStore((state) => state.round);
   const gameState = useGameStore((state) => state.gameState);
-  const startGame = useGameStore((state) => state.startGame);
   const prepareGame = useGameStore((state) => state.prepareGame);
   const countInGame = useGameStore((state) => state.countInGame);
   const beginRound = useGameStore((state) => state.beginRound);
@@ -156,6 +181,10 @@ function GamePageContent() {
   const startedByHandRef = useRef(false);
   // The day's try is spent on Start, not on opening the page.
   const markOpenedRef = useRef<(() => void) | null>(null);
+  // A tap that swaps the screen paints first and builds the new screen after (see afterNextPaint). A second tap in
+  // that gap would land on a button that is about to go, so it is dropped, as it was when the swap was immediate.
+  const switchingRef = useRef(false);
+  const mountedRef = useRef(true);
   const addressUnread = hydrated && urlRound === undefined;
   const dailyPending = hydrated && urlRound?.source === 'daily' && !dailyRead && round.phase === 'idle' && !refused;
   // A try already spent today is refused whatever the record says, so the board is never shown before the notice.
@@ -178,8 +207,10 @@ function GamePageContent() {
   }, [hydrated, urlRound]);
 
   useEffect(() => {
+    mountedRef.current = true;
     // Clean up game state when leaving
     return () => {
+      mountedRef.current = false;
       stopTimerSound(); // Stop any timer sound when leaving the page
       resetGame();
     };
@@ -191,7 +222,7 @@ function GamePageContent() {
     if (!urlRound) return;
     const { source } = urlRound;
     if (!isSetBoardSource(source)) {
-      startAs(prepareGame, urlRound.blindfold, urlRound.pieceCount, urlRound.memorizeTime, source);
+      startAs(countInGame, urlRound.blindfold, urlRound.pieceCount, urlRound.memorizeTime, source);
       return;
     }
 
@@ -212,7 +243,7 @@ function GamePageContent() {
           return;
         }
         opened.markOpened();
-        startGame(opened.pieceCount, opened.memorizeTime, source, opened.board);
+        countInGame(opened.pieceCount, opened.memorizeTime, source, opened.board);
       })
       .catch((error) => {
         if (live) setDailyRead(true);
@@ -221,13 +252,22 @@ function GamePageContent() {
     return () => {
       live = false;
     };
-  }, [urlRound, startGame, prepareGame]);
+  }, [urlRound, countInGame, prepareGame]);
 
   useEffect(() => {
     if (round.phase !== 'study') return;
     warmLeaderboardCutoffs();
     warmResultDeltas();
   }, [round.phase]);
+
+  const switchScreen = (change: () => void) => {
+    if (switchingRef.current) return;
+    switchingRef.current = true;
+    afterNextPaint(() => {
+      switchingRef.current = false;
+      if (mountedRef.current) change();
+    });
+  };
 
   const handleStart = () => {
     markOpenedRef.current?.();
@@ -237,65 +277,74 @@ function GamePageContent() {
   };
 
   const handleSubmitSolution = () => {
+    // The placing time stops at the tap, not when the result is built.
+    const submittedAt = performance.now();
     stopTimerSound();
     playSound('click');
-    const daily = gameState.board?.kind === 'daily';
-    setSavingDaily(daily);
-    void submitSolution().then((kept) => {
-      if (!daily) return;
-      // Without a saved round /daily has nothing to show or join, so the result stays here.
-      if (kept) router.replace({ pathname: '/daily', query: { [DAILY_PLAYED_PARAM]: '1' } });
-      else setSavingDaily(false);
+    switchScreen(() => {
+      const daily = gameState.board?.kind === 'daily';
+      setSavingDaily(daily);
+      void submitSolution(submittedAt).then((kept) => {
+        if (!daily) return;
+        // Without a saved round /daily has nothing to show or join, so the result stays here.
+        if (kept) router.replace({ pathname: '/daily', query: { [DAILY_PLAYED_PARAM]: '1' } });
+        else setSavingDaily(false);
+      });
     });
   };
 
   const replay = (begin: () => void) => {
     startedByHandRef.current = true;
-    setRefused(null);
-    setSavingDaily(false);
     stopTimerSound();
     playSound('click');
-    resetGame();
-    begin();
+    switchScreen(() => {
+      setRefused(null);
+      setSavingDaily(false);
+      resetGame();
+      begin();
+    });
   };
 
   // Next round and the lab card's suggestions keep the mode of the round just played.
   const handlePlay = (pieceCount: number, memorizeTime: number, source: RoundSource) => {
     const blindfold = round.phase !== 'idle' && round.config.blindfold === true;
-    replay(() => startAs(startGame, blindfold, pieceCount, memorizeTime, source));
+    replay(() => startAs(countInGame, blindfold, pieceCount, memorizeTime, source));
   };
 
   // The player has just pressed a button, so the new board counts in over the veil without a second one.
   const handleTryAgain = () => {
     if (round.phase === 'idle') return;
     const { pieceCount, studyMs, blindfold } = round.config;
-    replay(() => countInGame(pieceCount, studyMs / 1000, 'try_again', ...blindfoldArg(blindfold)));
+    replay(() => startAs(countInGame, blindfold, pieceCount, studyMs / 1000, 'try_again'));
   };
 
   const handleNewGame = () => {
     stopTimerSound(); // Stop any playing timer sound
     playSound('click');
-    setSavingDaily(false);
-    resetGame();
+    switchScreen(() => {
+      setSavingDaily(false);
+      // The link's round is spent; still held, it would keep the page blank where the form goes.
+      urlRoundRef.current = null;
+      setUrlRound(null);
+      resetGame();
+    });
   };
 
   const handleStartGame = (pieceCount: number, memorizeTime: number, source: RoundSource, blindfold = false) => {
     playSound('click');
     startedByHandRef.current = true;
-    countInGame(pieceCount, memorizeTime, source, ...blindfoldArg(blindfold));
+    switchScreen(() => startAs(countInGame, blindfold, pieceCount, memorizeTime, source));
   };
 
   const renderGameContent = () => {
-    const containerClass = "w-full max-w-4xl mx-auto flex flex-col items-center justify-center";
-    // `flex-1` without `min-h-0`: the wrapper still takes the leftover
-    // height, but no longer shrinks below what ActiveGameLayout says the
-    // board needs. On a viewport too short for that floor it overflows, and
-    // `main` below scrolls to it.
-    const activePhaseClass = `${containerClass} flex-1`;
+    const containerClass = "w-full max-w-[1040px] mx-auto flex flex-col items-center justify-center";
+    // Full width, unlike the scrolling pages: the side panel and the split layout place the board against the
+    // viewport's own edges. `main` below scrolls to a round too tall for a short viewport.
+    const activePhaseClass = 'flex w-full flex-1 flex-col items-center justify-center';
     const activeRound = (playing: ActiveRoundState, gate: GateFacts | null) => (
       <div className={activePhaseClass}>
         <ErrorBoundary>
-          <ActiveRound round={playing} gate={gate} onStart={handleStart} onRestart={handleTryAgain} onSubmit={handleSubmitSolution} />
+          <ActiveRound round={playing} gate={gate} onStart={handleStart} onRestart={handleTryAgain} onSubmit={handleSubmitSolution} onLeave={handleNewGame} />
         </ErrorBoundary>
       </div>
     );
@@ -327,10 +376,10 @@ function GamePageContent() {
 
       case 'ready':
       case 'countdown': {
+        // Only the daily board waits behind its card and Start; every other round counts straight in.
         const { pieceCount, studyMs, board } = round.config;
-        const memorizeTime = studyMs / 1000;
-        if (board) return activeRound(round, { kind: 'daily', day: board.kind === 'daily' ? board.day : utcDayOf(Date.now()), pieceCount, memorizeTime });
-        return activeRound(round, round.phase === 'ready' ? { kind: 'link', pieceCount, memorizeTime } : null);
+        if (board?.kind === 'daily') return activeRound(round, { kind: 'daily', day: board.day, pieceCount, memorizeTime: studyMs / 1000 });
+        return activeRound(round, null);
       }
 
       case 'study':
@@ -357,7 +406,7 @@ function GamePageContent() {
   return (
     <div className={`${LAB_PAPER_CLASS} lab-game`}>
       {isActivePhase && <PinnedPage />}
-      <LabPaperHeader showPlay={false} tools={<SoundSettings className="lab-sound" />} />
+      {portal ? <PortalBar /> : <LabPaperHeader showPlay={false} tools={<SoundSettings className="lab-sound" />} />}
       <main
         className={
           isActivePhase
@@ -386,8 +435,8 @@ function GamePageContent() {
           overflows this box and `main` above scrolls to it.
         */}
         <div
-          className={`container mx-auto flex flex-col items-center justify-start ${
-            isActivePhase ? 'h-full px-4 py-2' : `${PAGE_BELOW_BANNER_MIN_HEIGHT} px-4 py-8 sm:py-12`
+          className={`mx-auto flex flex-col items-center justify-start ${
+            isActivePhase ? 'lab-active-page h-full w-full' : `container ${PAGE_BELOW_BANNER_MIN_HEIGHT} lab-scroll-page px-4`
           }`}
         >
           <ErrorBoundary>
@@ -399,10 +448,21 @@ function GamePageContent() {
   );
 }
 
+function GameStructuredData() {
+  const locale = useLocale();
+  const t = useTranslations('game.meta');
+  const schema = { '@context': 'https://schema.org', ...webApplicationNode({ path: '/game', locale, name: t('title'), description: t('description') }) };
+
+  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />;
+}
+
 export default function GamePage() {
   return (
-    <ErrorBoundary>
-      <GamePageContent />
-    </ErrorBoundary>
+    <>
+      <GameStructuredData />
+      <ErrorBoundary>
+        <GamePageContent />
+      </ErrorBoundary>
+    </>
   );
 }

@@ -2,9 +2,11 @@ import {
   CALIBRATION_RULES,
 } from "@/lib/home/calibration";
 import {
+  placementMethod,
   remainingOf,
   roundReducer,
   scoreReading,
+  scoredSquare,
   squareVerdict,
   type LabPosition,
   type RoundAction,
@@ -83,6 +85,44 @@ describe("scoreReading", () => {
     const recalled: LabPosition = { ...eight, f3: undefined, e3: WN };
 
     expect(scoreReading(eight, recalled).accuracy).toBe(88);
+  });
+});
+
+describe("scoredSquare", () => {
+  const target: LabPosition = { g1: WK, f3: WN, d8: BQ };
+  const placed: LabPosition = { g1: WK, e3: WN, f3: BP };
+  const squares = ["g1", "e3", "f3", "d8", "a1"] as const;
+  const board = (lens: "overlay" | "placed" | "target") =>
+    Object.fromEntries(squares.map((square) => [square, scoredSquare(lens, target, placed, square)]));
+
+  it("shows the player's pieces marked correct or wrong, a wrong piece over a target square included", () => {
+    expect(board("placed")).toEqual({
+      g1: { piece: WK, mark: "ok" },
+      e3: { piece: WN, mark: "wrong" },
+      f3: { piece: BP, mark: "wrong" },
+      d8: { piece: undefined, mark: undefined },
+      a1: { piece: undefined, mark: undefined },
+    });
+  });
+
+  it("shows the position's pieces marked correct or missed", () => {
+    expect(board("target")).toEqual({
+      g1: { piece: WK, mark: "ok" },
+      e3: { piece: undefined, mark: undefined },
+      f3: { piece: WN, mark: "miss" },
+      d8: { piece: BQ, mark: "miss" },
+      a1: { piece: undefined, mark: undefined },
+    });
+  });
+
+  it("overlays both on one board, with a ghost for a missed piece and the answer beside a wrong one", () => {
+    expect(board("overlay")).toEqual({
+      g1: { piece: WK, ghost: undefined, answer: undefined, mark: "ok" },
+      e3: { piece: WN, ghost: undefined, answer: undefined, mark: "wrong" },
+      f3: { piece: BP, ghost: undefined, answer: WN, mark: "wrong miss" },
+      d8: { piece: undefined, ghost: BQ, answer: undefined, mark: "miss" },
+      a1: { piece: undefined, ghost: undefined, answer: undefined, mark: undefined },
+    });
   });
 });
 
@@ -510,5 +550,40 @@ describe("a replay's count-in", () => {
     expect(roundReducer(counting, { type: "studyEnded", now: 1_000 })).toBe(counting);
     expect(roundReducer(counting, { type: "begin", now: 1_000 })).toBe(counting);
     expect(roundReducer(counting, { type: "place", piece: WK, square: "e1", now: 1_000 })).toBe(counting);
+  });
+});
+
+describe("placementMethod", () => {
+  const rebuilding = (...actions: RoundAction[]): RoundState =>
+    [
+      { type: "start", config: CONFIG, target: { g1: WK }, now: 0 } as RoundAction,
+      { type: "studyEnded", now: 1000 } as RoundAction,
+      ...actions,
+    ].reduce(roundReducer, { phase: "idle" });
+  const knightOnB1 = (): RoundState => rebuilding({ type: "select", piece: WN }, { type: "tapSquare", square: "b1", now: 2000 });
+
+  it("names a tap that puts the selected piece on a square, an empty one or one holding another piece", () => {
+    expect(placementMethod(knightOnB1(), { type: "tapSquare", square: "c3", now: 3000 })).toBe("tap");
+    const queenSelected = roundReducer(knightOnB1(), { type: "select", piece: BQ });
+    expect(placementMethod(queenSelected, { type: "tapSquare", square: "b1", now: 3000 })).toBe("tap");
+  });
+
+  it("names a drop from the palette and a drag across the board", () => {
+    expect(placementMethod(rebuilding(), { type: "place", piece: BQ, square: "d6", now: 2000 })).toBe("drag");
+    expect(placementMethod(knightOnB1(), { type: "move", from: "b1", to: "c3", now: 3000 })).toBe("drag");
+  });
+
+  it("names nothing for a tap that lifts a piece, a select, a refused drop or a drop on its own copy", () => {
+    expect(placementMethod(knightOnB1(), { type: "tapSquare", square: "b1", now: 3000 })).toBeNull();
+    expect(placementMethod(rebuilding(), { type: "select", piece: WN })).toBeNull();
+    const kingPlaced = rebuilding({ type: "place", piece: WK, square: "g1", now: 2000 });
+    expect(placementMethod(kingPlaced, { type: "place", piece: WK, square: "a1", now: 3000 })).toBeNull();
+    expect(placementMethod(kingPlaced, { type: "place", piece: WK, square: "g1", now: 3000 })).toBeNull();
+    expect(placementMethod(kingPlaced, { type: "place", piece: WN, square: "c3", now: 3000 })).toBe("drag");
+  });
+
+  it("names nothing outside the rebuild", () => {
+    const scored = roundReducer(knightOnB1(), { type: "submit", now: 4000 });
+    expect(placementMethod(scored, { type: "place", piece: BQ, square: "d6", now: 5000 })).toBeNull();
   });
 });

@@ -139,7 +139,7 @@ export default function LearnBlockView({ block, figure = 0, titles, context }: L
           ))}
           {block.drills.some((drill) => drill.play) ? (
             <p className="lg-drills-daily">
-              <GuideLink href={DAILY_PATH} locale={locale} className="lg-link">
+              <GuideLink href={DAILY_PATH} locale={locale} prefetch={false} className="lg-link">
                 {copy.dailyBoard}
               </GuideLink>
             </p>
@@ -187,6 +187,14 @@ export default function LearnBlockView({ block, figure = 0, titles, context }: L
     case "affiliate": {
       const href = AFFILIATE.amazonProductUrl;
       if (!href) return null;
+      if (block.inline) {
+        return (
+          <p className="lg-buy-inline">
+            <LearnAffiliateLink href={href} label={block.label} placement="inline" />
+            <small>{AMAZON_DISCLOSURE}</small>
+          </p>
+        );
+      }
       return (
         <div className="lg-buy">
           <WoodenSetIllustration />

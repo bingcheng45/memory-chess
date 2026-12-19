@@ -4,16 +4,9 @@ import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
 import "../globals.css";
 
-// Import Vercel packages dynamically to avoid build errors
-import dynamic from "next/dynamic";
-const Analytics = dynamic(() =>
-  import("@vercel/analytics/react").then((mod) => mod.Analytics),
-);
-const SpeedInsights = dynamic(() =>
-  import("@vercel/speed-insights/next").then((mod) => mod.SpeedInsights),
-);
 import SiteGoogleAnalytics from "@/components/common/SiteGoogleAnalytics";
-import SiteDatabuddy from "@/components/common/SiteDatabuddy";
+import SitePostHog from "@/components/common/SitePostHog";
+import { isLiveSite } from "@/lib/liveSite";
 import SoundStopNavigator from "@/components/common/SoundStopNavigator";
 import ThemeAnalytics from "@/components/common/ThemeAnalytics";
 import { THEME_COLORS, THEME_INIT_SNIPPET } from "@/lib/theme";
@@ -154,8 +147,7 @@ export default async function LocaleLayout({
   // whole SEO story depends on.
   setRequestLocale(locale);
 
-  // Local and preview builds would otherwise count test runs as real visitors.
-  const countsVisitors = process.env.VERCEL_ENV === "production";
+  const countsVisitors = isLiveSite();
 
   // The articles, home and game layouts add their own groups, so no other page carries them.
   const { shared: messages } = splitClientMessages(await getMessages({ locale }));
@@ -187,10 +179,8 @@ export default async function LocaleLayout({
           />
           {children}
           <SiteFooter />
-          <Analytics />
-          <SpeedInsights />
           {countsVisitors && <SiteGoogleAnalytics />}
-          {countsVisitors && <SiteDatabuddy />}
+          {countsVisitors && <SitePostHog />}
           <SoundStopNavigator />
           <ThemeAnalytics />
         </NextIntlClientProvider>

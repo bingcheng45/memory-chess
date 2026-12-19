@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState, type ReactNode, type RefObject } 
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { CommunityInvite } from "@/components/community/CommunityLink";
+import { SupportAsk } from "@/components/community/SupportLink";
 import { isReturningPlayer } from "@/lib/community";
 import { useLabResults } from "@/hooks/useLabData";
 import { useLabRecord } from "@/components/home/useLabRecord";
@@ -17,6 +18,7 @@ import { entriesChoice, planChoice, targetChoice } from "@/components/home/labCh
 import { LAB_SECTIONS } from "@/components/home/SectionHeading";
 import { useWeekGoal } from "@/components/home/useWeekGoal";
 import { DashboardBackup } from "./DashboardBackup";
+import { DashboardProInterest } from "./DashboardProInterest";
 import { DashboardDailyCard } from "./DashboardDailyCard";
 import { DashboardRating } from "./DashboardRating";
 import { DashboardShare } from "./DashboardShare";
@@ -168,7 +170,10 @@ export function Dashboard() {
       <script ref={inputBeforeHydration} suppressHydrationWarning dangerouslySetInnerHTML={{ __html: MARK_INPUT_BEFORE_HYDRATION }} />
       <header className="lab-dash-head">
         <h1>{t("title")}</h1>
-        <DashboardDailyCard records={loaded ? data.records : "loading"} />
+        <div className="lab-dash-top">
+          <DashboardDailyCard records={loaded ? data.records : "loading"} />
+          {data.storage !== "unavailable" && <DashboardProInterest rounds={loaded ? data.summary.rounds : "loading"} />}
+        </div>
         <p className="lab-lede">{t("lede")}</p>
         <div className="lab-dash-notes">
           {data.storage === "unavailable" && <p className="lab-dash-warn">{t("unavailable")}</p>}
@@ -218,7 +223,12 @@ export function Dashboard() {
             </Link>
           </Section>
           {isReturningPlayer(data.summary.rounds) && (
-            <CommunityInvite placement="dashboard" line={tCommunity("dashboardLine")} link={tCommunity("link")} />
+            <CommunityInvite
+              placement="dashboard"
+              line={tCommunity("dashboardLine")}
+              link={tCommunity("link")}
+              extra={<SupportAsk placement="dashboard" rounds={data.summary.rounds} />}
+            />
           )}
         </>
       )}

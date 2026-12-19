@@ -9,14 +9,16 @@ const ROUTES = [
   "GET /api/leaderboard/rank",
   "POST /api/feedback",
   "POST /api/contact",
+  "POST /api/pro-waitlist",
   "GET /api/game-stats",
   "POST /api/game-stats",
   "POST /api/articles/stats",
+  "POST /api/csp-report",
 ] as const;
 
 export type ServerErrorRoute = (typeof ROUTES)[number];
 
-export type ServerErrorKind = "unavailable" | "failed" | "unexpected";
+export type ServerErrorKind = "unavailable" | "failed" | "unexpected" | "violation";
 
 type Detail = Readonly<Record<string, string | number | boolean>>;
 

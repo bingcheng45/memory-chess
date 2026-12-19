@@ -2,11 +2,15 @@
 
 import { useEffect, useRef, useState } from "react";
 
+/** Half an element on screen: the share at which a view of a shop or support link counts. */
+export const HALF_IN_VIEW = 0.5;
+
 /**
  * Calls `onSight` once, the first time the element is on screen in a visible tab. A tab opened in the background
- * reports its elements as intersecting, so the observer alone would count a view nobody saw.
+ * reports its elements as intersecting, so the observer alone would count a view nobody saw. With `minRatio`, that
+ * share of the element must be on screen.
  */
-export function useFirstSight<T extends Element>(onSight: () => void): (node: T | null) => void {
+export function useFirstSight<T extends Element>(onSight: () => void, minRatio = 0): (node: T | null) => void {
   const [node, setNode] = useState<T | null>(null);
   const seen = useRef(false);
   useEffect(() => {
@@ -22,13 +26,16 @@ export function useFirstSight<T extends Element>(onSight: () => void): (node: T 
       stop();
       onSight();
     };
-    const observer = new IntersectionObserver((entries) => {
-      inView = entries.some(({ isIntersecting }) => isIntersecting);
-      check();
-    });
+    const observer = new IntersectionObserver(
+      (entries) => {
+        inView = entries.some(({ isIntersecting, intersectionRatio }) => isIntersecting && (minRatio === 0 || intersectionRatio >= minRatio));
+        check();
+      },
+      { threshold: minRatio },
+    );
     observer.observe(node);
     document.addEventListener("visibilitychange", check);
     return stop;
-  }, [node, onSight]);
+  }, [node, onSight, minRatio]);
   return setNode;
 }

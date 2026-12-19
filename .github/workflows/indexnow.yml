@@ -7,7 +7,7 @@ on:
 
 permissions:
   contents: read
-  deployments: read
+  checks: read
 
 jobs:
   submit:
@@ -21,7 +21,12 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Wait for the Production deployment of this commit
+          cache: npm
+      - name: Build the sitemap of this commit while Cloudflare deploys it
+        run: |
+          npm ci --no-audit --no-fund
+          node scripts/indexnow-sitemap.mjs .indexnow/sitemap.xml
+      - name: Wait for the Cloudflare build of this commit
         id: wait
         run: node scripts/indexnow-wait-deploy.mjs --sha "$GITHUB_SHA"
         env:
@@ -35,10 +40,10 @@ jobs:
           restore-keys: indexnow-state-
       - name: Submit URLs whose lastmod is newer than the last submission
         if: steps.wait.outputs.deployed == 'true' && github.event_name == 'push'
-        run: node scripts/indexnow-submit.mjs --state .indexnow/state.json
+        run: node scripts/indexnow-submit.mjs --sitemap .indexnow/sitemap.xml --state .indexnow/state.json
       - name: Submit the whole sitemap
         if: steps.wait.outputs.deployed == 'true' && github.event_name == 'workflow_dispatch'
-        run: node scripts/indexnow-submit.mjs --state .indexnow/state.json --all
+        run: node scripts/indexnow-submit.mjs --sitemap .indexnow/sitemap.xml --state .indexnow/state.json --all
       - name: Save the submission state
         if: steps.wait.outputs.deployed == 'true' && hashFiles('.indexnow/state.json') != ''
         uses: actions/cache/save@v4

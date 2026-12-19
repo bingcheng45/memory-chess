@@ -1,30 +1,54 @@
 # AdSense resubmission checklist
 
-AdSense has rejected thememorychess.com for "Low value content" three times, the third around 2026-09-28. The fixes
-after the first two (PR 21 merged 2026-09-05, PR 23 merged 2026-09-16) were on-page: word counts, hidden text, boilerplate, machine-translated guides, and the
-`npm run audit:adsense` gate, which production passed before the third rejection. The third rejection names three
-criteria:
+AdSense has rejected thememorychess.com for "Low value content" four times. The rejection emails in the owner's Gmail
+are dated 2026-08-24, 2026-09-13, 2026-09-28 and 2026-10-25. The fixes after the first two (PR 21 merged 2026-09-05,
+PR 23 merged 2026-09-16) were on-page: word counts, hidden text, boilerplate, machine-translated guides, and the
+`npm run audit:adsense` gate, which production passed before the third rejection. The third and fourth rejections name
+three criteria:
 
 1. Provides authentic, high-quality information, tools, or services.
 2. Exhibits ongoing curation and structural maintenance.
 3. Generates and sustains genuine user interest.
 
-Criteria 2 and 3 do not move in the 12 days between submissions, and no code change moves them. Resubmit only when
-every box below is ticked. The dates and thresholds are our heuristics; Google publishes no numbers.
+The fourth submission went in before the 2026-11-23 date below and was rejected 27 days after the third. Criteria 2
+and 3 do not move in a few weeks, and no code change moves them. Resubmit only when every box below is ticked. The
+dates and thresholds are our heuristics; Google publishes no numbers.
+
+## Why the fourth rejection, as measured on 2026-10-28
+
+The full review is at https://claude.ai/artifact/UPqNtC1LBciiv9FMzKNJyq. In short:
+
+- **Google's index is mostly stale translated copies.** Search Console listed 370 indexed pages against 103 in the
+  sitemap. 309 were translated `/xx/learn/*` guides last crawled on 2026-08-29, before they began to redirect or serve
+  noindex on 2026-09-15. PR 190 lists them in `/retired-sitemap.xml` so Google recrawls and drops them.
+- **Two thirds of the sitemap was translated interface pages.** 69 of 104 URLs were home, /game and /daily in 23
+  languages. The 24 /daily URLs drew 22 landings and no engaged session in 60 days. PR 191 indexes /daily in English
+  only. Home and /game stay, as decided below.
+- **No owner-written piece and no steady cadence.** Every guide and article is AI-written and says so. They shipped in
+  batches: 5 guides on 2026-03-06, 11 on 2026-03-24, 3 articles on 2026-10-05, 5 guides on 2026-10-20.
+- **Interest is small.** GA4 weekly active users were 250 to 470 outside the Product Hunt week (1,035 in the week of
+  2026-10-12). The three articles drew about 25 landing sessions in four weeks.
+- **The production audit was failing** on /blindfold and five translated guides, from changes on 2026-10-26 and 27.
+  PR 192 fixes both.
 
 ## Before resubmitting
 
-- [ ] **Not before 2026-11-23**, 8 weeks after the third rejection.
+- [ ] **Not before 2026-12-21**, 8 weeks after the fourth rejection.
+- [ ] **Google's index matches the sitemap.** In Search Console, Pages, the indexed count is within 10% of the sitemap's
+      count (81 after PR 191), and no `/xx/learn/` URL is in the indexed list. Then remove `/retired-sitemap.xml` and its
+      robots.txt line (PR 190).
 - [ ] **Re-enable the AdSense script.** Since 2026-10-18 the `adsbygoogle.js` script is not loaded, because it cost
       221 KB of JavaScript per mobile view and no page has an ad slot. The `google-adsense-account` meta tag and
       `ads.txt` stay, so site verification keeps working. Set `ADSENSE_SCRIPT_ENABLED` to `true` in `src/lib/adsense.ts`,
       merge and deploy before submitting, then confirm `curl -s https://thememorychess.com/ | grep -c adsbygoogle`
       prints 1. Turn it off again if the submission is rejected.
-- [ ] **www works.** In Vercel Domains, `www.thememorychess.com` is attached as a 308 redirect to
-      `thememorychess.com`, not as a second primary domain. `curl -I https://www.thememorychess.com/` answers 308 to
-      the apex over valid TLS. Check which hostname the AdSense site entry uses.
-- [ ] **Alias redirects.** `curl -I https://memory-chess.vercel.app/learn` answers 308 to
-      `https://thememorychess.com/learn`.
+- [ ] **www works.** The site is served by Cloudflare since 2026-11-17. In the Cloudflare dashboard for the
+      `thememorychess.com` zone, `www` is a proxied record with a redirect rule that sends it with a 308 to the apex,
+      and the apex is the custom domain of the `memory-chess-gateway` Worker. `curl -I https://www.thememorychess.com/`
+      answers 308 to the apex over valid TLS. Check which hostname the AdSense site entry uses.
+- [ ] **Old Vercel host is off.** The Vercel project was paused on 2026-11-20, so `memory-chess.vercel.app` no longer
+      reaches the site and the redirect in `next.config.ts` never runs. `curl -I https://memory-chess.vercel.app/learn`
+      does not answer 200. It answered 503 while paused.
 - [ ] **Audit passes on production.** `npm run audit:adsense -- --base https://thememorychess.com`.
 - [x] **Search Console** property verified (DNS or meta tag), sitemap submitted, clicks and impressions recorded below. Verified by DNS; sitemap submitted 2026-09-15 with 0 errors.
 - [ ] **Community launch done**, organic posts only, no link exchanges. Record each date below.
@@ -46,6 +70,7 @@ every box below is ticked. The dates and thresholds are our heuristics; Google p
 | Date | GA4 weekly active users | GA4 returning users | Search Console clicks (7d) | Impressions (7d) | Note |
 |---|---|---|---|---|---|
 | 2026-09-28 | 247 | 53 | 122 | 3,080 | Baseline, week of Sep 21-27, thememorychess.com host only |
+| 2026-10-28 | 469 | | | | Week of Oct 19-25, the week after the Product Hunt launch week (1,035). GA4 weekly active users only |
 
 Read GA numbers for the `thememorychess.com` hostname only. Until 2026-09-29 the analytics scripts also loaded on local
 and preview builds, so earlier weeks include test runs (257 users from `127.0.0.1` in the week of Sep 14).
@@ -63,9 +88,20 @@ Every new piece since 2026-09-28, for the cadence box above. The date is the pie
 | 2026-10-05 | How Magnus Carlsen names a famous game from one position | `/articles/magnus-carlsen` | AI-drafted, fact-checked, owner-reviewed |
 | 2026-10-05 | Adriaan de Groot's 1944 test of chess memory, by the numbers | `/articles/adriaan-de-groot` | AI-drafted, fact-checked, owner-reviewed |
 | 2026-10-05 | How Judit Polgár played blindfold chess at age seven | `/articles/judit-polgar` | AI-drafted, fact-checked, owner-reviewed |
+| 2026-10-28 | How Miguel Najdorf played 45 blindfold games at once | `/articles/miguel-najdorf` | AI-drafted, fact-checked, owner review pending |
+| 2026-10-28 | Garry Kasparov's memory test: 117 of 120 pieces | `/articles/garry-kasparov` | AI-drafted, fact-checked, owner review pending |
+| 2026-10-28 | Dominic O'Brien's memory palace, and what it means for chess | `/articles/dominic-obrien` | AI-drafted, fact-checked, owner review pending |
+| 2026-12-18 | How George Koltanowski played 34 blindfold games | `/articles/george-koltanowski` | AI-drafted, fact-checked, owner review pending |
+| 2026-12-18 | Capablanca: the champion who knew no openings | `/articles/jose-raul-capablanca` | AI-drafted, fact-checked, owner review pending |
+| 2026-12-18 | Bobby Fischer's memory: 22 blitz games recited | `/articles/bobby-fischer` | AI-drafted, fact-checked, owner review pending |
 
 The three launch articles share one week, so together they count as one week of the cadence. None counts as
 owner-written. Each later article is one row, in its own week.
+
+The three articles of 2026-10-28 also share one week, and none counts as owner-written. Each was reviewed by three
+AI reviewers (fact-check, reader, search) until all three approved. PR 195 shipped them in English only. The PR
+after it adds their translations in all 23 locales, each made by one AI agent and reviewed by another, noindex like the
+other translated articles.
 
 ### Round funnel events
 
@@ -76,11 +112,12 @@ The round-funnel events start the day PR #33 merges. From then on production sen
 | `round_start` | a round enters the memorize phase | `piece_count`, `memorize_time` |
 | `round_complete` | a round reaches its result | `piece_count`, `memorize_time`, `correct_pieces`, `accuracy` |
 | `score_submit` | the leaderboard accepts a submitted score | `difficulty`, `piece_count` |
-| `round_intro_view` | a round from a link shows its one-line rule and Start (every such round since the free-round countdown fix; before it, only a first-ever round) | `piece_count`, `memorize_time`, `round_source` |
+| `round_intro_view` | retired: a round from a link showed its one-line rule and Start, until every round began counting straight in (see the note below) | `piece_count`, `memorize_time`, `round_source` |
 
 The clean production-only series for these events starts 2026-09-29. Read nothing earlier as comparable.
 
-Note added 2026-10-18 for PR #117. From the day it merges, a player's first-ever round from a link waits behind a
+Note added 2026-10-18 for PR #117, superseded by the one-start note of 2026-11-13 below. It is kept for reading the
+series between the two merges. From the day it merges, a player's first-ever round from a link waits behind a
 one-line rule and Start. That round's `round_start` fires when Start is pressed, so `home_quick` (and other link)
 `round_start` counts mean "players who pressed Start", not "visitors who landed". Visitors who leave at the rule
 send only `round_intro_view`. GA4 cannot tell an intro round's `round_start` from a later round's, so read the
@@ -89,6 +126,13 @@ start rate. Daily boards, replays and later rounds are unchanged. Databuddy's `r
 `round_start`) shifts on the same merge date, and `round_intro_view` is not mirrored to Databuddy. Like
 `round_start` and `round_complete` since PR #118, `round_intro_view` names where the round began as `round_source`,
 never `source`, which GA4 reads as the traffic source. Databuddy's mirrors keep `source`.
+
+Note added 2026-11-13 for the one-start change. From the day it merges, a round from a link (Play a free round, a tier,
+a plan step, a guide's button, Next round, the article drill) counts 3, 2, 1 and studies, exactly as the form's Start
+round does, with no rule card and no Start to press. `round_intro_view` stops. Every round's `round_start`, the daily
+board's included, now fires once, when the countdown ends and study begins, so a link round's `round_start` means
+"stayed three seconds", not "pressed Start". Read the `home_quick` and other link `round_start` series as broken again on
+the merge date. Only the daily board keeps its card and Start, because pressing Start spends the day's one try.
 
 `sound_settings` fired once per finished round beside `round_complete` for four weeks after that merge, so the weekly
 rounds series has no gap. It was retired in its own PR on 2026-10-16, eleven days early, because the counts already
@@ -117,10 +161,13 @@ events that reach `round_complete`. A rise in starts with no rise in finished ro
 
 ## Decided and not to be redone
 
-- Translated home, /game and /contact-us stay indexed in 24 languages. Noindexing them was proposed and rejected by
+- Translated home and /game stay indexed in 24 languages. Noindexing them was proposed and rejected by
   all three reviewers: a localized UI for a working tool is not scaled content, noindex does not remove pages from
   AdSense review, and it would cut search entry points while interest is the bottleneck. Revisit only with 90 days
-  of GA4 sessions per locale, and then only for locales with negligible traffic, in its own PR.
+  of GA4 sessions per locale, and then only for locales with negligible traffic, in its own PR. /daily and
+  /contact-us left this decision on 2026-10-28 and are indexed in English only, like /leaderboard: the 24 /daily
+  URLs drew 22 landings and no engaged session in 60 days, and Google had left 21 of 23 translated contact pages
+  discovered but not indexed.
 - Guide `updatedAt` dates are truthful and are not bumped to look fresh.
 - Articles are readable in all 24 languages and indexed only in English, decided 2026-10-04 at the operator's
   request. The decision stands. What it rests on, as of fix round 3 of PR 39 on 2026-10-05:
@@ -159,7 +206,7 @@ events that reach `round_complete`. A rise in starts with no rise in finished ro
     does not compare the blocks of the leaderboard. Both depend on live data, and each locale's copy of a page
     is cached by itself for 300 seconds, so a count of them failed 46 pages with no defect in the first audit
     after a data change. The audit still has to print every sitemap URL and PASS. That was 96 URLs on
-    2026-10-05. From PR 42 on it is 120, because /daily is indexed in all 24 languages. Expect the count to grow
+    2026-10-05. From PR 42 on it was 120, because /daily was indexed in all 24 languages, and from PR 191 it is 81, because /daily is indexed in English only. Expect the count to grow
     with each new indexed route; a drop with no route removed is a finding.
   - What the approval hash is. It is tamper evidence, not access control. It shows that a text is the one
     `approve` saw, in the place where it saw it, and it catches an accident or a careless edit. The recipe is in

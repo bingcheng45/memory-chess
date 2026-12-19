@@ -47,6 +47,46 @@ describe("PrivacyPage", () => {
     );
   });
 
+  it("says the Remind me calendar file stays on the device and which event the press sends", async () => {
+    render(await PrivacyPage(IN_ENGLISH));
+
+    expect(
+      screen.getByText(
+        "The Remind me daily button on today's board saves a daily calendar event as a file on your device, and the file is not sent to Memory Chess. Google Analytics receives a reminder_set event when you press the button. It names only where the button was, as its surface: result, dashboard or daily. It carries no time zone, no time and no board.",
+      ),
+    ).toBeInTheDocument();
+  });
+
+  it("says what the daily board offer, piece placement and the Pro row send, and what they keep on the device", async () => {
+    render(await PrivacyPage(IN_ENGLISH));
+
+    expect(
+      screen.getByText(
+        "After a round in the game, the result screen may offer today's board, at most once a day. Local storage on this device keeps the local date it was last offered, a date and never a time. Google Analytics receives an event when the offer is shown, saying whether it came on the third round of your first day or on a later day and roughly how many rounds you have played on this device (1, 2 to 5, or 6 or more), and an event when you follow it, saying the same first day or later day. When the result of today's board asks you to come back tomorrow, Google Analytics receives an event that carries nothing else. None of these events names the board or your score.",
+      ),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText(
+        "When you rebuild a position, in the game or on the homepage, Google Analytics receives an event each time a piece reaches the board. It says only whether you tapped a square or dragged the piece, and whether your device's main pointer is a touch screen or a mouse or trackpad. In each round it also receives one event the first time you select a piece from the palette, with the same device type. These events never carry the piece or the square, and nothing about them is kept in your browser.",
+      ),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText(
+        "After 10 rounds, your progress page shows a row about Memory Chess Pro. Google Analytics receives an event the first time in a browser session that the row is half on screen, with roughly how many rounds you have played (10 to 24, 25 to 99, or 100 or more), and an event when you press Email me when it opens, with the same round count and that it came from the progress page. Session storage notes that the row was seen, so it is counted once a session, and local storage notes that this device joined the list once your email is saved. The email form is described above.",
+      ),
+    ).toBeInTheDocument();
+  });
+
+  it("says which fields a CSP violation report keeps, what is left out, what it is for and that it is deleted after 30 days", async () => {
+    render(await PrivacyPage(IN_ENGLISH));
+
+    expect(
+      screen.getByText(
+        "Your browser also reports to our own server when a page tries to load something our content security policy does not allow. A report keeps the directive that was violated, the website the blocked item came from, the page path without its query string, and, when the browser includes one, the first 80 characters of the blocked script. It keeps no IP address and no browser details. We use these reports only to keep the site secure and working, and we delete them after 30 days.",
+      ),
+    ).toBeInTheDocument();
+  });
+
   it("says what article likes and views keep in the browser and in Supabase", async () => {
     render(await PrivacyPage(IN_ENGLISH));
 
@@ -112,12 +152,22 @@ describe("PrivacyPage", () => {
     expect(screen.queryByText(/never sent to Memory Chess or to analytics/)).not.toBeInTheDocument();
   });
 
+  it("names the return-visit figures a game round sends and keeps, the backup event's result screen, and what the homepage intro sends", async () => {
+    render(await PrivacyPage(IN_ENGLISH));
+
+    expect(
+      screen.getByText(
+        "A round you finish in the game also tells Google Analytics how many days have passed since your first round on this device, roughly how many rounds you have played on it (1, 2 to 5, or 6 or more), and whether it was today's board. To work these out, local storage on this device keeps the day of your first round, a date and never a time, and a count of your rounds. None of this names or identifies you, and we use it only to learn how many players come back. When you ask for cross-device backup from the game's result screen, that event also says it came from the result screen. The intro on the homepage plays by itself at most once, and local storage notes that it has played. Google Analytics receives an event when the intro plays, is replayed, is skipped or finishes. A skip names the step it reached, a skip or a finish says whether it was a replay, and a round started from the intro names it as where the round started.",
+      ),
+    ).toBeInTheDocument();
+  });
+
   it("says what the progress and result cards draw, and that nothing leaves the device until the player picks a way to share", async () => {
     render(await PrivacyPage(IN_ENGLISH));
 
     expect(
       screen.getByText(
-        /The progress page reads the same record in your browser and sends nothing\. Only when you press Share my progress does your browser draw a picture of the figures the record can read: your memory span, skill rating, pieces held, speed, best and recent accuracy, win streak, days in a row, rounds played and days played\. Only when you press Share result on the game's result screen does your browser draw a picture of that round: its accuracy, the pieces you recalled, the number of pieces, the study time allowed and taken, the rebuild time, and, except on a review, your rating, its change and any win streak, and, except on today's board, the board you studied and the board you rebuilt\./,
+        /The progress page reads the same record in your browser and sends none of it\. Only when you press Share my progress does your browser draw a picture of the figures the record can read: your memory span, skill rating, pieces held, speed, best and recent accuracy, win streak, days in a row, rounds played and days played\. Only when you press Share result on the game's result screen does your browser draw a picture of that round: its accuracy, the pieces you recalled, the number of pieces, the study time allowed and taken, the rebuild time, and, except on a review, your rating, its change and any win streak, and, except on today's board, the board you studied and the board you rebuilt\./,
       ),
     ).toBeInTheDocument();
     expect(

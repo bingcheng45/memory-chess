@@ -1,0 +1,109 @@
+{
+  "sourceHash": "43aadf3a6e81644d276e5ae398f3f6ec73ec18472aa385b039ece69ece6079e0",
+  "approvedHash": "7a652881e82f3933618d667f377780c6921feacfa50a38f8b0c67fffb42c7e8a",
+  "sameAsEnglish": [
+    "facts.country"
+  ],
+  "text": {
+    "title": "Capablanca: o campeão que não sabia aberturas",
+    "description": "José Raúl Capablanca venceu rivais que sabiam aberturas de cor. O que seus próprios livros dizem sobre memória, a frase que talvez ele nunca tenha dito e um exercício.",
+    "person": {
+      "name": "José Raúl Capablanca",
+      "role": "Enxadrista cubano, campeão mundial de 1921 a 1927"
+    },
+    "photo": {
+      "alt": "Retrato de José Raúl Capablanca de terno e gravata estampada, uma foto de imprensa de 1921",
+      "author": "Agence Rol, via Gallica, Bibliothèque nationale de France",
+      "license": "Domínio público",
+      "changes": "Recortada em 4:5 e redimensionada"
+    },
+    "facts": {
+      "born": "19 de novembro de 1888, Havana, Cuba",
+      "died": "8 de março de 1942, Nova York, Estados Unidos",
+      "country": "Cuba",
+      "worldChampion": "1921-1927",
+      "knownFor": "Jogo posicional claro e simples e domínio dos finais",
+      "memoryFeat": "103 adversários simultâneos em Cleveland, 1922: 102 vitórias, 1 empate"
+    },
+    "drill": {
+      "why": "Chess Fundamentals começa com mates simples, com pouquíssimas peças, e Capablanca dizia aos alunos que aprendessem a executá-los depressa."
+    },
+    "sections": [
+      {
+        "heading": "Um cavalo na cor errada",
+        "paragraphs": [
+          "O próprio José Raúl Capablanca conta a história em My Chess Career, publicado em 1920. Ele ainda não tinha cinco anos quando entrou no escritório do pai, em Havana. O pai jogava xadrez com um amigo. O menino nunca tinha visto o jogo.",
+          "Voltou no dia seguinte para assistir, e no outro também. No terceiro dia, o pai moveu um cavalo de uma casa branca para outra casa branca. Todo lance de cavalo muda a cor da casa, então o lance era ilegal. Nenhum dos dois jogadores percebeu. O pai ganhou, e o menino o chamou de trapaceiro.",
+          "O pai respondeu que ele nem sabia arrumar as peças. Jogaram, e o menino ganhou. Capablanca acrescenta que os jogadores mais fortes do Clube de Xadrez de Havana não conseguiam lhe dar uma dama de vantagem. A Wikipedia diz que ele tinha quatro anos. Nas palavras dele, simplesmente ainda não tinha cinco.",
+          "A história é o relato dele próprio, escrito cerca de 30 anos depois, e não se conhece nenhuma outra testemunha. Vale a leitura pelo que ela afirma que ele percebeu. Ele não memorizou uma partida. Percebeu que um padrão tinha sido quebrado."
+        ]
+      },
+      {
+        "heading": "Vencendo um rival que conhecia os livros",
+        "paragraphs": [
+          "Em 1901, foi marcado um match contra Juan Corzo, o campeão cubano. Venceria quem ganhasse quatro partidas primeiro, e os empates não contavam. Capablanca descreve a diferença sem rodeios. Corzo sabia de cor todas as aberturas e muitas partidas de mestres. O menino não sabia nenhuma.",
+          "Admiradores tinham lhe dado alguns livros, um deles sobre finais. Ele gostou dos finais e estudou alguns. Corzo ganhou as duas primeiras partidas. Depois de um empate na terceira, conta Capablanca, ele percebeu que o adversário tinha pontos fracos. Corzo não ganhou mais. Vieram mais cinco empates antes de Capablanca vencer suas quatro partidas.",
+          "Ele escreve que tinha então doze anos. A Wikipedia data o início em 17 de novembro de 1901, dois dias antes de seu 13º aniversário, então ele fez 13 anos durante o match. Corzo escolheu gambitos de propósito, lembra Capablanca, porque sabia que o menino não tinha conhecimento teórico para responder a eles."
+        ]
+      },
+      {
+        "heading": "Mãos rápidas em muitos tabuleiros",
+        "paragraphs": [
+          "No inverno de 1908 para 1909, Capablanca percorreu os Estados Unidos por cerca de oito semanas. Segundo o relato dele, depois de sair de Nova York ele ganhou 168 partidas em dez exibições seguidas antes de perder uma em Minneapolis. Em Hoboken, diz ter jogado 28 partidas em uma hora e quarenta minutos, com uma derrota.",
+          "Fred Reinfeld contou mais tarde a turnê inteira como 602 partidas em 27 cidades, com aproveitamento de 96,4%, segundo a Wikipedia. Em Cleveland, no início de 1922, ele enfrentou 103 adversários ao mesmo tempo. Venceu 102 partidas e empatou uma.",
+          "Seus resultados no mais alto nível acompanhavam essa velocidade. Ele derrotou Emanuel Lasker em Havana em 1921, com quatro vitórias, nenhuma derrota e dez empates, e se tornou campeão mundial. Do início de 1916 a março de 1924, não perdeu nenhuma partida séria, uma sequência de 63 partidas. Alexander Alekhine tirou dele o título em Buenos Aires, em 1927."
+        ]
+      },
+      {
+        "heading": "A frase famosa sem fonte",
+        "paragraphs": [
+          "Uma frase muitas vezes atribuída a Capablanca diz que ele só vê um lance à frente, mas sempre o lance certo. Parece um belo resumo do seu estilo. O historiador de xadrez Edward Winter rastreou a frase, e a pista não leva a Capablanca.",
+          "A versão mais antiga que Winter encontrou está na Chess Review de maio de 1946. Ali, I. A. Horowitz conta que um repórter perguntou a Capablanca quantos lances ele calculava à frente, e Capablanca respondeu que uns dez. A resposta de um lance veio de Charles Jaffe, um jogador de Nova York que havia derrotado Capablanca. O livro de Garry Kasparov de 2007, How Life Imitates Chess, usa a frase como título de capítulo. Winter observa que nenhuma fonte é indicada, e nenhuma é conhecida.",
+          "Por isso, este artigo deixa a frase onde Winter a deixa. Pode ser uma piada que acabou grudando no nome mais famoso da sala. De qualquer forma, o que Capablanca escreveu com o próprio nome é mais útil."
+        ]
+      },
+      {
+        "heading": "Compreensão acima da memória de partidas",
+        "paragraphs": [
+          "Em 1919, Capablanca jogou um match em Havana contra o mestre sérvio Borislav Kostić. Em My Chess Career, descreve Kostić como dono de uma memória extraordinária. Diz que Kostić sabia de cor todas as partidas jogadas por mestres nos vinte anos anteriores. Capablanca venceu cinco partidas seguidas, e Kostić abandonou o match.",
+          "Na terceira partida, escreve Capablanca, ele escolheu uma linha em que o adversário não poderia se apoiar nessa memória. Kostić teria de contar só com os próprios recursos. Suas combinações teriam de sair da própria cabeça, e não das partidas de outras pessoas.",
+          "Seu ensino seguia a mesma linha. Chess Fundamentals, publicado pela primeira vez em 1921, começa com mates simples, e não com aberturas. Capablanca diz que a primeira coisa que um aluno deve fazer é aprender a força das peças. A melhor maneira, escreve ele, é aprender a dar alguns mates simples rapidamente. Mais adiante, observa que os campeões mundiais dos sessenta anos anteriores eram todos muito fortes nos finais.",
+          "A pesquisa sobre memória oferece uma correspondência parcial. Em experimentos de recordação, jogadores fortes lembram posições de partidas reais muito melhor do que jogadores fracos. Em tabuleiros com peças colocadas ao acaso, essa vantagem diminui bastante. A habilidade parece estar em reconhecer estruturas com significado, e não em uma memória fotográfica geral.",
+          "O ponto a seguir é uma leitura deste artigo, não um resultado testado. O hábito de Capablanca de estudar posições pequenas e claras teria enchido sua memória justamente dessas estruturas com significado. Isso pode explicar como ele conseguia jogar rápido em cem tabuleiros."
+        ]
+      },
+      {
+        "heading": "Tente um final de três segundos",
+        "paragraphs": [
+          "Configure o Memory Chess com 5 peças e 3 segundos. É mais ou menos o tamanho dos finais com que Chess Fundamentals começa, e mais ou menos o tempo de uma olhada. Não tente fotografar o tabuleiro. Faça as perguntas que Capablanca fazia quando menino. Onde estão os reis, que lado tem a peça a mais e há alguma peça numa casa estranha? Reconstrua a posição a partir dessas respostas. Se acertar as cinco, reduza o tempo para 2 segundos ou acrescente uma sexta peça."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "title": "My Chess Career, José Raúl Capablanca, 1920, Wikisource transcription (chapters 1, 2, 3 and 10)",
+        "note": "Sustenta: ainda não tinha cinco anos quando viu o pai jogar, o cavalo movido entre casas brancas, a vitória sobre o pai, o Clube de Xadrez de Havana sem conseguir lhe dar uma dama de vantagem, as condições do match contra Corzo (capítulo 2) e seu andamento (duas derrotas no início, um empate, mais cinco empates, quatro vitórias), a idade dada como doze anos, a falta de conhecimento teórico e o livro sobre finais, Corzo escolhendo gambitos, a turnê de cerca de oito semanas com 168 vitórias em dez exibições depois de Nova York antes de uma derrota em Minneapolis (capítulo 3), 28 partidas em uma hora e quarenta minutos em Hoboken, o match de 1919 contra Kostić em Havana (capítulo 10), abandonado por Kostić depois de cinco derrotas seguidas, a memória de Kostić para partidas de mestres e a escolha de Capablanca por uma linha que o afastasse dela."
+      },
+      {
+        "title": "Chess Fundamentals, José Raúl Capablanca, 1921, revised 1934, Project Gutenberg",
+        "note": "Sustenta: o copyright de 1921, o livro começando com mates simples, a começar por rei e torre contra rei, o conselho de aprender a força das peças aprendendo a dar mates simples rapidamente, a observação de que os campeões dos sessenta anos anteriores eram muito fortes nos finais."
+      },
+      {
+        "title": "How Many Moves Ahead?, Edward Winter, Chess Notes",
+        "note": "Sustenta: o relato de I. A. Horowitz na Chess Review de maio de 1946, com Capablanca respondendo uns dez lances e Jaffe dando a resposta de um lance, a vitória de Jaffe sobre Capablanca em Nova York, o título de capítulo de Kasparov em 2007 atribuindo a frase a Capablanca sem fonte indicada e sem nenhuma conhecida."
+      },
+      {
+        "title": "José Raúl Capablanca, Wikipedia",
+        "note": "Sustenta: datas e locais de nascimento e morte, o aprendizado do jogo aos quatro anos vendo o pai jogar, o match contra Corzo iniciado em 17 de novembro de 1901, dois dias antes de seu 13º aniversário, a turnê de 1909 com 602 partidas em 27 cidades e 96,4% de aproveitamento segundo a contagem de Fred Reinfeld em 1942, 103 adversários em Cleveland em 1922 com 102 vitórias e um empate, o match de 1921 contra Lasker em Havana com quatro vitórias e dez empates, nenhuma derrota de fevereiro de 1916 a março de 1924 em 63 partidas, a perda do título para Alekhine em Buenos Aires em 1927, seu domínio dos finais."
+      },
+      {
+        "title": "Capablanca's simultaneous displays, Edward Winter, Chess Notes",
+        "note": "Sustenta: a simultânea de Cleveland contra 103 adversários no início de 1922, noticiada pelo The Times em 22 de fevereiro de 1922, com 102 vitórias, nenhuma derrota e um empate."
+      },
+      {
+        "title": "Recall of rapidly presented random chess positions is a function of skill, Fernand Gobet and Herbert A. Simon, 1996, Brunel author preprint",
+        "note": "Sustenta: jogadores fortes lembrando posições de partidas reais muito melhor do que jogadores fracos, e essa vantagem diminuindo bastante com peças colocadas ao acaso."
+      }
+    ]
+  }
+}

@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState, type RefObject } from "react";
 import { useTranslations } from "next-intl";
 import { INSTALL_NUDGE_KEY, parseNudgeSeen, showsInstallNudge } from "@/lib/lab/installNudge";
-import { choiceStore } from "./labChoices";
+import { choiceStore } from "./choiceStore";
 import { useFirstSight } from "./useFirstSight";
 import { useIsSafari } from "./useIsSafari";
 

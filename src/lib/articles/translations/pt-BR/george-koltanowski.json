@@ -1,0 +1,114 @@
+{
+  "sourceHash": "434fa32ff2ff810ef52cf199488946ec1fe8e0fa6b99def592e00310174a0c15",
+  "approvedHash": "94a00164d88a66240e33a8d7e9a9a374f6590d994f3b246bd8692b98e3e58bcd",
+  "sameAsEnglish": [],
+  "text": {
+    "title": "Como George Koltanowski jogou 34 partidas às cegas",
+    "description": "Em 1937, George Koltanowski jogou 34 partidas às cegas ao mesmo tempo em Edimburgo. Como ele separava os tabuleiros, seus recordes seguintes e um exercício em grupos de cinco.",
+    "person": {
+      "name": "George Koltanowski",
+      "role": "Recordista de xadrez às cegas, colunista e organizador de xadrez"
+    },
+    "photo": {
+      "alt": "George Koltanowski estudando um tabuleiro de xadrez em Oak Ridge, no Tennessee, em janeiro de 1948",
+      "author": "Ed Westcott, U.S. Department of Energy",
+      "license": "Domínio público",
+      "changes": "Recortada para mostrar Koltanowski e o tabuleiro, e redimensionada"
+    },
+    "facts": {
+      "born": "17 de setembro de 1903, Antuérpia, Bélgica",
+      "died": "5 de fevereiro de 2000, São Francisco, Estados Unidos",
+      "country": "Bélgica, depois Estados Unidos",
+      "title": "Mestre internacional em 1950, grande mestre honorário em 1988",
+      "knownFor": "Simultâneas às cegas e o número de memória do passeio do cavalo",
+      "memoryFeat": "34 partidas às cegas ao mesmo tempo, Edimburgo, 1937"
+    },
+    "drill": {
+      "why": "Koltanowski dividiu seus 34 tabuleiros de Edimburgo em grupos de cinco. Assim, 10 peças formam dois grupos de cinco para organizar e reconstruir."
+    },
+    "sections": [
+      {
+        "heading": "Treze horas e meia nas Albyn Rooms",
+        "paragraphs": [
+          "Na segunda-feira, 20 de setembro de 1937, George Koltanowski estava sentado a uma mesinha nas Albyn Rooms, em Edimburgo. Às suas costas, a certa distância, 34 adversários esperavam diante de 34 tabuleiros. O Stockbridge Chess Club havia organizado o evento, e W.S. Murphy, o promotor da Everyman's Pools, o patrocinou.",
+          "O jogo começou às 10h30 da manhã. Dois mensageiros levavam os lances entre os tabuleiros e o mestre belga. Segundo o relato da Chess Scotland sobre aquele dia, ele tinha na mesa leite, cigarros, água-de-colônia e sais aromáticos.",
+          "Às 8 da noite ele já tinha vencido 12 partidas e empatado 5. Às 11, alguém sugeriu arbitrar as nove partidas que ainda estavam em andamento, e ele recusou. Terminou por volta da meia-noite, depois de cerca de 13 horas e meia. O placar final foi de 24 vitórias e 10 empates, sem nenhuma derrota. A marca anterior, de 32, estabelecida por Alexander Alekhine em Chicago em 1933, tinha caído."
+        ]
+      },
+      {
+        "heading": "Cinco tabuleiros de cada vez",
+        "paragraphs": [
+          "Koltanowski explicou seu método na British Chess Magazine naquele ano. Escreveu que dividia os tabuleiros em grupos de cinco. Dentro de cada grupo, variava as aberturas, alternando entre aberturas de peão da dama e de peão do rei. Também deixava algumas respostas decididas de antemão, como um segundo lance fixo contra a Defesa Siciliana.",
+          "Os organizadores acrescentaram mais uma ajuda, talvez sem querer. O Glasgow Herald noticiou que os lances dos tabuleiros 1 a 15 eram anunciados em notação continental e os dos tabuleiros 16 a 34 em notação inglesa. A fonte não diz que ele se apoiava nisso, mas, na nossa leitura, a forma de cada lance anunciado também indicava a que grupo de tabuleiros ele pertencia.",
+          "Nossa própria leitura é que agrupar dessa forma não dispensa o trabalho de memória. Dá a cada partida um lugar onde ser arquivada. Um lance que chega para o tabuleiro 23 cai em um grupo conhecido, com uma abertura conhecida, antes que ele precise imaginar uma única casa."
+        ]
+      },
+      {
+        "heading": "Um recorde que mudou de mãos e números que não batem",
+        "paragraphs": [
+          "Edimburgo não foi sua primeira grande simultânea. Edward Winter registra uma exibição às cegas em 30 tabuleiros na Antuérpia, em 10 de maio de 1931, que, segundo Winter, bateu o recorde. Seis anos depois, ele acrescentou mais quatro tabuleiros.",
+          "Os 34 se mantiveram até Miguel Najdorf jogar 40 em Rosário, em 1943, e 45 em São Paulo, em 1947. Koltanowski não aceitou esses resultados em silêncio. Afirmou que as simultâneas de Najdorf não foram fiscalizadas como deveriam.",
+          "Depois ele estabeleceu recordes de outro tipo em São Francisco. Em 1951, jogou 50 partidas às cegas uma após a outra, com 43 vitórias, 5 empates e 2 derrotas, segundo Eliot Hearst. Em 4 de dezembro de 1960, foi além, com 56 partidas consecutivas a 10 segundos por lance. Venceu 50 e empatou 6.",
+          "Os relatos da simultânea de 1960 não concordam sobre a duração. Hearst fala em 9 horas e três quartos. Um artigo em memória dele no J. The Jewish News of Northern California diz que ela durou mais de 13 horas no Fairmont Hotel, diante de cerca de 500 espectadores. Hearst também observa que os adversários das duas simultâneas de São Francisco eram jogadores relativamente fracos.",
+          "Até o placar de Edimburgo tem uma ponta solta. A lista tabuleiro por tabuleiro do Scotsman, reproduzida pela Chess Scotland, mostra 24 vitórias e 10 empates, sem derrotas. Mas o livro do próprio Koltanowski, de 1990, registra um desses empates, contra W. Geddes, como vitória. Winter aponta a contradição, e a Chess Scotland observa que os historiadores consideram errado o placar de 1990."
+        ]
+      },
+      {
+        "heading": "Sessenta e quatro nomes em um quadro-negro",
+        "paragraphs": [
+          "Longe do tabuleiro, o número mais famoso de Koltanowski era o passeio do cavalo. Os espectadores preenchiam as casas de um grande quadro-negro de 8 por 8 com nomes, palavras, números e datas. Ele estudava o quadro, virava de costas e conduzia um cavalo imaginário pelas 64 casas, recitando o que estava escrito em cada uma.",
+          "A Wikipedia diz que ele estudava o quadro por três ou quatro minutos. O artigo em memória dele fala em poucos segundos. Nenhuma das fontes registra um tempo cronometrado, então o número exato não é conhecido.",
+          "O caminho do cavalo em si não mudava a cada apresentação. Ele usava um passeio fechado, uma rota fixa que passa por todas as casas uma vez e volta ao ponto de partida, e podia começar de qualquer casa dela. Essa rota funciona como uma rua conhecida. O que ele precisava aprender de fato naquela noite eram os 64 itens, cada um pendurado em uma parada que ele já conhecia. Em Palo Alto, aos 80 anos, ele fez o passeio por três tabuleiros, com 192 casas. Cometeu dois erros e corrigiu os dois na hora."
+        ]
+      },
+      {
+        "heading": "Uma viagem que o manteve longe da Europa",
+        "paragraphs": [
+          "Koltanowski nasceu na Antuérpia em 1903, em uma família judia de origem polonesa. Foi campeão belga quatro vezes entre 1923 e 1936. Em 1940, estava a caminho de um torneio em Buenos Aires quando a Alemanha invadiu a Bélgica.",
+          "Ele continuou se deslocando, primeiro pela Guatemala e depois por Cuba. Em Havana, um cônsul americano que jogava xadrez viu uma de suas exibições e o ajudou a conseguir um visto para os Estados Unidos. Vários membros de sua família foram assassinados no Holocausto. Mais tarde, ele disse que o xadrez tinha salvado sua vida.",
+          "Ele se estabeleceu em São Francisco em 1947 e escreveu uma coluna de xadrez para o San Francisco Chronicle por 52 anos. A Wikipedia estima cerca de 19.000 colunas. A FIDE lhe deu o título de mestre internacional em 1950 e o de grande mestre honorário em 1988. Ele foi eleito presidente da Federação de Xadrez dos Estados Unidos em 1974 e morreu em São Francisco em fevereiro de 2000, aos 96 anos."
+        ]
+      },
+      {
+        "heading": "O que seus recordes mostram e o que deixam de fora",
+        "paragraphs": [
+          "Uma simultânea às cegas testa algo bem específico. O mestre não está memorizando tabuleiros aleatórios. Ele acompanha partidas que crescem um lance de cada vez, a maioria a partir de aberturas que ele escolheu. Hearst também observa que seus adversários em São Francisco eram relativamente fracos. Koltanowski chamava o jogo às cegas de memória pura, uma espécie de memória momentânea, em uma citação que o MI Jeremy Silman repete no Chess.com.",
+          "O agrupamento em cinco sugere que a estrutura fazia boa parte do trabalho. Cada tabuleiro tinha um lugar em um grupo, uma abertura e um estilo de notação falada. O passeio do cavalo mostra a mesma ideia fora do xadrez, com uma rota aprendida uma vez e reutilizada a cada noite.",
+          "Há mais um cuidado, que diz respeito ao próprio contador de histórias. Winter diz que os livros de Koltanowski trazem histórias demais que são falsas ou não comprovadas. Em outro texto, ele avisa que tudo o que Koltanowski escreveu exige um ceticismo rigoroso. Por isso, este artigo se apoia em jornais e em historiadores posteriores para os números e trata as histórias pitorescas dele apenas como curiosidade."
+        ]
+      },
+      {
+        "heading": "Tente em grupos de cinco",
+        "paragraphs": [
+          "Configure o Memory Chess com 10 peças e 20 segundos. Antes de o tabuleiro aparecer, defina dois grupos de cinco, do jeito que Koltanowski dividia sua sala. Uma divisão fácil é separar as peças brancas das pretas, ou a metade esquerda do tabuleiro da direita. Dê a cada grupo um rótulo curto, como um rei escondido no canto ou uma cadeia de peões de um lado. Na hora de reconstruir, coloque um grupo inteiro antes de mexer no outro. Se errar uma peça, anote de que grupo ela era. Em algumas rodadas, você vai ver se o seu grupo mais fraco é sempre o segundo que você estudou."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "title": "Koltanowski's World Blindfold Record, Chess Scotland",
+        "note": "Sustenta: 20 de setembro de 1937 nas Albyn Rooms, o Stockbridge Chess Club e W.S. Murphy, da Everyman's Pools, como patrocinador, a mesinha de costas para os jogadores, o início às 10h30 e o fim perto da meia-noite, cerca de 13 horas e meia, os mensageiros, os itens sobre a mesa, 12 vitórias e 5 empates às 8 da noite, a recusa da arbitragem às 11 da noite, o placar final de 24 vitórias e 10 empates com a lista de tabuleiros do Scotsman, o relato da British Chess Magazine sobre a divisão dos tabuleiros em grupos de cinco, a variação das aberturas e a resposta fixa contra a Siciliana, a notícia do Glasgow Herald sobre a notação continental e a inglesa, os 32 de Alekhine em Chicago em 1933, o placar de Geddes no livro de 1990 considerado errado."
+      },
+      {
+        "title": "George Koltanowski, Edward Winter, Chess Notes",
+        "note": "Sustenta: a simultânea às cegas em 30 tabuleiros na Antuérpia em 10 de maio de 1931, o livro de 1990 registrando como vitória a partida empatada contra Geddes, as histórias falsas ou não comprovadas nos livros de Koltanowski, o pedido de ceticismo rigoroso em relação aos seus escritos."
+      },
+      {
+        "title": "Consecutive Blindfold Rapid Games: FM Lang Sets New World Record of 60, Beating Koltanowski's 56, Eliot Hearst, blindfoldchess.net, August 27, 2011",
+        "note": "Sustenta: 50 partidas às cegas consecutivas em São Francisco em 1951, com 43 vitórias, 5 empates e 2 derrotas, 56 partidas consecutivas em 1960 a 10 segundos por lance, com 50 vitórias e 6 empates, 9 horas e três quartos, 8 horas e meia em 1951, adversários relativamente fracos nas duas simultâneas."
+      },
+      {
+        "title": "San Francisco memorial service recalls a grandmaster of chess, J. The Jewish News of Northern California, March 31, 2000",
+        "note": "Sustenta: a simultânea de 1960 no Fairmont Hotel com mais de 13 horas e cerca de 500 espectadores, o público escrevendo nomes no quadro para o passeio do cavalo e ele olhando o quadro por poucos segundos, a viagem de 1940 a Buenos Aires, o refúgio na Guatemala e em Cuba, o cônsul americano, os parentes perdidos no Holocausto, a afirmação de que o xadrez salvou sua vida."
+      },
+      {
+        "title": "George Koltanowski, Wikipedia",
+        "note": "Sustenta: datas e locais de nascimento e morte, a família judia de origem polonesa, os quatro títulos belgas, o visto em Havana, a mudança para São Francisco em 1947, os 52 anos e cerca de 19.000 colunas no Chronicle, mestre internacional em 1950 e grande mestre honorário em 1988, presidente da USCF em 1974, a data de 4 de dezembro de 1960 e seu placar, sua afirmação sobre a fiscalização das simultâneas de Najdorf, os 40 e os 45 de Najdorf, o passeio do cavalo fechado iniciado de qualquer casa, as palavras e números escritos pelo público, o passeio como seu número mais sensacional, os três ou quatro minutos de estudo, o passeio em três tabuleiros em Palo Alto aos 80 anos com dois erros corrigidos."
+      },
+      {
+        "title": "Battles Of The Blindfold Chess Wars, IM Jeremy Silman, Chess.com",
+        "note": "Sustenta: a descrição de Koltanowski do jogo às cegas como memória pura, uma espécie de memória momentânea, e suas 34 partidas em 1937."
+      }
+    ]
+  }
+}

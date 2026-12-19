@@ -2,8 +2,10 @@
 
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
-import { FOOTER_LINKS, ProductHuntBadges, X_URL, XIcon } from "@/components/ui/Footer";
+import { FOOTER_LINKS, ProductHuntBadges, TIKTOK_URL, TikTokIcon, X_URL, XIcon } from "@/components/ui/Footer";
 import { CommunityLink } from "@/components/community/CommunityLink";
+import { SupportLink } from "@/components/community/SupportLink";
+import { SUPPORT } from "@/lib/support";
 import SiteLink from "@/components/ui/SiteLink";
 import { LAB_PAPER_CLASS } from "./shell";
 import { ThemeToggle } from "./ThemeToggle";
@@ -23,7 +25,7 @@ export function LabPaperFooter() {
         <div className="lab-wrap">
           <div className="lab-foot-grid">
             <div>
-              <Link className="lab-wordmark" href="/">
+              <Link className="lab-wordmark" href="/" prefetch={false}>
                 Memory <span className="lab-wordmark-chess">Chess</span>
               </Link>
               <p className="lab-foot-about">{t("footer.tagline")}</p>
@@ -33,12 +35,17 @@ export function LabPaperFooter() {
               <ul className="lab-foot-links">
                 {FOOTER_LINKS.map((link) => (
                   <li key={link.href}>
-                    <SiteLink href={link.href} label={t(link.labelKey)} />
+                    <SiteLink href={link.href} label={t(link.labelKey)} prefetch={false} />
                   </li>
                 ))}
                 <li>
                   <CommunityLink placement="footer">{t("community.footer")}</CommunityLink>
                 </li>
+                {SUPPORT.url !== "" && (
+                  <li>
+                    <SupportLink placement="footer">{t("support.footer")}</SupportLink>
+                  </li>
+                )}
               </ul>
             </nav>
             <div>
@@ -52,6 +59,9 @@ export function LabPaperFooter() {
               <ThemeToggle showLabel />
               <a href={X_URL} target="_blank" rel="noopener noreferrer" aria-label={t("footer.followOnX")}>
                 <XIcon />
+              </a>
+              <a href={TIKTOK_URL} target="_blank" rel="noopener noreferrer" aria-label="TikTok">
+                <TikTokIcon />
               </a>
             </div>
           </div>

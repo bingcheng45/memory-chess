@@ -3,6 +3,8 @@ import { playSound, stopTimerSound } from "@/lib/utils/soundEffects";
 import GamePage from "@/app/[locale]/game/page";
 import { useGameStore } from "@/lib/store/gameStore";
 
+// Screen swaps wait for the next paint in the browser (afterNextPaint.test.ts); here they run at once.
+jest.mock("@/lib/utils/afterNextPaint", () => ({ afterNextPaint: (task: () => void) => task() }));
 jest.mock("@/lib/utils/soundEffects", () => ({
   ...jest.requireActual("@/lib/utils/soundEffects"),
   playSound: jest.fn(),
@@ -50,8 +52,11 @@ describe("GamePage starting the lab card's next round", () => {
     jest.mocked(playSound).mockClear();
     jest.mocked(stopTimerSound).mockClear();
     fireEvent.click(next);
+    const counting = useGameStore.getState().round.phase;
+    act(() => useGameStore.getState().endCountdown());
 
     const { gameState } = useGameStore.getState();
+    expect(counting).toBe("countdown");
     expect({
       pieceCount: gameState.pieceCount,
       memorizeTime: gameState.memorizeTime,

@@ -1,0 +1,107 @@
+{
+  "sourceHash": "43aadf3a6e81644d276e5ae398f3f6ec73ec18472aa385b039ece69ece6079e0",
+  "approvedHash": "0165ef2e2b29ab8bc58380bb5ad8e9bf36d09c22f03ec1065fdc66d8d15f0a29",
+  "sameAsEnglish": [],
+  "text": {
+    "title": "Capablanca, a világbajnok, aki nem ismerte a megnyitásokat",
+    "description": "José Raúl Capablanca olyan ellenfeleket győzött le, akik fejből tudták a megnyitásokat. Mit írnak saját könyvei a memóriáról, a mondás, amelyet talán sosem mondott, és egy gyakorlat.",
+    "person": {
+      "name": "José Raúl Capablanca",
+      "role": "Kubai sakkozó, világbajnok 1921-től 1927-ig"
+    },
+    "photo": {
+      "alt": "José Raúl Capablanca portréja öltönyben és mintás nyakkendőben, sajtófotó 1921-ből",
+      "author": "Agence Rol, via Gallica, Bibliothèque nationale de France",
+      "license": "Közkincs",
+      "changes": "4:5 arányra vágva és átméretezve"
+    },
+    "facts": {
+      "born": "1888. november 19., Havanna, Kuba",
+      "died": "1942. március 8., New York, Egyesült Államok",
+      "country": "Kuba",
+      "worldChampion": "1921-1927",
+      "knownFor": "Áttekinthető, egyszerű pozíciós játék és végjátéktudás",
+      "memoryFeat": "103 szimultán ellenfél Clevelandben, 1922: 102 győzelem, 1 döntetlen"
+    },
+    "drill": {
+      "why": "A Chess Fundamentals nagyon kevés bábuval adott egyszerű mattokkal kezdődik, és Capablanca azt tanácsolta a tanítványainak, hogy tanulják meg ezeket gyorsan végigvinni."
+    },
+    "sections": [
+      {
+        "heading": "Huszár a rossz színen",
+        "paragraphs": [
+          "José Raúl Capablanca maga meséli el a történetet az 1920-ban megjelent My Chess Career című könyvében. Még nem volt ötéves, amikor betévedt az apja havannai dolgozószobájába. Az apja egy barátjával sakkozott. A kisfiú addig sosem látta a játékot.",
+          "Másnap visszament nézni, és azután is. A harmadik napon az apja egy huszárt egyik világos mezőről egy másik világos mezőre lépett. A huszár minden lépéssel színt vált, így a lépés szabálytalan volt. Egyik játékos sem vette észre. Az apja nyert, a fiú pedig csalónak nevezte.",
+          "Az apja azt mondta neki, hogy még a bábukat sem tudja felállítani. Játszottak, és a fiú nyert. Capablanca hozzáteszi, hogy a havannai sakkklub legerősebb játékosai sem tudtak neki vezérelőnyt adni. A Wikipédia szerint négyéves volt. Ő maga egyszerűen úgy fogalmaz, hogy még nem volt öt.",
+          "A történet saját beszámolója, amelyet nagyjából 30 évvel később írt le, és más szemtanúról nem tudunk. Azért érdemes elolvasni, mert elárulja, mit vett észre állítása szerint. Nem egy játszmát jegyzett meg. Azt vette észre, hogy egy minta megtört."
+        ]
+      },
+      {
+        "heading": "Győzelem egy riválison, aki ismerte a könyveket",
+        "paragraphs": [
+          "1901-ben mérkőzést szerveztek neki Juan Corzo, a kubai bajnok ellen. A mérkőzést az nyerte, aki elsőként szerez négy győzelmet, a döntetlenek nem számítottak. Capablanca kertelés nélkül leírja a különbséget. Corzo fejből tudta az összes megnyitást és sok mesterjátszmát. A fiú egyiket sem ismerte.",
+          "Tisztelői adtak neki néhány könyvet, köztük egyet a végjátékokról. A végjátékok tetszettek neki, és tanulmányozott is néhányat. Corzo nyerte az első két játszmát. Capablanca szerint egy döntetlen harmadik játszma után látta meg, hogy ellenfelének gyengéi vannak. Corzo többé nem nyert. Még öt döntetlen következett, mielőtt Capablanca megszerezte a négy győzelmét.",
+          "Azt írja, hogy akkor tizenkét éves volt. A Wikipédia szerint a mérkőzés 1901. november 17-én kezdődött, két nappal a 13. születésnapja előtt, így a mérkőzés alatt töltötte be a 13-at. Capablanca emlékezete szerint Corzo szándékosan választott cseleket, mert tudta, hogy a fiúnak nincs elméleti tudása, amellyel felelhetne rájuk."
+        ]
+      },
+      {
+        "heading": "Gyors kéz sok táblán",
+        "paragraphs": [
+          "1908-1909 telén Capablanca nagyjából nyolc hétig turnézott az Egyesült Államokban. Saját beszámolója szerint New Yorkból elindulva tíz egymást követő bemutatón 168 játszmát nyert meg, mielőtt Minneapolisban elveszített egyet. Hobokenben, írja, egy óra negyven perc alatt 28 játszmát játszott, és egyet veszített.",
+          "A Wikipédia szerint Fred Reinfeld később az egész turnét 602 játszmának számolta 27 városban, 96,4 százalékos eredménnyel. 1922 elején Clevelandben 103 ellenféllel játszott egyszerre. 102 játszmát nyert meg, egy döntetlen lett.",
+          "A legmagasabb szintű eredményei is lépést tartottak ezzel a gyorsasággal. 1921-ben Havannában legyőzte Emanuel Laskert, négy győzelemmel, vereség nélkül és tíz döntetlennel, és világbajnok lett. 1916 elejétől 1924 márciusáig egyetlen komoly játszmát sem veszített, 63 játszmán át. Alekszandr Aljechin 1927-ben Buenos Airesben vette el tőle a címet."
+        ]
+      },
+      {
+        "heading": "A híres mondás, amelynek nincs forrása",
+        "paragraphs": [
+          "Gyakran tulajdonítanak Capablancának egy mondást, amely szerint csak egy lépést lát előre, de mindig a helyeset. Úgy hangzik, mint stílusának szellemes összefoglalása. Edward Winter sakktörténész utánajárt, és a nyomok nem Capablancához vezetnek.",
+          "A legkorábbi változatot, amelyet Winter talált, a Chess Review 1946. májusi száma közölte. Ebben I. A. Horowitz elmeséli, hogy egy riporter megkérdezte Capablancát, hány lépést lát előre, és Capablanca azt felelte, nagyjából tízet. Az egylépéses választ Charles Jaffe adta, egy New York-i játékos, aki legyőzte Capablancát. Garri Kaszparov 2007-es How Life Imitates Chess című könyve fejezetcímként használja a mondást. Winter megjegyzi, hogy forrást nem ad meg, és nem is ismert ilyen.",
+          "Ez a cikk tehát ott hagyja az idézetet, ahol Winter. Lehet, hogy egy tréfa, amely a terem leghíresebb nevéhez sodródott. Amit Capablanca a saját neve alatt írt, az amúgy is hasznosabb."
+        ]
+      },
+      {
+        "heading": "Megértés a játszmák memorizálása helyett",
+        "paragraphs": [
+          "1919-ben Capablanca Havannában mérkőzést játszott Borislav Kostić szerb mesterrel. A My Chess Career című könyvben rendkívüli memóriájúnak írja le Kostićot. Azt mondja, Kostić fejből tudott minden mesterjátszmát, amelyet az előző húsz évben játszottak. Capablanca egymás után öt játszmát nyert, és Kostić feladta a mérkőzést.",
+          "A harmadik játszmában, írja Capablanca, olyan változatot választott, amelyben ellenfele nem támaszkodhatott erre a memóriára. Kostićnak így a saját erejére kellett hagyatkoznia. Kombinációinak a saját fejéből kellett kipattanniuk, nem mások játszmáiból.",
+          "Tanítása ugyanezt az irányt követte. Az első ízben 1921-ben megjelent Chess Fundamentals egyszerű mattokkal kezdődik, nem megnyitásokkal. Capablanca szerint a tanulónak először a bábuk erejét kell megismernie. Azt írja, ennek legjobb módja, ha megtanul néhány egyszerű mattot gyorsan végigvinni. Később megjegyzi, hogy az előző hatvan év világbajnokai mind nagyon erősek voltak a végjátékban.",
+          "Az emlékezetkutatás részben összhangban van ezzel. Felidézési kísérletekben az erős játékosok sokkal jobban emlékeznek valódi játszmákból vett állásokra, mint a gyengék. Véletlenszerűen elhelyezett bábukkal az előnyük nagymértékben csökken. A tudás, úgy tűnik, az értelmes szerkezetek felismerésében rejlik, nem valamiféle általános fényképszerű memóriában.",
+          "A következő gondolat e cikk saját olvasata, nem tesztelt eredmény. Capablanca szokása, hogy kicsi, áttekinthető állásokat tanulmányozott, éppen ilyen értelmes szerkezetekkel tölthette meg a memóriáját. Ez megmagyarázhatja, hogyan tudott ilyen gyorsan haladni száz táblán át."
+        ]
+      },
+      {
+        "heading": "Próbálj ki egy hárommásodperces végjátékot",
+        "paragraphs": [
+          "Állítsd a Memory Chess játékot 5 bábura és 3 másodpercre. Nagyjából ekkorák azok a végjátékok, amelyekkel a Chess Fundamentals kezdődik, és ennyi idő egy pillantás. Ne próbáld lefényképezni a táblát. Tedd fel azokat a kérdéseket, amelyeket Capablanca gyerekként feltett. Hol állnak a királyok, melyik félnek van többletbábuja, és áll-e valami furcsa mezőn? Ezekből a válaszokból építsd újra az állást. Ha mind az ötöt jól helyezed el, csökkentsd az időt 2 másodpercre, vagy vegyél hozzá egy hatodik bábut."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "title": "My Chess Career, José Raúl Capablanca, 1920, Wikisource transcription (chapters 1, 2, 3 and 10)",
+        "note": "Alátámasztja: hogy még nem volt ötéves, amikor nézte apja játékát, a világos mezők között lépő huszárt, az apja legyőzését, azt, hogy a havannai sakkklub játékosai nem tudtak neki vezérelőnyt adni, a Corzo elleni mérkőzés feltételeit (2. fejezet) és menetét (két korai vereség, egy döntetlen, még öt döntetlen, négy győzelem), a tizenkét éves kort, könyvtudásának hiányát és a végjátékkönyvet, azt, hogy Corzo cseleket választott, a nagyjából nyolchetes turnét 168 győzelemmel tíz bemutatón New York után, a minneapolisi vereség előtt (3. fejezet), a 28 játszmát egy óra negyven perc alatt Hobokenben, az 1919-es havannai Kostić-mérkőzést (10. fejezet), amelyet Kostić öt egymást követő vereség után elveszített, Kostić memóriáját a mesterjátszmákra, és Capablanca döntését egy olyan változat mellett, amely elszakította őt ettől a memóriától."
+      },
+      {
+        "title": "Chess Fundamentals, José Raúl Capablanca, 1921, revised 1934, Project Gutenberg",
+        "note": "Alátámasztja: az 1921-es szerzői jogot, azt, hogy a könyv egyszerű mattokkal kezdődik, elsőként a király és bástya a király ellen mattal, a tanácsot, hogy a bábuk erejét az egyszerű mattok gyors végigvitelével kell megtanulni, valamint a megjegyzést, hogy az előző hatvan év bajnokai nagyon erősek voltak a végjátékban."
+      },
+      {
+        "title": "How Many Moves Ahead?, Edward Winter, Chess Notes",
+        "note": "Alátámasztja: I. A. Horowitz beszámolóját a Chess Review 1946. májusi számában, amelyben Capablanca nagyjából tíz lépést felel, és Jaffe adja az egylépéses választ, azt, hogy Jaffe New Yorkban legyőzte Capablancát, valamint Kaszparov 2007-es fejezetcímét, amely Capablancának tulajdonítja a mondást, forrás nélkül, és forrás nem is ismert."
+      },
+      {
+        "title": "José Raúl Capablanca, Wikipedia",
+        "note": "Alátámasztja: a születési és halálozási dátumot és helyet, azt, hogy négyévesen apja játékát nézve tanulta meg a játékot, a Corzo-mérkőzés kezdetét 1901. november 17-én, két nappal a 13. születésnapja előtt, az 1909-es turné 602 játszmáját 27 városban 96,4 százalékkal, Fred Reinfeld 1942-es számítása szerint, a 103 ellenfelet Clevelandben 1922-ben 102 győzelemmel és egy döntetlennel, az 1921-es havannai Lasker-mérkőzést négy győzelemmel és tíz döntetlennel, a vereség nélküli időszakot 1916 februárjától 1924 márciusáig 63 játszmán át, a cím elvesztését Aljechin ellen Buenos Airesben 1927-ben, valamint végjátéktudását."
+      },
+      {
+        "title": "Capablanca's simultaneous displays, Edward Winter, Chess Notes",
+        "note": "Alátámasztja: a clevelandi szimultánt 103 ellenféllel 1922 elején, amelyről a The Times 1922. február 22-én számolt be, 102 győzelemmel, vereség nélkül és egy döntetlennel."
+      },
+      {
+        "title": "Recall of rapidly presented random chess positions is a function of skill, Fernand Gobet and Herbert A. Simon, 1996, Brunel author preprint",
+        "note": "Alátámasztja: azt, hogy az erős játékosok sokkal jobban idézik fel a valódi játszmákból vett állásokat, mint a gyengék, és hogy előnyük véletlenszerűen elhelyezett bábukkal nagymértékben csökken."
+      }
+    ]
+  }
+}

@@ -86,24 +86,23 @@ describe("GameResult feedback when the record is not warm at the result", () => 
     expect([first, firstAgain, second, third]).toEqual([false, false, true, false]);
   });
 
-  it("decides when a late record arrives: asks on the fifth round, never on a first result", async () => {
+  it("decides when a late record arrives: asks on the second round, never on a first result", async () => {
     const late = (record: ReturnType<typeof recordOf>) => {
       let resolve: (value: ReturnType<typeof recordOf>) => void = () => {};
       const read = new Promise<ReturnType<typeof recordOf>>((settle) => (resolve = settle));
       return [read, () => resolve(record)] as const;
     };
 
-    const fifth = await asks("fifth", ...late(recordOf(4, "2026-10-18")));
+    const second = await asks("second", ...late(recordOf(1, "2026-10-18")));
     const firstEver = await asks("first-ever", ...late(recordOf(0)));
 
-    expect([fifth, firstEver]).toEqual([true, false]);
+    expect([second, firstEver]).toEqual([true, false]);
   });
 
   it("does not count the round just played when a late record already holds it", async () => {
-    const fourth = await asks("fourth", Promise.resolve(recordOf(4, "2026-10-18", ["a", "b", "c", "fourth"])));
-    const fifth = await asks("fifth", Promise.resolve(recordOf(5, "2026-10-18", ["a", "b", "c", "d", "fifth"])));
     const firstEver = await asks("only", Promise.resolve(recordOf(1, "2026-10-18", ["only"])));
+    const second = await asks("second", Promise.resolve(recordOf(2, "2026-10-18", ["a", "second"])));
 
-    expect([fourth, fifth, firstEver]).toEqual([false, true, false]);
+    expect([firstEver, second]).toEqual([false, true]);
   });
 });

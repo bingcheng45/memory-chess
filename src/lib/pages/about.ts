@@ -22,7 +22,7 @@ const about: PageText = {
           p: "Because one person runs all of it, the site stays small on purpose. One game, a set of training guides, a leaderboard, and a changelog that records what actually shipped.",
         },
         {
-          p: "The game is free and needs no account. Ads through Google AdSense help cover the hosting costs, and nothing on the site is locked behind a payment or a signup.",
+          p: "The game is free and needs no account, and nothing on the site is locked behind a payment or a signup. I pay for the hosting out of my own pocket. If you want to chip in, the Support us link at the bottom of every page leads to a tip page on Ko-fi.",
         },
       ],
     },

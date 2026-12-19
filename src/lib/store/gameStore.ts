@@ -10,7 +10,16 @@ import {
   type GameSettings,
 } from '@/lib/game/configPrefill';
 import { placementFromFen, scorePlacement } from '@/lib/game/scoring';
-import { trackEvent, type RoundSource } from '@/lib/analytics/events';
+import {
+  daysSinceFirstRound,
+  rememberResultView,
+  roundsPlayedGroup,
+  trackEvent,
+  UNKNOWN_FIRST_DAY,
+  type FirstRoundDay,
+  type RoundSource,
+} from '@/lib/analytics/events';
+import { RETURN_VISIT_DISCLOSED } from '@/lib/analytics/returnVisitDisclosure';
 import type { LabRound } from '@/lib/lab/recordRound';
 import { now as monotonicNow } from '@/lib/game/clock';
 import {
@@ -27,9 +36,9 @@ import {
 } from "@/lib/game/rating";
 import { outcomeEffects, roundOutcomeOf } from "@/lib/game/roundOutcome";
 import { localDayOf } from "@/lib/lab/record";
+import { prefersImported, type PlayerStanding } from "@/lib/lab/transfer";
 import {
   IDLE_ROUND,
-  labPositionFromFen,
   labPositionToFen,
   roundReducer,
   type RoundAction,
@@ -55,17 +64,26 @@ const HISTORY_LIMIT = 30;
 /**
  * The persisted shape's version. Version 1 replaced a rating that only went up with an Elo rating, so a rating stored
  * before it starts again from START_RATING. Version 2 added the free-skip day, which starts unspent. Version 3 gave the
- * rating its uncertainty, found by replaying the stored rated rounds.
+ * rating its uncertainty, found by replaying the stored rated rounds. Version 4 added the first round's day and the
+ * count of rounds played, for the return-visit analytics params.
  */
-const STORE_VERSION = 3;
+const STORE_VERSION = 4;
 const RATING_RESET_VERSION = 1;
+const CERTAINTY_VERSION = 3;
 
 const LOCAL_DAY = /^\d{4}-\d{2}-\d{2}$/;
 const parseLocalDay = (value: unknown): string | null => (typeof value === 'string' && LOCAL_DAY.test(value) ? value : null);
+const parseFirstRoundDay = (value: unknown): FirstRoundDay => (value === UNKNOWN_FIRST_DAY ? UNKNOWN_FIRST_DAY : parseLocalDay(value));
+const parseRoundsPlayed = (value: unknown): number =>
+  typeof value === 'number' && Number.isSafeInteger(value) && value >= 0 ? value : 0;
 
 export { WIN_ACCURACY };
 
 const isRecord = (value: unknown): value is Record<string, unknown> => typeof value === 'object' && value !== null;
+
+/** How the result screen shows a scored round: the player's board beside the position, or both on one board. */
+export type ResultView = 'side' | 'overlay';
+const parseResultView = (value: unknown): ResultView => (value === 'overlay' ? 'overlay' : 'side');
 
 interface GameStore {
   gameState: GameState;
@@ -75,21 +93,28 @@ interface GameStore {
   freeSkipDay: string | null;
   /** How sure the game is of `gameState.skillRating`, which together with it is the player's rating. */
   certainty: Omit<PlayerRating, 'rating'>;
+  /** The local day of the first scored round on this device; unknown for a record saved before it was kept. Only a day, never a time. */
+  firstRoundDay: FirstRoundDay;
+  /** Every scored round on this device, rated or not. A record saved before it was kept starts from its rated rounds. */
+  roundsPlayed: number;
   /** The round being played, run by the shared round reducer. Never persisted. */
   round: RoundState;
+  resultView: ResultView;
+  setResultView: (view: ResultView) => void;
 
-  startGame: (pieceCount: number, memorizeTime: number, source: RoundSource, board?: SetBoard, blindfold?: boolean) => void;
   /** Sets a board out behind its Start button; the round studies on endCountdown. */
   prepareGame: (pieceCount: number, memorizeTime: number, source: RoundSource, board?: SetBoard, blindfold?: boolean) => void;
   beginRound: (now?: number) => void;
-  /** Counts a new random board in over the veil, without a Start button; the round studies on endCountdown. */
-  countInGame: (pieceCount: number, memorizeTime: number, source: RoundSource, blindfold?: boolean) => void;
+  /** Counts a board in over the veil, without a Start button: every round but the daily board starts this way. The round studies on endCountdown. */
+  countInGame: (pieceCount: number, memorizeTime: number, source: RoundSource, board?: SetBoard, blindfold?: boolean) => void;
   endCountdown: (now?: number) => void;
   /** Hide board, the study deadline, the palette, the board and the eraser. Submit goes through submitSolution. */
   dispatch: (action: Exclude<RoundAction, { type: 'start' | 'prepare' | 'begin' | 'countIn' | 'countdownEnded' | 'submit' }>) => void;
   /** Scores the round; resolves once the lab record has kept it, to whether it did. */
   submitSolution: (now?: number) => Promise<boolean>;
   resetGame: () => void;
+  /** Takes an imported standing over the device's when it rests on more rated rounds; resolves to whether it did. */
+  restoreStanding: (imported: PlayerStanding) => boolean;
 
   getSkillRating: () => number;
   getCurrentStreak: () => number;
@@ -125,6 +150,12 @@ export const ratedFactsOf = (history: readonly Pick<GameHistory, 'facts'>[]): Ra
     return parsed ? [parsed] : [];
   });
 
+export const standingOf = ({ gameState, certainty }: Pick<GameStore, 'gameState' | 'certainty'>): PlayerStanding => ({
+  skillRating: gameState.skillRating ?? START_RATING,
+  streak: gameState.streak || 0,
+  certainty,
+});
+
 export const playerRatingOf = ({ gameState, certainty }: Pick<GameStore, 'gameState' | 'certainty'>): PlayerRating => ({
   rating: gameState.skillRating ?? START_RATING,
   ...certainty,
@@ -142,6 +173,23 @@ function withCertainty(persisted: Record<string, unknown>, version: number): Rec
   const from = rounds.length > 0 && isSkillRating(stored) ? Math.min(stored, MAX_SKILL_RATING) : START_RATING;
   const { rating, ...certainty } = replay({ ...NEW_PLAYER, rating: from }, rounds);
   return { ...persisted, gameState: { ...gameState, skillRating: rating }, certainty };
+}
+
+/**
+ * The first round's day and the count are saved only once rounds are counted, so a player who played before that, or
+ * while RETURN_VISIT_DISCLOSED was off, has scored rounds but no day. Their first round's day is unknown, never today's,
+ * and the count carries on from the rated rounds the rating has seen. A player with no scored round, such as one a play
+ * link or the daily board saved before any round, starts at this round.
+ */
+function countReturnVisit(
+  { firstRoundDay, roundsPlayed, certainty, history }: Pick<GameStore, 'firstRoundDay' | 'roundsPlayed' | 'certainty' | 'history'>,
+  day: string,
+): { firstRoundDay: FirstRoundDay; roundsPlayed: number } {
+  const hasScoredRound = certainty.rounds > 0 || history.length > 0;
+  return {
+    firstRoundDay: firstRoundDay ?? (hasScoredRound ? UNKNOWN_FIRST_DAY : day),
+    roundsPlayed: Math.max(roundsPlayed, certainty.rounds) + 1,
+  };
 }
 
 interface StudyStart {
@@ -175,8 +223,8 @@ const configOf = (pieceCount: number, memorizeTime: number, source: RoundSource,
 
 const modeParam = (blindfold: true | undefined) => (blindfold ? { round_mode: "blindfold" as const } : {});
 
-const trackRound = (name: "round_start" | "round_intro_view", { pieceCount, studyMs, source, blindfold }: RoundConfig) =>
-  trackEvent({ name, params: { piece_count: pieceCount, memorize_time: studyMs / 1000, round_source: source, ...modeParam(blindfold) } });
+const trackRoundStart = ({ pieceCount, studyMs, source, blindfold }: RoundConfig) =>
+  trackEvent({ name: "round_start", params: { piece_count: pieceCount, memorize_time: studyMs / 1000, round_source: source, ...modeParam(blindfold) } });
 
 // Initialize the store
 export const useGameStore = create<GameStore>()(
@@ -186,29 +234,17 @@ export const useGameStore = create<GameStore>()(
       history: [], // Empty history array
       freeSkipDay: null,
       certainty: { rd: NEW_PLAYER.rd, rounds: NEW_PLAYER.rounds },
+      firstRoundDay: null,
+      roundsPlayed: 0,
       lastSettings: null,
       round: IDLE_ROUND,
+      resultView: 'side',
 
-      startGame: (pieceCount, memorizeTime, source, board, blindfold) => {
-        const generated = board ? null : generateMemorizationPosition(pieceCount);
-        const originalPosition = board ? board.fen : generated?.fen();
-        if (!originalPosition) {
-          console.error('Failed to generate random position');
-          return;
-        }
-
-        const config = configOf(pieceCount, memorizeTime, source, board, blindfold);
-        set({
-          round: roundReducer(get().round, {
-            type: 'start',
-            config,
-            target: labPositionFromFen(originalPosition),
-            now: monotonicNow(),
-          }),
-          gameState: studyGameState(get().gameState, { pieceCount, memorizeTime, source, board, originalPosition }),
-          lastSettings: { pieceCount, memorizeTime },
-        });
-        trackRound('round_start', config);
+      setResultView: (resultView) => {
+        if (resultView === get().resultView) return;
+        set({ resultView });
+        rememberResultView(resultView);
+        trackEvent({ name: 'result_view_select', params: { result_view: resultView } });
       },
 
       prepareGame: (pieceCount, memorizeTime, source, board, blindfold) => {
@@ -221,17 +257,15 @@ export const useGameStore = create<GameStore>()(
         const round = roundReducer(get().round, { type: 'prepare', config, fen });
         if (round === get().round) return;
         set({ round });
-        if (round.phase === 'ready' && !board) trackRound('round_intro_view', config);
       },
 
       beginRound: (now = monotonicNow()) => {
         const round = roundReducer(get().round, { type: 'begin', now });
         set({ round });
-        if (round.phase === 'countdown' && round.afterIntro) trackRound('round_start', round.config);
       },
 
-      countInGame: (pieceCount, memorizeTime, source, blindfold) => {
-        const fen = generateMemorizationPosition(pieceCount)?.fen();
+      countInGame: (pieceCount, memorizeTime, source, board, blindfold) => {
+        const fen = board ? board.fen : generateMemorizationPosition(pieceCount)?.fen();
         if (!fen) {
           console.error('Failed to generate random position');
           return;
@@ -239,7 +273,7 @@ export const useGameStore = create<GameStore>()(
         set({
           round: roundReducer(get().round, {
             type: 'countIn',
-            config: configOf(pieceCount, memorizeTime, source, undefined, blindfold),
+            config: configOf(pieceCount, memorizeTime, source, board, blindfold),
             fen,
             now: monotonicNow(),
           }),
@@ -256,10 +290,20 @@ export const useGameStore = create<GameStore>()(
           gameState: studyGameState(get().gameState, { pieceCount, memorizeTime, source, board, originalPosition: counting.fen }),
           lastSettings: { pieceCount, memorizeTime },
         });
-        if (!counting.afterIntro) trackRound('round_start', counting.config);
+        trackRoundStart(counting.config);
       },
 
       dispatch: (action) => set({ round: roundReducer(get().round, action) }),
+
+      restoreStanding: (imported) => {
+        const state = get();
+        if (!prefersImported(standingOf(state), imported)) return false;
+        set({
+          gameState: { ...state.gameState, skillRating: imported.skillRating, streak: imported.streak },
+          certainty: imported.certainty,
+        });
+        return true;
+      },
 
       resetGame: () => {
         // Preserve skill rating and streak when resetting
@@ -381,14 +425,20 @@ export const useGameStore = create<GameStore>()(
           streak,
           facts,
         };
+        const kept = get();
+        const returnVisit = RETURN_VISIT_DISCLOSED
+          ? countReturnVisit(kept, day)
+          : { firstRoundDay: kept.firstRoundDay, roundsPlayed: kept.roundsPlayed };
         set(({ history, freeSkipDay, certainty }) => ({
           round,
           gameState: updatedGameState as GameState,
           history: effects.rated ? [played, ...history].slice(0, HISTORY_LIMIT) : history,
           freeSkipDay: effects.spendsFreeSkip ? day : freeSkipDay,
           certainty: 'player' in rating ? { rd: rating.player.rd, rounds: rating.player.rounds } : certainty,
+          ...returnVisit,
         }));
 
+        rememberResultView(get().resultView);
         trackEvent({
           name: 'round_complete',
           params: {
@@ -398,6 +448,14 @@ export const useGameStore = create<GameStore>()(
             accuracy: score.accuracy,
             round_source: gameState.startSource ?? 'link',
             ...modeParam(playing.config.blindfold),
+            result_view: get().resultView,
+            ...(RETURN_VISIT_DISCLOSED
+              ? {
+                  days_since_first_round: daysSinceFirstRound(returnVisit.firstRoundDay, day),
+                  rounds_played: roundsPlayedGroup(returnVisit.roundsPlayed),
+                  board_type: gameState.board?.kind === 'daily' ? ('daily' as const) : ('free' as const),
+                }
+              : {}),
           },
         });
 
@@ -431,8 +489,12 @@ export const useGameStore = create<GameStore>()(
       name: GAME_STORAGE_KEY,
       version: STORE_VERSION,
       // A rating stored before version 1 was earned under a formula that only went up, so it starts again. The win
-      // streak and the history rows stay; rows without rated facts are shown but are not replayed.
-      migrate: (persisted, version) => (isRecord(persisted) ? withCertainty(persisted, version) : persisted),
+      // streak and the history rows stay; rows without rated facts are shown but are not replayed. A version 3 record
+      // already has its uncertainty, so it is not replayed again.
+      migrate: (persisted, version) => {
+        if (!isRecord(persisted)) return persisted;
+        return version < CERTAINTY_VERSION ? withCertainty(persisted, version) : persisted;
+      },
       partialize: (state) => ({
         gameState: {
           pieceCount: state.gameState.pieceCount,
@@ -445,6 +507,9 @@ export const useGameStore = create<GameStore>()(
         lastSettings: state.lastSettings,
         freeSkipDay: state.freeSkipDay,
         certainty: state.certainty,
+        firstRoundDay: state.firstRoundDay,
+        roundsPlayed: state.roundsPlayed,
+        resultView: state.resultView,
       }),
       // localStorage is user-editable and outlives app versions, so a stored
       // value that would put the configuration form out of range is dropped.
@@ -464,6 +529,9 @@ export const useGameStore = create<GameStore>()(
           lastSettings: parseGameSettings(stored.lastSettings, GAME_CONFIG_RULES),
           freeSkipDay: parseLocalDay(stored.freeSkipDay),
           certainty: parseCertainty(stored.certainty),
+          firstRoundDay: parseFirstRoundDay(stored.firstRoundDay),
+          roundsPlayed: parseRoundsPlayed(stored.roundsPlayed),
+          resultView: parseResultView(stored.resultView),
         };
       },
     }

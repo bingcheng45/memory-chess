@@ -11,6 +11,21 @@ jest.mock("@/i18n/navigation", () => ({
 jest.mock("@/lib/articles/translatedLocales");
 
 describe("ChangelogPage", () => {
+  it("links the Ko-fi, TikTok and X pages the support entry names, each opening in a new tab", () => {
+    render(<ChangelogPage />);
+
+    for (const [name, href] of [
+      ["Support us", "https://ko-fi.com/bingcheng45"],
+      ["TikTok", "https://www.tiktok.com/@thememorychess.com"],
+      ["X", "https://x.com/TheMemoryChess"],
+    ]) {
+      const link = screen.getByRole("link", { name });
+      expect(link).toHaveAttribute("href", href);
+      expect(link).toHaveAttribute("target", "_blank");
+      expect(link).toHaveAttribute("rel", "noopener noreferrer");
+    }
+  });
+
   it("renders every release in newest-first order", () => {
     render(<ChangelogPage />);
 
@@ -68,8 +83,8 @@ describe("ChangelogPage", () => {
     );
     const menu = screen.getByRole("button", { name: "Releases" }).parentElement as HTMLElement;
     const links = within(menu).getAllByRole("link", { hidden: true });
-    expect(links[0]).toHaveAttribute("href", "#v2-0-0");
-    expect(links[0]).toHaveTextContent("v2.0.0October 14, 2026");
+    expect(links[0]).toHaveAttribute("href", "#v2-0-6");
+    expect(links[0]).toHaveTextContent("v2.0.6December 18, 2026");
     expect(links.map((link) => link.getAttribute("href"))).toEqual(
       CHANGELOG_ENTRIES.map((entry) => `#v${entry.version.replaceAll(".", "-")}`),
     );
@@ -78,8 +93,8 @@ describe("ChangelogPage", () => {
   it("dates each release in a time element and tags only the newest as latest", () => {
     const { container } = render(<ChangelogPage />);
 
-    const newest = container.querySelector("article#v2-0-0") as HTMLElement;
-    expect(within(newest).getByText("October 14, 2026")).toHaveAttribute("datetime", "2026-10-14T20:45:00.000+08:00");
+    const newest = container.querySelector("article#v2-0-6") as HTMLElement;
+    expect(within(newest).getByText("December 18, 2026")).toHaveAttribute("datetime", "2026-12-18T00:00:00.000+08:00");
     expect(within(newest).getByText("Latest")).toBeInTheDocument();
     expect(screen.getAllByText("Latest")).toHaveLength(1);
   });
@@ -90,9 +105,9 @@ describe("ChangelogPage", () => {
     const index = screen.getByRole("navigation", { name: "Releases" });
     const links = within(index).getAllByRole("link");
     expect(links).toHaveLength(CHANGELOG_ENTRIES.length);
-    expect(links[0]).toHaveAttribute("href", "#v2-0-0");
-    expect(links[0]).toHaveTextContent("v2.0.0October 14, 2026Memory Chess 2.0: a daily board, your own dashboard, and a whole new look");
-    expect(within(links[0]).getByText("October 14, 2026")).toHaveAttribute("datetime", "2026-10-14T20:45:00.000+08:00");
+    expect(links[0]).toHaveAttribute("href", "#v2-0-6");
+    expect(links[0]).toHaveTextContent("v2.0.6December 18, 2026Books to train with, and a way to support the game");
+    expect(within(links[0]).getByText("December 18, 2026")).toHaveAttribute("datetime", "2026-12-18T00:00:00.000+08:00");
     expect(links.map((link) => link.getAttribute("href"))).toEqual(
       CHANGELOG_ENTRIES.map((entry) => `#v${entry.version.replaceAll(".", "-")}`),
     );

@@ -16,11 +16,12 @@ export function CommunityLink({ placement, children, className }: CommunityLinkP
   );
 }
 
-/** A quiet one-line invite: a sentence, then the link. */
-export function CommunityInvite({ placement, line, link }: { readonly placement: CommunityPlacement; readonly line: string; readonly link: string }) {
+/** A quiet one-line invite: a sentence, then the link. `extra` follows on the same line. */
+export function CommunityInvite({ placement, line, link, extra }: { readonly placement: CommunityPlacement; readonly line: string; readonly link: string; readonly extra?: ReactNode }) {
   return (
     <p className="lab-community" data-community={placement}>
       {line} <CommunityLink placement={placement}>{link}</CommunityLink>
+      {extra}
     </p>
   );
 }

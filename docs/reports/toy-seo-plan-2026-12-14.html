@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Toy SEO plan</title>
+<style>
+:root{--text:#16181d;--muted:#5a606b;--border:#dfe2e7;--bg:#fff;--soft:#f5f6f8;--accent:#1f5fbf;--warn:#9a5b00}
+@page{size:A4;margin:18mm 17mm}
+*{box-sizing:border-box}
+body{font-family:'Open Sans',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:10.5pt;line-height:1.55;color:var(--text);margin:0}
+h1,h2,h3,th,.k{font-family:'Geist',system-ui,-apple-system,'Segoe UI',sans-serif}
+h1{font-size:25pt;line-height:1.12;margin:0 0 6pt}
+h2{font-size:15pt;margin:26pt 0 8pt;padding-top:4pt;line-height:1.25;break-after:avoid}
+h3{font-size:11.5pt;margin:14pt 0 4pt;break-after:avoid}
+p{margin:0 0 8pt}
+.sub{color:var(--muted);margin-bottom:16pt}
+.box{background:var(--soft);border:1px solid var(--border);border-radius:10px;padding:12pt 14pt;margin:10pt 0;break-inside:avoid}
+.box.warn{border-left:4px solid var(--warn)}
+.stats{display:flex;gap:8pt;margin:12pt 0}
+.stat{flex:1;border:1px solid var(--border);border-radius:10px;padding:9pt 10pt}
+.stat .n{font-family:'Geist',sans-serif;font-size:19pt;font-weight:600;line-height:1.1}
+.stat .l{font-size:8.5pt;color:var(--muted)}
+table{width:100%;border-collapse:collapse;margin:8pt 0 12pt;font-size:9.2pt;break-inside:avoid}
+th{text-align:left;font-weight:600;border-bottom:1.5px solid var(--text);padding:5pt 6pt}
+td{border-bottom:1px solid var(--border);padding:5pt 6pt;vertical-align:top}
+ul,ol{margin:0 0 8pt;padding-left:17pt}li{margin-bottom:3pt}
+.small{font-size:8.8pt;color:var(--muted)}
+.tag{display:inline-block;font-size:8pt;padding:1pt 6pt;border:1px solid var(--border);border-radius:99px;color:var(--muted)}
+</style></head><body>
+<p class="k small">thememorychess.com · SEO plan · 14 December 2026</p>
+<h1>Ranking for people who search for the wooden toy</h1>
+<p class="sub">Merged from three specialist reviews: live search results, on-page and design, and video and links. Goal: make the toy rules guide the page Google picks, without hurting the brand or the calm look of the site.</p>
+
+<h2>The situation in one minute</h2>
+<div class="box">
+<p><b>We already show up. The wrong page does.</b> For "the memory chess wooden board game" the trainer page <code>/game</code> is #2 (US, unpersonalised). For "how to play memory chess" it is <code>/game</code> at #3, and for "memory chess board game" the home page is #2 and <code>/game</code> #6. The toy rules guide appears in none of these.</p>
+<p>So the job is not to climb from nowhere. It is to move the ranking we have onto the page that explains and sells the toy, then add what the winners have and we lack: <b>video and real photos</b>.</p>
+</div>
+<table>
+<tr><th style="width:36%">Why Google prefers /game today</th><th>What fixes it</th></tr>
+<tr><td><code>/game</code> has the exact query as headings ("How to play Memory Chess") and a HowTo schema, in 24 languages, with high site priority and links from most pages.</td><td>Rename those headings to describe a round of the trainer, so the toy phrase belongs to the guide.</td></tr>
+<tr><td>Links to the guide say only "Read its rules".</td><td>Use the anchor "Memory Chess board game rules" from home and <code>/game</code>.</td></tr>
+<tr><td>The guide opens with a chess "Try a round" button and has no toy image in its HTML.</td><td>Open with the toy, move the chess button to the end, add a still photo.</td></tr>
+<tr><td>The page title names the brand twice ("… | Memory Chess" is added by the template).</td><td>Use an absolute title that names it once.</td></tr>
+</table>
+
+<h2>What we can and cannot win</h2>
+<table>
+<tr><th>Search type</th><th>Verdict</th><th>Why</th></tr>
+<tr><td>how to play, rules, instructions (about 700 impressions a month)</td><td><b>Winnable</b></td><td>We already hold positions 3 to 6, through the wrong page. Nobody has a good printable sheet.</td></tr>
+<tr><td>Turkish, Spanish, Portuguese "how to play" (about 190)</td><td><b>Winnable, with a catch</b></td><td>Thin results, but translated guides are currently kept out of the index by site rules (see decisions).</td></tr>
+<tr><td>"memory chess board game"</td><td><b>Keep</b></td><td>Two slots already. Point one at the guide.</td></tr>
+<tr><td>wooden, sticks, pegs, blocks, buy, price</td><td><b>Not winnable</b></td><td>Amazon, Walmart, eBay and toy shops own these.</td></tr>
+<tr><td>for kids, for seniors</td><td>Later</td><td>Competitive, and the seniors topic needs care with health claims.</td></tr>
+</table>
+<div class="box warn"><p><b>Be realistic.</b> All rules searches together are about 1,000 impressions a month. A great result is tens of clicks, not thousands, so the value is sending toy searchers to the right page, not big traffic.</p></div>
+
+<h2>The plan in four phases</h2>
+<h3>Phase 1 · Week 1: fix the page and the signals (one pull request)</h3>
+<ol>
+<li><b>Title, heading, description.</b> Title "How to Play Memory Chess: Wooden Game Rules in 6 Steps" (absolute, brand once). Heading "How to play Memory Chess, the wooden peg game". Description names 24 pegs, colour die, 2 to 4 players, ages 3+.</li>
+<li><b>Open with the toy.</b> First 150 words: what the game is, ages, what is in the box, how to win. Remove the chess "Try a round" button from the top of this guide; keep one chess invitation near the end.</li>
+<li><b>"Rules in 6 steps" panel</b> as the first section: a plain numbered list in a thin-bordered box, no icons. It is also the table-of-contents entry and the source of a HowTo schema.</li>
+<li><b>A still photo before the demo</b> (the animation loads late, so the page HTML has no toy image today), with descriptive alt text. Use the same art for the share card.</li>
+<li><b>Rewire links.</b> Home and <code>/game</code> use the anchor "Memory Chess board game rules". Rename the two toy-sounding headings on <code>/game</code> to "How a round works" and "The three phases of a round", in all 24 languages. Add links from the learn hub, the memory-training guide, About and the blindfold page.</li>
+<li><b>Print stylesheet</b> with a quiet "Print the rules" link. This answers "instructions pdf" without a second page that splits signals.</li>
+<li><b>Schema.</b> HowTo from the six steps, and a Game entity (with the BoardGameGeek link) in place of the keyword string.</li>
+</ol>
+<p class="small">Guardrails: no retitling of the home page or <code>/game</code> toward the toy. Brand searches ("memory chess" at position 3.3, "chess memory game" at 2.0) depend on them reading as the trainer.</p>
+
+<h3>Phase 2 · Weeks 1 to 3: video, the biggest gap</h3>
+<ul>
+<li>Buy a real wooden set (about $20 to $30). Hands-on clips beat animations on this search, which is dominated by YouTube, Shorts and Reels.</li>
+<li>Film one 3 to 4 minute video, "How to Play Memory Chess (Wooden Matching Game): Full Rules in 3 Minutes", with chapters, and one 30 second vertical Short. Optional second Short: "Memory Chess vs memory chess?", which explains the toy versus the free trainer.</li>
+<li>Embed the long video at the top of the guide with VideoObject schema. Reuse the Short on Reels, TikTok and Pinterest. About 3 hours a week.</li>
+<li>Calm thumbnail: top-down board on a plain light background, one hand, three or four words. No faces, no arrows.</li>
+<li>Say plainly: "Not affiliated with any toy maker. Amazon link is an affiliate link."</li>
+</ul>
+
+<h3>Phase 3 · Weeks 3 to 8: links and languages</h3>
+<ul>
+<li><b>Earn a few real links, with disclosure.</b> BoardGameGeek's Memory Chess entry (rules summary file or weblink), memory-care activity lists, homeschool chess resource lists, helpful answers on r/boardgames and r/Montessori. Never put the affiliate link in outreach. No paid links, no undisclosed accounts, no Wikipedia edits by us.</li>
+<li><b>Languages:</b> Turkish and Spanish first, then Portuguese, each read by a native speaker. First settle the indexing question under decisions below.</li>
+</ul>
+
+<h3>Phase 4 · After 6 to 8 weeks: new pages, only if the data asks</h3>
+<p>Candidates: "Memory Chess for Kids", "DenkKönig, Huskespil, Memory Chess: one game, many names", "Wooden Memory Chess sets compared" (only sets you have handled). Only the guide keeps "how to play" and "rules" in its title, so the pages do not compete. Skip seniors for now.</p>
+
+<h2>Keeping it beautiful</h2>
+<ul>
+<li>One hero element: the existing demo (plus the video later). Reading column 680 to 720 px, 48 to 64 px between sections. The 6-step panel is the only boxed element.</li>
+<li><b>Do not add:</b> stock photos, star ratings, Product or review schema, sticky buy bars, carousels, popups, autoplay video, emoji or icons on the steps, a second animation.</li>
+<li>Every change <i>removes</i> clutter or sharpens the text; nothing is added for decoration.</li>
+</ul>
+
+<h2>Decisions for you</h2>
+<table>
+<tr><th style="width:30%">Decision</th><th>Recommendation</th></tr>
+<tr><td>One Amazon block or two?</td><td>The on-page review says keep one, after the rules. I just shipped a second inline link. Keep both for 4 weeks so the new placement data can settle it, then remove the loser.</td></tr>
+<tr><td>Short URL like /memory-chess-board-game?</td><td>No for now. It resets 8 weeks of history. Revisit if Google still prefers <code>/game</code> 8 weeks after Phase 1.</td></tr>
+<tr><td>Translated guides</td><td>They are kept out of the index by current site rules, so translating would not help yet. Decide whether to allow indexing for the toy guide, or skip languages.</td></tr>
+<tr><td>Film the video?</td><td>You would need the wooden set and about 3 hours a week. It is the biggest lever, and also the only part I cannot do for you.</td></tr>
+</table>
+
+<h2>How we will know it is working</h2>
+<table>
+<tr><th>Check (Search Console, 28 days)</th><th>Target</th></tr>
+<tr><td>Guide URL replaces <code>/game</code> as the page for "how to play memory chess" and "rules"</td><td>By week 6 to 8</td></tr>
+<tr><td>"how to play memory chess": impressions and position</td><td>Above 400 impressions, position 5 or better by week 12</td></tr>
+<tr><td>Rules-intent clicks (now about 5 per 28 days)</td><td>30 to 60 by week 12 (uncertain)</td></tr>
+<tr><td>Guard: "memory chess" and "chess memory game"</td><td>Alert if "memory chess" falls below position 4</td></tr>
+<tr><td>Guide's own query list</td><td>New "wooden", "pegs", "pdf" terms appearing</td></tr>
+<tr><td>PostHog: <code>affiliate_block_view</code> versus <code>affiliate_click</code></td><td>First real click rate at about 4 weeks</td></tr>
+</table>
+<p class="small">Read in 28-day windows. Holiday toy buying and a tiny base make weekly numbers noisy.</p>
+</body></html>

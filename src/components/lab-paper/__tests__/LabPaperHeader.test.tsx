@@ -60,7 +60,7 @@ describe("the Lab Paper header", () => {
 
     expect(hrefsOf(screen.getByRole("navigation", { name: "Main" }))).toEqual(SITE);
     expect(screen.queryByRole("button", { name: "Lab" })).toBeNull();
-    expect(screen.getByRole("link", { name: "Play Play" }).getAttribute("href")).toMatch(/^\/game\?/);
+    expect(screen.getByRole("link", { name: "Play Play" }).getAttribute("href")).toBe("/game");
     expect(screen.getByRole("button", { name: /change language/i })).toBeInTheDocument();
   });
 
@@ -136,7 +136,7 @@ describe("the homepage's header", () => {
     const trigger = screen.getByRole("button", { name: "Lab" });
 
     expect(hrefsOf(screen.getByRole("navigation", { name: "Main" }))).toEqual(SITE);
-    expect(screen.getByRole("link", { name: "Play a free round" }).getAttribute("href")).toMatch(/^\/game\?/);
+    expect(screen.getByRole("link", { name: "Play a free round" }).getAttribute("href")).toBe("/game");
     expect(trigger).toHaveAttribute("aria-expanded", "false");
     expect(screen.queryByRole("link", { name: /^Notebook/ })).toBeNull();
 
@@ -199,6 +199,43 @@ describe("streak chip in the header", () => {
 
     expect(chip).toHaveTextContent(/^Day 3$/);
     expect(chip).toHaveAttribute("href", "/dashboard");
+  });
+
+  it("played today: keeps the day count and the dashboard link", () => {
+    mockLabData = days("2026-10-06", "2026-10-07");
+    renderWithIntl(<LabPaperHeader />);
+    const chip = screen.getByRole("link", { name: /^Day/ });
+
+    expect(chip).toHaveTextContent(/^Day 2$/);
+    expect(chip).toHaveAttribute("href", "/dashboard");
+  });
+
+  it("played yesterday, not today, with the week's missed day still unused: keeps the day count and the dashboard link", () => {
+    mockLabData = days("2026-10-05", "2026-10-06");
+    renderWithIntl(<LabPaperHeader />);
+    const chip = screen.getByRole("link", { name: /^Day/ });
+
+    expect(chip).toHaveTextContent(/^Day 2$/);
+    expect(chip).toHaveAttribute("href", "/dashboard");
+  });
+
+  it("played yesterday, not today, with the missed day already used this week: warns the streak ends today and links to the daily board", () => {
+    mockLabData = days("2026-10-01", "2026-10-02", "2026-10-03", "2026-10-05", "2026-10-06");
+    renderWithIntl(<LabPaperHeader />);
+    const chip = screen.getByRole("link", { name: "Day 5 of your streak. It ends today unless you play a round. Open the daily board." });
+
+    expect(within(chip).getByText("Day 5, ends today")).toHaveClass("lab-streak-long");
+    expect(within(chip).getByText("Day 5")).toHaveClass("lab-streak-short");
+    expect(chip).toHaveAttribute("href", "/daily");
+  });
+
+  it("yesterday was the forgiven day: warns the streak ends today", () => {
+    mockLabData = days("2026-10-04", "2026-10-05");
+    renderWithIntl(<LabPaperHeader />);
+    const chip = screen.getByRole("link", { name: /^Day/ });
+
+    expect(within(chip).getByText("Day 2, ends today")).toHaveClass("lab-streak-long");
+    expect(chip).toHaveAttribute("href", "/daily");
   });
 
   it("names the missed days its streak forgave", () => {

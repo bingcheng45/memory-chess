@@ -3,16 +3,20 @@ import { Link } from "@/i18n/navigation";
 import { DEFAULT_LOCALE } from "@/i18n/routing";
 import { LabPaperHeader } from "@/components/lab-paper/LabPaperHeader";
 import { LAB_PAPER_CLASS } from "@/components/lab-paper/shell";
+import { shelfFor } from "@/lib/affiliate/shelves";
 import { newReaderRound } from "@/lib/game/readerRound";
 import { FAQ_ANCHOR, LEARN_AUTHOR } from "@/lib/seo/learn";
 import { groupAnchor, guidePath } from "@/lib/seo/learn/links";
+import { TRY_IT_PIECES } from "@/lib/seo/learn/tryIt";
 import type { LocalizedGuide } from "@/lib/seo/learn/load";
 import { guideStructuredData } from "@/lib/seo/learn/structuredData";
 import type { BodyBlock, EndBlock, LearnSection } from "@/lib/seo/learn/schema";
 import GuideLink from "./GuideLink";
 import LearnBlockView, { type GuideContext, type TitleLookup } from "./LearnBlockView";
 import LearnQuickPlay from "./LearnQuickPlay";
+import LearnShelf from "./LearnShelf";
 import LearnRailTracker from "./LearnRailTracker";
+import LearnTryIt from "./LearnTryIt";
 import "./learn.css";
 
 const AUTHOR_PATH = new URL(LEARN_AUTHOR.url).pathname;
@@ -80,6 +84,7 @@ export default function LearnGuidePage({ guide, siblingSlugs, titles }: LearnGui
   const figures = figureNumbers(page.sections);
   const ctas = page.end.filter((block) => block.kind === "cta");
   const rest = page.end.filter((block) => block.kind !== "cta");
+  const shelf = shelfFor(meta.slug, locale);
 
   return (
     <div className={`${LAB_PAPER_CLASS} lg-page`}>
@@ -92,7 +97,7 @@ export default function LearnGuidePage({ guide, siblingSlugs, titles }: LearnGui
           <nav aria-label={COPY.breadcrumbs} className="lg-crumbs">
             <ol>
               <li>
-                <Link href="/">{COPY.breadcrumbHome}</Link>
+                <Link href="/" prefetch={false}>{COPY.breadcrumbHome}</Link>
               </li>
               <li>
                 <GuideLink href="/learn" locale={locale}>
@@ -108,17 +113,27 @@ export default function LearnGuidePage({ guide, siblingSlugs, titles }: LearnGui
           </nav>
           <h1>{meta.h1}</h1>
           <p className="lg-lede">{meta.description}</p>
+          {locale === DEFAULT_LOCALE && meta.practice ? (
+            <p className="lg-lede" data-english-only-practice>
+              {meta.practice.before}
+              <NextLink href={meta.practice.href} className="lg-link">
+                {meta.practice.label}
+              </NextLink>
+            </p>
+          ) : null}
           {page.comparison ? (
             <p className="lg-disclosure" data-compare-disclosure>
               {page.comparison.disclosure}{" "}
               <time dateTime={page.comparison.checkedAt}>{COPY.checked(COPY.date(page.comparison.checkedAt))}</time>.
             </p>
           ) : null}
-          <LearnQuickPlay
-            unrated={newReaderRound(page.primaryCta)}
-            locale={locale}
-            copy={{ quickPlay: COPY.quickPlay, tryRound: COPY.chrome.tryRound, dailyBoard: COPY.dailyBoard }}
-          />
+          {meta.hideQuickPlay ? null : (
+            <LearnQuickPlay
+              unrated={{ pieceCount: TRY_IT_PIECES, memorizeTime: newReaderRound(page.primaryCta).memorizeTime }}
+              locale={locale}
+              copy={{ quickPlay: COPY.quickPlay, tryRound: COPY.chrome.tryRound, dailyBoard: COPY.dailyBoard }}
+            />
+          )}
           <ul className="lg-meta">
             <li>{COPY.level(meta.level)}</li>
             <li>{COPY.minRead(page.readingMinutes)}</li>
@@ -126,7 +141,7 @@ export default function LearnGuidePage({ guide, siblingSlugs, titles }: LearnGui
               <time dateTime={meta.updatedAt}>{COPY.updated(COPY.date(meta.updatedAt))}</time>
             </li>
             <li data-learn-byline>
-              {COPY.by} <Link href={AUTHOR_PATH}>{LEARN_AUTHOR.name}</Link>
+              {COPY.by} <Link href={AUTHOR_PATH} prefetch={false}>{LEARN_AUTHOR.name}</Link>
             </li>
           </ul>
           <p data-authorship-note className="lg-note">
@@ -196,6 +211,8 @@ export default function LearnGuidePage({ guide, siblingSlugs, titles }: LearnGui
               ) : null}
             </section>
 
+            {page.tryIt ? <LearnTryIt tryIt={page.tryIt} locale={locale} /> : null}
+
             <div className="lg-body">
               {page.sections.map((section) => (
                 <Section key={section.id} section={section} figures={figures} titles={titles} context={context} />
@@ -208,6 +225,7 @@ export default function LearnGuidePage({ guide, siblingSlugs, titles }: LearnGui
               {rest.map((block) => (
                 <EndPart key={block.kind} block={block} titles={titles} context={context} />
               ))}
+              {shelf ? <LearnShelf shelf={shelf} /> : null}
               <div className="lg-after">
                 <p data-interface-label className="lg-after-label">{group.label}</p>
                 {siblingSlugs.length > 0 ? (

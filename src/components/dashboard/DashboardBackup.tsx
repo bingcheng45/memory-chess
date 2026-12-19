@@ -3,7 +3,7 @@
 import { useCallback, useState } from "react";
 import { useFormatter, useTranslations } from "next-intl";
 import type { LabRecord } from "@/components/home/useLabRecord";
-import { choiceStore } from "@/components/home/labChoices";
+import { choiceStore } from "@/components/home/choiceStore";
 import { useFirstSight } from "@/components/home/useFirstSight";
 import { BACKUP_SNOOZE_KEY, backupStatusOf, CAP_NOTICE_KEY, parseStoredTime, snoozeUntil } from "@/lib/lab/backup";
 import { ROUND_CAP } from "@/lib/lab/storage";

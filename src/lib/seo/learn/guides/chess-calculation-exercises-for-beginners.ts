@@ -4,12 +4,15 @@ const guide: LearnDocument = {
   meta: {
     slug: "chess-calculation-exercises-for-beginners",
     title: "Chess Calculation Exercises for Beginners",
+    searchTitle: "Chess Calculation Exercises: 3 Beginner Drills",
+    searchDescription:
+      "How to calculate in chess: compare two candidate moves two plies deep, check who can capture where you land, then do three drills in 20 minutes.",
     h1: "Chess calculation exercises for beginners who lose the board after two moves",
     description: "Chess calculation exercises for beginners: compare two candidate moves two plies deep, ask who can capture on each landing square, then check on a board.",
     group: "visualization",
     level: "improver",
     publishedAt: "2026-03-24T00:00:00.000Z",
-    updatedAt: "2026-10-13T00:00:00.000Z",
+    updatedAt: "2026-12-17T00:00:00.000Z",
     questions: [
       "What are good chess calculation exercises for beginners?",
       "How do I calculate moves ahead in chess?",
@@ -40,6 +43,7 @@ const guide: LearnDocument = {
       "Anyone who has been told to calculate and never told what to hold in mind.",
     ],
   },
+  tryIt: { memorizeTime: 10 },
   sections: [
     {
       id: "where-a-line-breaks",

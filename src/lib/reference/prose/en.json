@@ -9,10 +9,10 @@
       "limits": "These are players who chose to play and chose the setting, not a sample of all chess players, and an empty board counts as 0, including the one free skip a day.",
       "dataLink": "The data page gives the method and every limit."
     },
-    "title": "How to play Memory Chess",
+    "title": "How a Memory Chess round works",
     "intro": "Every round is the same three steps.",
     "phases": {
-      "heading": "Memory Chess rules: the three phases of a round",
+      "heading": "The three phases of a round",
       "memorize": {
         "title": "Memorize",
         "body": "A position appears on a full board for a fixed number of seconds. Nothing moves and nothing is hidden. You can end the phase early with Hide board, and the clock records how long you actually looked rather than the time you were given."
@@ -44,7 +44,7 @@
       },
       "custom": {
         "title": "Custom settings",
-        "body": "The two sliders move independently of the presets. Piece count runs from {minPieces} to {maxPieces} and look time from {minSeconds} to {maxSeconds} seconds. The leaderboard recognizes a round by its piece count, so any count other than the four preset counts makes it a custom game, and custom games stay off the leaderboard."
+        "body": "The − and + buttons under the board change piece count and time independently of the presets. Piece count runs from {minPieces} to {maxPieces} and look time from {minSeconds} to {maxSeconds} seconds. The leaderboard recognizes a round by its piece count, so any count other than the four preset counts makes it a custom game, and custom games stay off the leaderboard."
       }
     },
     "scoring": {

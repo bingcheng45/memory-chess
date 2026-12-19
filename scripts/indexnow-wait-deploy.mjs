@@ -34,6 +34,14 @@ const result = await waitForDeployment({
   timeoutMs: Number(option("--timeout-minutes", 15)) * MINUTE,
 });
 
-if (result.deployed) console.log(`The Production deployment of ${sha} is live.`);
-else console.log(`::warning::IndexNow skipped: ${result.reason}.`);
-if (GITHUB_OUTPUT) appendFileSync(GITHUB_OUTPUT, `deployed=${result.deployed}\n`);
+const skipped = (reason) => [`::error::IndexNow skipped: ${reason}. Nothing was submitted; the next successful run sends these pages.`, 1];
+const REPORT = {
+  live: () => ["The Cloudflare build of this commit is live.", 0],
+  superseded: (reason) => [`::notice::IndexNow skipped: ${reason}. The newer commit's run submits its pages.`, 0],
+  failed: skipped,
+  timeout: skipped,
+};
+const [message, exitCode] = REPORT[result.outcome](result.reason);
+console.log(message);
+if (GITHUB_OUTPUT) appendFileSync(GITHUB_OUTPUT, `deployed=${result.outcome === "live"}\n`);
+process.exitCode = exitCode;

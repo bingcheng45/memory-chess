@@ -65,11 +65,18 @@ function changeKey(change: ChangelogChange): string {
     .join("");
 }
 
+/** A link to another site opens in a new tab; one to a page of this site goes through the locale-aware Link. */
+const isExternal = (href: string): boolean => /^https?:\/\//.test(href);
+
 function ChangeText({ change }: { change: ChangelogChange }) {
   if (typeof change === "string") return change;
   return change.segments.map((segment, index) =>
     typeof segment === "string" ? (
       <span key={index}>{segment}</span>
+    ) : isExternal(segment.href) ? (
+      <a key={index} href={segment.href} target="_blank" rel="noopener noreferrer">
+        {segment.text}
+      </a>
     ) : (
       <Link key={index} href={segment.href}>
         {segment.text}

@@ -1,14 +1,17 @@
 "use client";
 
 import { useTranslations } from "next-intl";
+import { TIKTOK_URL, X_URL } from "@/lib/socialLinks";
 
 import { CommunityLink } from "@/components/community/CommunityLink";
+import { SupportLink } from "@/components/community/SupportLink";
 import SiteLink from "@/components/ui/SiteLink";
 
 export const FOOTER_LINKS = [
   { href: "/learn", labelKey: "nav.learn" },
   { href: "/articles", labelKey: "nav.articles" },
   { href: "/about", labelKey: "nav.about" },
+  { href: "/blindfold", labelKey: "nav.blindfold" },
   { href: "/changelog", labelKey: "nav.changelog" },
   { href: "/contact-us", labelKey: "nav.contactUs" },
   { href: "/privacy", labelKey: "nav.privacy" },
@@ -21,7 +24,7 @@ export const PRODUCT_HUNT_DAY_URL =
   "https://www.producthunt.com/products/memory-chess/launches/memory-chess?embed=true&utm_source=badge-top-post-badge&utm_medium=badge&utm_campaign=badge-memory-chess";
 export const PRODUCT_HUNT_WEEK_URL =
   "https://www.producthunt.com/products/memory-chess/launches/memory-chess?embed=true&utm_source=badge-top-post-topic-badge&utm_medium=badge&utm_campaign=badge-memory-chess";
-export const X_URL = "https://x.com/TheMemoryChess";
+export { X_URL, TIKTOK_URL };
 
 type BadgeTheme = "dark" | "light";
 
@@ -56,6 +59,25 @@ export function ProductHuntBadges({ theme, className }: { theme: BadgeTheme; cla
         </a>
       ))}
     </div>
+  );
+}
+
+export function TikTokIcon() {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="24"
+      height="24"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className="w-6 h-6"
+    >
+      <path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"></path>
+    </svg>
   );
 }
 
@@ -96,11 +118,14 @@ export default function Footer() {
       <div className="container mx-auto px-2 sm:px-4">
         <div className="mb-6 flex flex-wrap justify-center gap-x-6 gap-y-3">
           {FOOTER_LINKS.map((link) => (
-            <SiteLink key={link.href} href={link.href} label={t(link.labelKey)} className={FOOTER_LINK_CLASS} />
+            <SiteLink key={link.href} href={link.href} label={t(link.labelKey)} className={FOOTER_LINK_CLASS} prefetch={false} />
           ))}
           <CommunityLink placement="footer" className={FOOTER_LINK_CLASS}>
             {t("community.footer")}
           </CommunityLink>
+          <SupportLink placement="footer" className={FOOTER_LINK_CLASS}>
+            {t("support.footer")}
+          </SupportLink>
         </div>
 
         {/* Product Hunt Badges */}
@@ -118,6 +143,15 @@ export default function Footer() {
             aria-label={t("footer.followOnX")}
           >
             <XIcon />
+          </a>
+          <a
+            href={TIKTOK_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-text-secondary hover:text-peach-500 transition-colors p-2"
+            aria-label="TikTok"
+          >
+            <TikTokIcon />
           </a>
         </div>
 

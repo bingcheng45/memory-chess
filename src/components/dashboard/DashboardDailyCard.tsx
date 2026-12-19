@@ -5,6 +5,8 @@ import { Link } from "@/i18n/navigation";
 import { useDailyState } from "@/hooks/useDailyState";
 import { DAILY_OPENED_KEY, dailyBoardOf } from "@/lib/lab/daily";
 import type { RoundRecord } from "@/lib/lab/record";
+import { HiddenBoardArt, PawnIcon, StopwatchIcon } from "./cardIcons";
+import { useFigureText } from "./figureText";
 
 const CARD_ID = "lab-dash-daily";
 
@@ -12,6 +14,7 @@ const HIDE_OPENED_CARD_BEFORE_PAINT = `try{if(localStorage.getItem(${JSON.string
 
 export function DashboardDailyCard({ records }: { records: readonly RoundRecord[] | "loading" }) {
   const t = useTranslations("dailyEntry");
+  const figure = useFigureText();
   const daily = useDailyState();
   if (daily?.status === "used") return null;
   if (daily && records !== "loading" && dailyBoardOf(records, daily.day, null).status !== "open") return null;
@@ -19,12 +22,25 @@ export function DashboardDailyCard({ records }: { records: readonly RoundRecord[
   return (
     <>
       <section id={CARD_ID} className="lab-dash-daily" aria-labelledby={`${CARD_ID}-title`} hidden={daily ? false : undefined} suppressHydrationWarning>
+        <HiddenBoardArt />
         <div className="lab-dash-daily-text">
           <h2 id={`${CARD_ID}-title`}>{t("cardTitle")}</h2>
           <p className="lab-dash-daily-setting">
-            {daily && t("cardSetting", { pieceCount: daily.setting.pieceCount, seconds: daily.setting.memorizeTime })}
+            {daily && (
+              <>
+                <span className="sr-only">{t("cardSetting", { pieceCount: daily.setting.pieceCount, seconds: daily.setting.memorizeTime })}</span>
+                <span className="lab-dash-daily-fig" aria-hidden="true">
+                  <PawnIcon />
+                  <span>{figure.rich({ value: daily.setting.pieceCount, unit: "pieces", digits: 0 })}</span>
+                </span>
+                <span className="lab-dash-daily-fig" aria-hidden="true">
+                  <StopwatchIcon />
+                  <span>{figure.rich({ value: daily.setting.memorizeTime, unit: "seconds", digits: 0 })}</span>
+                </span>
+              </>
+            )}
           </p>
-          <p className="lab-dash-daily-note">{t("cardNote")}</p>
+          <p className="lab-dash-daily-rule">{t("cardRule")}</p>
         </div>
         <Link className="lab-btn lab-btn-primary" href="/daily">
           {t("play")}

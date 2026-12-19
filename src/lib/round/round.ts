@@ -117,6 +117,40 @@ export function hiddenAnswer(target: LabPosition, placed: LabPosition, square: S
   return placed[square] && !samePiece(target[square], placed[square]) ? target[square] : undefined;
 }
 
+/** What a board shows on one square: its piece, a faded missed piece, the answer beside a wrong piece, and its marks. */
+export interface SquareView {
+  readonly piece?: LabPiece;
+  readonly ghost?: LabPiece;
+  readonly answer?: LabPiece;
+  readonly mark?: string;
+}
+
+/** Which side of a scored round a board shows: both at once, the pieces the player placed, or the position to rebuild. */
+export type ScoredLens = "overlay" | "placed" | "target";
+
+type ScoredSquare = (target: LabPosition, placed: LabPosition, square: SquareName) => SquareView;
+
+const SCORED_SQUARE: Readonly<Record<ScoredLens, ScoredSquare>> = {
+  overlay: (target, placed, square) => ({
+    piece: placed[square],
+    ghost: placed[square] ? undefined : target[square],
+    answer: hiddenAnswer(target, placed, square),
+    mark: squareVerdict(target, placed, square),
+  }),
+  placed: (target, placed, square) => ({
+    piece: placed[square],
+    mark: placed[square] && (samePiece(target[square], placed[square]) ? "ok" : "wrong"),
+  }),
+  target: (target, placed, square) => ({
+    piece: target[square],
+    mark: target[square] && (samePiece(target[square], placed[square]) ? "ok" : "miss"),
+  }),
+};
+
+export function scoredSquare(lens: ScoredLens, target: LabPosition, placed: LabPosition, square: SquareName): SquareView {
+  return SCORED_SQUARE[lens](target, placed, square);
+}
+
 /**
  * What a round is played at and where it came from. `board` is set when the round plays a set position. `blindfold`
  * studies the position as notation over an empty board; absent, the round studies the pieces on the board.
@@ -141,7 +175,7 @@ export const COUNTDOWN_MS = 3000;
 export type RoundState =
   | { readonly phase: "idle" }
   | { readonly phase: "ready"; readonly config: RoundConfig; readonly fen: string }
-  | { readonly phase: "countdown"; readonly config: RoundConfig; readonly fen: string; readonly endsAt: number; readonly afterIntro?: true }
+  | { readonly phase: "countdown"; readonly config: RoundConfig; readonly fen: string; readonly endsAt: number }
   | { readonly phase: "study"; readonly config: RoundConfig; readonly target: LabPosition; readonly startedAt: number }
   | {
       readonly phase: "rebuild";
@@ -254,7 +288,7 @@ export function roundReducer(state: RoundState, action: RoundAction): RoundState
   if (action.type === "prepare") return state.phase === "idle" ? { phase: "ready", config: action.config, fen: action.fen } : state;
   if (action.type === "begin") {
     return state.phase === "ready"
-      ? { phase: "countdown", config: state.config, fen: state.fen, endsAt: action.now + COUNTDOWN_MS, ...(state.config.board ? {} : { afterIntro: true }) }
+      ? { phase: "countdown", config: state.config, fen: state.fen, endsAt: action.now + COUNTDOWN_MS }
       : state;
   }
   if (action.type === "countIn") {
@@ -298,4 +332,19 @@ export function roundReducer(state: RoundState, action: RoundAction): RoundState
   const next = rebuildReducer(state, action);
   // A refusal stands until the next thing the player does that works.
   return next === state || next.refused !== state.refused ? next : { ...next, refused: null };
+}
+
+/** How a piece reaches the board: tapped onto a square with a piece selected, or dragged there. */
+export type PlaceMethod = "tap" | "drag";
+
+const PLACE_METHODS: Partial<Record<BoardAction["type"], PlaceMethod>> = { tapSquare: "tap", place: "drag", move: "drag" };
+
+/** How `action` puts a piece down on the board, or null when it puts none down: a lift, a select, a refusal. */
+export function placementMethod(state: RoundState, action: BoardAction): PlaceMethod | null {
+  const method = PLACE_METHODS[action.type];
+  if (!method || state.phase !== "rebuild") return null;
+  const next = roundReducer(state, action);
+  if (next.phase !== "rebuild") return null;
+  const landed = Object.entries(next.placed).some(([square, piece]) => !samePiece(state.placed[square as SquareName], piece));
+  return landed ? method : null;
 }

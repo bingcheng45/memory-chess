@@ -20,6 +20,9 @@
 # production
 /build
 
+# CrazyGames upload (npm run build:crazygames)
+/dist
+
 # misc
 .DS_Store
 *.pem
@@ -51,3 +54,10 @@ next-env.d.ts
 .lab-header-fit/
 .lab-dash-heights/
 .lab-cls-dashboard/
+
+# Cloudflare build output
+.open-next
+.wrangler
+
+# Written at deploy by scripts/cf-static-page-cache.mjs and bundled into the gateway Worker
+cloudflare/gateway/pages.json

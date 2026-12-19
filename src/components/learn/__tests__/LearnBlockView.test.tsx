@@ -6,9 +6,9 @@ import type { LearnBlock } from "@/lib/seo/learn/schema";
 import { AFFILIATE } from "@/lib/affiliate/amazon";
 
 jest.mock("next/link", () => {
-  function MockNextLink({ children, href, ...props }: ComponentProps<"a">) {
+  function MockNextLink({ children, href, prefetch, ...props }: ComponentProps<"a"> & { prefetch?: boolean | null }) {
     return (
-      <a href={typeof href === "string" ? href : "#"} {...props}>
+      <a href={typeof href === "string" ? href : "#"} data-prefetch={prefetch === undefined ? undefined : String(prefetch)} {...props}>
         {children}
       </a>
     );
@@ -86,7 +86,7 @@ describe("LearnBlockView", () => {
     expect(screen.getByRole("link", { name: "Ann, CC BY 4.0" })).toHaveAttribute("href", "https://example.org/a");
   });
 
-  it("gives a drill played on the site a round link and a drill at a board none", () => {
+  it("gives a drill played on the site a round link and a drill at a board none, and a daily board link that does not prefetch", () => {
     const box = draw({
       kind: "drills",
       drills: [
@@ -98,11 +98,12 @@ describe("LearnBlockView", () => {
     const [played, offline] = [...box.querySelectorAll("article")];
     expect(within(played).getByRole("link", { name: "Play 6 pieces, 10 seconds" })).toHaveAttribute(
       "href",
-      "/game?pieceCount=6&memorizeTime=10&source=guide_cta",
+      "/game?pieceCount=6&memorizeTime=10&from=guide_cta",
     );
     expect(played.querySelector(".lg-chip")?.textContent).toBe("6 pieces · 10 s to look");
     expect(within(offline).queryByRole("link")).toBeNull();
     expect(offline.querySelector(".lg-chip")?.textContent).toBe("At a real board");
+    expect(screen.getByRole("link", { name: LEARN_GUIDE_COPY.dailyBoard })).toHaveAttribute("data-prefetch", "false");
   });
 
   it("draws a table with a header row and row headings", () => {
@@ -126,7 +127,7 @@ describe("LearnBlockView", () => {
 
     const links = screen.getAllByRole("link");
     expect(links.map((link) => link.getAttribute("href"))).toEqual([
-      "/game?pieceCount=6&memorizeTime=10&source=guide_cta",
+      "/game?pieceCount=6&memorizeTime=10&from=guide_cta",
       "/articles/judit-polgar",
       "/dashboard#tile-recentAccuracy",
     ]);
@@ -192,7 +193,75 @@ describe("LearnBlockView", () => {
 
       fireEvent.click(link);
 
-      expect(gtag.mock.calls).toEqual([["event", "affiliate_click", { store: "amazon" }]]);
+      expect(gtag.mock.calls).toEqual([["event", "affiliate_click", { store: "amazon", placement: "block" }]]);
+    });
+
+    it("reports a middle-click, which opens the link without a click event", () => {
+      const gtag = jest.fn();
+      window.gtag = gtag;
+      draw(block);
+
+      fireEvent(screen.getByRole("link", { name: /Find the set on Amazon/ }), new MouseEvent("auxclick", { bubbles: true, button: 1 }));
+
+      expect(gtag.mock.calls).toEqual([["event", "affiliate_click", { store: "amazon", placement: "block" }]]);
+    });
+
+    it("does not count a right-click, which only opens the context menu", () => {
+      const gtag = jest.fn();
+      window.gtag = gtag;
+      draw(block);
+
+      fireEvent(screen.getByRole("link", { name: /Find the set on Amazon/ }), new MouseEvent("auxclick", { bubbles: true, button: 2 }));
+
+      expect(gtag).not.toHaveBeenCalled();
+    });
+
+    it("draws the inline version as a quiet text link with the disclosure and no set drawing", () => {
+      const gtag = jest.fn();
+      window.gtag = gtag;
+      const box = draw({ kind: "affiliate", label: "Don't have a set? See it on Amazon", inline: true });
+      const link = screen.getByRole("link", { name: /Don't have a set\? See it on Amazon/ });
+
+      expect(link).toHaveAttribute("href", "https://link.amazon/B02uoulyl");
+      expect(link).toHaveAttribute("rel", "sponsored nofollow noopener");
+      expect(box.querySelector("svg.wg-set")).toBeNull();
+      expect(box.textContent).toContain("As an Amazon Associate, Memory Chess earns from qualifying purchases.");
+
+      fireEvent.click(link);
+
+      expect(gtag.mock.calls).toEqual([["event", "affiliate_click", { store: "amazon", placement: "inline" }]]);
+    });
+
+    it("reports the link once when half of it comes on screen, as the denominator for clicks", () => {
+      const gtag = jest.fn();
+      window.gtag = gtag;
+      let notify: IntersectionObserverCallback = () => undefined;
+      const disconnect = jest.fn();
+      class FakeObserver {
+        constructor(callback: IntersectionObserverCallback) {
+          notify = callback;
+        }
+        observe = jest.fn();
+        disconnect = disconnect;
+      }
+      window.IntersectionObserver = FakeObserver as unknown as typeof IntersectionObserver;
+      draw(block);
+
+      notify([{ isIntersecting: false, intersectionRatio: 0 } as IntersectionObserverEntry], {} as IntersectionObserver);
+      notify([{ isIntersecting: true, intersectionRatio: 0.2 } as IntersectionObserverEntry], {} as IntersectionObserver);
+      expect(gtag).not.toHaveBeenCalled();
+
+      notify([{ isIntersecting: true, intersectionRatio: 0.6 } as IntersectionObserverEntry], {} as IntersectionObserver);
+
+      expect(gtag.mock.calls).toEqual([["event", "affiliate_block_view", { store: "amazon", placement: "block" }]]);
+      expect(disconnect).toHaveBeenCalled();
+      Reflect.deleteProperty(window, "IntersectionObserver");
+    });
+
+    it("draws no inline link while the product link is empty", () => {
+      jest.replaceProperty(AFFILIATE, "amazonProductUrl", "");
+
+      expect(draw({ kind: "affiliate", label: "See it on Amazon", inline: true }).innerHTML).toBe("");
     });
   });
 
@@ -239,6 +308,6 @@ describe("LearnBlockView in a German guide", () => {
       { locale: "de" },
     );
 
-    expect(screen.getByRole("link", { name: "Spielen" })).toHaveAttribute("href", "/de/game?pieceCount=2&memorizeTime=10&source=guide_cta");
+    expect(screen.getByRole("link", { name: "Spielen" })).toHaveAttribute("href", "/de/game?pieceCount=2&memorizeTime=10&from=guide_cta");
   });
 });

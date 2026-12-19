@@ -356,8 +356,7 @@ describe("middleware on text and markdown files", () => {
   it("counts an AI crawler's read on production without holding up the response", async () => {
     const fetchSpy = jest.spyOn(global, "fetch").mockResolvedValue(new Response(null, { status: 200 }));
     const waitUntil = jest.fn();
-    process.env.VERCEL_ENV = "production";
-    process.env.NEXT_PUBLIC_DATABUDDY_CLIENT_ID = "test-site";
+    process.env.SITE_ENV = "production";
     try {
       const request = new NextRequest("https://thememorychess.com/llms.txt", {
         headers: new Headers({ "user-agent": "GPTBot/1.2" }),
@@ -367,18 +366,37 @@ describe("middleware on text and markdown files", () => {
       await Promise.all(waitUntil.mock.calls.map(([tracking]) => tracking));
 
       expect(waitUntil).toHaveBeenCalledTimes(1);
-      expect(fetchSpy).toHaveBeenCalledWith("https://basket.databuddy.cc/ai-traffic", expect.objectContaining({ method: "POST" }));
-      expect(JSON.parse(String(fetchSpy.mock.calls[0][1]?.body))).toMatchObject({ path: "/llms.txt", format: "llms", websiteId: "test-site" });
+      expect(fetchSpy).toHaveBeenCalledWith("https://us.i.posthog.com/i/v0/e/", expect.objectContaining({ method: "POST" }));
+      expect(JSON.parse(String(fetchSpy.mock.calls[0][1]?.body))).toMatchObject({
+        event: "ai_crawler_visit",
+        distinct_id: "ai-crawler:GPTBot",
+        properties: { agent: "GPTBot", path: "/llms.txt", format: "llms", $process_person_profile: false },
+      });
     } finally {
-      delete process.env.VERCEL_ENV;
-      delete process.env.NEXT_PUBLIC_DATABUDDY_CLIENT_ID;
+      delete process.env.SITE_ENV;
       fetchSpy.mockRestore();
+    }
+  });
+
+  it("leaves a crawler's visit the gateway already counted alone", () => {
+    const waitUntil = jest.fn();
+    process.env.SITE_ENV = "production";
+    try {
+      const request = new NextRequest("https://thememorychess.com/game", {
+        headers: new Headers({ "user-agent": "GPTBot/1.2", "x-agent-counted": "1" }),
+      });
+
+      middleware(request, { waitUntil } as unknown as Parameters<typeof middleware>[1]);
+
+      expect(waitUntil).not.toHaveBeenCalled();
+    } finally {
+      delete process.env.SITE_ENV;
     }
   });
 
   it("sends nothing off production", () => {
     const waitUntil = jest.fn();
-    delete process.env.VERCEL_ENV;
+    delete process.env.SITE_ENV;
 
     middleware(new NextRequest("https://thememorychess.com/llms.txt"), { waitUntil } as unknown as Parameters<typeof middleware>[1]);
 

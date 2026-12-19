@@ -1,0 +1,55 @@
+# Proves the live site's core features work: game feedback, the contact form and saving scores.
+# The checks themselves run inside Cloudflare (the gateway Worker's scheduled job, every 10 minutes, plus a daily
+# sheet write probe), because Bot Fight Mode challenges GitHub's runners. The job posts "production-health" (reads) and
+# "production-health/write" commit statuses on the live build. This workflow reads them: after every push to main it
+# waits for the merged commit's results, and every hour it checks main has fresh passing results.
+# A failure opens (or comments on) a "Production health failing" issue, and closes it once fixed.
+name: Production health
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "47 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  statuses: read
+  issues: write
+
+concurrency:
+  group: production-health-${{ github.event_name }}
+  cancel-in-progress: false
+
+jobs:
+  health:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+      - name: Read the production-health result
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          if [ "${{ github.event_name }}" = "push" ]; then node scripts/health-status.mjs --sha "$GITHUB_SHA"; else node scripts/health-status.mjs; fi
+      - name: Open or update the failure issue
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          title="Production health failing"
+          number=$(gh issue list --state open --search "\"$title\" in:title" --json number --jq '.[0].number')
+          body="A core feature failed its production health check ($GITHUB_EVENT_NAME, $GITHUB_SHA). Results: $RUN_URL"
+          if [ -n "$number" ]; then gh issue comment "$number" --body "$body"; else gh issue create --title "$title" --body "$body"; fi
+      - name: Close the failure issue once healthy
+        if: success()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          number=$(gh issue list --state open --search "\"Production health failing\" in:title" --json number --jq '.[0].number')
+          if [ -n "$number" ]; then gh issue close "$number" --comment "Healthy again: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"; fi

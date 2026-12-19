@@ -5,6 +5,7 @@
       "articles": "文章",
       "about": "关于",
       "changelog": "更新日志",
+      "blindfold": "盲棋",
       "contactUs": "联系我们",
       "privacy": "隐私政策",
       "terms": "服务条款",
@@ -15,7 +16,9 @@
       "site": "网站",
       "darkMode": "深色模式",
       "streakChip": "第 {count} 天",
-      "streakChipLabel": "连续第 {count} 天{forgiven, plural, =0 {} other {，已宽限 # 个缺席日}}。打开你的仪表盘。"
+      "streakChipLabel": "连续第 {count} 天{forgiven, plural, =0 {} other {，已宽限 # 个缺席日}}。打开你的仪表盘。",
+      "streakEndsTodayChip": "第 {count} 天，今天中断",
+      "streakEndsTodayChipLabel": "连续第 {count} 天。今天不玩一局，连续记录就会中断。打开每日棋盘。"
     },
     "footer": {
       "copyright": "© {year} Memory Chess. 保留所有权利。",
@@ -45,6 +48,14 @@
       "dashboardLine": "和其他玩家交流心得。",
       "leaderboardLine": "和这个排行榜上的玩家聊聊。",
       "aboutLine": "更喜欢聊天？"
+    },
+    "support": {
+      "footer": "支持这款游戏",
+      "line": "免费游玩，由一个人开发。",
+      "link": "支持这款游戏",
+      "hide": "隐藏",
+      "done": "我已支持过",
+      "thanks": "谢谢。你不会再看到这条提示。"
     },
     "about": {
       "facts": "Memory Chess 由一位开发者 Bing Cheng 独立开发和运营。它于 2025 年 3 月首次上线，支持 {languages} 种语言。",
@@ -561,7 +572,8 @@
           "line": "{line}：{shown} 子中漏记 {missed} 子",
           "lineThin": "{line}：已见 {shown} 子，数据不足",
           "realAria": "你在每个格子上的失误比例。灰色格子见过的棋子少于 10 个。",
-          "realNote": "颜色越深，失误越多。灰色表示见过的棋子不到 10 个。"
+          "realNote": "颜色越深，失误越多。灰色表示见过的棋子不到 10 个。",
+          "lines": "在每个格子都见过 10 个棋子之前，每个格子的颜色按它所在的整列和整行统计。"
         },
         "daily": {
           "fig": "图 {number} · 今日棋盘",
@@ -845,6 +857,7 @@
           "overCap": "{count, plural, other {# 个较早的回合}}没有导入，以免超过 5,000 回合的上限。",
           "summaryIgnored": "这个浏览器里已经有回合，所以只合并了新的回合，没有合并文件中的累计总数。",
           "summaryDropped": "文件中的累计总数无法读取或来自旧版本，所以只导入了其中的回合。",
+          "playerRestored": "你的评分和连胜记录已恢复。",
           "safari": "在 Safari 中，无痕浏览标签页关闭后不会保留这份记录；而且一个网站超过约 7 天没有访问，Safari 就会清除它存储的数据。请导出一份副本保存。",
           "unavailable": "隐私窗口中不会保存。这个浏览器窗口不会保留你的回合。",
           "backup": "跨设备备份（即将推出）",
@@ -941,6 +954,21 @@
         "capped": "本设备今天的 {cap} 次复习已完成。",
         "cappedNext": "仍待复习的棋盘明天会回来，等得最久的优先。",
         "schedule": "得分低于 80% 的棋盘，会在你第一次看到它之后的第 1、3、7 和 14 天回来。"
+      },
+      "intro": {
+        "label": "45 盘棋开场",
+        "skip": "跳过开场",
+        "replay": "纳道夫的 45 盘棋",
+        "counter": "{count, plural, other {# 盘棋}}",
+        "counterDark": "{count, plural, other {# 盘棋}} · 一盘都没看",
+        "one": "一盘棋。<em>你看得见。</em>",
+        "oneNote": "莫菲的“歌剧院对局”，巴黎，1858 年。每一步都是真实棋谱。",
+        "many": "现在，<em>四十五盘。</em>",
+        "manyNote": "圣保罗，1947 年 1 月。米格尔·纳道夫同时对阵四十五名对手。",
+        "dark": "他<em>一盘都没看。</em>",
+        "darkNote": "他蒙眼下了 23 个多小时，每一步都凭记忆应对。他赢了 39 盘。",
+        "you": "从<em>一盘</em>开始。",
+        "youNote": "看一个局面几秒钟。然后棋盘变暗，由你凭记忆复原。"
       }
     }
   },
@@ -982,10 +1010,25 @@
         "gain": "最多 <num>+{value}</num>",
         "loss": "最多 <num>−{value}</num>",
         "announce": "棋盘评分 {board}。你的评分 {rating}。预计准确率 {expected}%。如果全部答对，最多 +{gain}。如果失手，最多 −{loss}。",
-        "announceProvisional": "棋盘评分 {board}。你的评分 {rating}。预计准确率 {expected}%。如果全部答对，最多 +{gain}。"
+        "announceProvisional": "棋盘评分 {board}。你的评分 {rating}。预计准确率 {expected}%。如果全部答对，最多 +{gain}。",
+        "summary": "棋盘 {board} · 预计 {expected}%",
+        "expect": "预计 {expected}%",
+        "details": "评分详情"
       },
       "blindfold": "盲棋",
-      "blindfoldHint": "以记谱方式记住局面，棋盘上不摆棋子。"
+      "blindfoldHint": "以记谱方式记住局面，棋盘上不摆棋子。",
+      "presetShort": {
+        "easy": "简单",
+        "medium": "中等",
+        "hard": "困难",
+        "grandmaster": "特大"
+      },
+      "fewerPieces": "减少棋子",
+      "morePieces": "增加棋子",
+      "lessTime": "缩短记忆时间",
+      "moreTime": "延长记忆时间",
+      "boardPreview": "棋盘预览。棋盘上的棋子：{count}",
+      "summarySetting": "{preset}，{setting}"
     },
     "presets": {
       "easy": {
@@ -1041,6 +1084,7 @@
       },
       "accuracy": "准确率",
       "piecesCorrectCaption": "颗棋子正确",
+      "summary": "{correct} / {total} 正确 · {wrong} 错误 · 用时 {seconds} 秒",
       "piecesCorrect": "正确棋子",
       "memorizationTime": "记忆时间",
       "solutionTime": "还原用时",
@@ -1052,15 +1096,30 @@
       "tryAgain": "再来一局",
       "nextRound": "下一轮",
       "changeSettings": "更改设置",
-      "moreOptions": "更多选项",
       "tileDrill": "适合你水平的这道练习",
       "tileDrillWhy": "按你的水平设定，用来练习文章所讲的内容。",
-      "submitToLeaderboard": "提交到排行榜",
-      "leaderboardQualifies": "你的成绩能上排行榜，趁还有机会赶紧提交。",
+      "personalBest": "刷新了这一难度的个人最佳，记录下来吧。",
+      "saveLine": {
+        "text": "你的记录只保存在这个浏览器中。",
+        "download": "下载副本",
+        "hide": "暂时隐藏"
+      },
+      "claimLine": {
+        "qualifies": "{difficulty}:{accuracy}% 可以上榜。",
+        "open": "{difficulty}:看看 {accuracy}% 排第几。",
+        "claim": "去上榜",
+        "submit": "提交",
+        "claimed": "已上榜:{difficulty},{accuracy}%。",
+        "rank": "{difficulty}:{total, number} 人中第 {rank, number} 名",
+        "seeBoard": "查看排行榜"
+      },
       "viewLeaderboard": "查看排行榜",
       "dialog": {
         "submitTitle": "提交到排行榜",
-        "submitDescription": "填写要显示在排行榜上的名字。",
+        "submitDescription": "起个名字，提交后马上就能看到排名。",
+        "rankLoading": "正在查询排名…",
+        "rankWorld": "全球 {total, number} 人中第 {rank, number} 名",
+        "rankCountry": "{country} {total, number} 人中第 {rank, number} 名",
         "successTitle": "成绩已提交！",
         "successDescription": "你的成绩已成功提交到排行榜。",
         "playerName": "玩家名称",
@@ -1096,14 +1155,22 @@
         "text": "{kind, select, daily {我在 Memory Chess {date} 的每日棋盘中记住了 {total, number} 子里的 {correct, number} 子（{accuracy}）。} review {我在 Memory Chess 的复习棋盘中记住了 {total, number} 子里的 {correct, number} 子（{accuracy}）。} other {我在 Memory Chess 中记住了 {total, number} 子里的 {correct, number} 子（{accuracy}）。}}你能超过吗？",
         "alt": "Memory Chess 结果卡片：{details}。"
       },
-      "savedToast": {
-        "message": "本局已保存。更新后的数据就在下方。",
-        "action": "查看"
-      },
       "blindfoldRound": "盲棋回合：你通过记谱记住了局面。"
     },
     "comparison": {
-      "title": "回顾你的棋局"
+      "title": "回顾你的棋局",
+      "viewLabel": "结果视图",
+      "view": {
+        "side": "并排显示",
+        "overlay": "单个棋盘"
+      },
+      "yourBoard": "你的棋盘",
+      "position": "原局面",
+      "yourBoardLabel": "你的棋盘，标出正确和放错的棋子",
+      "positionLabel": "原局面，标出正确和漏掉的格子",
+      "legendCorrect": "正确",
+      "legendWrong": "放错（你的棋盘）",
+      "legendMissed": "漏掉（原局面）"
     },
     "feedback": {
       "title": "感谢你玩 Memory Chess！",
@@ -1119,14 +1186,15 @@
       "starRating": "{count, plural, other {# 星}}",
       "chooseRating": "请先选择星级评分。",
       "sendFailed": "反馈发送失败。请重试，或选择“暂不评价”。",
+      "rateLimited": "此网络发送的消息过多。请在{minutes, plural, other {#分钟}}后重试。",
       "send": "提交反馈",
       "sending": "发送中…"
     },
     "round": {
       "start": "开始",
-      "intro": "用 {seconds} 秒记住 {count} 枚棋子，然后凭记忆还原局面。",
       "hide": "隐藏棋盘",
       "restart": "重新开始",
+      "leave": "退出本局",
       "again": "再玩一次",
       "submit": "提交",
       "clear": "清空棋盘",
@@ -1228,6 +1296,7 @@
       "resetsAtUtc": "UTC {utc} 重置",
       "resetsAt": "UTC {utc} 重置（你的时间 {local}），{timeLeft}后"
     },
+    "loading": "正在加载排行榜。",
     "mode": {
       "label": "练习方式",
       "board": "棋盘",
@@ -1412,6 +1481,23 @@
       "cap": "你的记录逐回合保留最新的 {cap, number} 回合，因此现在每个新回合都会替换最早的一个。你的总计、连续记录和个人最佳仍会计入每一回合。",
       "gotIt": "知道了"
     },
+    "proInterest": {
+      "title": "Memory Chess Pro",
+      "benefits": {
+        "stats": "更深入的统计",
+        "sync": "跨设备同步",
+        "adFree": "无广告"
+      },
+      "soon": "尚未开发。想在上线时收到一封邮件吗？",
+      "button": "上线时给我发邮件",
+      "noted": "已记录",
+      "thanks": "谢谢。你已在名单上。Pro 上线时我们会给你发一次邮件。",
+      "emailLabel": "你的邮箱",
+      "submit": "通知我",
+      "promise": "Pro 上线时我们会给你发一次邮件。不会发其他内容。可应要求删除。",
+      "invalid": "请输入邮箱地址，例如 name@example.com。",
+      "failed": "未能保存。请几分钟后再试。"
+    },
     "need": {
       "rounds": "{count, plural, other {# 回合}}",
       "days": "{count, plural, other {# 天游戏}}",
@@ -1556,7 +1642,7 @@
         "desc": "综合所有回合，你最常失误的格子和线。",
         "aria": "你在每个格子上的失误比例。颜色越深，失误越多。灰色格子见过的棋子少于 {minimum} 个。",
         "note": "颜色越深的格子失误越多。灰色格子见过的棋子少于 {minimum} 个。",
-        "lines": "在每个格子都见过 {minimum} 个棋子之前，图中按整列和整行统计。",
+        "lines": "在每个格子都见过 {minimum} 个棋子之前，每个格子的颜色按它所在的整列和整行统计。",
         "files": "列",
         "ranks": "行",
         "line": "{line}：{shown} 子中漏记 {missed} 子",
@@ -1696,16 +1782,26 @@
     "hoursLeft": "{hours} 小时 {minutes} 分钟",
     "underMinute": "不到 1 分钟",
     "ready": "今日棋局 · {pieceCount} 子 · {seconds} 秒 · 剩余 {timeLeft}",
+    "readyDetails": "{pieceCount} 子 · {seconds} 秒 · 剩余 {timeLeft}",
     "next": "{timeLeft}后开放下一局",
     "pending": "今日棋局",
     "navReady": "{label}，今日每日棋局已就绪",
     "cardTitle": "今日每日棋局已就绪",
     "cardSetting": "{pieceCount} 子，记忆时间 {seconds} 秒。",
-    "cardNote": "今天所有人玩同一局，你只有一次机会。",
+    "cardRule": "仅限一次",
     "play": "开始今日棋局",
     "tomorrowTitle": "明日棋局",
     "tomorrowOpens": "{timeLeft}后开放。",
-    "seeToday": "查看今日棋局"
+    "seeToday": "查看今日棋局",
+    "remindButton": "每天提醒我",
+    "remindNote": "下载一个日历事件，每天在棋局开放时重复。",
+    "remindDone": "已保存。打开该文件，即可把每日事件添加到你的日历。",
+    "remindTitle": "Memory Chess 每日棋局",
+    "remindDescription": "新棋局每天在 UTC 午夜开放。所有人玩同一局，你只有一次机会。"
+  },
+  "dailyPrompt": {
+    "open": "今日每日棋局已开放。",
+    "comeBack": "明天再来玩下一局吧。"
   },
   "daily": {
     "meta": {
@@ -1769,6 +1865,7 @@
       "nameHint": "4 到 16 个字符，会和你的成绩一起显示。",
       "nameShort": "太短了，至少需要 4 个字符。",
       "nameLong": "太长了，最多 16 个字符。",
+      "nameBlocked": "该名称不可用，请换一个。",
       "country": "国家/地区",
       "chooseCountry": "选择国家/地区",
       "from": {
@@ -1800,7 +1897,12 @@
       "error": "无法加载今天的棋盘，请稍后重试。",
       "joinToRank": "加入棋盘后，你的排名会显示在这里。",
       "order": "先按答对的棋子数排名，再按答错最少，最后按还原最快。",
-      "all": "查看所有棋盘"
+      "all": "查看所有棋盘",
+      "todayBoard": "今日棋局",
+      "yesterdayBoard": "昨日棋局",
+      "joinedToday": "已加入今日棋局的玩家：{count}",
+      "joinedYesterday": "加入昨日棋局的玩家：{count}",
+      "listFrom": "有 {min} 位或更多玩家加入后，将显示前 10 名。"
     },
     "reference": {
       "title": "每日棋盘如何运作",
@@ -1861,5 +1963,13 @@
     },
     "aboutLine": "我们公布 Google Analytics 记录的回合的汇总记忆统计，仅限回合数和玩家数足够的设置。",
     "aboutLink": "查看记忆数据"
+  },
+  "learnTryIt": {
+    "title": "在这里试一试",
+    "intro": "这个规模的一局会让你看 {pieces} 枚棋子 {seconds} 秒。然后你凭记忆把它们摆到空棋盘上。下面是这个规模的一个局面。",
+    "introBlindfold": "这个规模的一局会用记谱的方式向你展示 {pieces} 枚棋子，持续 {seconds} 秒，棋盘上没有棋子。然后你凭记忆把它们摆到空棋盘上。下面是这个规模的一个局面，就是你会看到的样子。",
+    "position": "白方：{white}。黑方：{black}。",
+    "start": "开始一局 {pieces} 枚棋子的练习",
+    "startBlindfold": "开始一局 {pieces} 枚棋子的盲棋练习"
   }
 }

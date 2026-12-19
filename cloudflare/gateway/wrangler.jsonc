@@ -1,0 +1,24 @@
+{
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  "name": "memory-chess-gateway",
+  "main": "worker.ts",
+  "workers_dev": false,
+  "preview_urls": false,
+  "compatibility_date": "2026-11-01",
+  "compatibility_flags": ["nodejs_compat"],
+  // next/server is CommonJS and reads __dirname, which Workers do not define.
+  "define": { "__dirname": "\"/\"" },
+  "services": [
+    { "binding": "APP", "service": "memory-chess" },
+    { "binding": "APP_LOCALE_DECIDED", "service": "memory-chess", "props": { "localeDecided": true } }
+  ],
+  "vars": {
+    // The gateway counts AI crawlers for the whole site, and only where this says production.
+    "SITE_ENV": "production"
+  },
+  // Production health check (src/lib/cloudflare/healthCron.ts). The second runs the daily sheet write probe.
+  "triggers": { "crons": ["*/10 * * * *", "17 1 * * *"] },
+  "observability": {
+    "enabled": true
+  }
+}

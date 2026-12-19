@@ -5,6 +5,7 @@
       "articles": "Artikel",
       "about": "Tentang",
       "changelog": "Yang Baru",
+      "blindfold": "Catur buta",
       "contactUs": "Hubungi Kami",
       "privacy": "Privasi",
       "terms": "Ketentuan",
@@ -15,7 +16,9 @@
       "site": "Situs",
       "darkMode": "Mode gelap",
       "streakChip": "Hari ke-{count}",
-      "streakChipLabel": "Hari ke-{count} beruntunmu{forgiven, plural, =0 {} other {, # hari terlewat dimaafkan}}. Buka dasbor."
+      "streakChipLabel": "Hari ke-{count} beruntunmu{forgiven, plural, =0 {} other {, # hari terlewat dimaafkan}}. Buka dasbor.",
+      "streakEndsTodayChip": "Hari ke-{count}, berakhir hari ini",
+      "streakEndsTodayChipLabel": "Hari ke-{count} beruntunmu. Beruntun berakhir hari ini jika kamu tidak memainkan satu ronde. Buka papan harian."
     },
     "footer": {
       "copyright": "© {year} Memory Chess. Seluruh hak cipta dilindungi.",
@@ -45,6 +48,14 @@
       "dashboardLine": "Bertukar catatan dengan pemain lain.",
       "leaderboardLine": "Ngobrol dengan para pemain di papan peringkat ini.",
       "aboutLine": "Lebih suka mengobrol?"
+    },
+    "support": {
+      "footer": "Dukung gim ini",
+      "line": "Gratis dimainkan, dibuat oleh satu orang.",
+      "link": "Dukung gim ini",
+      "hide": "Sembunyikan",
+      "done": "Sudah saya lakukan",
+      "thanks": "Terima kasih. Ini tidak akan muncul lagi."
     },
     "about": {
       "facts": "Memory Chess dibuat dan dikelola oleh satu pengembang, Bing Cheng. Situs ini pertama kali diluncurkan pada Maret 2025 dan bisa dimainkan dalam {languages} bahasa.",
@@ -561,7 +572,8 @@
           "line": "{line}: {missed} dari {shown} meleset",
           "lineThin": "{line}: {shown} terlihat, belum cukup untuk dibaca",
           "realAria": "Porsi melesetmu di setiap petak. Petak abu-abu memiliki kurang dari 10 bidak terlihat.",
-          "realNote": "Lebih gelap berarti lebih sering meleset. Abu-abu memiliki kurang dari 10 bidak terlihat."
+          "realNote": "Lebih gelap berarti lebih sering meleset. Abu-abu memiliki kurang dari 10 bidak terlihat.",
+          "lines": "Sampai setiap petak memiliki 10 bidak terlihat, warna tiap petak mengikuti kolom dan barisnya secara utuh."
         },
         "daily": {
           "fig": "Gbr. {number} · Papan hari ini",
@@ -845,6 +857,7 @@
           "overCap": "{count, plural, other {# ronde lama}} tidak disertakan agar tetap dalam batas 5.000 ronde.",
           "summaryIgnored": "Browser ini sudah punya ronde, jadi hanya ronde baru yang digabungkan, bukan total sepanjang waktu dari file.",
           "summaryDropped": "Total sepanjang waktu dari file tidak terbaca atau berasal dari versi lama, jadi hanya rondenya yang diimpor.",
+          "playerRestored": "Peringkat dan rentetan kemenanganmu sudah dipulihkan.",
           "safari": "Di Safari, tab pribadi tidak menyimpan catatan ini setelah ditutup, dan Safari menghapus data tersimpan sebuah situs setelah sekitar 7 hari tanpa kunjungan. Ekspor salinannya agar tetap tersimpan.",
           "unavailable": "Tidak tersimpan di jendela pribadi. Jendela browser ini tidak menyimpan rondemu.",
           "backup": "Cadangan lintas perangkat (segera hadir)",
@@ -941,6 +954,21 @@
         "capped": "{cap} ulasan hari ini sudah selesai di perangkat ini.",
         "cappedNext": "Papan yang masih jatuh tempo kembali besok, yang paling lama menunggu lebih dulu.",
         "schedule": "Papan dengan skor di bawah 80% kembali 1, 3, 7, dan 14 hari setelah pertama kali kamu melihatnya."
+      },
+      "intro": {
+        "label": "Intro 45 papan",
+        "skip": "Lewati intro",
+        "replay": "45 papan Najdorf",
+        "counter": "{count, plural, other {# papan}}",
+        "counterDark": "{count, plural, other {# papan}} · tak satu pun terlihat",
+        "one": "Satu papan. <em>Kamu bisa melihatnya.</em>",
+        "oneNote": "Permainan Opera karya Morphy, Paris, 1858. Setiap langkahnya nyata.",
+        "many": "Kini <em>empat puluh lima.</em>",
+        "manyNote": "São Paulo, Januari 1947. Miguel Najdorf melawan empat puluh lima lawan sekaligus.",
+        "dark": "Ia tak melihat <em>satu pun.</em>",
+        "darkNote": "Ia bermain tanpa melihat papan lebih dari 23 jam, menjawab setiap langkah dari ingatan. Ia menang 39.",
+        "you": "Mulai dari <em>satu.</em>",
+        "youNote": "Amati sebuah posisi beberapa detik. Lalu papan menjadi gelap, dan kamu menyusunnya kembali."
       }
     }
   },
@@ -982,15 +1010,30 @@
         "gain": "Hingga <num>+{value}</num>",
         "loss": "Paling banyak <num>−{value}</num>",
         "announce": "Rating papan {board}. Rating kamu {rating}. Akurasi yang diharapkan {expected}%. Jika kamu berhasil, hingga +{gain}. Jika kamu gagal, paling banyak −{loss}.",
-        "announceProvisional": "Rating papan {board}. Rating kamu {rating}. Akurasi yang diharapkan {expected}%. Jika kamu berhasil, hingga +{gain}."
+        "announceProvisional": "Rating papan {board}. Rating kamu {rating}. Akurasi yang diharapkan {expected}%. Jika kamu berhasil, hingga +{gain}.",
+        "summary": "Papan {board} · perkiraan {expected}%",
+        "expect": "perkiraan {expected}%",
+        "details": "Detail rating"
       },
       "blindfold": "Tutup mata",
-      "blindfoldHint": "Pelajari posisi sebagai notasi, tanpa bidak di papan."
+      "blindfoldHint": "Pelajari posisi sebagai notasi, tanpa bidak di papan.",
+      "presetShort": {
+        "easy": "Mudah",
+        "medium": "Sedang",
+        "hard": "Sulit",
+        "grandmaster": "GM"
+      },
+      "fewerPieces": "Lebih sedikit bidak",
+      "morePieces": "Lebih banyak bidak",
+      "lessTime": "Waktu menghafal lebih singkat",
+      "moreTime": "Waktu menghafal lebih lama",
+      "boardPreview": "Pratinjau papan. Bidak di papan: {count}",
+      "summarySetting": "{preset}, {setting}"
     },
     "presets": {
       "easy": {
         "label": "Mudah",
-        "description": "Hanya raja — pas untuk memulai"
+        "description": "Hanya raja - pas untuk memulai"
       },
       "medium": {
         "label": "Sedang",
@@ -1041,6 +1084,7 @@
       },
       "accuracy": "Akurasi",
       "piecesCorrectCaption": "bidak benar",
+      "summary": "{correct} / {total} benar · {wrong} salah · disusun dalam {seconds} dtk",
       "piecesCorrect": "Bidak benar",
       "memorizationTime": "Waktu menghafal",
       "solutionTime": "Waktu penyelesaian",
@@ -1052,15 +1096,30 @@
       "tryAgain": "Coba lagi",
       "nextRound": "Ronde berikutnya",
       "changeSettings": "Ubah pengaturan",
-      "moreOptions": "Opsi lainnya",
       "tileDrill": "Latihan ini di levelmu",
       "tileDrillWhy": "Disesuaikan dengan levelmu, untuk melatih apa yang dijelaskan artikel ini.",
-      "submitToLeaderboard": "Kirim ke papan peringkat",
-      "leaderboardQualifies": "Skor Anda masuk papan peringkat. Kirim sekarang sebelum terlewat.",
+      "personalBest": "Rekor pribadi baru di level ini. Catat sekarang.",
+      "saveLine": {
+        "text": "Catatanmu hanya tersimpan di browser ini.",
+        "download": "Unduh salinan",
+        "hide": "Sembunyikan dulu"
+      },
+      "claimLine": {
+        "qualifies": "{difficulty}: {accuracy}% akan masuk papan peringkat.",
+        "open": "{difficulty}: lihat peringkat untuk {accuracy}%.",
+        "claim": "Amankan tempat",
+        "submit": "Kirim skor",
+        "claimed": "Di papan peringkat: {difficulty}, {accuracy}%.",
+        "rank": "Anda peringkat #{rank, number} dari {total, number} ({difficulty})",
+        "seeBoard": "Lihat papan peringkat"
+      },
       "viewLeaderboard": "Lihat papan peringkat",
       "dialog": {
         "submitTitle": "Kirim ke papan peringkat",
-        "submitDescription": "Tulis nama yang akan tampil di papan peringkat.",
+        "submitDescription": "Pilih nama. Peringkat Anda muncul setelahnya.",
+        "rankLoading": "Mencari peringkat Anda…",
+        "rankWorld": "#{rank, number} dari {total, number} di dunia",
+        "rankCountry": "#{rank, number} dari {total, number} di {country}",
         "successTitle": "Skor terkirim!",
         "successDescription": "Skor Anda berhasil dikirim ke papan peringkat.",
         "playerName": "Nama pemain",
@@ -1096,14 +1155,22 @@
         "text": "{kind, select, daily {Aku mengingat {correct, number} dari {total, number} bidak ({accuracy}) di papan harian Memory Chess tanggal {date}.} review {Aku mengingat {correct, number} dari {total, number} bidak ({accuracy}) di papan ulasan Memory Chess.} other {Aku mengingat {correct, number} dari {total, number} bidak ({accuracy}) di Memory Chess.}} Bisa kalahkan?",
         "alt": "Kartu hasil Memory Chess: {details}."
       },
-      "savedToast": {
-        "message": "Ronde tersimpan. Statistik terbarumu ada tepat di bawah.",
-        "action": "Lihat"
-      },
       "blindfoldRound": "Ronde tutup mata: kamu mempelajari posisi sebagai notasi."
     },
     "comparison": {
-      "title": "Tinjau posisi Anda"
+      "title": "Tinjau posisi Anda",
+      "viewLabel": "Tampilan hasil",
+      "view": {
+        "side": "Berdampingan",
+        "overlay": "Satu papan"
+      },
+      "yourBoard": "Papan Anda",
+      "position": "Posisi",
+      "yourBoardLabel": "Papan Anda, bidak benar dan salah ditandai",
+      "positionLabel": "Posisi, petak benar dan terlewat ditandai",
+      "legendCorrect": "Benar",
+      "legendWrong": "Salah, di papan Anda",
+      "legendMissed": "Terlewat, di posisi"
     },
     "feedback": {
       "title": "Terima kasih sudah memainkan Memory Chess!",
@@ -1119,14 +1186,15 @@
       "starRating": "{count, plural, other {# bintang}}",
       "chooseRating": "Silakan pilih penilaian bintang.",
       "sendFailed": "Kami tidak bisa mengirim masukan Anda. Coba lagi atau pilih Nanti saja.",
+      "rateLimited": "Terlalu banyak pesan dari koneksi ini. Coba lagi dalam {minutes, plural, other {# menit}}.",
       "send": "Kirim masukan",
       "sending": "Mengirim…"
     },
     "round": {
       "start": "Mulai",
-      "intro": "Hafalkan {count} bidak selama {seconds} dtk, lalu susun kembali posisinya dari ingatan.",
       "hide": "Sembunyikan papan",
       "restart": "Ulangi",
+      "leave": "Keluar dari ronde",
       "again": "Main lagi",
       "submit": "Kirim",
       "clear": "Kosongkan papan",
@@ -1228,6 +1296,7 @@
       "resetsAtUtc": "Direset pukul {utc} UTC",
       "resetsAt": "Direset pukul {utc} UTC ({local} waktu Anda), dalam {timeLeft}"
     },
+    "loading": "Memuat papan peringkat.",
     "mode": {
       "label": "Mode belajar",
       "board": "Papan",
@@ -1412,6 +1481,23 @@
       "cap": "Catatanmu menyimpan rincian {cap, number} ronde terbarumu, jadi setiap ronde baru kini menggantikan ronde terlamamu. Total, rekor beruntun, dan rekor terbaikmu tetap menghitung setiap ronde.",
       "gotIt": "Mengerti"
     },
+    "proInterest": {
+      "title": "Memory Chess Pro",
+      "benefits": {
+        "stats": "Statistik lebih mendalam",
+        "sync": "Sinkronisasi antarperangkat",
+        "adFree": "Tanpa iklan"
+      },
+      "soon": "Belum dibuat. Ingin satu email saat fitur ini dibuka?",
+      "button": "Kirimi saya email saat dibuka",
+      "noted": "Tercatat",
+      "thanks": "Terima kasih. Anda sudah ada di daftar. Kami akan mengirim email sekali, saat Pro dibuka.",
+      "emailLabel": "Email Anda",
+      "submit": "Beri tahu saya",
+      "promise": "Kami akan mengirim email sekali, saat Pro dibuka. Tidak ada yang lain. Dihapus jika Anda meminta.",
+      "invalid": "Masukkan alamat email, misalnya nama@example.com.",
+      "failed": "Gagal disimpan. Coba lagi dalam beberapa menit."
+    },
     "need": {
       "rounds": "{count, plural, other {# ronde lagi}}",
       "days": "{count, plural, other {# hari bermain lagi}}",
@@ -1556,7 +1642,7 @@
         "desc": "Petak dan garis mana yang paling sering kamu lewatkan, dari semua ronde.",
         "aria": "Porsi melesetmu di setiap petak. Lebih gelap berarti lebih sering meleset. Petak abu-abu memiliki kurang dari {minimum} bidak terlihat.",
         "note": "Petak yang lebih gelap lebih sering meleset. Petak abu-abu memiliki kurang dari {minimum} bidak terlihat.",
-        "lines": "Sampai setiap petak memiliki {minimum} bidak terlihat, peta membaca kolom dan baris secara utuh.",
+        "lines": "Sampai setiap petak memiliki {minimum} bidak terlihat, warna tiap petak mengikuti kolom dan barisnya secara utuh.",
         "files": "Kolom",
         "ranks": "Baris",
         "line": "{line}: {missed} dari {shown} meleset",
@@ -1696,16 +1782,26 @@
     "hoursLeft": "{hours} j {minutes} mnt",
     "underMinute": "kurang dari 1 mnt",
     "ready": "Papan hari ini · {pieceCount} bidak · {seconds} dtk · sisa {timeLeft}",
+    "readyDetails": "{pieceCount} bidak · {seconds} dtk · sisa {timeLeft}",
     "next": "Papan berikutnya dalam {timeLeft}",
     "pending": "Papan hari ini",
     "navReady": "{label}, papan harian hari ini sudah siap",
     "cardTitle": "Papan harian hari ini sudah siap",
     "cardSetting": "{pieceCount} bidak dan {seconds} detik untuk menghafal.",
-    "cardNote": "Semua orang memainkan papan yang sama hari ini, dan kamu punya satu kesempatan.",
+    "cardRule": "Satu percobaan",
     "play": "Mainkan papan hari ini",
     "tomorrowTitle": "Papan besok",
     "tomorrowOpens": "Dibuka dalam {timeLeft}.",
-    "seeToday": "Lihat papan hari ini"
+    "seeToday": "Lihat papan hari ini",
+    "remindButton": "Ingatkan saya setiap hari",
+    "remindNote": "Mengunduh acara kalender yang berulang setiap hari saat papan dibuka.",
+    "remindDone": "Tersimpan. Buka berkasnya untuk menambahkan acara harian ke kalender Anda.",
+    "remindTitle": "Papan harian Memory Chess",
+    "remindDescription": "Papan baru dibuka setiap hari pada tengah malam UTC. Semua orang memainkan papan yang sama, dan Anda punya satu kesempatan."
+  },
+  "dailyPrompt": {
+    "open": "Papan harian hari ini sudah dibuka.",
+    "comeBack": "Kembalilah besok untuk papan berikutnya."
   },
   "daily": {
     "meta": {
@@ -1769,6 +1865,7 @@
       "nameHint": "4 sampai 16 karakter, ditampilkan bersama skor Anda.",
       "nameShort": "Terlalu pendek. Gunakan minimal 4 karakter.",
       "nameLong": "Terlalu panjang. Gunakan maksimal 16 karakter.",
+      "nameBlocked": "Nama itu tidak diizinkan. Pilih nama lain.",
       "country": "Negara",
       "chooseCountry": "Pilih negara",
       "from": {
@@ -1800,7 +1897,12 @@
       "error": "Papan hari ini tidak bisa dimuat. Silakan coba lagi sebentar lagi.",
       "joinToRank": "Ikut papan untuk melihat peringkat Anda di sini.",
       "order": "Diurutkan berdasarkan bidak benar, lalu salah paling sedikit, lalu penyusunan tercepat.",
-      "all": "Lihat semua papan"
+      "all": "Lihat semua papan",
+      "todayBoard": "Papan hari ini",
+      "yesterdayBoard": "Papan kemarin",
+      "joinedToday": "Pemain yang sudah ikut papan hari ini: {count}",
+      "joinedYesterday": "Pemain yang ikut papan kemarin: {count}",
+      "listFrom": "10 besar muncul setelah {min} pemain atau lebih ikut."
     },
     "reference": {
       "title": "Cara kerja papan harian",
@@ -1861,5 +1963,13 @@
     },
     "aboutLine": "Statistik agregat ingatan dari ronde yang tercatat di Google Analytics dipublikasikan, untuk pengaturan dengan cukup ronde dan pemain.",
     "aboutLink": "Lihat data ingatan"
+  },
+  "learnTryIt": {
+    "title": "Coba di sini",
+    "intro": "Satu ronde seukuran ini menampilkan {pieces} bidak selama {seconds} detik. Lalu bidak-bidak itu ditempatkan dari ingatan di papan kosong. Ini posisi seukuran itu.",
+    "introBlindfold": "Satu ronde seukuran ini menunjukkan {pieces} bidak dalam notasi selama {seconds} detik, tanpa bidak di papan. Lalu bidak-bidak itu ditempatkan dari ingatan di papan kosong. Ini posisi seukuran itu, seperti yang akan terlihat.",
+    "position": "Putih: {white}. Hitam: {black}.",
+    "start": "Mulai ronde dengan {pieces} bidak",
+    "startBlindfold": "Mulai ronde buta dengan {pieces} bidak"
   }
 }

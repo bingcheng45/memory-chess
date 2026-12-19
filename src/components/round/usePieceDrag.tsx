@@ -23,8 +23,16 @@ export type DragSource =
 const TAP_SLOP_PX = { mouse: 6, finger: 15 } as const;
 /** How long after a drag's release its click may still come: a phone sends it in a task of its own, later. */
 const DRAG_CLICK_MS = 400;
-/** How far above a finger the ghost rides, as a share of its size, so the finger does not hide it. */
-const TOUCH_LIFT = 0.75;
+/**
+ * How long a lost pointer capture waits for the release behind it. Chrome can report the capture lost a few
+ * milliseconds before the pointerup that ends the same press, and that release must still drop the piece.
+ */
+const CAPTURE_LOSS_GRACE_MS = 100;
+/**
+ * How far above a finger the ghost rides, as a share of its size: about 48px over a phone's 41px squares, so the
+ * finger hides neither the piece nor the square it lands on, and further over a bigger board.
+ */
+const TOUCH_LIFT = 1.15;
 /** The ghost's size where nothing on the page has one to lend it. */
 const FALLBACK_GHOST_PX = 48;
 
@@ -73,7 +81,18 @@ export interface PieceDrag<S extends DragSource> {
 
 /** The live board square under a point. The ghost and the pieces ignore the pointer, so the hit is the square. */
 function squareAt(x: number, y: number): HTMLElement | null {
-  return document.elementFromPoint?.(x, y)?.closest<HTMLElement>("[data-live] > [data-coordinate]") ?? null;
+  const hit = document.elementFromPoint?.(x, y);
+  const square = hit?.closest<HTMLElement>("[data-live] > [data-coordinate]");
+  if (square || !hit?.matches("[data-live]")) return square ?? null;
+  // The board's own border is no square, but a piece let go on it was let go on the board: take the square just inside.
+  const box = hit.getBoundingClientRect();
+  const inside = (point: number, low: number, high: number, border: number) =>
+    Math.min(Math.max(point, low + border + 0.5), high - border - 0.5);
+  const nearest = document.elementFromPoint(
+    inside(x, box.left, box.right, hit.clientLeft),
+    inside(y, box.top, box.bottom, hit.clientTop),
+  );
+  return nearest?.closest<HTMLElement>("[data-live] > [data-coordinate]") ?? null;
 }
 
 function ghostTransform(x: number, y: number, size: number, lift: number): string {
@@ -108,6 +127,7 @@ export function usePieceDrag<S extends DragSource>({ enabled, onStart, onDrop }:
   const gesture = useRef<Gesture<S> | null>(null);
   const unlisten = useRef<(() => void) | null>(null);
   const target = useRef<HTMLElement | null>(null);
+  const captureLoss = useRef<ReturnType<typeof setTimeout> | null>(null);
   const ghostNode = useRef<HTMLDivElement | null>(null);
   const [ghost, setGhost] = useState<Ghost | null>(null);
   const [dragging, setDragging] = useState<S | null>(null);
@@ -121,6 +141,8 @@ export function usePieceDrag<S extends DragSource>({ enabled, onStart, onDrop }:
 
   const settle = useCallback(
     (next: Gesture<S> | null) => {
+      if (captureLoss.current) clearTimeout(captureLoss.current);
+      captureLoss.current = null;
       gesture.current = next;
       if (!next) {
         unlisten.current?.();
@@ -152,6 +174,7 @@ export function usePieceDrag<S extends DragSource>({ enabled, onStart, onDrop }:
 
   useEffect(
     () => () => {
+      if (captureLoss.current) clearTimeout(captureLoss.current);
       unlisten.current?.();
       target.current?.removeAttribute("data-drop-target");
     },
@@ -194,6 +217,8 @@ export function usePieceDrag<S extends DragSource>({ enabled, onStart, onDrop }:
     const onUp = (event: PointerEvent) => {
       const current = gesture.current;
       if (current?.pointerId !== event.pointerId) return;
+      if (captureLoss.current) clearTimeout(captureLoss.current);
+      captureLoss.current = null;
       // A fast flick can be released before any move crossed the slop, so the release is judged by where it lands.
       const released = current.phase === "pressed" ? promote(current, event) : current;
       if (released.phase === "dragging") {
@@ -203,15 +228,20 @@ export function usePieceDrag<S extends DragSource>({ enabled, onStart, onDrop }:
       if (released.phase !== "pressed") swallowNextClick();
       settle(null);
     };
-    // The release clears the gesture before capture goes, so a capture lost with a gesture still open is a cancel.
     const onCancel = (event: PointerEvent) => {
       if (gesture.current?.pointerId === event.pointerId) settle(null);
+    };
+    // A release clears the gesture before capture goes, so a capture lost with the gesture still open is a cancel,
+    // unless the release that ends the press arrives right behind it.
+    const onCaptureLost = (event: PointerEvent) => {
+      if (gesture.current?.pointerId !== event.pointerId || captureLoss.current) return;
+      captureLoss.current = setTimeout(() => onCancel(event), CAPTURE_LOSS_GRACE_MS);
     };
     const listeners = [
       ["pointermove", onMove],
       ["pointerup", onUp],
       ["pointercancel", onCancel],
-      ["lostpointercapture", onCancel],
+      ["lostpointercapture", onCaptureLost],
     ] as const;
     for (const [type, listener] of listeners) window.addEventListener(type, listener, true);
     unlisten.current = () => {

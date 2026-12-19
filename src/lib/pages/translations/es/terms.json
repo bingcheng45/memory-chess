@@ -1,6 +1,6 @@
 {
-  "sourceHash": "39d0a02577083780ff0b0e7f7472146a84ce5b8ab65da823e34717436a3d3bd2",
-  "approvedHash": "02682f5363f1b70d3d5dcaf325492f548a320289a5599ad5101e664769960db1",
+  "sourceHash": "06d7385da94dd89f730bf3a9ba4c8ca6073218e2d473c6a7078b25c71d9e6a18",
+  "approvedHash": "79cab1a08076548f3ed03d8d2e2febee306e801d088fbaa3d914fb15d977b579",
   "sameAsEnglish": [],
   "text": {
     "meta": {
@@ -70,7 +70,7 @@
         "title": "Servicios de terceros",
         "blocks": [
           {
-            "p": "El sitio funciona con un pequeño conjunto de servicios externos. Google AdSense sirve los anuncios que lo mantienen gratuito. Google Analytics, Vercel Analytics, Vercel Speed Insights, Ahrefs Analytics y Databuddy miden el tráfico y el rendimiento. Supabase almacena las estadísticas del juego y las entradas de la clasificación. Cada uno tiene sus propios términos, y la <privacy>política de privacidad</privacy> explica qué datos toca cada uno y qué opciones tienes."
+            "p": "El sitio funciona con un pequeño conjunto de servicios externos. Google Analytics, PostHog y Ahrefs Analytics miden el tráfico y el rendimiento. Supabase almacena las estadísticas del juego y las entradas de la clasificación. Cada uno tiene sus propios términos, y la <privacy>política de privacidad</privacy> explica qué datos toca cada uno y qué opciones tienes."
           }
         ]
       },

@@ -1,5 +1,6 @@
 import sitemap from "@/app/sitemap";
 import { ARTICLES, ARTICLES_LAST_UPDATED } from "@/lib/articles";
+import { CHANGELOG_ENTRIES } from "@/lib/changelog";
 import { EN_LEARN_PAGES as LEARN_PAGES } from "@/lib/seo/learn";
 import { PRIVACY_LAST_UPDATED } from "@/lib/seo/privacyPolicy";
 import { LOCALES } from "@/i18n/routing";
@@ -67,6 +68,28 @@ describe("sitemap", () => {
     );
   });
 
+  it("dates no page earlier than the newest changelog entry that links to it", async () => {
+    // A stated date has to be moved by hand, so this catches the one that was
+    // forgotten. Sitemap dates name a day, so days are compared, not moments.
+    // /data is dated by the last day its figures cover, which the entry that
+    // launched it follows by design.
+    const dayOf = (date: string | Date) => new Date(date).toISOString().slice(0, 10);
+    const listedDay = new Map((await sitemap()).map((entry) => [entry.url, dayOf(entry.lastModified ?? "")]));
+    const stale = CHANGELOG_ENTRIES.flatMap((entry) =>
+      entry.groups
+        .flatMap((group) => group.changes ?? [])
+        .flatMap((change) => (typeof change === "string" ? [] : change.segments))
+        .flatMap((segment) => {
+          if (typeof segment === "string" || segment.href === "/data") return [];
+          const listed = listedDay.get(`https://thememorychess.com${segment.href}`);
+          const changed = dayOf(entry.publishedAt);
+          return listed && listed < changed ? [`${segment.href} is dated ${listed}, but ${entry.version} changed it on ${changed}`] : [];
+        }),
+    );
+
+    expect(stale).toEqual([]);
+  });
+
   it("dates the privacy page with the date the page itself prints", async () => {
     const entries = await sitemap();
     const privacyEntry = entries.find((entry) => entry.url === "https://thememorychess.com/privacy");
@@ -99,6 +122,14 @@ describe("sitemap", () => {
     }
   });
 
+  it("lists the daily board once, in English, and keeps its translations out of search", async () => {
+    const daily = (await sitemap()).filter((entry) => /\/daily$/.test(entry.url));
+
+    expect(daily.map((entry) => [entry.url, entry.alternates])).toEqual([["https://thememorychess.com/daily", undefined]]);
+    expect(robotsFor("/daily", "de")).toMatchObject({ index: false, follow: true });
+    expect(robotsFor("/daily", "en")).toBeUndefined();
+  });
+
   it("lists the recall data page once, in English, dated by the last day its data covers, and keeps translations out of search", async () => {
     const data = (await sitemap()).filter((entry) => /\/data$/.test(entry.url));
 
@@ -108,12 +139,13 @@ describe("sitemap", () => {
     expect(robotsFor("/data", "en")).toBeUndefined();
   });
 
-  it("lists the contact page once, in English, while its translations stay indexable", async () => {
+  it("lists the contact page once, in English, and keeps its translations out of search", async () => {
     const contact = (await sitemap()).filter((entry) => /\/contact-us$/.test(entry.url));
 
     expect(contact.map((entry) => entry.url)).toEqual(["https://thememorychess.com/contact-us"]);
     expect(contact[0].alternates).toBeUndefined();
-    expect(robotsFor("/contact-us", "de")).toBeUndefined();
+    expect(robotsFor("/contact-us", "de")).toMatchObject({ index: false, follow: true });
+    expect(robotsFor("/contact-us", "en")).toBeUndefined();
     expect(robotsFor("/leaderboard", "de")).toMatchObject({ index: false });
   });
 

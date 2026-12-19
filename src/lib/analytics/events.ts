@@ -5,6 +5,7 @@ import type { ShareNetwork } from "@/lib/shareIntents";
 import type { ResultView } from "@/lib/store/gameStore";
 import type { BeatId } from "@/lib/home/intro/introBeats";
 import type { SupportAskPlacement, SupportDismissReason, SupportPlacement } from "@/lib/support";
+import type { DailyPromptTrigger } from "@/lib/daily/dailyPrompt";
 
 /** Where a round was started from. `link` is a round link that names no known source. */
 export const ROUND_SOURCES = [
@@ -232,6 +233,21 @@ export type FunnelEvent =
   | {
       name: "reminder_set";
       params: { surface: ReminderSurface };
+    }
+  /** The result screen offered today's daily board (experiment E2). `rounds_played` is the device's group, as on round_complete. */
+  | {
+      name: "daily_prompt_shown";
+      params: { trigger: DailyPromptTrigger; rounds_played: RoundsPlayedGroup };
+    }
+  /** The player followed that offer. The round it starts reports as round_start with round_source `daily`. */
+  | {
+      name: "daily_prompt_click";
+      params: { trigger: DailyPromptTrigger };
+    }
+  /** The daily board's result, straight after the round, asked the player to come back tomorrow. */
+  | {
+      name: "daily_come_back_shown";
+      params: Record<string, never>;
     };
 
 /** Where a reminder button sits: under the result screen's tomorrow line, on the dashboard, or on /daily. */

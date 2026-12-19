@@ -1480,6 +1480,13 @@
       "cap": "Tvůj záznam uchovává kolo po kole {cap, number} nejnovějších kol, takže každé nové kolo teď nahradí to nejstarší. Tvé součty, série a rekordy dál počítají všechna kola.",
       "gotIt": "Rozumím"
     },
+    "proInterest": {
+      "title": "Memory Chess Pro",
+      "body": "Podrobnější statistiky, synchronizace mezi zařízeními, bez reklam. Zatím neexistuje. Dejte nám vědět, že byste to chtěli.",
+      "button": "To mě zajímá",
+      "noted": "Zaznamenáno",
+      "thanks": "Díky. Zatím to neexistuje. Tato kliknutí počítáme, abychom se rozhodli, zda to vytvoříme."
+    },
     "need": {
       "rounds": "{count, plural, one {# dalším kole} few {# dalších kolech} many {# dalšího kola} other {# dalších kolech}}",
       "days": "{count, plural, one {# dalším herním dni} few {# dalších herních dnech} many {# dalšího herního dne} other {# dalších herních dnech}}",

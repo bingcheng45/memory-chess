@@ -18,6 +18,7 @@ import { entriesChoice, planChoice, targetChoice } from "@/components/home/labCh
 import { LAB_SECTIONS } from "@/components/home/SectionHeading";
 import { useWeekGoal } from "@/components/home/useWeekGoal";
 import { DashboardBackup } from "./DashboardBackup";
+import { DashboardProInterest } from "./DashboardProInterest";
 import { DashboardDailyCard } from "./DashboardDailyCard";
 import { DashboardRating } from "./DashboardRating";
 import { DashboardShare } from "./DashboardShare";
@@ -218,6 +219,7 @@ export function Dashboard() {
               {t("fullRecord")} →
             </Link>
           </Section>
+          {loaded && <DashboardProInterest rounds={data.summary.rounds} />}
           {isReturningPlayer(data.summary.rounds) && (
             <CommunityInvite
               placement="dashboard"

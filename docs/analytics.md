@@ -47,6 +47,8 @@ they key their data by the raw page address, which the scrubber can't fully clea
 | `result_view_select` | `result_view` (`side`, `overlay`) | The result screen layout was switched. |
 | `result_share` / `lab_dashboard_share` | `method` (`native`, `download`, `copy_image`, `copy`, `post`), `network?` | A result card or progress card left the page. |
 | `reminder_set` | `surface` (`result`, `dashboard`, `daily`) | The daily board's calendar reminder was downloaded. |
+| `pro_interest_view` | `rounds_played` (`10-24`, `25-99`, `100+`) | The dashboard's Pro interest row (shown from 10 rounds) was half on screen in a visible tab, once per browser session. Denominator for the click. |
+| `pro_interest_click` | `rounds_played`, `surface` (`dashboard`) | "I'd want this" was pressed. Nothing is sold or collected. `surface`, not `source`, because GA4 reads `source` as traffic source. Experiment E4. |
 | `lab_section_view` | none | The lab section (§06) scrolled into view. |
 | `lab_panel_action` | `panel`, `action` | A lab panel's link or control was used. |
 | `lab_export` / `lab_import` / `lab_backup_interest` | counts only | The lab record was downloaded, imported, or cross-device backup was asked for. |

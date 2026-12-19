@@ -1480,6 +1480,13 @@
       "cap": "Jurnalul tău păstrează rundă cu rundă cele mai noi {cap, number} de runde ale tale, așa că fiecare rundă nouă o înlocuiește acum pe cea mai veche. Totalurile, seriile și recordurile tale numără în continuare fiecare rundă.",
       "gotIt": "Am înțeles"
     },
+    "proInterest": {
+      "title": "Memory Chess Pro",
+      "body": "Statistici mai detaliate, sincronizare între dispozitive, fără reclame. Încă nu există. Spune-ne dacă te-ar interesa.",
+      "button": "M-ar interesa",
+      "noted": "Notat",
+      "thanks": "Mulțumim. Încă nu există. Numărăm aceste clicuri ca să hotărâm dacă îl construim."
+    },
     "need": {
       "rounds": "{count, plural, one {încă # rundă} few {încă # runde} other {încă # de runde}}",
       "days": "{count, plural, one {încă # zi de joc} few {încă # zile de joc} other {încă # de zile de joc}}",

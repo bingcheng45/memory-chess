@@ -1480,6 +1480,13 @@
       "cap": "Kaydın en yeni {cap, number} turunu tur tur saklar, bu yüzden artık her yeni tur en eskisinin yerini alır. Toplamların, serilerin ve rekorların hâlâ her turu sayar.",
       "gotIt": "Anladım"
     },
+    "proInterest": {
+      "title": "Memory Chess Pro",
+      "body": "Daha ayrıntılı istatistikler, cihazlar arası senkronizasyon, reklamsız. Henüz yapılmadı. İsterseniz bize söyleyin.",
+      "button": "Bunu isterim",
+      "noted": "Not edildi",
+      "thanks": "Teşekkürler. Bu henüz yapılmadı. Yapıp yapmayacağımıza karar vermek için bu tıklamaları sayıyoruz."
+    },
     "need": {
       "rounds": "{count, plural, one {# tur daha} other {# tur daha}}",
       "days": "{count, plural, one {# oyun günü daha} other {# oyun günü daha}}",

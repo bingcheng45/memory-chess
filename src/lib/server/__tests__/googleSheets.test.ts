@@ -54,15 +54,20 @@ describe("ensureSheetTab", () => {
     expect(calls()).toEqual([["?fields=sheets.properties.title", undefined]]);
   });
 
-  it("creates a missing tab and writes the header row into it", async () => {
+  it("creates a missing tab and its header row in one batch, so no request can see the tab without the header", async () => {
     fetchMock.mockResolvedValueOnce(metadata("Sheet1")).mockResolvedValue(new Response("{}"));
     await ensureSheetTab("Pro waitlist", ["Signed up (UTC)", "Email"]);
 
-    expect(calls()).toEqual([
-      ["?fields=sheets.properties.title", undefined],
-      [":batchUpdate", { requests: [{ addSheet: { properties: { title: "Pro waitlist" } } }] }],
-      ["/values/'Pro%20waitlist'!A%3AB:append?valueInputOption=RAW&insertDataOption=INSERT_ROWS", { values: [["Signed up (UTC)", "Email"]] }],
-    ]);
+    const [list, batch, ...rest] = calls();
+    const requests = (batch[1] as { requests: { addSheet: { properties: { sheetId: number; title: string } }; updateCells: { start: { sheetId: number; rowIndex: number; columnIndex: number }; rows: unknown[]; fields: string } }[] }).requests;
+    const sheetId = requests[0].addSheet.properties.sheetId;
+    expect([list, batch[0], rest, requests.length]).toEqual([["?fields=sheets.properties.title", undefined], ":batchUpdate", [], 2]);
+    expect(requests[0].addSheet.properties).toEqual({ sheetId, title: "Pro waitlist" });
+    expect(requests[1].updateCells).toEqual({
+      start: { sheetId, rowIndex: 0, columnIndex: 0 },
+      rows: [{ values: [{ userEnteredValue: { stringValue: "Signed up (UTC)" } }, { userEnteredValue: { stringValue: "Email" } }] }],
+      fields: "userEnteredValue",
+    });
   });
 
   it("treats a lost creation race as success and leaves the header to the winner", async () => {

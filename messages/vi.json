@@ -14,6 +14,7 @@
       "dashboard": "Bảng thống kê",
       "menu": "Menu",
       "site": "Trang web",
+      "darkMode": "Chế độ tối",
       "streakChip": "Ngày {count}",
       "streakChipLabel": "Ngày {count} trong chuỗi của bạn{forgiven, plural, =0 {} other {, # ngày bỏ lỡ được bỏ qua}}. Mở bảng điều khiển.",
       "streakEndsTodayChip": "Ngày {count}, kết thúc hôm nay",

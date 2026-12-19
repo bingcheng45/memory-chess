@@ -23,12 +23,25 @@ describe("the locale layout's Open Graph URL", () => {
 });
 
 describe("the browser chrome", () => {
-  it("takes the Lab Paper page colour and a light scheme on every route", async () => {
-    const css = readFileSync(join(process.cwd(), "src/components/lab-paper/lab-paper.css"), "utf8");
-    const paper = css.match(/--lp-paper: (#[0-9a-f]{6})/)?.[1];
+  const css = readFileSync(join(process.cwd(), "src/components/lab-paper/lab-paper.css"), "utf8");
+  const paperIn = (selector: string) => {
+    const block = css.slice(css.indexOf(selector));
+    return block.match(/--lp-paper: (#[0-9a-f]{6})/)?.[1];
+  };
 
-    expect(paper).toBe("#f5f8f7");
-    expect(viewport).toMatchObject({ themeColor: paper, colorScheme: "light" });
+  it("takes the Lab Paper page colour of each theme, and both schemes, on every route", async () => {
+    const light = paperIn(":root:has(.lab-paper)");
+    const dark = paperIn(':root[data-theme="dark"]:has(.lab-paper)');
+
+    expect(light).toBe("#f5f8f7");
+    expect(dark).toBe("#111214");
+    expect(viewport).toMatchObject({
+      themeColor: [
+        { media: "(prefers-color-scheme: light)", color: light },
+        { media: "(prefers-color-scheme: dark)", color: dark },
+      ],
+      colorScheme: "light dark",
+    });
     expect((await metadataFor("en")).appleWebApp).toMatchObject({ statusBarStyle: "default" });
   });
 });

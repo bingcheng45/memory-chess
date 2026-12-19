@@ -14,6 +14,7 @@
       "dashboard": "Dasbor",
       "menu": "Menu",
       "site": "Situs",
+      "darkMode": "Mode gelap",
       "streakChip": "Hari ke-{count}",
       "streakChipLabel": "Hari ke-{count} beruntunmu{forgiven, plural, =0 {} other {, # hari terlewat dimaafkan}}. Buka dasbor.",
       "streakEndsTodayChip": "Hari ke-{count}, berakhir hari ini",

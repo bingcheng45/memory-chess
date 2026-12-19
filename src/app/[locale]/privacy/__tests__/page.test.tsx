@@ -57,6 +57,26 @@ describe("PrivacyPage", () => {
     ).toBeInTheDocument();
   });
 
+  it("says what the daily board offer, piece placement and the Pro row send, and what they keep on the device", async () => {
+    render(await PrivacyPage(IN_ENGLISH));
+
+    expect(
+      screen.getByText(
+        "After a round in the game, the result screen may offer today's board, at most once a day. Local storage on this device keeps the local date it was last offered, a date and never a time. Google Analytics receives an event when the offer is shown, saying whether it came on the third round of your first day or on a later day and roughly how many rounds you have played on this device (1, 2 to 5, or 6 or more), and an event when you follow it, saying the same first day or later day. When the result of today's board asks you to come back tomorrow, Google Analytics receives an event that carries nothing else. None of these events names the board or your score.",
+      ),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText(
+        "When you rebuild a position, in the game or on the homepage, Google Analytics receives an event each time a piece reaches the board. It says only whether you tapped a square or dragged the piece, and whether your device's main pointer is a touch screen or a mouse or trackpad. In each round it also receives one event the first time you select a piece from the palette, with the same device type. These events never carry the piece or the square, and nothing about them is kept in your browser.",
+      ),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText(
+        "After 10 rounds, your progress page shows a row about Memory Chess Pro. Google Analytics receives an event the first time in a browser session that the row is half on screen, with roughly how many rounds you have played (10 to 24, 25 to 99, or 100 or more), and an event when you press Email me when it opens, with the same round count and that it came from the progress page. Session storage notes that the row was seen, so it is counted once a session, and local storage notes that this device joined the list once your email is saved. The email form is described above.",
+      ),
+    ).toBeInTheDocument();
+  });
+
   it("says which fields a CSP violation report keeps, what is left out, what it is for and that it is deleted after 30 days", async () => {
     render(await PrivacyPage(IN_ENGLISH));
 
@@ -147,7 +167,7 @@ describe("PrivacyPage", () => {
 
     expect(
       screen.getByText(
-        /The progress page reads the same record in your browser and sends nothing\. Only when you press Share my progress does your browser draw a picture of the figures the record can read: your memory span, skill rating, pieces held, speed, best and recent accuracy, win streak, days in a row, rounds played and days played\. Only when you press Share result on the game's result screen does your browser draw a picture of that round: its accuracy, the pieces you recalled, the number of pieces, the study time allowed and taken, the rebuild time, and, except on a review, your rating, its change and any win streak, and, except on today's board, the board you studied and the board you rebuilt\./,
+        /The progress page reads the same record in your browser and sends none of it\. Only when you press Share my progress does your browser draw a picture of the figures the record can read: your memory span, skill rating, pieces held, speed, best and recent accuracy, win streak, days in a row, rounds played and days played\. Only when you press Share result on the game's result screen does your browser draw a picture of that round: its accuracy, the pieces you recalled, the number of pieces, the study time allowed and taken, the rebuild time, and, except on a review, your rating, its change and any win streak, and, except on today's board, the board you studied and the board you rebuilt\./,
       ),
     ).toBeInTheDocument();
     expect(

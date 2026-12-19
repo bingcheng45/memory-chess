@@ -28,6 +28,7 @@ export const ROUND_SOURCES = [
   "review",
   "dashboard",
   "share",
+  "header",
   "link",
 ] as const;
 

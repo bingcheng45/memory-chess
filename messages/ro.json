@@ -1482,7 +1482,12 @@
     },
     "proInterest": {
       "title": "Memory Chess Pro",
-      "body": "Statistici mai detaliate, sincronizare între dispozitive, fără reclame. Încă nu există. Vrei un singur e-mail când se lansează?",
+      "benefits": {
+        "stats": "Statistici mai detaliate",
+        "sync": "Sincronizare între dispozitive",
+        "adFree": "Fără reclame"
+      },
+      "soon": "Încă nu există. Vrei un singur e-mail când se lansează?",
       "button": "Scrie-mi când se lansează",
       "noted": "Notat",
       "thanks": "Mulțumim. Ești pe listă. Îți scriem o singură dată, când se lansează Pro.",
@@ -1782,7 +1787,7 @@
     "navReady": "{label}, tabla zilei de azi este gata",
     "cardTitle": "Tabla zilei de azi este gata",
     "cardSetting": "{pieceCount, plural, one {# piesă} few {# piese} other {# de piese}} și {seconds, plural, one {# secundă} few {# secunde} other {# de secunde}} pentru memorare.",
-    "cardNote": "Azi toată lumea joacă aceeași tablă și ai o singură încercare.",
+    "cardRule": "O singură încercare",
     "play": "Joacă tabla de azi",
     "tomorrowTitle": "Tabla de mâine",
     "tomorrowOpens": "Se deschide în {timeLeft}.",

@@ -1482,7 +1482,12 @@
     },
     "proInterest": {
       "title": "Memory Chess Pro",
-      "body": "Részletesebb statisztikák, szinkronizálás az eszközök között, reklámmentesen. Még nem készült el. Kérsz egy e-mailt, amikor elindul?",
+      "benefits": {
+        "stats": "Részletesebb statisztikák",
+        "sync": "Szinkronizálás az eszközök között",
+        "adFree": "Reklámmentesen"
+      },
+      "soon": "Még nem készült el. Kérsz egy e-mailt, amikor elindul?",
       "button": "Írj nekem, amikor elindul",
       "noted": "Rögzítve",
       "thanks": "Köszönjük. Rajta vagy a listán. Egyszer írunk neked, amikor a Pro elindul.",
@@ -1782,7 +1787,7 @@
     "navReady": "{label}, a mai napi tábla elérhető",
     "cardTitle": "A mai napi tábla elérhető",
     "cardSetting": "{pieceCount} bábu és {seconds} mp a megjegyzésre.",
-    "cardNote": "Ma mindenki ugyanazt a táblát játssza, és egy próbálkozásod van.",
+    "cardRule": "Egy próbálkozás",
     "play": "Játszd a mai táblát",
     "tomorrowTitle": "A holnapi tábla",
     "tomorrowOpens": "{timeLeft} múlva nyílik.",

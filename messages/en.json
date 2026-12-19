@@ -1482,7 +1482,12 @@
     },
     "proInterest": {
       "title": "Memory Chess Pro",
-      "body": "Deeper stats, sync across devices, ad-free. Not built yet. Want one email when it opens?",
+      "benefits": {
+        "stats": "Deeper stats",
+        "sync": "Sync across devices",
+        "adFree": "Ad-free"
+      },
+      "soon": "Not built yet. Want one email when it opens?",
       "button": "Email me when it opens",
       "noted": "Noted",
       "thanks": "Thanks. You are on the list. We will email you once, when Pro opens.",
@@ -1782,7 +1787,7 @@
     "navReady": "{label}, today's daily board is ready",
     "cardTitle": "Today's daily board is ready",
     "cardSetting": "{pieceCount, plural, one {# piece} other {# pieces}} and {seconds, plural, one {# second} other {# seconds}} to study.",
-    "cardNote": "Everyone plays the same board today, and you get one try.",
+    "cardRule": "One try",
     "play": "Play today's board",
     "tomorrowTitle": "Tomorrow's board",
     "tomorrowOpens": "Opens in {timeLeft}.",

@@ -1482,7 +1482,12 @@
     },
     "proInterest": {
       "title": "Memory Chess Pro",
-      "body": "Podrobnější statistiky, synchronizace mezi zařízeními, bez reklam. Zatím neexistuje. Chcete jeden e-mail, až bude k dispozici?",
+      "benefits": {
+        "stats": "Podrobnější statistiky",
+        "sync": "Synchronizace mezi zařízeními",
+        "adFree": "Bez reklam"
+      },
+      "soon": "Zatím neexistuje. Chcete jeden e-mail, až bude k dispozici?",
       "button": "Napište mi, až bude k dispozici",
       "noted": "Zaznamenáno",
       "thanks": "Děkujeme. Jste na seznamu. Napíšeme vám jednou, až bude Pro k dispozici.",
@@ -1782,7 +1787,7 @@
     "navReady": "{label}, dnešní denní pozice je připravena",
     "cardTitle": "Dnešní denní pozice je připravena",
     "cardSetting": "{pieceCount, plural, one {# figurka} few {# figurky} many {# figurky} other {# figurek}} a {seconds, plural, one {# sekunda} few {# sekundy} many {# sekundy} other {# sekund}} na zapamatování.",
-    "cardNote": "Dnes všichni hrají stejnou pozici a máte jeden pokus.",
+    "cardRule": "Jeden pokus",
     "play": "Hrát dnešní pozici",
     "tomorrowTitle": "Zítřejší pozice",
     "tomorrowOpens": "Otevře se za {timeLeft}.",

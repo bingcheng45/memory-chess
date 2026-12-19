@@ -1482,7 +1482,12 @@
     },
     "proInterest": {
       "title": "Memory Chess Pro",
-      "body": "Tiefere Statistiken, Synchronisierung zwischen Geräten, ohne Werbung. Noch nicht gebaut. Möchtest du eine E-Mail, wenn es startet?",
+      "benefits": {
+        "stats": "Tiefere Statistiken",
+        "sync": "Synchronisierung zwischen Geräten",
+        "adFree": "Ohne Werbung"
+      },
+      "soon": "Noch nicht gebaut. Möchtest du eine E-Mail, wenn es startet?",
       "button": "Schreib mir, wenn es startet",
       "noted": "Vermerkt",
       "thanks": "Danke. Du stehst auf der Liste. Wir schreiben dir einmal, wenn Pro startet.",
@@ -1782,7 +1787,7 @@
     "navReady": "{label}, das heutige Tagesbrett ist bereit",
     "cardTitle": "Das heutige Tagesbrett ist bereit",
     "cardSetting": "{pieceCount, plural, one {# Figur} other {# Figuren}} und {seconds, plural, one {# Sekunde} other {# Sekunden}} zum Einprägen.",
-    "cardNote": "Heute spielen alle dasselbe Brett, und du hast einen Versuch.",
+    "cardRule": "Ein Versuch",
     "play": "Heutiges Brett spielen",
     "tomorrowTitle": "Morgiges Brett",
     "tomorrowOpens": "Öffnet in {timeLeft}.",

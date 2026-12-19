@@ -170,7 +170,10 @@ export function Dashboard() {
       <script ref={inputBeforeHydration} suppressHydrationWarning dangerouslySetInnerHTML={{ __html: MARK_INPUT_BEFORE_HYDRATION }} />
       <header className="lab-dash-head">
         <h1>{t("title")}</h1>
-        <DashboardDailyCard records={loaded ? data.records : "loading"} />
+        <div className="lab-dash-top">
+          <DashboardDailyCard records={loaded ? data.records : "loading"} />
+          {data.storage !== "unavailable" && <DashboardProInterest rounds={loaded ? data.summary.rounds : "loading"} />}
+        </div>
         <p className="lab-lede">{t("lede")}</p>
         <div className="lab-dash-notes">
           {data.storage === "unavailable" && <p className="lab-dash-warn">{t("unavailable")}</p>}
@@ -219,7 +222,6 @@ export function Dashboard() {
               {t("fullRecord")} →
             </Link>
           </Section>
-          {loaded && <DashboardProInterest rounds={data.summary.rounds} />}
           {isReturningPlayer(data.summary.rounds) && (
             <CommunityInvite
               placement="dashboard"

@@ -1482,7 +1482,12 @@
     },
     "proInterest": {
       "title": "Memory Chess Pro",
-      "body": "Dypere statistikk, synkronisering mellom enheter, uten reklame. Ikke bygget ennå. Vil du ha én e-post når det åpner?",
+      "benefits": {
+        "stats": "Dypere statistikk",
+        "sync": "Synkronisering mellom enheter",
+        "adFree": "Uten reklame"
+      },
+      "soon": "Ikke bygget ennå. Vil du ha én e-post når det åpner?",
       "button": "Send meg en e-post når det åpner",
       "noted": "Notert",
       "thanks": "Takk. Du står på listen. Vi sender deg én e-post når Pro åpner.",
@@ -1782,7 +1787,7 @@
     "navReady": "{label}, dagens brett er klart",
     "cardTitle": "Dagens brett er klart",
     "cardSetting": "{pieceCount, plural, one {# brikke} other {# brikker}} og {seconds, plural, one {# sekund} other {# sekunder}} til å huske.",
-    "cardNote": "Alle spiller det samme brettet i dag, og du får ett forsøk.",
+    "cardRule": "Ett forsøk",
     "play": "Spill dagens brett",
     "tomorrowTitle": "Morgendagens brett",
     "tomorrowOpens": "Åpner om {timeLeft}.",

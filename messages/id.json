@@ -1482,7 +1482,12 @@
     },
     "proInterest": {
       "title": "Memory Chess Pro",
-      "body": "Statistik lebih mendalam, sinkronisasi antarperangkat, tanpa iklan. Belum dibuat. Ingin satu email saat fitur ini dibuka?",
+      "benefits": {
+        "stats": "Statistik lebih mendalam",
+        "sync": "Sinkronisasi antarperangkat",
+        "adFree": "Tanpa iklan"
+      },
+      "soon": "Belum dibuat. Ingin satu email saat fitur ini dibuka?",
       "button": "Kirimi saya email saat dibuka",
       "noted": "Tercatat",
       "thanks": "Terima kasih. Anda sudah ada di daftar. Kami akan mengirim email sekali, saat Pro dibuka.",
@@ -1782,7 +1787,7 @@
     "navReady": "{label}, papan harian hari ini sudah siap",
     "cardTitle": "Papan harian hari ini sudah siap",
     "cardSetting": "{pieceCount} bidak dan {seconds} detik untuk menghafal.",
-    "cardNote": "Semua orang memainkan papan yang sama hari ini, dan kamu punya satu kesempatan.",
+    "cardRule": "Satu percobaan",
     "play": "Mainkan papan hari ini",
     "tomorrowTitle": "Papan besok",
     "tomorrowOpens": "Dibuka dalam {timeLeft}.",

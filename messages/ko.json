@@ -1482,7 +1482,12 @@
     },
     "proInterest": {
       "title": "Memory Chess Pro",
-      "body": "더 깊이 있는 통계, 기기 간 동기화, 광고 없음. 아직 만들지 않았습니다. 출시될 때 이메일 한 통을 받아 보시겠어요?",
+      "benefits": {
+        "stats": "더 깊이 있는 통계",
+        "sync": "기기 간 동기화",
+        "adFree": "광고 없음"
+      },
+      "soon": "아직 만들지 않았습니다. 출시될 때 이메일 한 통을 받아 보시겠어요?",
       "button": "출시되면 이메일로 알려 주세요",
       "noted": "기록됨",
       "thanks": "감사합니다. 명단에 올랐습니다. Pro가 출시되면 한 번만 이메일을 보내 드립니다.",
@@ -1782,7 +1787,7 @@
     "navReady": "{label}, 오늘의 데일리 보드가 준비됐어요",
     "cardTitle": "오늘의 데일리 보드가 준비됐어요",
     "cardSetting": "기물 {pieceCount}개, 암기 시간 {seconds}초.",
-    "cardNote": "오늘은 모두가 같은 보드를 플레이하며, 기회는 한 번입니다.",
+    "cardRule": "한 번만 도전",
     "play": "오늘의 보드 플레이",
     "tomorrowTitle": "내일의 보드",
     "tomorrowOpens": "{timeLeft} 후에 열립니다.",

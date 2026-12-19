@@ -1482,7 +1482,12 @@
     },
     "proInterest": {
       "title": "Memory Chess Pro",
-      "body": "Tarkempia tilastoja, synkronointi laitteiden välillä, ei mainoksia. Ei vielä valmis. Haluatko yhden sähköpostin, kun se avautuu?",
+      "benefits": {
+        "stats": "Tarkempia tilastoja",
+        "sync": "Synkronointi laitteiden välillä",
+        "adFree": "Ei mainoksia"
+      },
+      "soon": "Ei vielä valmis. Haluatko yhden sähköpostin, kun se avautuu?",
       "button": "Lähetä minulle sähköposti, kun se avautuu",
       "noted": "Merkitty",
       "thanks": "Kiitos. Olet listalla. Lähetämme sinulle yhden sähköpostin, kun Pro avautuu.",
@@ -1782,7 +1787,7 @@
     "navReady": "{label}, tämän päivän lauta on valmiina",
     "cardTitle": "Tämän päivän lauta on valmiina",
     "cardSetting": "{pieceCount, plural, one {# nappula} other {# nappulaa}} ja {seconds, plural, one {# sekunti} other {# sekuntia}} aikaa painaa mieleen.",
-    "cardNote": "Kaikki pelaavat tänään saman laudan, ja sinulla on yksi yritys.",
+    "cardRule": "Yksi yritys",
     "play": "Pelaa päivän lauta",
     "tomorrowTitle": "Huomisen lauta",
     "tomorrowOpens": "Aukeaa {timeLeft} päästä.",

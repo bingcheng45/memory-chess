@@ -13,6 +13,7 @@
       "dashboard": "Panel",
       "menu": "Menü",
       "site": "Site",
+      "darkMode": "Karanlık mod",
       "streakChip": "{count}. gün",
       "streakChipLabel": "Serinin {count}. günü{forgiven, plural, =0 {} one {, # kaçırılan gün affedildi} other {, # kaçırılan gün affedildi}}. Panonu aç."
     },

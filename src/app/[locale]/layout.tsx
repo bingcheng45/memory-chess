@@ -15,6 +15,8 @@ const SpeedInsights = dynamic(() =>
 import SiteGoogleAnalytics from "@/components/common/SiteGoogleAnalytics";
 import SiteDatabuddy from "@/components/common/SiteDatabuddy";
 import SoundStopNavigator from "@/components/common/SoundStopNavigator";
+import ThemeAnalytics from "@/components/common/ThemeAnalytics";
+import { THEME_COLORS, THEME_INIT_SNIPPET } from "@/lib/theme";
 import ChangelogBanner from "@/components/ui/ChangelogBanner";
 import {
   isChangelogAnnouncementActive,
@@ -123,13 +125,16 @@ export async function generateMetadata({
   };
 }
 
-/** The browser chrome takes the Lab Paper page colour (--lp-paper), the site's light paper. */
+/** The browser chrome takes the Lab Paper page colour (--lp-paper) of the visitor's system theme; the toggle rewrites it for a chosen one. */
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,
-  themeColor: "#f5f8f7",
-  colorScheme: "light",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: THEME_COLORS.light },
+    { media: "(prefers-color-scheme: dark)", color: THEME_COLORS.dark },
+  ],
+  colorScheme: "light dark",
 };
 
 export default async function LocaleLayout({
@@ -157,8 +162,10 @@ export default async function LocaleLayout({
   const fontRequest = fontRequestScript(locale as Locale);
 
   return (
-    <html lang={locale}>
+    // data-theme is set by the script below before the first paint, so the server markup never has it.
+    <html lang={locale} suppressHydrationWarning>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SNIPPET }} />
         {fontRequest && <script dangerouslySetInnerHTML={{ __html: fontRequest }} />}
         {ADSENSE_SCRIPT_ENABLED && <script async src={ADSENSE_SCRIPT_URL} crossOrigin="anonymous" />}
         {countsVisitors && (
@@ -185,6 +192,7 @@ export default async function LocaleLayout({
           {countsVisitors && <SiteGoogleAnalytics />}
           {countsVisitors && <SiteDatabuddy />}
           <SoundStopNavigator />
+          <ThemeAnalytics />
         </NextIntlClientProvider>
       </body>
     </html>

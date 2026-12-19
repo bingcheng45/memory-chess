@@ -13,6 +13,7 @@
       "dashboard": "ダッシュボード",
       "menu": "メニュー",
       "site": "サイト",
+      "darkMode": "ダークモード",
       "streakChip": "{count}日目",
       "streakChipLabel": "連続記録の{count}日目{forgiven, plural, =0 {} other {（休んだ#日は猶予）}}。ダッシュボードを開く。"
     },

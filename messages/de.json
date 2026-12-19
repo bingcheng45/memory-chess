@@ -13,6 +13,7 @@
       "dashboard": "Dashboard",
       "menu": "Menü",
       "site": "Website",
+      "darkMode": "Dunkler Modus",
       "streakChip": "Tag {count}",
       "streakChipLabel": "Tag {count} deiner Serie{forgiven, plural, =0 {} one {, # verpasster Tag verziehen} other {, # verpasste Tage verziehen}}. Dashboard öffnen."
     },

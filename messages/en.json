@@ -13,6 +13,7 @@
       "dashboard": "Dashboard",
       "menu": "Menu",
       "site": "Site",
+      "darkMode": "Dark mode",
       "streakChip": "Day {count}",
       "streakChipLabel": "Day {count} of your streak{forgiven, plural, =0 {} one {, # missed day forgiven} other {, # missed days forgiven}}. Open your dashboard."
     },

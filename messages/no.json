@@ -13,6 +13,7 @@
       "dashboard": "Oversikt",
       "menu": "Meny",
       "site": "Nettsted",
+      "darkMode": "Mørk modus",
       "streakChip": "Dag {count}",
       "streakChipLabel": "Dag {count} i rekken din{forgiven, plural, =0 {} one {, # tapt dag tilgitt} other {, # tapte dager tilgitt}}. Åpne oversikten din."
     },

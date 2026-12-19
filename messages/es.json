@@ -13,6 +13,7 @@
       "dashboard": "Panel",
       "menu": "Menú",
       "site": "Sitio",
+      "darkMode": "Modo oscuro",
       "streakChip": "Día {count}",
       "streakChipLabel": "Día {count} de tu racha{forgiven, plural, =0 {} one {, # día perdido perdonado} many {, # días perdidos perdonados} other {, # días perdidos perdonados}}. Abre tu panel."
     },

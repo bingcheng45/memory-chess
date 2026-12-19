@@ -13,6 +13,7 @@
       "dashboard": "Irányítópult",
       "menu": "Menü",
       "site": "Webhely",
+      "darkMode": "Sötét mód",
       "streakChip": "{count}. nap",
       "streakChipLabel": "Sorozatod {count}. napja{forgiven, plural, =0 {} one {, # kihagyott nap megbocsátva} other {, # kihagyott nap megbocsátva}}. Irányítópult megnyitása."
     },

@@ -118,20 +118,17 @@ Baselines were read on 2026-12-19 from GA4 (property 483086308), PostHog (projec
 <!-- E4 ends -->
 
 <!-- E5 starts -->
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+### E5. Weekly scorecard and Monday review
+- Status: planned
+- Principle served: none directly. It serves all three by making every other decision measurable, and it is kept only while it does. Honest label: process, not product.
+- Hypothesis: If we run a 30 minute Monday review from one scorecard, then dated funnel decisions move from 0 recorded to at least 1 per week for 6 weeks, because the numbers are in one place and the review ends in a written decision.
+- Metric and source: count of weeks with a dated decision entry in `docs/weekly-review/` (the repo), plus experiments checked on their check-back date. Baseline today: 0 recorded decisions, 0 weekly files other than the draft `2026-12-21.md`.
+- Pass: decisions in at least 5 of 6 weeks, and every experiment checked on its check-back date.   Fail: decisions in fewer than 3 of 6 weeks.   Minimum sample: 6 weeks (weeks of 2026-12-21 to 2027-01-25).
+- Live from: 2026-12-21   Check back: 2027-02-01
+- Decision, pass: schedule a Monday scheduled task that runs `scripts/weekly-scorecard.mjs` and drafts the week's file automatically, so the review is only reading and deciding.
+- Decision, fail: cut the review to monthly and delete `scripts/weekly-scorecard.mjs`, `scripts/weekly-scorecard-lib.mjs` and its test, keeping `scorecard-queries.sql` as reference. Between 3 and 4 of 6 weeks: extend once by 4 weeks, then apply the same rule.
+- Tracking added: none. It reads existing PostHog events. Events from sibling tests (`daily_prompt_shown`, `daily_prompt_click`, `pro_interest_view`, `pro_interest_click`) appear on the scorecard after E2 and E4 deploy.
+- Safari and storage note: the scorecard return numbers (first-round D1 and within 7 days) are floors, because Safari clears storage after about 7 days idle. They are always printed beside the iOS share and a non-Safari rate, and only compared with our own earlier reads.
+- Result:
 
 <!-- E5 ends -->

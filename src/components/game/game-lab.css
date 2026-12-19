@@ -44,7 +44,8 @@ body:has(#changelog-banner:not([hidden])) .lab-game { --banner-h: 56px; }
   --gap: 8px;
   --status-h: 48px;
   --meter-h: 4px;
-  --controls-h: 84px;
+  /* Two 44px palette rows and their 4px gap: a palette piece is a finger's minimum tap target. */
+  --controls-h: 92px;
   --primary-w: 76px;
   --board-size: min(var(--cw), max(var(--board-min), var(--ch) - var(--status-h) - var(--meter-h) - 2 * var(--gap) - var(--controls-h)), var(--board-max));
 }

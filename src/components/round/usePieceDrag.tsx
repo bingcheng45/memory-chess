@@ -28,8 +28,11 @@ const DRAG_CLICK_MS = 400;
  * milliseconds before the pointerup that ends the same press, and that release must still drop the piece.
  */
 const CAPTURE_LOSS_GRACE_MS = 100;
-/** How far above a finger the ghost rides, as a share of its size, so the finger does not hide it. */
-const TOUCH_LIFT = 0.75;
+/**
+ * How far above a finger the ghost rides, as a share of its size: about 48px over a phone's 41px squares, so the
+ * finger hides neither the piece nor the square it lands on, and further over a bigger board.
+ */
+const TOUCH_LIFT = 1.15;
 /** The ghost's size where nothing on the page has one to lend it. */
 const FALLBACK_GHOST_PX = 48;
 

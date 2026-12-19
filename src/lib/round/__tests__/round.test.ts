@@ -2,6 +2,7 @@ import {
   CALIBRATION_RULES,
 } from "@/lib/home/calibration";
 import {
+  placementMethod,
   remainingOf,
   roundReducer,
   scoreReading,
@@ -549,5 +550,40 @@ describe("a replay's count-in", () => {
     expect(roundReducer(counting, { type: "studyEnded", now: 1_000 })).toBe(counting);
     expect(roundReducer(counting, { type: "begin", now: 1_000 })).toBe(counting);
     expect(roundReducer(counting, { type: "place", piece: WK, square: "e1", now: 1_000 })).toBe(counting);
+  });
+});
+
+describe("placementMethod", () => {
+  const rebuilding = (...actions: RoundAction[]): RoundState =>
+    [
+      { type: "start", config: CONFIG, target: { g1: WK }, now: 0 } as RoundAction,
+      { type: "studyEnded", now: 1000 } as RoundAction,
+      ...actions,
+    ].reduce(roundReducer, { phase: "idle" });
+  const knightOnB1 = (): RoundState => rebuilding({ type: "select", piece: WN }, { type: "tapSquare", square: "b1", now: 2000 });
+
+  it("names a tap that puts the selected piece on a square, an empty one or one holding another piece", () => {
+    expect(placementMethod(knightOnB1(), { type: "tapSquare", square: "c3", now: 3000 })).toBe("tap");
+    const queenSelected = roundReducer(knightOnB1(), { type: "select", piece: BQ });
+    expect(placementMethod(queenSelected, { type: "tapSquare", square: "b1", now: 3000 })).toBe("tap");
+  });
+
+  it("names a drop from the palette and a drag across the board", () => {
+    expect(placementMethod(rebuilding(), { type: "place", piece: BQ, square: "d6", now: 2000 })).toBe("drag");
+    expect(placementMethod(knightOnB1(), { type: "move", from: "b1", to: "c3", now: 3000 })).toBe("drag");
+  });
+
+  it("names nothing for a tap that lifts a piece, a select, a refused drop or a drop on its own copy", () => {
+    expect(placementMethod(knightOnB1(), { type: "tapSquare", square: "b1", now: 3000 })).toBeNull();
+    expect(placementMethod(rebuilding(), { type: "select", piece: WN })).toBeNull();
+    const kingPlaced = rebuilding({ type: "place", piece: WK, square: "g1", now: 2000 });
+    expect(placementMethod(kingPlaced, { type: "place", piece: WK, square: "a1", now: 3000 })).toBeNull();
+    expect(placementMethod(kingPlaced, { type: "place", piece: WK, square: "g1", now: 3000 })).toBeNull();
+    expect(placementMethod(kingPlaced, { type: "place", piece: WN, square: "c3", now: 3000 })).toBe("drag");
+  });
+
+  it("names nothing outside the rebuild", () => {
+    const scored = roundReducer(knightOnB1(), { type: "submit", now: 4000 });
+    expect(placementMethod(scored, { type: "place", piece: BQ, square: "d6", now: 5000 })).toBeNull();
   });
 });

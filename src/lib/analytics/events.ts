@@ -5,6 +5,7 @@ import type { ShareNetwork } from "@/lib/shareIntents";
 import type { ResultView } from "@/lib/store/gameStore";
 import type { BeatId } from "@/lib/home/intro/introBeats";
 import type { ProRoundsBucket } from "@/lib/proInterest";
+import type { PlaceMethod } from "@/lib/round/round";
 import type { SupportAskPlacement, SupportDismissReason, SupportPlacement } from "@/lib/support";
 import type { DailyPromptTrigger } from "@/lib/daily/dailyPrompt";
 
@@ -259,7 +260,24 @@ export type FunnelEvent =
   | {
       name: "pro_interest_click";
       params: { rounds_played: ProRoundsBucket; surface: ProInterestSurface };
+    }
+  /** A piece reached the board during a rebuild, and how. Never the piece or the square. Experiment E6. */
+  | {
+      name: "piece_place";
+      params: { method: PlaceMethod; device: InputDevice };
+    }
+  /** A palette piece was selected for tap to place, at most once per round. Experiment E6. */
+  | {
+      name: "tap_to_place_select";
+      params: { device: InputDevice };
     };
+
+/** The device's main pointer: a finger on a touch screen, or a mouse or trackpad. Never the device itself. */
+export type InputDevice = "touch" | "pointer";
+
+export function inputDevice(): InputDevice {
+  return typeof window !== "undefined" && window.matchMedia?.("(pointer: coarse)").matches ? "touch" : "pointer";
+}
 
 /** Where the Pro interest row sits. `surface`, never `source`, as above. */
 export type ProInterestSurface = "dashboard";

@@ -333,3 +333,18 @@ export function roundReducer(state: RoundState, action: RoundAction): RoundState
   // A refusal stands until the next thing the player does that works.
   return next === state || next.refused !== state.refused ? next : { ...next, refused: null };
 }
+
+/** How a piece reaches the board: tapped onto a square with a piece selected, or dragged there. */
+export type PlaceMethod = "tap" | "drag";
+
+const PLACE_METHODS: Partial<Record<BoardAction["type"], PlaceMethod>> = { tapSquare: "tap", place: "drag", move: "drag" };
+
+/** How `action` puts a piece down on the board, or null when it puts none down: a lift, a select, a refusal. */
+export function placementMethod(state: RoundState, action: BoardAction): PlaceMethod | null {
+  const method = PLACE_METHODS[action.type];
+  if (!method || state.phase !== "rebuild") return null;
+  const next = roundReducer(state, action);
+  if (next.phase !== "rebuild") return null;
+  const landed = Object.entries(next.placed).some(([square, piece]) => !samePiece(state.placed[square as SquareName], piece));
+  return landed ? method : null;
+}

@@ -84,7 +84,7 @@ Known weak case. "elo stuck" ranks `how-to-get-better-at-chess-for-beginners` an
 
 - **Empty field.** Show nothing extra. The grouped list is the default view. Optionally show 3 to 5 popular questions as links (the `meta.questions` of featured guides). Each is a link to `/learn/search?q=...`, so it works without JavaScript.
 - **Typing.** Results update on each input event with no debounce needed at this size. Each result shows the guide title, its group, and the matched question when there is one ("Answers: How do I stop blundering pieces?"). Highlight matched terms in the question with `<mark>`.
-- **Weak match.** When the top score is under 3, label the list "Closest guides" instead of "Results", so a reader knows the match is loose.
+- **Weak match.** When the top score is under 2, or the query has only number or filler words, label the list "Closest guides" instead of "Results", so a reader knows the match is loose.
 - **No result.** Say so in one sentence that repeats the query, then offer the group list as links and a link to play a round. The query is logged (below) because it names a gap. Render this state only on the client or on `/learn/search`, never as hidden text on the hub (see the hidden-text rule in `seo.md`).
 - **Server route.** `/learn/search` with an empty `q` shows the same popular questions and the group list.
 

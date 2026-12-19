@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Amazon affiliate analysis</title>
+<style>
+:root{--text:#16181d;--muted:#5a606b;--border:#dfe2e7;--bg:#fff;--soft:#f5f6f8;--accent:#1f5fbf;--warn:#9a5b00}
+@page{size:A4;margin:18mm 17mm}
+*{box-sizing:border-box}
+body{font-family:'Open Sans',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:10.5pt;line-height:1.55;color:var(--text);margin:0}
+h1,h2,h3,th,.k{font-family:'Geist',system-ui,-apple-system,'Segoe UI',sans-serif}
+h1{font-size:25pt;line-height:1.12;margin:0 0 6pt}
+h2{font-size:15pt;margin:26pt 0 8pt;padding-top:4pt;line-height:1.25;break-after:avoid}
+h3{font-size:11.5pt;margin:14pt 0 4pt;break-after:avoid}
+p{margin:0 0 8pt}
+.sub{color:var(--muted);margin-bottom:16pt}
+.box{background:var(--soft);border:1px solid var(--border);border-radius:10px;padding:12pt 14pt;margin:10pt 0;break-inside:avoid}
+.box.warn{border-left:4px solid var(--warn)}
+.stats{display:flex;gap:8pt;margin:12pt 0}
+.stat{flex:1;border:1px solid var(--border);border-radius:10px;padding:9pt 10pt}
+.stat .n{font-family:'Geist',sans-serif;font-size:19pt;font-weight:600;line-height:1.1}
+.stat .l{font-size:8.5pt;color:var(--muted)}
+table{width:100%;border-collapse:collapse;margin:8pt 0 12pt;font-size:9.2pt;break-inside:avoid}
+th{text-align:left;font-weight:600;border-bottom:1.5px solid var(--text);padding:5pt 6pt}
+td{border-bottom:1px solid var(--border);padding:5pt 6pt;vertical-align:top}
+ul,ol{margin:0 0 8pt;padding-left:17pt}li{margin-bottom:3pt}
+.small{font-size:8.8pt;color:var(--muted)}
+.tag{display:inline-block;font-size:8pt;padding:1pt 6pt;border:1px solid var(--border);border-radius:99px;color:var(--muted)}
+</style></head><body>
+
+<p class="k small">thememorychess.com · Marketing analysis · 14 December 2026</p>
+<h1>Why the Amazon affiliate link earned its first $0.45</h1>
+<p class="sub">Findings from four specialist reviews (SEO, Amazon affiliate strategy, conversion and tracking, content growth), checked against Amazon Associates, GA4, Search Console and live Google results.</p>
+
+<div class="stats">
+<div class="stat"><div class="n">3</div><div class="l">Amazon clicks (30 days)</div></div>
+<div class="stat"><div class="n">2 / 1</div><div class="l">Ordered / shipped</div></div>
+<div class="stat"><div class="n">$0.45</div><div class="l">Commission, all on Dec 11</div></div>
+<div class="stat"><div class="n">29</div><div class="l">Guide sessions, 30 days</div></div>
+</div>
+
+<h2>Short answer</h2>
+<div class="box">
+<p><b>Mostly no: the clicks did not come from ranking for the wooden toy.</b> For "wooden block memory chess game" we are not in Google's top 7 in the US. The two tracked Amazon clicks came from <b>chess learners browsing our guides</b> who found the toy guide in the /learn library. Neither landed on the toy guide from Google.</p>
+<p>This corrects my first summary, which assumed the two clicks started as toy searches. The event-level data shows otherwise.</p>
+</div>
+<div class="box warn">
+<p><b>Read this before celebrating.</b> Three clicks and two orders is one anecdote, not a rate. The two tracked clicks were probably <b>one person or household</b> (tablet, then desktop, 9 minutes apart, same area), so the "two buyers" may be one. Amazon pays for anything bought within 24 hours, so the shipped item may not be the toy. It is a real signal that the guide can sell, not yet proof of a trend.</p>
+</div>
+
+<h2>1. The story of the two Amazon clicks</h2>
+<p class="small">Source: GA4 and PostHog events for Thursday Dec 10, 2026. Both visitors' time zone is Pacific. No individuals were identified; this is anonymous session data only.</p>
+<table>
+<tr><th></th><th>Click 1</th><th>Click 2</th></tr>
+<tr><td><b>Time (Pacific)</b></td><td>6:40 am, early morning</td><td>7:01 am, early morning</td></tr>
+<tr><td><b>Device</b></td><td>Android tablet, Chrome</td><td>Linux desktop, Chrome</td></tr>
+<tr><td><b>Place</b></td><td>Oregon, US, English</td><td>Oregon, US, English</td></tr>
+<tr><td><b>Arrived from</b></td><td>Google organic, new visitor. Landed on the "see the whole board" guide.</td><td>Google organic, new visitor. Landed on the home page.</td></tr>
+<tr><td><b>Path</b></td><td>Whole-board guide, then the /learn library, then the "get better at chess" guide, then the toy guide.</td><td>Home, library, whole-board guide, library, toy guide (read 93 s, scrolled 97%, no click), a comparison page, back to the toy guide.</td></tr>
+<tr><td><b>Before clicking</b></td><td>24 s on the toy guide, 44% down the page.</td><td>17 s on its second visit, 42% down the page.</td></tr>
+<tr><td><b>Control clicked</b></td><td colspan="2">The text button "See the wooden Memory Chess set on Amazon", after the rules demo.</td></tr>
+</table>
+<ul>
+<li><b>Observed:</b> both visitors came from Google, in the same part of Oregon, about 9 minutes apart. The desktop session starts with the exact route the tablet session ended on. Both were reading chess-improvement guides first. Each spent roughly 4 to 10 minutes on the site.</li>
+<li><b>Inferred:</b> one chess learner, tablet then desktop, who noticed the wooden toy in the library. The desktop visit was a considered click: they read the whole guide, compared it with another page, then came back. The guide tab stayed open 42 minutes afterwards, which fits time on Amazon.</li>
+<li><b>Unknown:</b> who bought what, whether the shipped item was the wooden set, and where Amazon's third click came from (most likely a middle-click or long-press that GA4 does not record, or a blocked tracker).</li>
+<li>A later visit on Dec 11 at 9 pm Pacific read the guide for 40 seconds, jumped to "Winning", opened an FAQ and left without clicking.</li>
+</ul>
+
+<h2>2. What made them click: picture or text?</h2>
+<ul>
+<li><b>Text, by necessity.</b> The only clickable element was the text button. The wooden-set drawing next to it is not a link, so a click on the picture was impossible.</li>
+<li><b>Position fits.</b> Both clicks came at about 42 to 44% scroll, where the block sits, right after the rules demo.</li>
+<li><b>Not the demo, as far as we can tell.</b> Neither visitor clicked anything in the demo. Whether they watched it, and whether the picture made them stop, <b>cannot be known</b> because there are no session recordings and no visibility tracking.</li>
+</ul>
+
+<h2>3. What Amazon will and will not tell us</h2>
+<table>
+<tr><th style="width:42%">Amazon will not tell us</th><th>Amazon Associates reports do show</th></tr>
+<tr><td>Who the buyer is.<br>Time of day of a click or order.<br>Which click led to which order.<br>Which page or session sent them.<br>Items left in a cart and not bought.</td>
+<td><b>Orders report:</b> each ordered item with its ASIN, price and quantity, and whether it was the linked item or another item.<br><b>Earnings report</b> by item, <b>Link-type report</b> and <b>Tracking ID summary</b>.<br>Exports as CSV.</td></tr>
+</table>
+<div class="box"><p><b>Do this today (2 minutes):</b> in Associates, open Reports, then the Orders report for Dec 1 to 13, and download it. It names the ASIN of both ordered items, which answers "did they buy the wooden set or something else?" Send me the file if you like and I will read it.</p></div>
+
+<h2>4. When do people play? Morning or night?</h2>
+<p>For the two Amazon clickers, both were <b>early morning, 6:40 and 7:01 am Pacific</b>, on a Thursday. The same people came back on Dec 10 to 13 and played rounds. Two clicks is not a pattern, but that tells us the browsing happens before work, and a near-miss visit came at 9 pm. Across the whole site, ask GA4 for sessions by hour once enough data builds up.</p>
+
+<h2>5. Where we rank today</h2>
+<p class="small">Live Google US results (Dec 14, no personalisation) and Search Console, 28 days.</p>
+<table>
+<tr><th>Search</th><th>Impr.</th><th>Avg. pos.</th><th>Live US result</th></tr>
+<tr><td>wooden block memory chess game</td><td>none</td><td>none</td><td>Not in top 7</td></tr>
+<tr><td>memory chess board game</td><td>28</td><td>4.8</td><td>#2 home page, #6 /game</td></tr>
+<tr><td>how to play memory chess</td><td>332</td><td>6.4</td><td>#3 /game (video and reels at #1–2)</td></tr>
+<tr><td>memory chess game rules</td><td>29</td><td>13.2</td><td>#5 /game</td></tr>
+<tr><td>memory chess game</td><td>1,555</td><td>4.4</td><td>Home page (up from 7.6 in October)</td></tr>
+<tr><td>memory chess (brand)</td><td>2,941</td><td>3.3</td><td>3.2% click rate</td></tr>
+<tr><td>Spanish, Turkish, Portuguese "how to play"</td><td>155</td><td>3.6–6.3</td><td>Not checked live</td></tr>
+</table>
+<p>Toy and rules searches add up to about 1,000 impressions per 28 days and about 5 clicks. The rules guide itself does not show in the top 8 for any of them. Google shows <code>/game</code> or the home page instead, so the likely route to the guide is an internal link from those pages.</p>
+
+<h2>6. Why this happened, ranked by likelihood</h2>
+<ol>
+<li><b>Chess learners found the toy guide while browsing the library.</b> That is what the two tracked sessions show, so the toy guide sells to people already inside the site, not to people searching for the toy.</li>
+<li><b>The guide answers the toy question and sits next to the buy link.</b> People who want the set have a one-click route to Amazon.</li>
+<li><b>Your name matches a toy.</b> We hold positions 2 to 6 on several toy searches, which brings some toy shoppers to the site, but not yet to the guide.</li>
+<li><b>Christmas season.</b> Cheap toys bought as gifts in December. A guess, and a reason to move quickly.</li>
+</ol>
+
+<h2>7. The real bottleneck is traffic, not conversion</h2>
+<div class="box">
+<p>At 10% click-out and about $0.06 expected per click, the guide earns roughly $0.15 to $0.30 a month today. Even ranking #1 for every toy search (about 300 visits a month) earns about $3. Reaching $100 a month would need about 10,000 buyer-intent sessions a month. <b>A/B tests cannot work at 30 sessions a month</b>: detecting a 10% to 15% lift needs roughly 45 months of traffic.</p>
+</div>
+<table>
+<tr><th>Scenario</th><th>Sessions / month</th><th>Clicks (10%)</th><th>Revenue / month</th></tr>
+<tr><td>Today</td><td>29</td><td>3</td><td>$0.15–0.30</td></tr>
+<tr><td>10x traffic</td><td>290</td><td>29</td><td>$1.45–2.90</td></tr>
+<tr><td>100x traffic</td><td>2,900</td><td>290</td><td>$14.50–29</td></tr>
+</table>
+<p>Realistic ceiling within a year: <b>$5 to $30 a month</b>. Treat it as a side channel that makes the toy guide more useful.</p>
+<div class="box warn"><p><b>Deadline to know about.</b> Amazon reviews new Associates accounts at 3 qualifying sales within 180 days of signup, and can withdraw the account if the sales are not there. You have 1 shipped sale. If you joined around 20 October, the deadline is about mid-April 2027. You need 2 more shipped sales, which is not guaranteed at this traffic. Personal purchases through your own link do not count and break the rules.</p></div>
+
+<h2>8. Next steps, in priority order</h2>
+<h3>A. Fix discovery (largest lever)</h3>
+<ul>
+<li><span class="tag">Already live</span> The "Looking for the wooden board game?" links on <code>/game</code> and the home page exist on main.</li>
+<li><span class="tag">Built, on a branch</span> Guide retitled "How to Play Memory Chess (Wooden Game): Rules" (the site caps titles at 64 characters with its suffix). The page already opens with a short rules answer.</li>
+<li>Remove "board game" wording from the home and <code>/game</code> titles so Google stops choosing them for toy searches. Do not noindex or canonicalise them.</li>
+<li>Translate the rules guide into Spanish, Portuguese and Turkish (about 155 impressions at positions 3.6 to 6.3).</li>
+</ul>
+<h3>B. Fix tracking first, so the next month teaches something</h3>
+<ul>
+<li>Create per-page Amazon tracking IDs (for example <code>-rules-20</code>, <code>-box-20</code>). Amazon allows up to 100. This needs full <code>amazon.com/dp/ASIN?tag=…</code> links in place of the short link.</li>
+<li><span class="tag">Built, on a branch</span> <code>affiliate_click</code> now names its placement and also fires on middle-click, the likely reason Amazon saw 3 clicks and our tools saw 2.</li>
+<li>Correction to my first pass: GA4 and PostHog both did record 2 <code>affiliate_click</code> events on Dec 10.</li>
+<li>Reconcile weekly on Pacific-time days: Amazon clicks per tracking ID against GA4 and PostHog.</li>
+</ul>
+<h3>C. Page changes that keep the calm design</h3>
+<ul>
+<li>The only buy block sits in section 3, likely 2 to 3 screens down on mobile. Add a quiet text link in "What comes in a wooden set" ("Don't have a set? See it on Amazon") and one sentence in "Two games share the name".</li>
+<li>Replace the vague button label with an action and benefit, such as "Check price on Amazon". Do not show static prices.</li>
+<li>Ship these as one bundle and compare 8-week windows. 12 or more clicks in 8 weeks (about twice the expected 6) counts as real. Less is "no evidence".</li>
+</ul>
+<h3>D. Content that matches how toy buyers search</h3>
+<ul>
+<li>Toy rules results are dominated by YouTube, Shorts and Instagram Reels. Reuse the animated rules demo as a 30-second Short, a Reel and a 3 to 5 minute video, each linking to the guide. Embed the video on the guide.</li>
+<li>Likely buyers: parents of 3 to 8 year olds, grandparents, memory-care carers, Montessori and homeschool families. Send each channel to the guide, never directly to Amazon.</li>
+<li>Budget 2 to 3 hours a week. Ship the first video before about 20 December, while "lost the instructions" gift searches peak.</li>
+<li>Offer a printable rules page with no affiliate links. Amazon bans affiliate links in PDFs and print.</li>
+</ul>
+
+<h2>9. Seeing the full buyer story next time</h2>
+<p>Today we can see where each visitor came from, their device, region, time, path and the exact button clicked. We cannot see the cart, the picture-versus-text choice, or the search words. This is the gap list and how each gap closes. Everything stays anonymous and waits for consent, with no personal data.</p>
+<table>
+<tr><th style="width:30%">Gap</th><th>How we close it</th><th style="width:13%">Status</th></tr>
+<tr><td>How many people <i>saw</i> the buy block, so we can tell a 10% from a 1% click rate</td><td>New <code>affiliate_block_view</code> event, once per page view when half the link is on screen</td><td>Built</td></tr>
+<tr><td>Middle-click and new-tab opens missed</td><td><code>affiliate_click</code> also fires on <code>auxclick</code>, and names the placement (button or inline)</td><td>Built</td></tr>
+<tr><td>Which of the two links sold</td><td>The new inline link has its own placement label</td><td>Built</td></tr>
+<tr><td>Picture or text?</td><td>Make the drawing a link with its own label, or test two versions. Only then can the question be answered.</td><td>Proposed</td></tr>
+<tr><td>Did they watch the rules demo first?</td><td>Add demo progress events (step reached, finished)</td><td>Proposed</td></tr>
+<tr><td>Both buyers came through the /learn library</td><td>Track which library item was chosen and from where</td><td>Proposed</td></tr>
+<tr><td>GA4 cannot report on the new fields</td><td>Register <code>placement</code> as a custom dimension in GA4 (a console step)</td><td>You, 2 min</td></tr>
+<tr><td>What was ordered</td><td>Download the Amazon Orders report. It lists each item by ASIN. Amazon gives no time of day and no link between a click and an order.</td><td>You, 2 min</td></tr>
+<tr><td>Which page or placement earned the order</td><td>A separate Amazon tracking ID per placement, with full product links in place of the short link</td><td>You: create IDs</td></tr>
+<tr><td>The search words that brought them</td><td>Impossible: Google hides them from sites. Use Search Console page-level queries.</td><td>Not possible</td></tr>
+<tr><td>Watching what they did on the page</td><td>Session recording is switched off on the site. Optional later: sampled, input-masked recordings on guide pages only, after consent and a privacy-page update.</td><td>Your decision</td></tr>
+</table>
+
+<h2>10. How to rank higher for the toy searches</h2>
+<p><b>Be realistic about the targets.</b> For product searches ("wooden block memory chess game", "buy"), Amazon, Walmart, eBay and the toy shops own the page, and we will not outrank them. The winnable searches are the <b>rules and how-to</b> ones, where we already hold positions 3 to 6, with about 1,000 impressions a month.</p>
+<table>
+<tr><th style="width:5%">#</th><th>Move</th><th style="width:25%">Why it can work</th></tr>
+<tr><td>1</td><td>Make the guide, not <code>/game</code>, the page Google picks for "how to play memory chess" and "rules". Title and heading lead with that phrase, with the rules summary at the top. Link the guide from <code>/game</code> and the home page with the anchor "memory chess board game rules". <b>Titles and links are built.</b></td><td>Google currently shows <code>/game</code> for these searches because it is the stronger page. One clear owner per search avoids splitting.</td></tr>
+<tr><td>2</td><td>Publish a 30-second Short and a 3 to 5 minute rules video, and embed it on the guide with video markup.</td><td>Videos hold positions 1 to 2 on every rules search. A video can rank on its own and send people to the guide.</td></tr>
+<tr><td>3</td><td>Translate the guide into Spanish, Portuguese and Turkish, with the local question as the heading ("cómo se juega").</td><td>About 155 impressions a month at positions 3.6 to 6.3, in thin results.</td></tr>
+<tr><td>4</td><td>Add a short page for each wording people use: "instructions", "rules", "how to win", "for kids", "printable". Link them to the guide.</td><td>Covers more of the 700+ long-tail rows without competing with the shops.</td></tr>
+<tr><td>5</td><td>Earn a few real links: a BoardGameGeek entry link, helpful answers in relevant communities, and the rules video description.</td><td>The guide is 8 weeks old and has few outside links; shops and BGG have many.</td></tr>
+<tr><td>6</td><td>Keep the guide useful: our own photos, play tips, a printable rules sheet with no affiliate links.</td><td>Protects against the page being judged a thin affiliate page.</td></tr>
+</table>
+<div class="box"><p><b>Order of work:</b> finish the tracking and titles (done), record the video before about Dec 20, translate the guide, then add the wooden sets comparison and books pages. Re-check Search Console at 4 and 8 weeks, filtered to the guide page, before judging. Do not expect page-one for product searches; the realistic win is owning the rules answer.</p></div>
+
+<h2>11. How to monetise more chess items</h2>
+<table>
+<tr><th>#</th><th>Page to build</th><th>Rate</th><th>Price</th><th>Intent</th></tr>
+<tr><td>1</td><td>Link the existing guide from /game and home (free, do first)</td><td>Toys 3%</td><td>$12–25</td><td>High</td></tr>
+<tr><td>2</td><td>Wooden memory chess sets compared (3–4 listings)</td><td>3%</td><td>$12–25</td><td>High</td></tr>
+<tr><td>3</td><td>Blindfold and visualization chess books</td><td>Books 4.5%</td><td>$20–40</td><td>Medium</td></tr>
+<tr><td>4</td><td>Chess puzzle and memory-training books, linked from the end-of-round screen</td><td>4.5%</td><td>$10–25</td><td>Medium</td></tr>
+<tr><td>5</td><td>Beginner and kids' chess sets (very competitive)</td><td>3%</td><td>$20–40</td><td>High</td></tr>
+<tr><td>6</td><td>Travel and magnetic sets</td><td>3%</td><td>$15–30</td><td>High</td></tr>
+<tr><td>7</td><td>Chess clocks</td><td>about 3%</td><td>$25–60</td><td>High</td></tr>
+</table>
+<p class="small">Rates are Amazon's US table; Amazon assigns each item's category, so confirm in the earnings report. Skip electronic boards unless you can review one hands-on.</p>
+<ul>
+<li><b>Books fit this site best.</b> They match the brain-training audience, carry a higher rate, and the end-of-round screen is a natural place for a quiet "Related reading" link.</li>
+<li><b>One quiet "Where to buy" block per page</b>, after the useful content, with "As an Amazon Associate I earn from qualifying purchases" beside it and <code>rel="sponsored nofollow noopener"</code> kept.</li>
+<li><b>International:</b> OneLink only redirects to stores where you hold an account. Germany is worth adding. India, Brazil and Turkey need separate accounts with their own sales rules. At this volume, skip them. Non-US clicks to amazon.com earn almost nothing.</li>
+<li><b>Avoid:</b> asking people to click, buying through your own links, affiliate links in email or PDFs, third-party URL shorteners, static prices, and any missing disclosure. Check the email and offline rules in the Operating Agreement itself.</li>
+</ul>
+<h3>Thirty-day plan</h3>
+<table>
+<tr><th style="width:14%">Week</th><th>Action</th><th>Target</th></tr>
+<tr><td>1</td><td>Per-page tracking IDs; link /game and home to the guide; confirm <code>affiliate_click</code> counts</td><td>GA4 within ±1 of Amazon</td></tr>
+<tr><td>2</td><td>Publish the wooden sets comparison; first rules video</td><td>Indexed, impressions in Search Console</td></tr>
+<tr><td>3</td><td>Publish books pages; Pinterest pins from the demo</td><td>1% of /game sessions click through</td></tr>
+<tr><td>4</td><td>Add amazon.de with OneLink; review every channel</td><td>15+ Amazon clicks, 2 more shipped sales</td></tr>
+</table>
+
+<h2>12. What we could not verify</h2>
+<ul>
+<li>Which Amazon item shipped, and which search the buyers typed.</li>
+<li>The guide's own Google position (a Search Console page filter will show it) and the third Amazon click.</li>
+<li>Whether the 24-hour cart rule or the 180-day review clock applies to your account date. Check the Associates dashboard.</li>
+<li>Reddit, Pinterest and Etsy posting rules came from general knowledge, not checked this session.</li>
+</ul>
+<p class="small">Sources: Amazon Associates dashboard screenshot (Nov 14 – Dec 13); GA4 property 483086308; Search Console (28 days to about Dec 12); live Google US results, Dec 14; Amazon Associates commission table, Program Policies and Operating Agreement.</p>
+</body></html>

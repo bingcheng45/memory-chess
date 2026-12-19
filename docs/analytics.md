@@ -47,6 +47,9 @@ they key their data by the raw page address, which the scrubber can't fully clea
 | `result_view_select` | `result_view` (`side`, `overlay`) | The result screen layout was switched. |
 | `result_share` / `lab_dashboard_share` | `method` (`native`, `download`, `copy_image`, `copy`, `post`), `network?` | A result card or progress card left the page. |
 | `reminder_set` | `surface` (`result`, `dashboard`, `daily`) | The daily board's calendar reminder was downloaded. |
+| `daily_prompt_shown` | `trigger` (`round3`, `later_day`), `rounds_played` (`1`, `2-5`, `6+`) | The result screen offered today's daily board, at most once a local day per device (experiment E2). `round3`: the third round of the first day. `later_day`: any round on a later day. Never when today's board was already opened. |
+| `daily_prompt_click` | `trigger` | That offer was followed. The round it starts is counted by `round_start` with `round_source` `daily`, as every daily round is. |
+| `daily_come_back_shown` | none | The daily board's result, straight after the round, asked the player to come back tomorrow (experiment E2). |
 | `pro_interest_view` | `rounds_played` (`10-24`, `25-99`, `100+`) | The dashboard's Pro interest row (shown from 10 rounds) was half on screen in a visible tab, once per browser session. Denominator for the click. |
 | `pro_interest_click` | `rounds_played`, `surface` (`dashboard`) | "I'd want this" was pressed. Nothing is sold or collected. `surface`, not `source`, because GA4 reads `source` as traffic source. Experiment E4. |
 | `lab_section_view` | none | The lab section (§06) scrolled into view. |

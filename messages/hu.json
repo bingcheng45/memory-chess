@@ -1788,6 +1788,10 @@
     "remindTitle": "Memory Chess napi tábla",
     "remindDescription": "Az új tábla minden nap éjfélkor nyílik, UTC szerint. Mindenki ugyanazt a táblát játssza, és egy próbálkozásod van."
   },
+  "dailyPrompt": {
+    "open": "A mai napi tábla nyitva van.",
+    "comeBack": "Gyere vissza holnap a következő tábláért."
+  },
   "daily": {
     "meta": {
       "title": "Napi sakk-memóriatábla: egy állás mindenkinek",

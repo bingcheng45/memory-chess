@@ -45,6 +45,7 @@ import { BLINDFOLD_MODE } from "@/lib/game/roundLink";
 import { blindfoldBoardOpen } from "@/lib/leaderboard/mode";
 import ArticleTile from "@/components/game/ArticleTile";
 import TomorrowBoardCard from "@/components/game/TomorrowBoardCard";
+import DailyPrompt from "@/components/game/DailyPrompt";
 import ResultSaveLine, { SAVE_LINE_MIN_ROUNDS } from "@/components/game/ResultSaveLine";
 import { countWrong } from "@/lib/game/scoring";
 import ResultLabSlot, { ResultLabEnd } from "@/components/game/ResultLabSlot";
@@ -123,7 +124,7 @@ export default function GameResult({ onTryAgain, onNewGame, onPlay }: GameResult
   const tConfig = useTranslations("game.config");
   const tPresets = useTranslations("game.presets");
   const format = useFormatter();
-  const { gameState, round, history, resultView, setResultView } = useGameStore();
+  const { gameState, round, history, resultView, setResultView, roundsPlayed, firstRoundDay } = useGameStore();
   const { labRound } = gameState;
   const blindfold = round.phase === "scored" && round.config.blindfold === true;
   const scored = round.phase === "scored" ? round : null;
@@ -529,6 +530,9 @@ export default function GameResult({ onTryAgain, onNewGame, onPlay }: GameResult
         </div>
 
         {/* The reason to come back sits right under the readout, above the secondary actions and the lab card. */}
+        {painted && scored && (
+          <DailyPrompt key={labRound?.facts.id} roundsPlayed={roundsPlayed} firstRoundDay={firstRoundDay} boardType={gameState.board?.kind === "daily" ? "daily" : "free"} />
+        )}
         {painted && <TomorrowBoardCard />}
         {painted && keepsRecord && history.length >= SAVE_LINE_MIN_ROUNDS && <ResultSaveLine />}
 

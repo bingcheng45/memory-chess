@@ -1788,6 +1788,10 @@
     "remindTitle": "Memory Chess 每日棋局",
     "remindDescription": "新棋局每天在 UTC 午夜開放。所有人玩同一局，你只有一次機會。"
   },
+  "dailyPrompt": {
+    "open": "今日每日棋局已開放。",
+    "comeBack": "明天再來玩下一局吧。"
+  },
   "daily": {
     "meta": {
       "title": "每日記憶棋盤：人人同一局面",

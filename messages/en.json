@@ -1788,6 +1788,10 @@
     "remindTitle": "Memory Chess daily board",
     "remindDescription": "A new board opens every day at midnight UTC. Everyone plays the same board, and you get one try."
   },
+  "dailyPrompt": {
+    "open": "Today's daily board is open.",
+    "comeBack": "Come back tomorrow for the next one."
+  },
   "daily": {
     "meta": {
       "title": "Daily Chess Memory Board: One Position for Everyone",

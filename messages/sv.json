@@ -1788,6 +1788,10 @@
     "remindTitle": "Memory Chess dagens bräde",
     "remindDescription": "Ett nytt bräde öppnar varje dag vid midnatt UTC. Alla spelar samma bräde, och du får ett försök."
   },
+  "dailyPrompt": {
+    "open": "Dagens bräde är öppet.",
+    "comeBack": "Kom tillbaka i morgon för nästa bräde."
+  },
   "daily": {
     "meta": {
       "title": "Dagens minnesbräde i schack: en ställning för alla",

@@ -1788,6 +1788,10 @@
     "remindTitle": "Memory Chess dagens bræt",
     "remindDescription": "Et nyt bræt åbner hver dag ved midnat UTC. Alle spiller det samme bræt, og du får ét forsøg."
   },
+  "dailyPrompt": {
+    "open": "Dagens bræt er åbent.",
+    "comeBack": "Kom tilbage i morgen til det næste bræt."
+  },
   "daily": {
     "meta": {
       "title": "Dagens skakbræt til hukommelsen: én stilling til alle",

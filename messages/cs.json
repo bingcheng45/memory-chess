@@ -1788,6 +1788,10 @@
     "remindTitle": "Denní pozice Memory Chess",
     "remindDescription": "Nová pozice se otevře každý den o půlnoci UTC. Všichni hrají stejnou pozici a máte jeden pokus."
   },
+  "dailyPrompt": {
+    "open": "Dnešní denní pozice je otevřená.",
+    "comeBack": "Vraťte se zítra pro další pozici."
+  },
   "daily": {
     "meta": {
       "title": "Denní šachová paměťová pozice: jedna pro všechny",

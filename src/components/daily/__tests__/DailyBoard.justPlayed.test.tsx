@@ -26,6 +26,7 @@ jest.mock("@/hooks/useLabData", () => ({
 }));
 
 const PROMPT = "5 of 7 right Put your score on today's board.";
+const COME_BACK = "Come back tomorrow for the next one.";
 const prompt = () => document.querySelector(".daily-prompt")?.textContent ?? null;
 
 beforeEach(() => {
@@ -38,6 +39,8 @@ beforeEach(() => {
 
 afterEach(() => {
   jest.useRealTimers();
+  // @ts-expect-error gtag is optional at runtime
+  delete window.gtag;
   window.history.pushState({}, "", "/");
 });
 
@@ -62,5 +65,27 @@ describe("today's board straight after the round", () => {
 
     expect([prompt(), screen.getByText("5 of 7 right").tagName]).toEqual([null, "STRONG"]);
     expect(document.activeElement).toBe(document.body);
+  });
+
+  it("asks the player to come back tomorrow, once, and counts it", async () => {
+    window.gtag = jest.fn();
+    window.history.pushState({}, "", "/daily?played=1");
+
+    render(<DailyBoard rendered={FAILED_SERVER_READ} />);
+    await act(async () => {});
+
+    expect(screen.getAllByText(COME_BACK)).toHaveLength(1);
+    expect(jest.mocked(window.gtag).mock.calls.filter(([, name]) => name === "daily_come_back_shown")).toEqual([["event", "daily_come_back_shown", {}]]);
+  });
+
+  it("does not ask on an ordinary visit to a played board", async () => {
+    window.gtag = jest.fn();
+    window.history.pushState({}, "", "/daily");
+
+    render(<DailyBoard rendered={FAILED_SERVER_READ} />);
+    await act(async () => {});
+
+    expect(screen.queryByText(COME_BACK)).not.toBeInTheDocument();
+    expect(window.gtag).not.toHaveBeenCalledWith("event", "daily_come_back_shown", {});
   });
 });

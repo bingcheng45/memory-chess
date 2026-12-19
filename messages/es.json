@@ -1788,6 +1788,10 @@
     "remindTitle": "Tablero diario de Memory Chess",
     "remindDescription": "Un tablero nuevo se abre cada día a medianoche UTC. Todo el mundo juega el mismo tablero y tienes un intento."
   },
+  "dailyPrompt": {
+    "open": "El tablero diario de hoy está abierto.",
+    "comeBack": "Vuelve mañana para el siguiente tablero."
+  },
   "daily": {
     "meta": {
       "title": "Tablero diario de memoria de ajedrez: una posición para todos",

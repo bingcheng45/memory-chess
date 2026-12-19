@@ -1,0 +1,37 @@
+time	event	items_reported
+2026-10-12T19:38:41Z	tick 0 at launch, D1 and D2 owners spawned	none
+2026-10-12T19:57:28Z	D2 code-ready 94cff6e PR #69; perf relative rule ruled invalid (unlike scenarios), absolute budget passes	D2 code-ready, perf call
+2026-10-12T19:59:11Z	D1 owner handed back unfinished at f365336 PR #68; fresh owner dispatched; decisions: missing rating stores 1000, restore country retry, fix 0001 rehearse scripts	D1 handback, owner replaced
+2026-10-12T20:01:14Z	D2 audit lane: no blockers, 3 should-fix (day validation, lookback bound, SSR play link) + seed nit; plan contradiction fixed	none yet
+2026-10-12T22:42:45Z	tick after usage-limit reset: D1 r2 owner and D2 verifier died at limit; D1 adversarial review in (H1 rating>5000 lockout, M1-M5); fresh D1 r3 and D2 r2 owners dispatched; verify-d2 worktree removed	stuck agents replaced, D1 review findings, D2 rework
+2026-10-12T22:47:44Z	D2 r2 handed back at dafe713 with 4 fixes pushed, final checks not run; D2 r3 (sonnet) dispatched for simplify/no-comments/gates/live/PR body	D2 fixes pushed, new pinned week
+2026-10-12T22:54:00Z	D2 STACK-READY 0a9dbe4 (873 tests, build, 7 weekdays live, SSR link, no console warnings); verification round launched (gates+live, audit)	D2 code-ready, verification round
+2026-10-12T22:57:01Z	D1 r3 handed back at 5881081 (11 commits: fixes, DB 0-5000 check, country retry restored, rehearse 14/14); D1 r4 dispatched for interrogate, no-comments, live lanes, review media, PR body; D2 audit at 0a9dbe4 no blockers, 1 latent should-fix + 3 nits held for batch after verifier; operator call raised: store cap at 5000	D1 progress, D2 audit result, operator decision
+2026-10-12T23:00:22Z	D2 verify 0a9dbe4: 13/13 lanes PASS; audit nits batched to D2 r4 (overlap-run test, UTC yesterday, arc validation, status-line reserve); D1 r4 got both opus interrogate reports (forwarded)	D2 live pass, D2 fix round
+2026-10-12T23:06:04Z	D2 verdict CLEAN at 58a8ce5; D2 is stack link 1 on feat/brain-lab-landing; D1 will rebase onto D2	D2 verdict, stack order
+2026-10-12T23:06:38Z	D4 owner dispatched on feat/daily-d2-schedule; D1 told to rebase onto D2 and retarget #68, single day validator	D4 started, D1 restack
+2026-10-12T23:13:36Z	D1 r4 handback at 4ae9594 (rebased onto D2, #68 retargeted, interrogate acted: created_at trigger, named-column retry, day window); root call: map check_daily_day_recent 23514 to invalid; D1 r5 dispatched for gates, lanes, media, PR body	D1 restacked, midnight decision
+2026-10-12T23:27:13Z	D1 r5 at 16bbea8: lanes pass, review strip (no ffmpeg); full Jest found stale D2 test (page.test daily 6/10); D2 verdict reopened, D2 r5 fix dispatched; plan gains full-suite rule; D4 warned	D2 verdict reopened, D1 near-ready
+2026-10-12T23:30:05Z	D2 verdict CLEAN at d4bb79b; root rebased D1 onto d4bb79b -> 83223c1 (tsc, validate, lint, rehearse 14/14, full Jest 281/283 + 2 heavy timeouts pass alone), pushed with lease; D1 independent live verifier next	D2 clean, D1 restacked
+2026-10-12T23:33:34Z	D1 verdict CLEAN at 83223c1 (10/10 independent lanes); stack D2 -> D1; D1 review gate posted to operator; D3 and D5 dispatched on D1	D1 clean, review gate, D3/D5 start
+2026-10-12T23:46:29Z	D4 STACK-READY 4ec7845 PR #70 (10/10 lanes, full Jest 290 suites, CLS 0); verifier + audit launched; D3 owner running	D4 code-ready
+2026-10-12T23:54:25Z	D4 verify 4ec7845: 10/10 lanes PASS; audit no blockers, 2 should-fix + nits; root call: countdown rounds down with under-a-minute; D4 r2 dispatched	D4 live pass, D4 fix round
+2026-10-13T00:06:25Z	D4 r2 STACK-READY 380714e (7 fixes, before/after live, full Jest pass + 1 heavy timeout); independent re-verify launched	D4 code-ready r2
+2026-10-13T00:19:53Z	D4 re-verify 380714e: 10/10 lanes, defects A (Menu a11y), B (restored-backup card CLS 0.054, accepted+documented), C cosmetic; D4 r3 dispatched for A	D4 a11y fix round
+2026-10-13T00:24:02Z	D4 verdict CLEAN; root restacked D4 onto D1 -> abc1a85 (full Jest 291/291), PR #70 base -> feat/daily-d1-elo; stack D2->D1->D4; D3 no-comments done 28fd3a4, verifier+audit launched; D5 owner running on D3	D4 clean + restack, D3 verify
+2026-10-13T00:39:09Z	D3 verify 28fd3a4 10/10 PASS; audit 4 should-fix; root restacked D3 onto D4 -> b9e1e82 (24 locale JSON conflicts resolved keeping both blocks; full Jest 296/296), PR #71 base -> feat/daily-d4-entry; D3 fix round next	D3 live pass, restack, fix round
+2026-10-13T01:04:59Z	D3 r2 STACK-READY ea786f0 (8 fixes, full Jest 303/303, live pass); verifier + audit launched; D5 told to rebase onto ea786f0 and reuse useTimeLeftText	D3 code-ready r2
+2026-10-13T01:15:21Z	D5 STACK-READY 9ef0b44 PR #72 (10/10 lanes, full Jest pass + 1 heavy timeout); D5 verifier + audit launched; D3 r2 audit: 3 should-fix (string floor bypass, late copy, late-card flash) awaiting D3 verifier	D5 code-ready
+2026-10-13T01:20:53Z	D3 verify ea786f0 10/10 PASS; D3 r3 dispatched (string floor bypass, late copy, late flash, GET next-day grace near midnight, code-point name length, trimmed ?player); D5 audit no blockers, 1 should-fix (midnight error) addressed via D3 GET grace + D5 keep-rows; waiting D5 verifier	D3 r3, D5 audit
+2026-10-13T01:26:55Z	operator: D1 review gate approved; game rating stays uncapped (route cap at 5000 only)	operator decisions recorded
+2026-10-13T01:34:09Z	D3 r3 STACK-READY 25edec5 (6 fixes, live incl server-clock shim); D3 verifier launched; D5 r2 owner dispatched (rebase onto 25edec5 + audit fixes); D5 verifier on 9ef0b44 still running	D3 code-ready r3, D5 r2
+2026-10-13T01:35:55Z	D5 verify 9ef0b44: 10/10 PASS; confirms ~60 s English error after midnight with fast clock (being fixed in D5 r2 + D3 GET grace)	D5 live pass
+2026-10-13T01:43:46Z	D3 verdict CLEAN at 25edec5 (8/8 lanes); review gate to operator	D3 clean
+2026-10-13T01:46:11Z	operator: D3 and D4 review gates approved	operator approvals
+2026-10-13T01:53:54Z	D5 r2 at eb9768b (rebased on D3 25edec5, midnight/stale/page fixes, lanes 1,2,3,6,7,7b,10 pass); root call: retry backoff 5 s first minute then 60 s, pause when hidden; D5 r3 dispatched	D5 r2 done, backoff round
+2026-10-13T02:01:48Z	D5 r3 at b856b8e (backoff 5 s x12 then 60 s, paused when hidden; live gaps logged); full independent verifier launched with fresh review screenshots	D5 backoff done, verify
+2026-10-13T03:41:10Z	tick: D5 verifier hit usage limit mid-run; stopped my leftover servers (4565 verify-d5b, 4521 old verify-d2); fresh verifier resumes from its evidence	stuck verifier replaced
+2026-10-13T04:02:31Z	D5 verdict CLEAN at b856b8e (10/10); stack complete D2->D1->D4->D3->D5; D5 review gate to operator	D5 clean, stack complete
+2026-10-13T04:02:41Z	program delivered: 5-link stack verified; hourly audit cron deleted; awaiting operator D5 review and landing	program delivered
+2026-10-13T04:06:02Z	operator folded stack into #69 (merged #72..#68 at 03:49Z); 73015af == verified b856b8e; post-verdict 0e58845 (base merge) + 42faf0b (i18n) checked at 42faf0b: tsc/validate/lint clean, Jest 3597/3604 with heavy timeouts passing alone 41/41	stack folded, combined head green
+2026-10-13T05:20:27Z	worktrees d1-d5 removed (trails saved to scratchpad/daily/trails); #69 squash-merged into feat/brain-lab-landing as d97096f after local merge test on 169613f; PR 42 description updated; labNext flake chip raised	program landed in #42

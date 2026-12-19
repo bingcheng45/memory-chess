@@ -254,6 +254,7 @@ The values of `route`:
 - `GET /api/leaderboard/rank`, a standing check after a score.
 - `POST /api/feedback`, the feedback sheet write.
 - `POST /api/contact`, the contact sheet write.
+- `POST /api/pro-waitlist`, a Pro early-access signup written to the contact sheet. The row carries the error message only, never the address.
 - `GET /api/game-stats` and `POST /api/game-stats`, the play counter.
 - `POST /api/articles/stats`, an article view or like.
 

@@ -7,6 +7,8 @@ export const SEED_PARAM = "lab-seed";
 const SEEDS = new Map<string, readonly number[]>([
   // Four days played and the miss three days ago already forgiven, so skipping today would end the streak.
   ["streak-ends-today", [-5, -4, -2, -1]],
+  // Ten rounds on ten days, the fewest that show the Pro row.
+  ["pro-row", [-10, -9, -8, -7, -6, -5, -4, -3, -2, -1]],
 ]);
 
 /** A link to the live site never seeds, so nobody can be sent one that replaces their record. */

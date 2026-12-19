@@ -24,9 +24,10 @@ describe("buildLearnPageMetadata", () => {
   });
 
   it.each([
-    ["blindfold-chess-training-for-beginners", "Blindfold Chess Training: 5-Week Plan + Trainer"],
+    ["blindfold-chess-training-for-beginners", "Blindfold Chess Training: How to Learn in 5 Weeks"],
+    ["chess-calculation-exercises-for-beginners", "Chess Calculation Exercises: 3 Beginner Drills"],
     ["how-to-play-memory-chess-board-game", "How to Play Memory Chess: Wooden Game Rules"],
-    ["chess-coordinates-practice", "Chess Coordinates Practice: Free Trainer + Drills"],
+    ["chess-coordinates-practice", "Chess Coordinates Practice: No More Counting"],
     ["how-to-stop-blundering-in-chess", "How to Stop Blundering in Chess: A 5-Step Check"],
     ["how-to-see-the-whole-board-in-chess", "How to See the Whole Board in Chess: 5-Step Sweep"],
   ])("titles the English %s guide %p in search and on its share card", (slug, title) => {
@@ -38,13 +39,37 @@ describe("buildLearnPageMetadata", () => {
   it("gives the English blindfold guide its search description", async () => {
     const english = buildLearnPageMetadata(pageFor("blindfold-chess-training-for-beginners"));
     const searchDescription =
-      "Blindfold chess training in about five weeks: 3 to 6 minutes of drills a day, a pass mark for each of four stages, and a free browser trainer to practise on.";
+      "How to learn blindfold chess in about five weeks: 3 to 6 minutes of drills a day, four stages with a pass mark each, and a free trainer to practise on.";
 
     expect([english.description, english.openGraph?.description, english.twitter?.description]).toEqual([
       searchDescription,
       searchDescription,
       searchDescription,
     ]);
+  });
+
+  it.each([
+    ["chess-coordinates-practice", "Chess coordinates practice without counting: learn eight anchor squares and a colour rule, then name squares in 12-second rounds until five are clean."],
+    ["chess-calculation-exercises-for-beginners", "How to calculate in chess: compare two candidate moves two plies deep, check who can capture where you land, then do three drills in 20 minutes."],
+  ])("gives the English %s guide its search description", (slug, searchDescription) => {
+    const english = buildLearnPageMetadata(pageFor(slug));
+
+    expect([english.description, english.openGraph?.description, english.twitter?.description]).toEqual([
+      searchDescription,
+      searchDescription,
+      searchDescription,
+    ]);
+  });
+
+  it.each([
+    "blindfold-chess-training-for-beginners",
+    "chess-calculation-exercises-for-beginners",
+    "chess-coordinates-practice",
+  ])("keeps the English %s title within 49 characters (64 with the site suffix) and description within 155", (slug) => {
+    const { title, description } = buildLearnPageMetadata(pageFor(slug));
+
+    expect(String(title).length).toBeLessThanOrEqual(49);
+    expect(String(description).length).toBeLessThanOrEqual(155);
   });
 
   it("gives the English whole-board guide its search description", () => {

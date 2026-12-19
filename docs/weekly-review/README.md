@@ -1,6 +1,6 @@
 # Weekly review
 
-One scorecard, one 30 minute meeting on Monday, one funnel step to improve, one written decision. This folder is the system and its log. The experiments themselves live in `docs/experiments.md`.
+One scorecard, one 30 minute meeting on Monday, one funnel step to improve, one written decision. Tests are scored every Monday and decided only on their own end dates. This folder is the system and its log. The experiments themselves live in `docs/experiments.md`.
 
 ## Purpose
 
@@ -44,16 +44,16 @@ All queries are in `scorecard-queries.sql`, with the 2026-12-19 baseline beside 
 | --- | --- |
 | 0 to 5 | Copy `template.md` to `YYYY-MM-DD.md`. Run the script, paste the table. Type the manual lines. |
 | 5 to 10 | Read the table against last week. Mark each number up, flat or down. Do not explain yet. |
-| 10 to 15 | Experiments due: open `docs/experiments.md`, check each entry whose check-back date has passed against its pass and fail numbers. |
-| 15 to 22 | Pick the single funnel step to improve this week (visited to started, started to finished, finished to 2+, 2+ to return). Name the number it should move. |
-| 22 to 27 | Write the decision: what we do, what we expect, the check-back date. If it is a new experiment, add the entry first. |
-| 27 to 30 | Kill list. Anything past its kill date goes in "what we killed", and the switch is flipped. |
+| 10 to 15 | Guardrails and end dates: check each live test's guardrail number. Only a test whose end date is this week gets its pass or fail read against `docs/experiments.md`. Every other test is scored, not judged. |
+| 15 to 22 | Pick the single funnel step to improve this week (visited to started, started to finished, finished to 2+, 2+ to return). Name the number it should move, and check the launch calendar so no live test already moves it. |
+| 22 to 27 | Write the decision: what we do next, what we expect, the end date. A weekly decision never calls a test before its end date. If it is a new experiment, add the entry first. |
+| 27 to 30 | Kill list. A test whose end date passed with a fail, an unclear result that needs upkeep, or a guardrail breach goes in "what we killed", and the switch is flipped. |
 
 ## Rules
 
 1. One funnel step to improve per week. A second idea waits for next Monday.
 2. Every week ends with a written decision in that week's file. "No change" needs a reason.
-3. Every experiment has a kill date. On that date we apply the fail rule, we do not argue it.
+3. Every experiment has an end date, 2 to 4 weeks after launch (E1: 6 weeks). Decisions are made on that date only; an earlier read may only stop a guardrail breach or a bug. On the end date we apply the rule, we do not argue it. See Rules in `docs/experiments.md`.
 4. Return numbers are floors. Safari clears storage after about 7 days idle. Always read them beside the iOS share and the non-Safari rate, and compare only against our own earlier reads.
 5. A number with fewer events than its entry's minimum sample is "not enough data", not a result.
 

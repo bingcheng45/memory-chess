@@ -1,6 +1,6 @@
 {
-  "sourceHash": "f260b577b05e2e71f6c724e36103144f0f203d4f93e76f8466d3b2810bb812a8",
-  "approvedHash": "8cf04b4c97741c47ed4d770a09db83c33c27de3d988d3ba586110b44c44970ac",
+  "sourceHash": "9e03dd9f979c09a43d4ed0494615297aeb7caae755f6c328c38c33f612640254",
+  "approvedHash": "8779a52f300dbd12ef2f03152e7bfd582a15611242accdb9ce490c97bd80756d",
   "sameAsEnglish": [],
   "text": {
     "meta": {
@@ -35,6 +35,7 @@
           {
             "ul": [
               "<b>Pesan kontak:</b> nama, alamat email, jenis pertanyaan, dan pesan Anda ketika Anda menggunakan formulir kontak.",
+              "<b>Daftar akses awal Pro:</b> alamat email Anda, hanya jika Anda memasukkannya di baris Pro pada halaman kemajuan Anda. Kami menggunakannya untuk satu hal saja: mengirim email kepada Anda sekali, saat Memory Chess Pro dibuka. Alamat ini disimpan di Google Sheets bersama pesan kontak dan tidak pernah dikirim ke alat analitik kami. Kami menghapusnya saat Anda memintanya melalui formulir kontak atau lewat email ke <mail>{email}</mail>. Google Analytics dan PostHog menerima peristiwa saat formulir dibuka dan saat dikirim, yang hanya menyebutkan apakah alamat itu tersimpan.",
               "<b>Masukan permainan:</b> penilaian bintang Anda, komentar opsional, dan rincian permainan seperti akurasi, tingkat kesulitan, jumlah bidak, dan waktu penyelesaian. Formulir masukan ini tidak meminta nama atau alamat email Anda.",
               "<b>Entri papan peringkat:</b> nama pemain yang Anda pilih, rincian skor yang Anda kirim, rating keahlian Anda saat itu, dan negara yang Anda pilih, jika ada. Data ini ditampilkan secara publik, jadi mohon jangan gunakan nama asli Anda jika Anda lebih suka merahasiakannya. Ketika Anda bergabung dengan papan harian, formulir menyarankan sebuah negara berdasarkan negara asal koneksi Anda, yang dilaporkan oleh penyedia hosting kami; kami tidak menyimpan perkiraan itu, dan negara yang Anda pilihlah yang disimpan."
             ]
@@ -131,7 +132,7 @@
             "p": "Kami menggunakan informasi untuk menyediakan dan mengamankan Memory Chess, menghitung hasil, memublikasikan skor papan peringkat yang dikirim, membalas pesan kontak, meninjau masukan, mengukur kinerja situs, mencegah penyalahgunaan, dan mendukung situs dengan iklan. Kami tidak menjual detail kontak atau masukan yang Anda kirim."
           },
           {
-            "p": "Data ditangani oleh penyedia layanan hanya jika diperlukan: Google Sheets untuk pesan kontak dan masukan permainan, Supabase untuk statistik permainan, entri papan peringkat, serta total tayangan dan suka artikel, Cloudflare untuk hosting, Ahrefs dan PostHog untuk analitik, dan Google untuk analitik, persetujuan, dan iklan. Penyedia ini dapat memproses data di negara lain berdasarkan ketentuan privasi mereka sendiri."
+            "p": "Data ditangani oleh penyedia layanan hanya jika diperlukan: Google Sheets untuk pesan kontak, masukan permainan, dan daftar akses awal Pro, Supabase untuk statistik permainan, entri papan peringkat, serta total tayangan dan suka artikel, Cloudflare untuk hosting, Ahrefs dan PostHog untuk analitik, dan Google untuk analitik, persetujuan, dan iklan. Penyedia ini dapat memproses data di negara lain berdasarkan ketentuan privasi mereka sendiri."
           },
           {
             "p": "Ketika Anda membuka atau menyukai sebuah artikel, Supabase hanya menyimpan total tayangan dan total suka untuk setiap artikel, beserta waktu perubahan terakhir dan tanpa pengenal pengunjung."

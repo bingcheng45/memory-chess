@@ -1482,10 +1482,15 @@
     },
     "proInterest": {
       "title": "Memory Chess Pro",
-      "body": "Daha ayrıntılı istatistikler, cihazlar arası senkronizasyon, reklamsız. Henüz yapılmadı. İsterseniz bize söyleyin.",
-      "button": "Bunu isterim",
+      "body": "Daha ayrıntılı istatistikler, cihazlar arası senkronizasyon, reklamsız. Henüz yapılmadı. Açıldığında tek bir e-posta ister misiniz?",
+      "button": "Açıldığında bana e-posta gönderin",
       "noted": "Not edildi",
-      "thanks": "Teşekkürler. Bu henüz yapılmadı. Yapıp yapmayacağımıza karar vermek için bu tıklamaları sayıyoruz."
+      "thanks": "Teşekkürler. Listedesiniz. Pro açıldığında size bir kez e-posta göndereceğiz.",
+      "emailLabel": "E-posta adresiniz",
+      "submit": "Bana haber verin",
+      "promise": "Pro açıldığında size bir kez e-posta göndereceğiz. Başka bir şey değil. İstek üzerine silinir.",
+      "invalid": "ad@example.com gibi bir e-posta adresi girin.",
+      "failed": "Kaydedilemedi. Lütfen birkaç dakika sonra tekrar deneyin."
     },
     "need": {
       "rounds": "{count, plural, one {# tur daha} other {# tur daha}}",

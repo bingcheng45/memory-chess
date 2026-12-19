@@ -1,6 +1,6 @@
 {
-  "sourceHash": "f260b577b05e2e71f6c724e36103144f0f203d4f93e76f8466d3b2810bb812a8",
-  "approvedHash": "02adb7d2949f0170719daa4489972b5045eb4070e3e1d563184c7f7af9bb737d",
+  "sourceHash": "9e03dd9f979c09a43d4ed0494615297aeb7caae755f6c328c38c33f612640254",
+  "approvedHash": "6df0aea30609bfbabc323f9bee612b007cecf590620dd7ac189ff02d1b25128a",
   "sameAsEnglish": [],
   "text": {
     "meta": {
@@ -35,6 +35,7 @@
           {
             "ul": [
               "<b>Kontaktbeskeder:</b> dit navn, din e-mailadresse, typen af henvendelse og din besked, når du bruger kontaktformularen.",
+              "<b>Liste over tidlig adgang til Pro:</b> din e-mailadresse, kun hvis du skriver den i Pro-rækken på din fremskridtsside. Vi bruger den til én ting: at sende dig én e-mail, når Memory Chess Pro åbner. Den gemmes i Google Sheets sammen med kontaktbeskederne og sendes aldrig til vores analyseværktøjer. Vi sletter den, når du beder om det via kontaktformularen eller på e-mail til <mail>{email}</mail>. Google Analytics og PostHog modtager en hændelse, når formularen åbnes, og når den sendes, som kun siger, om den blev gemt.",
               "<b>Feedback om spillet:</b> din bedømmelse i stjerner, valgfrie kommentarer og oplysninger om spillet som præcision, sværhedsgrad, antal brikker og tider. Denne feedbackformular spørger ikke om dit navn eller din e-mailadresse.",
               "<b>Bidrag til ranglisten:</b> det spillernavn, du vælger, de resultatoplysninger, du indsender, din færdighedsrating på det tidspunkt og det land, du vælger, hvis du vælger et. De vises offentligt, så brug venligst ikke dit rigtige navn, hvis du hellere vil holde det privat. Når du deltager i dagens bræt, foreslår formularen et land ud fra det land, din forbindelse kommer fra, som vores hostingudbyder oplyser; det gæt gemmer vi ikke, og det land, du vælger, er det, der gemmes."
             ]
@@ -131,7 +132,7 @@
             "p": "Vi bruger oplysninger til at levere og sikre Memory Chess, beregne resultater, offentliggøre indsendte scorer på ranglisten, svare på kontaktbeskeder, gennemgå feedback, måle sidens ydeevne, forhindre misbrug og støtte siden med annoncer. Vi sælger ikke de kontaktoplysninger eller den feedback, du indsender."
           },
           {
-            "p": "Data håndteres kun af tjenesteudbydere, hvor det er nødvendigt: Google Sheets til kontaktbeskeder og spilfeedback, Supabase til spilstatistik, bidrag til ranglisten og totaler for visninger og likes af artikler, Cloudflare til hosting, Ahrefs og PostHog til analyse og Google til analyse, samtykke og annoncering. Disse udbydere kan behandle data i andre lande efter deres egne privatlivsvilkår."
+            "p": "Data håndteres kun af tjenesteudbydere, hvor det er nødvendigt: Google Sheets til kontaktbeskeder, spilfeedback og listen over tidlig adgang til Pro, Supabase til spilstatistik, bidrag til ranglisten og totaler for visninger og likes af artikler, Cloudflare til hosting, Ahrefs og PostHog til analyse og Google til analyse, samtykke og annoncering. Disse udbydere kan behandle data i andre lande efter deres egne privatlivsvilkår."
           },
           {
             "p": "Når du åbner eller synes godt om en artikel, gemmer Supabase kun et samlet antal visninger og et samlet antal likes for hver artikel, med tidspunktet for den seneste ændring og uden nogen identifikator for den besøgende."

@@ -1482,10 +1482,15 @@
     },
     "proInterest": {
       "title": "Memory Chess Pro",
-      "body": "Tarkempia tilastoja, synkronointi laitteiden välillä, ei mainoksia. Ei vielä valmis. Kerro, jos haluaisit sen.",
-      "button": "Haluaisin tämän",
+      "body": "Tarkempia tilastoja, synkronointi laitteiden välillä, ei mainoksia. Ei vielä valmis. Haluatko yhden sähköpostin, kun se avautuu?",
+      "button": "Lähetä minulle sähköposti, kun se avautuu",
       "noted": "Merkitty",
-      "thanks": "Kiitos. Tätä ei ole vielä tehty. Lasken nämä klikkaukset, jotta voimme päättää, rakennetaanko se."
+      "thanks": "Kiitos. Olet listalla. Lähetämme sinulle yhden sähköpostin, kun Pro avautuu.",
+      "emailLabel": "Sähköpostiosoitteesi",
+      "submit": "Ilmoita minulle",
+      "promise": "Lähetämme sinulle yhden sähköpostin, kun Pro avautuu. Emme mitään muuta. Poistamme osoitteen pyynnöstä.",
+      "invalid": "Kirjoita sähköpostiosoite, esimerkiksi nimi@example.com.",
+      "failed": "Tallennus ei onnistunut. Yritä uudelleen muutaman minuutin päästä."
     },
     "need": {
       "rounds": "{count, plural, one {vielä # kierros} other {vielä # kierrosta}}",

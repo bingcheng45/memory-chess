@@ -1,4 +1,4 @@
-import { act, fireEvent } from "@testing-library/react";
+import { act, fireEvent, waitFor } from "@testing-library/react";
 import { renderWithIntl, screen } from "@/test-utils/intl";
 import { DashboardProInterest } from "@/components/dashboard/DashboardProInterest";
 import { proInterestNoted } from "@/components/dashboard/proInterestStore";
@@ -14,6 +14,7 @@ beforeEach(() => {
   window.sessionStorage.clear();
   proInterestNoted.reset();
   trackMock.mockClear();
+  global.fetch = jest.fn();
   window.IntersectionObserver = class {
     constructor(callback: IntersectionObserverCallback) {
       seeIt = () => callback([{ isIntersecting: true, intersectionRatio: 1 } as IntersectionObserverEntry], this as unknown as IntersectionObserver);
@@ -37,9 +38,9 @@ describe("the Pro interest row", () => {
     expect(row()).toBeNull();
   });
 
-  it("says plainly that Pro is not built, with one button", () => {
+  it("says plainly that Pro is not built, with one button and no field until pressed", () => {
     renderWithIntl(<DashboardProInterest rounds={10} />);
-    expect(row()?.textContent).toBe("Memory Chess ProDeeper stats, sync across devices, ad-free. Not built yet. Tell us you would want it.I'd want this");
+    expect(row()?.textContent).toBe("Memory Chess ProDeeper stats, sync across devices, ad-free. Not built yet. Want one email when it opens?Email me when it opens");
     expect(screen.getAllByRole("button")).toHaveLength(1);
     expect(row()?.querySelector("input, a")).toBeNull();
   });
@@ -55,38 +56,94 @@ describe("the Pro interest row", () => {
     expect(trackMock.mock.calls.filter(([event]) => event.name === "pro_interest_view")).toHaveLength(1);
   });
 
-  it("counts a click, says it is not built, and turns the button into a disabled Noted", () => {
+  it("opens a one-field form with its promise, focused, and counts the click and the open", () => {
     renderWithIntl(<DashboardProInterest rounds={120} />);
-    fireEvent.click(screen.getByRole("button", { name: "I'd want this" }));
+    fireEvent.click(screen.getByRole("button", { name: "Email me when it opens" }));
 
-    expect(trackMock).toHaveBeenCalledWith({ name: "pro_interest_click", params: { rounds_played: "100+", surface: "dashboard" } });
-    expect(screen.getByRole("status").textContent).toBe("Thanks. This isn't built yet. We count these clicks to decide whether to build it.");
-    expect(screen.getByRole("button", { name: "Noted" })).toBeDisabled();
-    expect(window.localStorage.getItem("memory-chess-pro-interest")).toBe("true");
+    expect(trackMock.mock.calls.map(([event]) => event)).toEqual([
+      { name: "pro_interest_click", params: { rounds_played: "100+", surface: "dashboard" } },
+      { name: "pro_signup_open", params: { rounds_played: "100+" } },
+    ]);
+    const field = screen.getByRole("textbox", { name: "Your email" });
+    expect(document.activeElement).toBe(field);
+    expect(screen.getAllByRole("textbox")).toHaveLength(1);
+    expect(screen.getAllByRole("button").map((button) => button.textContent)).toEqual(["Notify me"]);
+    expect(screen.getByText("We will email you once, when Pro opens. Nothing else. Delete on request.")).toBeInTheDocument();
   });
 
-  it("counts a click once even when pressed again", () => {
+  const open = () => fireEvent.click(screen.getByRole("button", { name: "Email me when it opens" }));
+  const type = (text: string) => fireEvent.change(screen.getByRole("textbox", { name: "Your email" }), { target: { value: text } });
+  const submit = () => fireEvent.click(screen.getByRole("button", { name: "Notify me" }));
+  const answer = (ok: boolean) => jest.mocked(global.fetch).mockResolvedValue({ ok } as Response);
+  const submits = () => trackMock.mock.calls.filter(([event]) => event.name === "pro_signup_submit").map(([event]) => event.params);
+
+  it("refuses an address that is not one without sending it", () => {
     renderWithIntl(<DashboardProInterest rounds={12} />);
-    fireEvent.click(screen.getByRole("button", { name: "I'd want this" }));
-    fireEvent.click(screen.getByRole("button", { name: "Noted" }));
-    expect(trackMock.mock.calls.filter(([event]) => event.name === "pro_interest_click")).toHaveLength(1);
+    open();
+    type("not-an-address");
+    submit();
+
+    expect(screen.getByRole("alert").textContent).toBe("Enter an email address, like name@example.com.");
+    expect(screen.getByRole("textbox", { name: "Your email" })).toHaveAttribute("aria-invalid", "true");
+    expect(global.fetch).not.toHaveBeenCalled();
+    expect(submits()).toEqual([]);
   });
 
-  it("shows Noted from the start on a device that already clicked", () => {
+  it("sends the address alone, thanks the player, and keeps Noted on this device", async () => {
+    answer(true);
+    renderWithIntl(<DashboardProInterest rounds={12} />);
+    open();
+    type(" player@example.com ");
+    submit();
+
+    expect(await screen.findByRole("button", { name: "Noted" })).toBeDisabled();
+    expect(global.fetch).toHaveBeenCalledWith("/api/pro-waitlist", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email: "player@example.com", website: "" }),
+    });
+    expect(screen.getByRole("status").textContent).toBe("Thanks. You are on the list. We will email you once, when Pro opens.");
+    expect(screen.queryByRole("textbox")).toBeNull();
+    expect(submits()).toEqual([{ ok: true }]);
+    expect(JSON.stringify(trackMock.mock.calls)).not.toContain("player@example.com");
+    expect(window.localStorage.getItem("memory-chess-pro-waitlist")).toBe("true");
+  });
+
+  it("keeps the form and the address when the server does not save it, and says so", async () => {
+    answer(false);
+    renderWithIntl(<DashboardProInterest rounds={12} />);
+    open();
+    type("player@example.com");
+    submit();
+
+    expect(await screen.findByText("It was not saved. Please try again in a few minutes.")).toHaveAttribute("role", "alert");
+    expect(screen.getByRole("textbox", { name: "Your email" })).toHaveValue("player@example.com");
+    expect(screen.getByRole("button", { name: "Notify me" })).toBeEnabled();
+    expect(submits()).toEqual([{ ok: false }]);
+    expect(window.localStorage.getItem("memory-chess-pro-waitlist")).toBeNull();
+  });
+
+  it("reports a failed submit when the network is down", async () => {
+    jest.mocked(global.fetch).mockRejectedValue(new TypeError("offline"));
+    renderWithIntl(<DashboardProInterest rounds={12} />);
+    open();
+    type("player@example.com");
+    submit();
+
+    await waitFor(() => expect(submits()).toEqual([{ ok: false }]));
+    expect(screen.getByRole("alert").textContent).toBe("It was not saved. Please try again in a few minutes.");
+  });
+
+  it("shows Noted from the start on a device that already signed up", () => {
+    window.localStorage.setItem("memory-chess-pro-waitlist", "true");
+    renderWithIntl(<DashboardProInterest rounds={12} />);
+    expect(screen.getByRole("button", { name: "Noted" })).toBeDisabled();
+    expect(screen.queryByRole("button", { name: "Email me when it opens" })).toBeNull();
+  });
+
+  it("offers the signup again to a device that only pressed the old I'd want this button", () => {
     window.localStorage.setItem("memory-chess-pro-interest", "true");
     renderWithIntl(<DashboardProInterest rounds={12} />);
-    expect(screen.getByRole("button", { name: "Noted" })).toBeDisabled();
-    expect(screen.queryByRole("button", { name: "I'd want this" })).toBeNull();
-  });
-
-  it("still counts the click and shows Noted when storage refuses the write", () => {
-    const set = jest.spyOn(Storage.prototype, "setItem").mockImplementation(() => {
-      throw new Error("quota");
-    });
-    renderWithIntl(<DashboardProInterest rounds={12} />);
-    fireEvent.click(screen.getByRole("button", { name: "I'd want this" }));
-    expect(trackMock).toHaveBeenCalledWith({ name: "pro_interest_click", params: { rounds_played: "10-24", surface: "dashboard" } });
-    expect(screen.getByRole("button", { name: "Noted" })).toBeDisabled();
-    set.mockRestore();
+    expect(screen.getByRole("button", { name: "Email me when it opens" })).toBeEnabled();
   });
 });

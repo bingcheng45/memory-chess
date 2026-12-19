@@ -1482,10 +1482,15 @@
     },
     "proInterest": {
       "title": "Memory Chess Pro",
-      "body": "Diepgaandere statistieken, synchronisatie tussen apparaten, zonder advertenties. Nog niet gebouwd. Laat het ons weten als je dit zou willen.",
-      "button": "Dit zou ik willen",
+      "body": "Diepgaandere statistieken, synchronisatie tussen apparaten, zonder advertenties. Nog niet gebouwd. Wil je één e-mail zodra het opent?",
+      "button": "Mail me zodra het opent",
       "noted": "Genoteerd",
-      "thanks": "Bedankt. Dit is nog niet gebouwd. We tellen deze klikken om te beslissen of we het bouwen."
+      "thanks": "Bedankt. Je staat op de lijst. We mailen je één keer, zodra Pro opent.",
+      "emailLabel": "Je e-mailadres",
+      "submit": "Laat het me weten",
+      "promise": "We mailen je één keer, zodra Pro opent. Verder niets. Verwijderd op verzoek.",
+      "invalid": "Vul een e-mailadres in, zoals naam@example.com.",
+      "failed": "Het is niet opgeslagen. Probeer het over een paar minuten opnieuw."
     },
     "need": {
       "rounds": "{count, plural, one {nog # ronde} other {nog # rondes}}",

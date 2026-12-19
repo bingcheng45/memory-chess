@@ -1482,10 +1482,15 @@
     },
     "proInterest": {
       "title": "Memory Chess Pro",
-      "body": "Statistici mai detaliate, sincronizare între dispozitive, fără reclame. Încă nu există. Spune-ne dacă te-ar interesa.",
-      "button": "M-ar interesa",
+      "body": "Statistici mai detaliate, sincronizare între dispozitive, fără reclame. Încă nu există. Vrei un singur e-mail când se lansează?",
+      "button": "Scrie-mi când se lansează",
       "noted": "Notat",
-      "thanks": "Mulțumim. Încă nu există. Numărăm aceste clicuri ca să hotărâm dacă îl construim."
+      "thanks": "Mulțumim. Ești pe listă. Îți scriem o singură dată, când se lansează Pro.",
+      "emailLabel": "E-mailul tău",
+      "submit": "Anunță-mă",
+      "promise": "Îți scriem o singură dată, când se lansează Pro. Nimic altceva. Ștergem adresa la cerere.",
+      "invalid": "Introdu o adresă de e-mail, de exemplu nume@example.com.",
+      "failed": "Nu s-a salvat. Încearcă din nou peste câteva minute."
     },
     "need": {
       "rounds": "{count, plural, one {încă # rundă} few {încă # runde} other {încă # de runde}}",

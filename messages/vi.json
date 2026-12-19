@@ -1482,10 +1482,15 @@
     },
     "proInterest": {
       "title": "Memory Chess Pro",
-      "body": "Thống kê chuyên sâu hơn, đồng bộ giữa các thiết bị, không quảng cáo. Chưa được xây dựng. Hãy cho chúng tôi biết nếu bạn muốn có nó.",
-      "button": "Tôi muốn có",
+      "body": "Thống kê chuyên sâu hơn, đồng bộ giữa các thiết bị, không quảng cáo. Chưa được xây dựng. Bạn có muốn nhận một email khi ra mắt không?",
+      "button": "Gửi email cho tôi khi ra mắt",
       "noted": "Đã ghi nhận",
-      "thanks": "Cảm ơn bạn. Tính năng này chưa được xây dựng. Chúng tôi đếm các lượt nhấp này để quyết định có xây dựng hay không."
+      "thanks": "Cảm ơn bạn. Bạn đã có trong danh sách. Chúng tôi sẽ gửi email cho bạn một lần, khi Pro ra mắt.",
+      "emailLabel": "Email của bạn",
+      "submit": "Báo cho tôi",
+      "promise": "Chúng tôi sẽ gửi email cho bạn một lần, khi Pro ra mắt. Không gì khác. Xóa khi bạn yêu cầu.",
+      "invalid": "Nhập địa chỉ email, ví dụ ten@example.com.",
+      "failed": "Chưa lưu được. Vui lòng thử lại sau vài phút."
     },
     "need": {
       "rounds": "{count, plural, other {thêm # ván}}",

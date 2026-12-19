@@ -256,10 +256,20 @@ export type FunnelEvent =
       name: "pro_interest_view";
       params: { rounds_played: ProRoundsBucket };
     }
-  /** The player pressed "I'd want this" on the Pro interest row. Nothing is sold or collected; the click is the whole signal. */
+  /** The player pressed "Email me when it opens" on the Pro row. Sent with `pro_signup_open` on the same press. */
   | {
       name: "pro_interest_click";
       params: { rounds_played: ProRoundsBucket; surface: ProInterestSurface };
+    }
+  /** The Pro row's email form opened. The start of the signup funnel. */
+  | {
+      name: "pro_signup_open";
+      params: { rounds_played: ProRoundsBucket };
+    }
+  /** The Pro email form was sent, and whether the server saved it. Never the address. An address the form refuses is not sent and not counted. */
+  | {
+      name: "pro_signup_submit";
+      params: { ok: boolean };
     }
   /** A piece reached the board during a rebuild, and how. Never the piece or the square. Experiment E6. */
   | {

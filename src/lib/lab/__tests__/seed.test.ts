@@ -13,6 +13,11 @@ describe("seededSummary", () => {
     expect(streakOf(days, "2026-11-23").current).toBe(2);
   });
 
+  it("pro-row: ten rounds, the fewest that show the Pro row", () => {
+    const seeded = seededSummary(new URL("http://localhost:4517/dashboard?lab-seed=pro-row"), NOW);
+    expect([seeded?.rounds, seeded?.days.at(0), seeded?.days.at(-1)]).toEqual([10, "2026-11-12", "2026-11-21"]);
+  });
+
   it.each([
     "https://thememorychess.com/?lab-seed=streak-ends-today",
     "https://www.thememorychess.com/dashboard?lab-seed=streak-ends-today",

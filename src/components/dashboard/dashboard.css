@@ -77,6 +77,19 @@
 .lab-paper .lab-dash-note-card h2 { font: 600 18px/1.35 var(--lp-ui); color: var(--lp-ink); }
 .lab-paper .lab-dash-note-card p { max-width: 64ch; margin-top: 4px; font: 400 15px/1.55 var(--lp-body); color: var(--lp-ink-2); }
 .lab-paper .lab-dash-note-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.lab-paper .lab-dash-pro-form { flex: 1 1 100%; }
+.lab-paper .lab-dash-pro-form label { display: block; margin-bottom: 6px; font: 600 14px/1.4 var(--lp-ui); color: var(--lp-ink); }
+.lab-paper .lab-dash-pro-row { display: flex; flex-wrap: wrap; gap: 12px; }
+.lab-paper .lab-dash-pro-input { flex: 1 1 240px; min-width: 0; min-height: 44px; padding: 10px 12px; background: var(--lp-surface); color: var(--lp-ink); border: 1px solid var(--lp-line-strong); border-radius: var(--lp-r-md); font: 400 16px/1.5 var(--lp-body); transition: border-color 0.15s; }
+.lab-paper .lab-dash-pro-input:hover { border-color: var(--lp-ink-2); }
+.lab-paper .lab-dash-pro-input:focus-visible { outline: 2px solid var(--lp-accent); outline-offset: 0; border-color: var(--lp-accent); }
+.lab-paper .lab-dash-pro-input[aria-invalid="true"] { border-color: var(--lp-wrong); }
+.lab-paper .lab-dash-pro-row .lab-btn { min-height: 44px; }
+.lab-paper .lab-dash-note-card .lab-dash-pro-problem { margin-top: 8px; font: 500 14px/1.5 var(--lp-ui); color: var(--lp-wrong); }
+.lab-paper .lab-dash-note-card .lab-dash-pro-problem:empty { display: none; }
+.lab-paper .lab-dash-note-card .lab-dash-pro-promise { margin-top: 8px; font: 400 14px/1.55 var(--lp-body); color: var(--lp-muted); }
+.lab-paper .lab-dash-pro-trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+@media (prefers-reduced-motion: reduce) { .lab-paper .lab-dash-pro-input { transition: none; } }
 
 /* The rating card between the lead tiles and the totals. Its hero row and plot box keep one height in every state. */
 .lab-paper .lab-rating { margin-bottom: 16px; }

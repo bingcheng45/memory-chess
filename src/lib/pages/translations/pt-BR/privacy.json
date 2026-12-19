@@ -1,6 +1,6 @@
 {
-  "sourceHash": "f260b577b05e2e71f6c724e36103144f0f203d4f93e76f8466d3b2810bb812a8",
-  "approvedHash": "7c1a9d58dd7e82e42589f09a5181c4ce1897f029ddb3087c05633c56d8ccce3a",
+  "sourceHash": "9e03dd9f979c09a43d4ed0494615297aeb7caae755f6c328c38c33f612640254",
+  "approvedHash": "567a02594ba55a5faee71a941747aa74372d91d0a872e56415c56cbb1ca8381c",
   "sameAsEnglish": [],
   "text": {
     "meta": {
@@ -35,6 +35,7 @@
           {
             "ul": [
               "<b>Mensagens de contato:</b> o seu nome, endereço de e-mail, tipo de solicitação e mensagem quando você usa o formulário de contato.",
+              "<b>Lista de acesso antecipado ao Pro:</b> o seu endereço de e-mail, apenas se você o digitar na linha do Pro da sua página de progresso. Usamos o endereço para uma única coisa: escrever para você uma vez, quando o Memory Chess Pro for lançado. Ele fica guardado no Google Sheets junto com as mensagens de contato e nunca é enviado às nossas ferramentas de análise. Nós o apagamos quando você pedir pelo formulário de contato ou por e-mail para <mail>{email}</mail>. O Google Analytics e o PostHog recebem um evento quando o formulário abre e quando é enviado, que diz apenas se ele foi salvo.",
               "<b>Feedback sobre o jogo:</b> a sua avaliação em estrelas, comentários opcionais e detalhes da rodada, como precisão, dificuldade, número de peças e tempos de conclusão. Este formulário de feedback não pede o seu nome nem o seu endereço de e-mail.",
               "<b>Entradas do ranking:</b> o nome de jogador que você escolhe, os detalhes da pontuação que você envia, o seu rating de habilidade naquele momento e o país que você seleciona, se selecionar algum. Essas informações são exibidas publicamente, então, por favor, não use o seu nome real se preferir mantê-lo privado. Quando você entra no ranking diário, o formulário sugere um país com base no país de onde vem a sua conexão, informado pelo nosso provedor de hospedagem; não guardamos esse palpite, e o país salvo é o que você escolher."
             ]
@@ -131,7 +132,7 @@
             "p": "Usamos as informações para oferecer e proteger o Memory Chess, calcular resultados, publicar as pontuações enviadas ao ranking, responder mensagens de contato, analisar feedback, medir o desempenho do site, evitar abusos e sustentar o site com publicidade. Não vendemos os dados de contato nem o feedback que você envia."
           },
           {
-            "p": "Os dados são tratados por prestadores de serviço apenas quando necessário: Google Sheets para mensagens de contato e feedback sobre o jogo, Supabase para estatísticas do jogo, entradas do ranking e totais de visualizações e curtidas dos artigos, Cloudflare para hospedagem, Ahrefs e PostHog para análise e Google para análise, consentimento e publicidade. Esses prestadores podem tratar dados em outros países conforme os próprios termos de privacidade."
+            "p": "Os dados são tratados por prestadores de serviço apenas quando necessário: Google Sheets para mensagens de contato, feedback sobre o jogo e a lista de acesso antecipado ao Pro, Supabase para estatísticas do jogo, entradas do ranking e totais de visualizações e curtidas dos artigos, Cloudflare para hospedagem, Ahrefs e PostHog para análise e Google para análise, consentimento e publicidade. Esses prestadores podem tratar dados em outros países conforme os próprios termos de privacidade."
           },
           {
             "p": "Quando você abre ou curte um artigo, o Supabase armazena apenas um total de visualizações e um total de curtidas por artigo, com o horário da última alteração e nenhum identificador de visitante."

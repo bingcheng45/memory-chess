@@ -1,10 +1,11 @@
-/** One switch for the Pro interest row. Set to false to remove the row and its events; nothing else needs to change. */
+/** One switch for the Pro row and its email signup. Set to false to remove the row, its form and its events; nothing else needs to change. */
 export const PRO_INTEREST_ENABLED = true;
 
 /** Lifetime rounds on this device before the row shows, so the clicks come from players who have really played. */
 export const PRO_INTEREST_MIN_ROUNDS = 10;
 
-export const PRO_INTEREST_STORAGE_KEY = "memory-chess-pro-interest";
+/** Set once this device has joined the Pro email list. A new key, so a device that only pressed the old "I'd want this" button is asked again. */
+export const PRO_INTEREST_STORAGE_KEY = "memory-chess-pro-waitlist";
 
 /** Groups for the `rounds_played` dimension of the Pro events, from the gate upward. */
 export type ProRoundsBucket = "10-24" | "25-99" | "100+";

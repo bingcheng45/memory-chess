@@ -1482,10 +1482,15 @@
     },
     "proInterest": {
       "title": "Memory Chess Pro",
-      "body": "Estatísticas mais detalhadas, sincronização entre dispositivos e sem anúncios. Ainda não existe. Conte para a gente se você teria interesse.",
-      "button": "Eu teria interesse",
+      "body": "Estatísticas mais detalhadas, sincronização entre dispositivos e sem anúncios. Ainda não existe. Quer um único e-mail quando for lançado?",
+      "button": "Me avise por e-mail no lançamento",
       "noted": "Anotado",
-      "thanks": "Agradecemos. Ainda não existe. Contamos esses cliques para decidir se vamos criar."
+      "thanks": "Obrigado. Você está na lista. Vamos escrever uma única vez, quando o Pro for lançado.",
+      "emailLabel": "Seu e-mail",
+      "submit": "Avise-me",
+      "promise": "Vamos escrever uma única vez, quando o Pro for lançado. Nada mais. Apagamos se você pedir.",
+      "invalid": "Digite um endereço de e-mail, como nome@example.com.",
+      "failed": "Não foi salvo. Tente de novo em alguns minutos."
     },
     "need": {
       "rounds": "{count, plural, one {mais # rodada} many {mais # rodadas} other {mais # rodadas}}",

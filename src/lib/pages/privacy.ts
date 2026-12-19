@@ -33,6 +33,7 @@ const privacy: PageText = {
         {
           ul: [
             "<b>Contact messages:</b> your name, email address, inquiry type, and message when you use the contact form.",
+            "<b>Pro early-access list:</b> your email address, only if you enter it in the Pro row of your progress page. We use it for one thing: to email you once, when Memory Chess Pro opens. It is stored in Google Sheets beside the contact messages and is never sent to our analytics tools. We delete it when you ask through the contact form or by email to <mail>{email}</mail>. Google Analytics and PostHog receive an event when the form opens and when it is sent, saying only whether it was saved.",
             "<b>Game feedback:</b> your star rating, optional comments, and game details such as accuracy, difficulty, piece count, and completion times. This feedback form does not ask for your name or email address.",
             "<b>Leaderboard entries:</b> the player name you choose, the score details you submit, your skill rating at the time, and the country you pick, if any. These are displayed publicly, so please do not use your real name if you would rather keep it private. When you join the daily board, the form suggests a country from the country your connection comes from, which our hosting provider reports; we do not store that guess, and the country you choose is the one saved.",
           ],
@@ -129,7 +130,7 @@ const privacy: PageText = {
           p: "We use information to provide and secure Memory Chess, calculate results, publish submitted leaderboard scores, reply to contact messages, review feedback, measure site performance, prevent abuse, and support the site with advertising. We do not sell the contact details or feedback you submit.",
         },
         {
-          p: "Data is handled by service providers only where needed: Google Sheets for contact messages and game feedback, Supabase for game statistics, leaderboard entries, and article view and like totals, Cloudflare for hosting, Ahrefs and PostHog for analytics, and Google for analytics, consent, and advertising. These providers may process data in other countries under their own privacy terms.",
+          p: "Data is handled by service providers only where needed: Google Sheets for contact messages, game feedback and the Pro early-access list, Supabase for game statistics, leaderboard entries, and article view and like totals, Cloudflare for hosting, Ahrefs and PostHog for analytics, and Google for analytics, consent, and advertising. These providers may process data in other countries under their own privacy terms.",
         },
         {
           p: "When you open or like an article, Supabase stores only a total of views and a total of likes for each article, with the time of the last change and no visitor identifier.",

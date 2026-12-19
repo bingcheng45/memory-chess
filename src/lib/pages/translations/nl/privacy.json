@@ -1,6 +1,6 @@
 {
-  "sourceHash": "f260b577b05e2e71f6c724e36103144f0f203d4f93e76f8466d3b2810bb812a8",
-  "approvedHash": "e14e3b602bb63e8c816f5070ad622ca98f50a93300fc1b19566daaf0048fb2e8",
+  "sourceHash": "9e03dd9f979c09a43d4ed0494615297aeb7caae755f6c328c38c33f612640254",
+  "approvedHash": "0a17c1c675fc9766376313161a8a181281459f6d2c94d69bbafd6645f689cfba",
   "sameAsEnglish": [],
   "text": {
     "meta": {
@@ -35,6 +35,7 @@
           {
             "ul": [
               "<b>Contactberichten:</b> je naam, e-mailadres, soort vraag en bericht wanneer je het contactformulier gebruikt.",
+              "<b>Lijst voor vroege toegang tot Pro:</b> je e-mailadres, alleen als je het invult in de Pro-rij van je voortgangspagina. We gebruiken het voor één ding: je één keer mailen zodra Memory Chess Pro opent. Het wordt bewaard in Google Sheets naast de contactberichten en nooit naar onze analysetools gestuurd. We verwijderen het als je daarom vraagt via het contactformulier of per e-mail aan <mail>{email}</mail>. Google Analytics en PostHog ontvangen een gebeurtenis wanneer het formulier opent en wanneer het wordt verstuurd, die alleen zegt of het is opgeslagen.",
               "<b>Feedback over het spel:</b> je beoordeling in sterren, optionele opmerkingen en spelgegevens zoals nauwkeurigheid, moeilijkheidsgraad, aantal stukken en voltooiingstijden. Dit feedbackformulier vraagt niet naar je naam of e-mailadres.",
               "<b>Inzendingen voor de ranglijst:</b> de spelersnaam die je kiest, de scoregegevens die je inzendt, je vaardigheidsrating op dat moment en het land dat je kiest, als je er een kiest. Deze worden openbaar getoond, dus gebruik alsjeblieft niet je echte naam als je die liever privé houdt. Wanneer je meedoet aan het bord van de dag, stelt het formulier een land voor op basis van het land waar je verbinding vandaan komt, zoals onze hostingprovider dat doorgeeft; die schatting slaan we niet op, en het land dat je kiest is het land dat wordt opgeslagen."
             ]
@@ -131,7 +132,7 @@
             "p": "We gebruiken gegevens om Memory Chess aan te bieden en te beveiligen, resultaten te berekenen, ingezonden scores op de ranglijst te publiceren, contactberichten te beantwoorden, feedback te bekijken, de prestaties van de site te meten, misbruik te voorkomen en de site met advertenties te ondersteunen. We verkopen de contactgegevens of feedback die je inzendt niet."
           },
           {
-            "p": "Gegevens worden alleen door dienstverleners verwerkt waar dat nodig is: Google Sheets voor contactberichten en spelfeedback, Supabase voor spelstatistieken, inzendingen voor de ranglijst en de totalen van weergaven en likes van artikelen, Cloudflare voor hosting, Ahrefs en PostHog voor analyse, en Google voor analyse, toestemming en advertenties. Deze dienstverleners kunnen gegevens in andere landen verwerken onder hun eigen privacyvoorwaarden."
+            "p": "Gegevens worden alleen door dienstverleners verwerkt waar dat nodig is: Google Sheets voor contactberichten, spelfeedback en de lijst voor vroege toegang tot Pro, Supabase voor spelstatistieken, inzendingen voor de ranglijst en de totalen van weergaven en likes van artikelen, Cloudflare voor hosting, Ahrefs en PostHog voor analyse, en Google voor analyse, toestemming en advertenties. Deze dienstverleners kunnen gegevens in andere landen verwerken onder hun eigen privacyvoorwaarden."
           },
           {
             "p": "Wanneer je een artikel opent of leuk vindt, slaat Supabase per artikel alleen een totaal aantal weergaven en een totaal aantal likes op, met het tijdstip van de laatste wijziging en zonder identificatie van de bezoeker."

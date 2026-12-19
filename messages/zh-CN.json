@@ -1482,7 +1482,12 @@
     },
     "proInterest": {
       "title": "Memory Chess Pro",
-      "body": "更深入的统计、跨设备同步、无广告。尚未开发。想在上线时收到一封邮件吗？",
+      "benefits": {
+        "stats": "更深入的统计",
+        "sync": "跨设备同步",
+        "adFree": "无广告"
+      },
+      "soon": "尚未开发。想在上线时收到一封邮件吗？",
       "button": "上线时给我发邮件",
       "noted": "已记录",
       "thanks": "谢谢。你已在名单上。Pro 上线时我们会给你发一次邮件。",
@@ -1782,7 +1787,7 @@
     "navReady": "{label}，今日每日棋局已就绪",
     "cardTitle": "今日每日棋局已就绪",
     "cardSetting": "{pieceCount} 子，记忆时间 {seconds} 秒。",
-    "cardNote": "今天所有人玩同一局，你只有一次机会。",
+    "cardRule": "仅限一次",
     "play": "开始今日棋局",
     "tomorrowTitle": "明日棋局",
     "tomorrowOpens": "{timeLeft}后开放。",

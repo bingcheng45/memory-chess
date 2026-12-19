@@ -1482,7 +1482,12 @@
     },
     "proInterest": {
       "title": "Memory Chess Pro",
-      "body": "より詳しい統計、端末間の同期、広告なし。まだ作っていません。公開時にメールを 1 通受け取りますか?",
+      "benefits": {
+        "stats": "より詳しい統計",
+        "sync": "端末間の同期",
+        "adFree": "広告なし"
+      },
+      "soon": "まだ作っていません。公開時にメールを 1 通受け取りますか?",
       "button": "公開時にメールで知らせる",
       "noted": "記録しました",
       "thanks": "ありがとうございます。リストに登録しました。Pro の公開時に 1 回だけメールします。",
@@ -1782,7 +1787,7 @@
     "navReady": "{label}、今日のデイリー盤面をプレイできます",
     "cardTitle": "今日のデイリー盤面をプレイできます",
     "cardSetting": "{pieceCount}駒、記憶時間{seconds}秒。",
-    "cardNote": "今日は全員が同じ盤面に挑戦します。チャンスは1回です。",
+    "cardRule": "挑戦は1回",
     "play": "今日の盤面をプレイ",
     "tomorrowTitle": "明日の盤面",
     "tomorrowOpens": "{timeLeft}後に公開。",

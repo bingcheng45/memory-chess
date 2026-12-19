@@ -1482,7 +1482,12 @@
     },
     "proInterest": {
       "title": "Memory Chess Pro",
-      "body": "Thống kê chuyên sâu hơn, đồng bộ giữa các thiết bị, không quảng cáo. Chưa được xây dựng. Bạn có muốn nhận một email khi ra mắt không?",
+      "benefits": {
+        "stats": "Thống kê chuyên sâu hơn",
+        "sync": "Đồng bộ giữa các thiết bị",
+        "adFree": "Không quảng cáo"
+      },
+      "soon": "Chưa được xây dựng. Bạn có muốn nhận một email khi ra mắt không?",
       "button": "Gửi email cho tôi khi ra mắt",
       "noted": "Đã ghi nhận",
       "thanks": "Cảm ơn bạn. Bạn đã có trong danh sách. Chúng tôi sẽ gửi email cho bạn một lần, khi Pro ra mắt.",
@@ -1782,7 +1787,7 @@
     "navReady": "{label}, bàn cờ hằng ngày hôm nay đã sẵn sàng",
     "cardTitle": "Bàn cờ hằng ngày hôm nay đã sẵn sàng",
     "cardSetting": "{pieceCount} quân và {seconds} giây để ghi nhớ.",
-    "cardNote": "Hôm nay mọi người cùng chơi một bàn cờ, và bạn có một lượt thử.",
+    "cardRule": "Một lượt",
     "play": "Chơi bàn cờ hôm nay",
     "tomorrowTitle": "Bàn cờ ngày mai",
     "tomorrowOpens": "Mở sau {timeLeft}.",

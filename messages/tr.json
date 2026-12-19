@@ -1482,7 +1482,12 @@
     },
     "proInterest": {
       "title": "Memory Chess Pro",
-      "body": "Daha ayrıntılı istatistikler, cihazlar arası senkronizasyon, reklamsız. Henüz yapılmadı. Açıldığında tek bir e-posta ister misiniz?",
+      "benefits": {
+        "stats": "Daha ayrıntılı istatistikler",
+        "sync": "Cihazlar arası senkronizasyon",
+        "adFree": "Reklamsız"
+      },
+      "soon": "Henüz yapılmadı. Açıldığında tek bir e-posta ister misiniz?",
       "button": "Açıldığında bana e-posta gönderin",
       "noted": "Not edildi",
       "thanks": "Teşekkürler. Listedesiniz. Pro açıldığında size bir kez e-posta göndereceğiz.",
@@ -1782,7 +1787,7 @@
     "navReady": "{label}, bugünün günlük tahtası hazır",
     "cardTitle": "Bugünün günlük tahtası hazır",
     "cardSetting": "{pieceCount} taş ve ezberlemek için {seconds} saniye.",
-    "cardNote": "Bugün herkes aynı tahtayı oynuyor ve tek bir deneme hakkın var.",
+    "cardRule": "Tek deneme",
     "play": "Bugünün tahtasını oyna",
     "tomorrowTitle": "Yarının tahtası",
     "tomorrowOpens": "{timeLeft} sonra açılır.",

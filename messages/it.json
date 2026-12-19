@@ -1482,7 +1482,12 @@
     },
     "proInterest": {
       "title": "Memory Chess Pro",
-      "body": "Statistiche più approfondite, sincronizzazione tra dispositivi, senza pubblicità. Non è ancora stato realizzato. Vuoi una sola email quando sarà disponibile?",
+      "benefits": {
+        "stats": "Statistiche più approfondite",
+        "sync": "Sincronizzazione tra dispositivi",
+        "adFree": "Senza pubblicità"
+      },
+      "soon": "Non è ancora stato realizzato. Vuoi una sola email quando sarà disponibile?",
       "button": "Scrivimi quando sarà disponibile",
       "noted": "Registrato",
       "thanks": "Grazie. Sei nella lista. Ti scriveremo una sola volta, quando Pro sarà disponibile.",
@@ -1782,7 +1787,7 @@
     "navReady": "{label}, la scacchiera del giorno è pronta",
     "cardTitle": "La scacchiera del giorno è pronta",
     "cardSetting": "{pieceCount, plural, one {# pezzo} many {# pezzi} other {# pezzi}} e {seconds, plural, one {# secondo} many {# secondi} other {# secondi}} per memorizzare.",
-    "cardNote": "Oggi tutti giocano la stessa scacchiera e hai un solo tentativo.",
+    "cardRule": "Un solo tentativo",
     "play": "Gioca la scacchiera di oggi",
     "tomorrowTitle": "Scacchiera di domani",
     "tomorrowOpens": "Si apre tra {timeLeft}.",

@@ -40,7 +40,10 @@ describe("the Pro interest row", () => {
 
   it("says plainly that Pro is not built, with one button and no field until pressed", () => {
     renderWithIntl(<DashboardProInterest rounds={10} />);
-    expect(row()?.textContent).toBe("Memory Chess ProDeeper stats, sync across devices, ad-free. Not built yet. Want one email when it opens?Email me when it opens");
+    expect(screen.getByRole("heading", { level: 2, name: "Memory Chess Pro" })).toBeInTheDocument();
+    expect(screen.getAllByRole("listitem").map((item) => item.textContent)).toEqual(["Deeper stats", "Sync across devices", "Ad-free"]);
+    expect(screen.getByText("Not built yet. Want one email when it opens?")).toBeInTheDocument();
+    expect(row()?.textContent).not.toMatch(/\$|€|price|per month/i);
     expect(screen.getAllByRole("button")).toHaveLength(1);
     expect(row()?.querySelector("input, a")).toBeNull();
   });

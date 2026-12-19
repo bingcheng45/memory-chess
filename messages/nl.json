@@ -1482,7 +1482,12 @@
     },
     "proInterest": {
       "title": "Memory Chess Pro",
-      "body": "Diepgaandere statistieken, synchronisatie tussen apparaten, zonder advertenties. Nog niet gebouwd. Wil je één e-mail zodra het opent?",
+      "benefits": {
+        "stats": "Diepgaandere statistieken",
+        "sync": "Synchronisatie tussen apparaten",
+        "adFree": "Zonder advertenties"
+      },
+      "soon": "Nog niet gebouwd. Wil je één e-mail zodra het opent?",
       "button": "Mail me zodra het opent",
       "noted": "Genoteerd",
       "thanks": "Bedankt. Je staat op de lijst. We mailen je één keer, zodra Pro opent.",
@@ -1782,7 +1787,7 @@
     "navReady": "{label}, het dagelijkse bord van vandaag staat klaar",
     "cardTitle": "Het dagelijkse bord van vandaag staat klaar",
     "cardSetting": "{pieceCount, plural, one {# stuk} other {# stukken}} en {seconds, plural, one {# seconde} other {# seconden}} om te onthouden.",
-    "cardNote": "Iedereen speelt vandaag hetzelfde bord, en je hebt één poging.",
+    "cardRule": "Eén poging",
     "play": "Speel het bord van vandaag",
     "tomorrowTitle": "Bord van morgen",
     "tomorrowOpens": "Opent over {timeLeft}.",

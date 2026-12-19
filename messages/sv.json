@@ -1482,7 +1482,12 @@
     },
     "proInterest": {
       "title": "Memory Chess Pro",
-      "body": "Djupare statistik, synkronisering mellan enheter, utan reklam. Inte byggt ännu. Vill du ha ett mejl när det öppnar?",
+      "benefits": {
+        "stats": "Djupare statistik",
+        "sync": "Synkronisering mellan enheter",
+        "adFree": "Utan reklam"
+      },
+      "soon": "Inte byggt ännu. Vill du ha ett mejl när det öppnar?",
       "button": "Mejla mig när det öppnar",
       "noted": "Noterat",
       "thanks": "Tack. Du står på listan. Vi mejlar dig en gång, när Pro öppnar.",
@@ -1782,7 +1787,7 @@
     "navReady": "{label}, dagens bräde är redo",
     "cardTitle": "Dagens bräde är redo",
     "cardSetting": "{pieceCount, plural, one {# pjäs} other {# pjäser}} och {seconds, plural, one {# sekund} other {# sekunder}} att memorera.",
-    "cardNote": "Alla spelar samma bräde i dag, och du får ett försök.",
+    "cardRule": "Ett försök",
     "play": "Spela dagens bräde",
     "tomorrowTitle": "Morgondagens bräde",
     "tomorrowOpens": "Öppnar om {timeLeft}.",

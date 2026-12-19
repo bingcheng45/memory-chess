@@ -1480,6 +1480,13 @@
       "cap": "Päiväkirjasi säilyttää kierros kierrokselta {cap, number} uusinta kierrostasi, joten jokainen uusi kierros korvaa nyt vanhimman. Yhteismäärät, putket ja ennätykset laskevat yhä jokaisen kierroksen.",
       "gotIt": "Selvä"
     },
+    "proInterest": {
+      "title": "Memory Chess Pro",
+      "body": "Tarkempia tilastoja, synkronointi laitteiden välillä, ei mainoksia. Ei vielä valmis. Kerro, jos haluaisit sen.",
+      "button": "Haluaisin tämän",
+      "noted": "Merkitty",
+      "thanks": "Kiitos. Tätä ei ole vielä tehty. Lasken nämä klikkaukset, jotta voimme päättää, rakennetaanko se."
+    },
     "need": {
       "rounds": "{count, plural, one {vielä # kierros} other {vielä # kierrosta}}",
       "days": "{count, plural, one {vielä # pelipäivä} other {vielä # pelipäivää}}",

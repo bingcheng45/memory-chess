@@ -1480,6 +1480,13 @@
       "cap": "Seu registro guarda rodada a rodada as suas {cap, number} rodadas mais recentes, então cada nova rodada agora substitui a mais antiga. Seus totais, sequências e recordes continuam contando todas as rodadas.",
       "gotIt": "Entendi"
     },
+    "proInterest": {
+      "title": "Memory Chess Pro",
+      "body": "Estatísticas mais detalhadas, sincronização entre dispositivos e sem anúncios. Ainda não existe. Conte para a gente se você teria interesse.",
+      "button": "Eu teria interesse",
+      "noted": "Anotado",
+      "thanks": "Agradecemos. Ainda não existe. Contamos esses cliques para decidir se vamos criar."
+    },
     "need": {
       "rounds": "{count, plural, one {mais # rodada} many {mais # rodadas} other {mais # rodadas}}",
       "days": "{count, plural, one {mais # dia de jogo} many {mais # dias de jogo} other {mais # dias de jogo}}",

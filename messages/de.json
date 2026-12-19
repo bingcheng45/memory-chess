@@ -1480,6 +1480,13 @@
       "cap": "Dein Verlauf speichert deine neuesten {cap, number} Runden einzeln, daher ersetzt jede neue Runde jetzt deine älteste. Deine Summen, Serien und Bestwerte zählen weiterhin jede Runde.",
       "gotIt": "Verstanden"
     },
+    "proInterest": {
+      "title": "Memory Chess Pro",
+      "body": "Tiefere Statistiken, Synchronisierung zwischen Geräten, ohne Werbung. Noch nicht gebaut. Sag uns, ob du das nutzen würdest.",
+      "button": "Das würde ich nutzen",
+      "noted": "Vermerkt",
+      "thanks": "Danke. Das gibt es noch nicht. Wir zählen diese Klicks, um zu entscheiden, ob wir es bauen."
+    },
     "need": {
       "rounds": "{count, plural, one {# weiteren Runde} other {# weiteren Runden}}",
       "days": "{count, plural, one {# weiteren Spieltag} other {# weiteren Spieltagen}}",

@@ -1480,6 +1480,13 @@
       "cap": "Hồ sơ của bạn lưu chi tiết từng ván cho {cap, number} ván mới nhất, vì vậy giờ mỗi ván mới sẽ thay thế ván cũ nhất. Tổng số, chuỗi và kỷ lục của bạn vẫn tính mọi ván.",
       "gotIt": "Đã hiểu"
     },
+    "proInterest": {
+      "title": "Memory Chess Pro",
+      "body": "Thống kê chuyên sâu hơn, đồng bộ giữa các thiết bị, không quảng cáo. Chưa được xây dựng. Hãy cho chúng tôi biết nếu bạn muốn có nó.",
+      "button": "Tôi muốn có",
+      "noted": "Đã ghi nhận",
+      "thanks": "Cảm ơn bạn. Tính năng này chưa được xây dựng. Chúng tôi đếm các lượt nhấp này để quyết định có xây dựng hay không."
+    },
     "need": {
       "rounds": "{count, plural, other {thêm # ván}}",
       "days": "{count, plural, other {thêm # ngày chơi}}",

@@ -56,6 +56,8 @@ const EVENTS: FunnelEvent[] = [
   { name: "reminder_set", params: { surface: "result" } },
   { name: "reminder_set", params: { surface: "dashboard" } },
   { name: "reminder_set", params: { surface: "daily" } },
+  { name: "pro_interest_view", params: { rounds_played: "10-24" } },
+  { name: "pro_interest_click", params: { rounds_played: "100+", surface: "dashboard" } },
   {
     name: "round_complete",
     params: { piece_count: 6, memorize_time: 10, correct_pieces: 5, accuracy: 83, round_source: "game_form", result_view: "overlay" },

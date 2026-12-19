@@ -4,6 +4,7 @@ import type { SearchOutcome } from "@/lib/seo/learn/search";
 import type { ShareNetwork } from "@/lib/shareIntents";
 import type { ResultView } from "@/lib/store/gameStore";
 import type { BeatId } from "@/lib/home/intro/introBeats";
+import type { ProRoundsBucket } from "@/lib/proInterest";
 import type { SupportAskPlacement, SupportDismissReason, SupportPlacement } from "@/lib/support";
 
 /** Where a round was started from. `link` is a round link that names no known source. */
@@ -232,7 +233,20 @@ export type FunnelEvent =
   | {
       name: "reminder_set";
       params: { surface: ReminderSurface };
+    }
+  /** The Pro interest row was at least half on screen in a visible tab, once per browser session. The denominator for `pro_interest_click`. */
+  | {
+      name: "pro_interest_view";
+      params: { rounds_played: ProRoundsBucket };
+    }
+  /** The player pressed "I'd want this" on the Pro interest row. Nothing is sold or collected; the click is the whole signal. */
+  | {
+      name: "pro_interest_click";
+      params: { rounds_played: ProRoundsBucket; surface: ProInterestSurface };
     };
+
+/** Where the Pro interest row sits. `surface`, never `source`, as above. */
+export type ProInterestSurface = "dashboard";
 
 /** Where a reminder button sits: under the result screen's tomorrow line, on the dashboard, or on /daily. */
 export type ReminderSurface = "result" | "dashboard" | "daily";

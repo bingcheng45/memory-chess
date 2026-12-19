@@ -1480,6 +1480,13 @@
       "cap": "Je verslag bewaart je nieuwste {cap, number} rondes ronde voor ronde, dus elke nieuwe ronde vervangt nu je oudste. Je totalen, reeksen en records tellen nog steeds elke ronde mee.",
       "gotIt": "Begrepen"
     },
+    "proInterest": {
+      "title": "Memory Chess Pro",
+      "body": "Diepgaandere statistieken, synchronisatie tussen apparaten, zonder advertenties. Nog niet gebouwd. Laat het ons weten als je dit zou willen.",
+      "button": "Dit zou ik willen",
+      "noted": "Genoteerd",
+      "thanks": "Bedankt. Dit is nog niet gebouwd. We tellen deze klikken om te beslissen of we het bouwen."
+    },
     "need": {
       "rounds": "{count, plural, one {nog # ronde} other {nog # rondes}}",
       "days": "{count, plural, one {nog # speeldag} other {nog # speeldagen}}",

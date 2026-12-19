@@ -11,6 +11,8 @@ import type { SquareOutcome } from "@/lib/lab/record";
 import { CommunityInvite } from "@/components/community/CommunityLink";
 import { DailyJoinForm } from "./DailyJoinForm";
 import { DailyOpenCard, HiddenBoard } from "./DailyOpenCard";
+import { trackEvent } from "@/lib/analytics/events";
+import { DAILY_PROMPT_ENABLED } from "@/lib/daily/dailyPrompt";
 
 type Translate = ReturnType<typeof useTranslations<"daily.page">>;
 
@@ -30,6 +32,7 @@ export function DailyCard({ board, setting, joined, standing, onJoined, justPlay
   const t = useTranslations("daily.page");
   const prompting = justPlayed && board?.status === "played" && !joined && board.round.correct > 0;
   const card = useJoinPrompt(prompting);
+  const comesBack = useComeBack(justPlayed && board?.status === "played");
   if (board?.status === "played") {
     return (
       <section ref={card} className="daily-card" aria-labelledby="daily-card-title" data-state={joined ? "joined" : "played"} data-just-played={prompting || undefined}>
@@ -40,6 +43,7 @@ export function DailyCard({ board, setting, joined, standing, onJoined, justPlay
           </p>
         )}
         {joined ? <Joined t={t} standing={standing} /> : <DailyJoinForm round={board.round} onJoined={onJoined} />}
+        {comesBack && <ComeBack />}
       </section>
     );
   }
@@ -64,6 +68,20 @@ function useJoinPrompt(prompting: boolean) {
     card.current.querySelector<HTMLInputElement>("input")?.focus({ preventScroll: true });
   }, [prompting]);
   return card;
+}
+
+/** Straight after today's round, the card asks the player back for tomorrow's board (experiment E2). Counted once. */
+function useComeBack(justPlayedToday: boolean): boolean {
+  const comesBack = DAILY_PROMPT_ENABLED && justPlayedToday;
+  useEffect(() => {
+    if (comesBack) trackEvent({ name: "daily_come_back_shown", params: {} });
+  }, [comesBack]);
+  return comesBack;
+}
+
+function ComeBack() {
+  const t = useTranslations("dailyPrompt");
+  return <p className="daily-note daily-come-back">{t("comeBack")}</p>;
 }
 
 function tally(squares: string): Record<SquareOutcome, number> {

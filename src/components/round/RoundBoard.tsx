@@ -1,11 +1,13 @@
 "use client";
 
-import { memo, useEffect, useRef, useState, type KeyboardEvent } from "react";
+import { memo, useCallback, useEffect, useRef, useState, type KeyboardEvent, type MouseEvent } from "react";
 import { useTranslations } from "next-intl";
 import { BOARD_SQUARES, type SquareName } from "@/lib/game/board";
+import { inputDevice, trackEvent } from "@/lib/analytics/events";
 import {
   isDarkSquare,
   PIECE_TYPE_ORDER,
+  placementMethod,
   remainingOf,
   scoredSquare,
   type BoardAction,
@@ -18,6 +20,7 @@ import {
 import type { PieceColor } from "@/types/chess";
 import { BoardFigure, PieceImage, usePieceName } from "./BoardFigure";
 import { usePieceDrag, type DragSource } from "./usePieceDrag";
+import { TAP_TO_PLACE_ENABLED } from "./tapToPlace";
 import "./round.css";
 
 /** Where a round's words come from: the homepage calibration (English only) or the game (every locale). */
@@ -57,6 +60,18 @@ function squareView(state: RoundState, square: SquareName, lens: ScoredLens): Sq
   }
 }
 
+/** The board's dispatch, which also reports each piece that reaches the board and how it got there. */
+function useReportedDispatch(state: RoundState, dispatch: (action: BoardAction) => void): (action: BoardAction) => void {
+  return useCallback(
+    (action: BoardAction) => {
+      const method = placementMethod(state, action);
+      dispatch(action);
+      if (method) trackEvent({ name: "piece_place", params: { method, device: inputDevice() } });
+    },
+    [state, dispatch],
+  );
+}
+
 interface RoundBoardProps {
   readonly state: RoundState;
   readonly dispatch: (action: BoardAction) => void;
@@ -68,8 +83,9 @@ interface RoundBoardProps {
 }
 
 // Memoized: the round's clock ticks every frame, and the board changes only with the round.
-export const RoundBoard = memo(function RoundBoard({ state, dispatch, copy, lens = "overlay", label }: RoundBoardProps) {
+export const RoundBoard = memo(function RoundBoard({ state, dispatch: send, copy, lens = "overlay", label }: RoundBoardProps) {
   const t = useTranslations(copy);
+  const dispatch = useReportedDispatch(state, send);
   const pieceName = usePieceName();
   const [focusIndex, setFocusIndex] = useState(0);
   const cells = useRef<(HTMLButtonElement | null)[]>([]);
@@ -183,8 +199,10 @@ function useNoticeVisible(refused: Refusal | null): boolean {
   return refused !== null && expired !== refused;
 }
 
-export const RoundPalette = memo(function RoundPalette({ state, dispatch, copy }: RoundPaletteProps) {
+export const RoundPalette = memo(function RoundPalette({ state, dispatch: send, copy }: RoundPaletteProps) {
   const t = useTranslations(copy);
+  const dispatch = useReportedDispatch(state, send);
+  const selectReported = useRef<number | null>(null);
   const pieceName = usePieceName();
   const live = state.phase === "rebuild";
   const selected = live ? state.selected : null;
@@ -203,6 +221,15 @@ export const RoundPalette = memo(function RoundPalette({ state, dispatch, copy }
     },
   });
 
+  // A keyboard press arrives as a click with no detail, and selects even with tap to place off.
+  const select = (event: MouseEvent<HTMLButtonElement>, piece: LabPiece) => {
+    if (!TAP_TO_PLACE_ENABLED && event.detail > 0) return;
+    dispatch({ type: "select", piece });
+    if (!live || selected || selectReported.current === state.log.startedAt) return;
+    selectReported.current = state.log.startedAt;
+    trackEvent({ name: "tap_to_place_select", params: { device: inputDevice() } });
+  };
+
   return (
     <div className="lab-palette" role="toolbar" aria-label={t("paletteLabel")}>
       {PALETTE.map((piece) => {
@@ -215,7 +242,7 @@ export const RoundPalette = memo(function RoundPalette({ state, dispatch, copy }
             data-used-up={live && left <= 0 ? "" : undefined}
             aria-pressed={selected?.color === piece.color && selected.type === piece.type}
             aria-label={live ? t("paletteItem", { piece: pieceName(piece), count: left }) : pieceName(piece)}
-            onClick={() => dispatch({ type: "select", piece })}
+            onClick={(event) => select(event, piece)}
             {...(live ? drag.bind({ kind: "palette", piece }) : undefined)}
           >
             <PieceImage piece={piece} />

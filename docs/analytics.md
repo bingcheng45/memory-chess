@@ -49,6 +49,8 @@ they key their data by the raw page address, which the scrubber can't fully clea
 | `reminder_set` | `surface` (`result`, `dashboard`, `daily`) | The daily board's calendar reminder was downloaded. |
 | `pro_interest_view` | `rounds_played` (`10-24`, `25-99`, `100+`) | The dashboard's Pro interest row (shown from 10 rounds) was half on screen in a visible tab, once per browser session. Denominator for the click. |
 | `pro_interest_click` | `rounds_played`, `surface` (`dashboard`) | "I'd want this" was pressed. Nothing is sold or collected. `surface`, not `source`, because GA4 reads `source` as traffic source. Experiment E4. |
+| `piece_place` | `method` (`tap`, `drag`), `device` (`touch`, `pointer`) | A piece reached the board during a rebuild, game or homepage calibration. `tap` is a tap or keyboard press on a square with a palette piece selected; `drag` is a palette piece dropped on a square or a placed piece dragged to another. A tap or drag that lifts a piece, a refused drop and a drop on the same piece send nothing. `device` is the device's main pointer (`(pointer: coarse)`), not the input used. Never the piece or the square. Experiment E6. |
+| `tap_to_place_select` | `device` | The first palette piece selected in a round, at most once per round. Experiment E6. |
 | `lab_section_view` | none | The lab section (§06) scrolled into view. |
 | `lab_panel_action` | `panel`, `action` | A lab panel's link or control was used. |
 | `lab_export` / `lab_import` / `lab_backup_interest` | counts only | The lab record was downloaded, imported, or cross-device backup was asked for. |

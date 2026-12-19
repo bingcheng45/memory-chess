@@ -146,3 +146,32 @@ Baselines were read on 2026-12-19 from GA4 (property 483086308), PostHog (projec
 - Result:
 
 <!-- E5 ends -->
+
+<!-- E6 starts -->
+### E6. Tap to place
+- Status: planned
+- Principle served: 2 (retention), and 1 indirectly. Players on small screens grab or drop the wrong piece. A round that feels clumsy on a phone is one fewer round played.
+- What already existed: tap to place shipped long before this entry. A tap on a palette piece selects it (`aria-pressed`, accent ring), a tap on a square places it, a tap on an occupied square with another piece selected replaces it through the same `put` rule as a drop, the selection stays for the next square, and a second tap on the piece deselects it. A touch drag already rode its ghost above the finger and outlined the square under the ghost. So this entry cannot test "tap versus no tap": there is no baseline without tap.
+- What this changes: (1) the touch drag ghost rides 1.15 square heights above the finger instead of 0.75 (about 47px instead of 31px on a 375px phone, where squares are 41px), so the finger covers neither the piece nor its target; mouse drag is unchanged. (2) The /game palette rows are 44px tall instead of 40px (`--controls-h` 84px to 92px). The board does not shrink on 375x812 or 375x667, where it is width-bound. (3) Placement is measured for the first time: how each piece reached the board, and whether a round used tap at all.
+- Hypothesis: If the dragged piece clears the finger and the palette targets are 44px tall, then mobile mean accuracy on 4 to 6 piece rounds moves from 60.3% to 61.5% or more, closing most of the 1.7-point gap to desktop, because fewer pieces land on the wrong square or come from the wrong palette button.
+- Metric and source: PostHog `round_complete`, `$device_type` Mobile versus Desktop, `piece_count` 4 to 6, mean `accuracy` pooled over the three counts, China and Singapore-iOS-Safari excluded. Medians are no use here: at 4 to 6 pieces accuracy moves in 17 to 25 point steps, so the median sat at exactly 75, 60 and 50 on both devices. Baseline, 28 days to 2026-12-18:
+
+  | Pieces | Mobile rounds | Mobile mean | Desktop rounds | Desktop mean |
+  | --- | --- | --- | --- | --- |
+  | 4 | 893 | 65.8 | 1,074 | 69.4 |
+  | 5 | 849 | 62.8 | 839 | 62.9 |
+  | 6 | 1,105 | 53.8 | 1,216 | 54.8 |
+  | Pooled | 2,847 | 60.3 | 3,129 | 62.0 |
+
+  Guardrail, same source: mobile `round_complete` per `round_start` is 4,058 / 4,430 = 91.6% (desktop 89.7%); people finishing over people starting is 375 / 438 = 85.6%. Mobile players already finish more often than desktop players, so completion is not where the problem shows; it is watched only so the change cannot hurt it.
+  Diagnostic, new: `piece_place` split by `method` on `device` touch (share of tap placements), and `tap_to_place_select` per mobile `round_start` (share of rounds that used tap). No baseline exists; the first two weeks set it.
+- Pass: pooled mobile mean >= 61.5 and the desktop gap <= 0.8 points, with mobile completion >= 90.5%.   Fail: pooled mobile mean <= 59.5 or mobile completion < 89.5%.   Minimum sample: 2,500 mobile 4 to 6 piece rounds in the window (about 25 days at today's rate). Between the lines is not a pass: extend once by the same length. The standard error of the pooled mean is about 0.5 points, so a pass needs a move of more than two of them; anything smaller is noise.
+- Live from: deploy date, fill in   Check back: early read 14 days after deploy (direction and the tap share only, decides nothing), decision 28 days after deploy.
+- Decision, pass: make tap the taught way on phones. A first-time mobile player (no round on this device) sees the palette's first piece preselected, or a one-line hint under the palette, in all 24 locales, as its own entry. Then build the two-step tray (pick a colour, then a piece, with bigger buttons) as a separate entry if `piece_place` still shows most mobile placements as drags.
+- Decision, fail: set `TOUCH_LIFT` in `src/components/round/usePieceDrag.tsx` back to 0.75 and `--controls-h` in `src/components/game/game-lab.css` back to 84px. Flip `TAP_TO_PLACE_ENABLED` in `src/components/round/tapToPlace.ts` to false only if `piece_place` shows tap under 10% of touch placements, since a tap path almost nobody uses is clutter; with it off, a tap on a palette piece no longer selects it, and keyboard selection still works. Tap predates the baseline, so a fail on accuracy is not by itself evidence against tap.
+- Tracking added: `piece_place` {`method`: `tap` | `drag`, `device`: `touch` | `pointer`} on each piece that reaches the board, and `tap_to_place_select` {`device`} at most once per round. Both go through `trackEvent` to GA4 and PostHog and carry no piece or square. Documented in `docs/analytics.md`. `round_complete` is unchanged.
+- Safari and storage note: none of these metrics needs a return visit, so Safari clearing `localStorage` does not bias them. `$device_type` comes from the user agent, not from storage. The only effect is that one person counts as several anonymous devices, which does not matter for per-round means.
+- Not built: the two-step tray (colour first, then piece). It is the follow-up named under the pass decision.
+- Result: filled in on the check-back date.
+
+<!-- E6 ends -->

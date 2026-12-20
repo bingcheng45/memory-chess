@@ -14,6 +14,7 @@
       "dashboard": "Oversigt",
       "menu": "Menu",
       "site": "Websted",
+      "darkMode": "Mørk tilstand",
       "streakChip": "Dag {count}",
       "streakChipLabel": "Dag {count} i din stime{forgiven, plural, =0 {} one {, # misset dag tilgivet} other {, # missede dage tilgivet}}. Åbn dit dashboard.",
       "streakEndsTodayChip": "Dag {count}, slutter i dag",

@@ -7,6 +7,12 @@
   padding-bottom: 32px;
 }
 
+/* The warning and purple marks are text and fills on the page, so the dark theme takes lighter tints of them. */
+:root[data-theme="dark"] .lab-paper main.daily-main { --daily-w: #e2bd72; --daily-x: #b79af0; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .lab-paper main.daily-main { --daily-w: #e2bd72; --daily-x: #b79af0; }
+}
+
 .lab-paper .daily-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 32px; margin-bottom: 32px; }
 .lab-paper .daily-head > div { max-width: 760px; }
 .lab-paper .daily-fig { min-height: 1.4em; margin-bottom: 8px; font: 600 14px/1.4 var(--lp-ui); color: var(--lp-accent); }

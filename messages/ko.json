@@ -14,6 +14,7 @@
       "dashboard": "대시보드",
       "menu": "메뉴",
       "site": "사이트",
+      "darkMode": "다크 모드",
       "streakChip": "{count}일째",
       "streakChipLabel": "연속 기록 {count}일째{forgiven, plural, =0 {} other {, 놓친 #일 면제}}. 대시보드 열기.",
       "streakEndsTodayChip": "{count}일째, 오늘 끊김",

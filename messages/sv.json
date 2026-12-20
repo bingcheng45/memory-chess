@@ -14,6 +14,7 @@
       "dashboard": "Översikt",
       "menu": "Meny",
       "site": "Webbplats",
+      "darkMode": "Mörkt läge",
       "streakChip": "Dag {count}",
       "streakChipLabel": "Dag {count} i din svit{forgiven, plural, =0 {} one {, # missad dag förlåten} other {, # missade dagar förlåtna}}. Öppna din översikt.",
       "streakEndsTodayChip": "Dag {count}, slutar i dag",

@@ -14,6 +14,7 @@
       "dashboard": "Koontinäyttö",
       "menu": "Valikko",
       "site": "Sivusto",
+      "darkMode": "Tumma tila",
       "streakChip": "Päivä {count}",
       "streakChipLabel": "Putkesi päivä {count}{forgiven, plural, =0 {} one {, # väliin jäänyt päivä annettu anteeksi} other {, # väliin jäänyttä päivää annettu anteeksi}}. Avaa koontinäyttö.",
       "streakEndsTodayChip": "Päivä {count}, päättyy tänään",

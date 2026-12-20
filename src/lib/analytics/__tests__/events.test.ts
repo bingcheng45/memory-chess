@@ -84,6 +84,8 @@ const EVENTS: FunnelEvent[] = [
       board_type: "daily",
     },
   },
+  { name: "theme_change", params: { from: "light", to: "dark", theme_source: "manual" } },
+  { name: "theme_view", params: { theme: "dark", theme_source: "system", system_theme: "dark" } },
 ];
 
 afterEach(() => {

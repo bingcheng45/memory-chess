@@ -14,6 +14,7 @@
       "dashboard": "Статистика",
       "menu": "Меню",
       "site": "Сайт",
+      "darkMode": "Тёмная тема",
       "streakChip": "День {count}",
       "streakChipLabel": "День {count} вашей серии{forgiven, plural, =0 {} one {, # пропущенный день прощён} few {, # пропущенных дня прощены} many {, # пропущенных дней прощены} other {, # пропущенного дня прощены}}. Открыть панель.",
       "streakEndsTodayChip": "День {count}, сегодня прервётся",

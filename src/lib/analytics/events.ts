@@ -280,7 +280,20 @@ export type FunnelEvent =
   | {
       name: "tap_to_place_select";
       params: { device: InputDevice };
+    }
+  /** The visitor switched theme with the header toggle. Only a manual choice sends it; a system change does not. */
+  | {
+      name: "theme_change";
+      params: { from: ThemeName; to: ThemeName; theme_source: "manual" };
+    }
+  /** Once per session: the theme on screen, whether the visitor chose it, and what their system prefers. */
+  | {
+      name: "theme_view";
+      params: { theme: ThemeName; theme_source: ThemeSourceName; system_theme: ThemeName };
     };
+
+export type ThemeName = "light" | "dark";
+export type ThemeSourceName = "system" | "manual";
 
 /** The device's main pointer: a finger on a touch screen, or a mouse or trackpad. Never the device itself. */
 export type InputDevice = "touch" | "pointer";

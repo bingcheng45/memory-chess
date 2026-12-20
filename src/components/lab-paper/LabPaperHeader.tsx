@@ -7,6 +7,7 @@ import LanguageSettings from "@/components/ui/LanguageSettings";
 import SiteLink from "@/components/ui/SiteLink";
 import { useDailyState } from "@/hooks/useDailyState";
 import { HeaderStreakChip } from "./HeaderStreakChip";
+import { ThemeToggle } from "./ThemeToggle";
 import "./lab-paper.css";
 import "./lab-header-fit.css";
 
@@ -186,6 +187,7 @@ export function LabPaperHeader({ sections, playLabel, tools, showPlay = true }: 
           </nav>
           <div className="lab-header-tools">
             <LanguageSettings appearance="paper" className="lab-lang" />
+            <ThemeToggle />
             <HeaderStreakChip />
             {tools}
             {showPlay && (
@@ -242,6 +244,7 @@ export function LabPaperHeader({ sections, playLabel, tools, showPlay = true }: 
           </div>
           <div className="lab-menu-tools">
             <LanguageSettings appearance="paper" />
+            <ThemeToggle showLabel />
           </div>
         </nav>
       </div>

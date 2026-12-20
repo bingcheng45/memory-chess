@@ -20,6 +20,62 @@
   color-scheme: light;
   background-color: var(--lp-paper);
 }
+/*
+  Dark theme, the Night Study palette (docs/design/brand-directions/night-study.md): grey layers instead of pure
+  black, softened white text and peach as the one brand colour. It applies when the visitor chose dark with the
+  header toggle (data-theme="dark"), or when they chose nothing and the system is dark. The second block repeats
+  the first because CSS cannot share a declaration list between a selector and a media query.
+  The board and its marks (--lp-sq-*, --lp-mk-*) keep their light values on purpose: the board is the one lit object
+  on the page and its marks are tuned to those squares. Only the tints derived from --lp-correct and --lp-wrong are
+  pinned, so they stay the colour they were drawn with.
+*/
+:root[data-theme="dark"]:has(.lab-paper) {
+  --lp-paper: #111214; --lp-surface: #1a1d20; --lp-surface-2: #23272b;
+  --lp-ink: #ebe9e4; --lp-ink-2: #b9bcc1; --lp-muted: #959aa1;
+  --lp-line: #2c3036; --lp-line-strong: #666d76; --lp-grid: rgba(245, 169, 127, 0.06);
+  --lp-accent: #f5a97f; --lp-accent-hover: #f8bb98; --lp-accent-soft: #33261c; --lp-on-accent: #1f140d;
+  --lp-wordmark: #f5a97f;
+  --lp-correct: #86c79f; --lp-correct-soft: #1c2a22; --lp-wrong: #ee9090; --lp-wrong-soft: #3a2224;
+  --lp-mark-correct: color-mix(in srgb, #0f7a55 26%, transparent);
+  --lp-mark-wrong: color-mix(in srgb, #c63f12 30%, transparent);
+  --lp-pop-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+  --lp-scrim: rgba(0, 0, 0, 0.62);
+  --background: 220 9% 7%; --foreground: 40 12% 91%;
+  --card: 210 10% 11%; --card-foreground: 40 12% 91%;
+  --popover: 210 10% 11%; --popover-foreground: 40 12% 91%;
+  --primary: 22 88% 74%; --primary-foreground: 24 40% 9%;
+  --secondary: 210 9% 15%; --secondary-foreground: 40 12% 91%;
+  --muted: 210 9% 15%; --muted-foreground: 220 5% 60%;
+  --accent: 210 9% 15%; --accent-foreground: 40 12% 91%;
+  --destructive: 0 70% 66%; --destructive-foreground: 24 40% 9%;
+  --border: 214 9% 19%; --input: 214 9% 19%; --ring: 22 88% 74%;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]):has(.lab-paper) {
+    --lp-paper: #111214; --lp-surface: #1a1d20; --lp-surface-2: #23272b;
+    --lp-ink: #ebe9e4; --lp-ink-2: #b9bcc1; --lp-muted: #959aa1;
+    --lp-line: #2c3036; --lp-line-strong: #666d76; --lp-grid: rgba(245, 169, 127, 0.06);
+    --lp-accent: #f5a97f; --lp-accent-hover: #f8bb98; --lp-accent-soft: #33261c; --lp-on-accent: #1f140d;
+    --lp-wordmark: #f5a97f;
+    --lp-correct: #86c79f; --lp-correct-soft: #1c2a22; --lp-wrong: #ee9090; --lp-wrong-soft: #3a2224;
+    --lp-mark-correct: color-mix(in srgb, #0f7a55 26%, transparent);
+    --lp-mark-wrong: color-mix(in srgb, #c63f12 30%, transparent);
+    --lp-pop-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+    --lp-scrim: rgba(0, 0, 0, 0.62);
+    --background: 220 9% 7%; --foreground: 40 12% 91%;
+    --card: 210 10% 11%; --card-foreground: 40 12% 91%;
+    --popover: 210 10% 11%; --popover-foreground: 40 12% 91%;
+    --primary: 22 88% 74%; --primary-foreground: 24 40% 9%;
+    --secondary: 210 9% 15%; --secondary-foreground: 40 12% 91%;
+    --muted: 210 9% 15%; --muted-foreground: 220 5% 60%;
+    --accent: 210 9% 15%; --accent-foreground: 40 12% 91%;
+    --destructive: 0 70% 66%; --destructive-foreground: 24 40% 9%;
+    --border: 214 9% 19%; --input: 214 9% 19%; --ring: 22 88% 74%;
+    color-scheme: dark;
+  }
+}
+
 /* globals.css gives html and body overflow-x: hidden, which turns body into a scroll container that never
    scrolls, so position: sticky never engages. clip on the root keeps sticky working but makes iOS Safari jitter
    the sticky header while scrolling, so the root stays visible and each .lab-paper block clips its own overflow. */
@@ -102,6 +158,19 @@ html:has(.lab-paper) body { background-color: var(--lp-paper); }
 .lab-paper .lab-play-short { display: none; }
 .lab-paper .lab-streak-short { display: none; }
 .lab-paper .lab-streak-chip .lab-daily-dot { top: -2px; right: -2px; box-shadow: 0 0 0 2px var(--lp-paper); }
+/* The theme toggle shows the theme it switches to: a moon on a light page, a sun on a dark one. The header row drops it where it drops the nav and language picker (below); the menu panel then carries it. */
+.lab-paper .lab-theme-toggle { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; padding: 0; border: 0; border-radius: var(--lp-r-sm); background: none; color: var(--lp-ink-2); cursor: pointer; transition: color 0.15s, background-color 0.15s; }
+.lab-paper .lab-theme-toggle:hover { color: var(--lp-ink); background: var(--lp-surface-2); }
+.lab-paper .lab-theme-toggle svg { width: 18px; height: 18px; }
+.lab-paper .lab-theme-toggle-labelled[aria-pressed="true"] { color: var(--lp-accent); }
+.lab-paper .lab-theme-toggle-labelled { width: auto; gap: 8px; padding: 0 10px; font: 500 15px/1 var(--lp-ui); white-space: nowrap; }
+.lab-paper .lab-theme-sun { display: none; }
+:root[data-theme="dark"] .lab-paper .lab-theme-sun { display: block; }
+:root[data-theme="dark"] .lab-paper .lab-theme-moon { display: none; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .lab-paper .lab-theme-sun { display: block; }
+  :root:not([data-theme="light"]) .lab-paper .lab-theme-moon { display: none; }
+}
 .lab-paper .lab-menu-btn { display: none; }
 .lab-paper .lab-menu { padding: 16px 0 24px; border-top: 1px solid var(--lp-line); max-height: calc(100vh - var(--lp-header-h)); overflow-y: auto; }
 .lab-paper .lab-menu-cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
@@ -114,7 +183,7 @@ html:has(.lab-paper) body { background-color: var(--lp-paper); }
 /* Above phones, each locale's long label, About link and nav fold at the widths in lab-header-fit.css. */
 .lab-paper .lab-menu-icon { display: none; }
 @media (max-width: 480px) {
-  .lab-paper .lab-nav, .lab-paper .lab-header-tools .lab-lang { display: none; }
+  .lab-paper .lab-nav, .lab-paper .lab-header-tools .lab-lang, .lab-paper .lab-header-tools .lab-theme-toggle { display: none; }
   .lab-paper .lab-menu-btn { display: inline-flex; }
   .lab-paper .lab-play-long { display: none; }
   .lab-paper .lab-play-short { display: inline; }
@@ -149,6 +218,7 @@ html:has(.lab-paper) body { background-color: var(--lp-paper); }
 .lab-paper .lab-awards { display: grid; gap: 12px; }
 .lab-paper .lab-foot-base { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--lp-line); font: 400 14px/1.4 var(--lp-ui); color: var(--lp-muted); }
 .lab-paper .lab-foot-social a { display: inline-flex; padding: 8px; color: var(--lp-ink-2); }
+.lab-paper .lab-foot-social { display: flex; align-items: center; gap: 8px; }
 .lab-paper .lab-community { margin: 16px 0 0; max-width: 90ch; font: 400 14px/1.55 var(--lp-body); color: var(--lp-muted); }
 .lab-paper .lab-community-off { padding: 0; border: 0; background: none; font: inherit; color: inherit; text-decoration: underline; cursor: pointer; }
 .lab-paper .lab-community-off:hover { color: var(--lp-ink); }

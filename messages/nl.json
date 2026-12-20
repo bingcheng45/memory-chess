@@ -14,6 +14,7 @@
       "dashboard": "Dashboard",
       "menu": "Menu",
       "site": "Site",
+      "darkMode": "Donkere modus",
       "streakChip": "Dag {count}",
       "streakChipLabel": "Dag {count} van je reeks{forgiven, plural, =0 {} one {, # gemiste dag vergeven} other {, # gemiste dagen vergeven}}. Open je dashboard.",
       "streakEndsTodayChip": "Dag {count}, eindigt vandaag",

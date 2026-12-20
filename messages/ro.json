@@ -14,6 +14,7 @@
       "dashboard": "Tablou de bord",
       "menu": "Meniu",
       "site": "Site",
+      "darkMode": "Mod întunecat",
       "streakChip": "Ziua {count}",
       "streakChipLabel": "Ziua {count} din seria ta{forgiven, plural, =0 {} one {, # zi ratată iertată} few {, # zile ratate iertate} other {, # de zile ratate iertate}}. Deschide panoul.",
       "streakEndsTodayChip": "Ziua {count}, se termină azi",

@@ -8,6 +8,7 @@ import { SupportLink } from "@/components/community/SupportLink";
 import { SUPPORT } from "@/lib/support";
 import SiteLink from "@/components/ui/SiteLink";
 import { LAB_PAPER_CLASS } from "./shell";
+import { ThemeToggle } from "./ThemeToggle";
 
 /**
  * The site footer on a Lab Paper route: the same links and awards as the dark footer, on paper. It carries its own
@@ -55,6 +56,7 @@ export function LabPaperFooter() {
           <div className="lab-foot-base">
             <p>{t("footer.copyright", { year: currentYear })}</p>
             <div className="lab-foot-social">
+              <ThemeToggle showLabel />
               <a href={X_URL} target="_blank" rel="noopener noreferrer" aria-label={t("footer.followOnX")}>
                 <XIcon />
               </a>

@@ -45,6 +45,38 @@ export interface ChangelogTable {
 
 export const CHANGELOG_ENTRIES: readonly ChangelogEntry[] = [
   {
+    version: "2.1.0",
+    publishedAt: "2026-12-20T23:00:00.000+08:00",
+    title: "Dark mode, and easier play on touch screens",
+    summary:
+      "Memory Chess now comes in dark mode, across the whole site. Placing pieces on a touch screen is easier, and today's daily board is never far away.",
+    groups: [
+      {
+        title: "Dark mode",
+        changes: [
+          "Play late into the evening in dark mode. Tap the moon at the top of the page, or find it in the menu and at the bottom of the site on smaller screens.",
+          "Memory Chess follows your device setting until you pick a look, then remembers your choice.",
+          "The chess board stays light in both modes, so every piece is clear to read.",
+        ],
+      },
+      {
+        title: "Play",
+        changes: [
+          "See the square you are aiming for. On touch screens, the piece you drag now rides higher above your finger, and the rows of pieces you pick from are taller and easier to tap.",
+          "Go straight to today's daily board when a round ends. You will see the offer at most once a day.",
+          "Enjoy quicker responses when you tap through to the next screen, and a lighter home page and 45-board intro.",
+        ],
+      },
+      {
+        title: "Dashboard",
+        changes: [
+          "Size up today's daily board at a glance, with a picture of the hidden board, the piece count, your study time and your one try. The Pro card now sits right beside it.",
+          "Once you have played 10 rounds, you can leave your email on the Pro card for early access.",
+        ],
+      },
+    ],
+  },
+  {
     version: "2.0.6",
     publishedAt: "2026-12-18T00:00:00.000+08:00",
     title: "Books to train with, and a way to support the game",

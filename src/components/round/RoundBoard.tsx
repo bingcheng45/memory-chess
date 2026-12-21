@@ -3,7 +3,8 @@
 import { memo, useCallback, useEffect, useRef, useState, type KeyboardEvent, type MouseEvent } from "react";
 import { useTranslations } from "next-intl";
 import { BOARD_SQUARES, type SquareName } from "@/lib/game/board";
-import { inputDevice, trackEvent } from "@/lib/analytics/events";
+import { inputDevice, trackEvent, type FunnelEvent } from "@/lib/analytics/events";
+import { afterNextPaint } from "@/lib/utils/afterNextPaint";
 import {
   isDarkSquare,
   PIECE_TYPE_ORDER,
@@ -60,13 +61,21 @@ function squareView(state: RoundState, square: SquareName, lens: ScoredLens): Sq
   }
 }
 
+/**
+ * Sends a tap's event once the tap has painted. GA4 and PostHog take about half of a cell tap's main-thread time, and
+ * nothing on screen waits for them.
+ */
+function trackAfterPaint(event: FunnelEvent): void {
+  afterNextPaint(() => trackEvent(event));
+}
+
 /** The board's dispatch, which also reports each piece that reaches the board and how it got there. */
 function useReportedDispatch(state: RoundState, dispatch: (action: BoardAction) => void): (action: BoardAction) => void {
   return useCallback(
     (action: BoardAction) => {
       const method = placementMethod(state, action);
       dispatch(action);
-      if (method) trackEvent({ name: "piece_place", params: { method, device: inputDevice() } });
+      if (method) trackAfterPaint({ name: "piece_place", params: { method, device: inputDevice() } });
     },
     [state, dispatch],
   );
@@ -227,7 +236,7 @@ export const RoundPalette = memo(function RoundPalette({ state, dispatch: send, 
     dispatch({ type: "select", piece });
     if (!live || selected || selectReported.current === state.log.startedAt) return;
     selectReported.current = state.log.startedAt;
-    trackEvent({ name: "tap_to_place_select", params: { device: inputDevice() } });
+    trackAfterPaint({ name: "tap_to_place_select", params: { device: inputDevice() } });
   };
 
   return (

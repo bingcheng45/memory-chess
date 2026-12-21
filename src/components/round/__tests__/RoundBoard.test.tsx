@@ -483,11 +483,36 @@ describe("the scored board", () => {
   });
 });
 
+describe("a tapped placement", () => {
+  afterEach(() => jest.restoreAllMocks());
+
+  it("puts the selected piece on the square and stamps it with the moment of the tap", () => {
+    const reducer = jest.fn(roundReducer);
+    function Watched() {
+      const [state, dispatch] = useReducer(reducer, rebuilding({ type: "select", piece: { color: "white", type: "rook" } }));
+      return <RoundBoard state={state} dispatch={dispatch} copy="game.round" />;
+    }
+    renderWithIntl(<Watched />);
+    jest.spyOn(performance, "now").mockReturnValue(2500);
+
+    fireEvent.click(cell("a1"));
+
+    expect(cell("a1")).toHaveAccessibleName("a1, white rook");
+    const placed = reducer.mock.results.at(-1)?.value as RoundState;
+    expect(placed.phase === "rebuild" && placed.log.placements).toEqual([[1500, 56, "R"]]);
+  });
+});
+
 describe("placement events", () => {
   const sent = () => jest.mocked(trackEvent).mock.calls.map(([event]) => event);
-  beforeEach(() => jest.mocked(trackEvent).mockClear());
+  const paint = () => act(() => jest.runAllTimers());
+  beforeEach(() => {
+    jest.useFakeTimers();
+    jest.mocked(trackEvent).mockClear();
+  });
+  afterEach(() => jest.useRealTimers());
 
-  it("sends how each piece reached the board, and nothing for a lift", () => {
+  it("sends how each piece reached the board once the tap has painted, and nothing for a lift", () => {
     renderWithIntl(<Round initial={rebuilding()} />);
 
     fireEvent.click(palette("white knight"));
@@ -496,6 +521,8 @@ describe("placement events", () => {
     fireEvent.click(palette("white knight"));
     fireEvent.click(cell("b1"));
     drag(palette("black queen"), [{ clientX: 300, clientY: 600 }, { clientX: 320, clientY: 560 }, pointOf("d8")]);
+    expect(sent()).toEqual([]);
+    paint();
 
     expect(sent().filter((event) => event.name === "piece_place")).toEqual([
       { name: "piece_place", params: { method: "tap", device: "pointer" } },
@@ -513,6 +540,7 @@ describe("placement events", () => {
     fireEvent.click(palette("white rook"));
     fireEvent.click(cell("a1"));
     jest.mocked(window.matchMedia).mockImplementation(coarse);
+    paint();
 
     expect(sent()).toEqual([
       { name: "tap_to_place_select", params: { device: "touch" } },
@@ -526,6 +554,7 @@ describe("placement events", () => {
     fireEvent.click(palette("white knight"));
     fireEvent.click(palette("white knight"));
     fireEvent.click(palette("black queen"));
+    paint();
 
     expect(sent()).toEqual([{ name: "tap_to_place_select", params: { device: "pointer" } }]);
   });

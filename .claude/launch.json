@@ -41,15 +41,6 @@
         "3123"
       ],
       "port": 3123
-    },
-    {
-      "name": "portal-dev-3160",
-      "runtimeExecutable": "sh",
-      "runtimeArgs": [
-        "-c",
-        "cd /Users/bingcheng/ai_projects/memory-chess-portal && npm run dev -- -p 3160"
-      ],
-      "port": 3160
     }
   ]
 }

@@ -1,0 +1,55 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "memory-chess-dev",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "run",
+        "dev"
+      ],
+      "port": 3000
+    },
+    {
+      "name": "memory-chess-dev-3150",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "run",
+        "dev",
+        "--",
+        "-p",
+        "3150"
+      ],
+      "port": 3150
+    },
+    {
+      "name": "memory-chess-prod-4517",
+      "runtimeExecutable": "sh",
+      "runtimeArgs": [
+        "-c",
+        "npm run build && npx next start -p 4517 -H 0.0.0.0"
+      ],
+      "port": 4517
+    },
+    {
+      "name": "memory-chess-start-3123",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": [
+        "next",
+        "start",
+        "-p",
+        "3123"
+      ],
+      "port": 3123
+    },
+    {
+      "name": "portal-dev-3160",
+      "runtimeExecutable": "sh",
+      "runtimeArgs": [
+        "-c",
+        "cd /Users/bingcheng/ai_projects/memory-chess-portal && npm run dev -- -p 3160"
+      ],
+      "port": 3160
+    }
+  ]
+}

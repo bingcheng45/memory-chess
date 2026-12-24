@@ -60,6 +60,7 @@ describe("header link prefetching", () => {
       "/leaderboard": ["false"],
       "/dashboard": ["false"],
       "/about": ["false"],
+      "/changelog": ["false"],
     });
   });
 });

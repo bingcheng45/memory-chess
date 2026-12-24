@@ -129,13 +129,13 @@ html:has(.lab-paper) body { background-color: var(--lp-paper); }
 
 /* header */
 .lab-paper .lab-header { position: sticky; top: 0; z-index: 50; background: var(--lp-paper); border-bottom: 1px solid var(--lp-line); }
-.lab-paper .lab-header-row { display: flex; align-items: center; gap: 24px; height: var(--lp-header-h); }
+.lab-paper .lab-header-row { display: flex; align-items: center; gap: 16px; height: var(--lp-header-h); }
 .lab-paper .lab-wordmark { font: 700 20px/1 var(--lp-ui); letter-spacing: -0.01em; color: var(--lp-ink); text-decoration: none; white-space: nowrap; }
 .lab-paper .lab-wordmark:hover { color: var(--lp-ink); opacity: 0.8; }
 .lab-paper .lab-wordmark-chess { color: var(--lp-wordmark); }
 .lab-paper .lab-nav { display: flex; align-items: center; gap: 2px; }
 .lab-paper .lab-nav-item { position: relative; margin-left: 6px; padding-left: 8px; border-left: 1px solid var(--lp-line); }
-.lab-paper .lab-nav-link, .lab-paper .lab-nav-trigger { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 10px; border: 0; border-radius: var(--lp-r-sm); background: none; font: 500 15px/1 var(--lp-ui); color: var(--lp-ink-2); text-decoration: none; cursor: pointer; white-space: nowrap; }
+.lab-paper .lab-nav-link, .lab-paper .lab-nav-trigger { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 8px; border: 0; border-radius: var(--lp-r-sm); background: none; font: 500 15px/1 var(--lp-ui); color: var(--lp-ink-2); text-decoration: none; cursor: pointer; white-space: nowrap; }
 .lab-paper .lab-nav-link:hover, .lab-paper .lab-nav-trigger:hover { color: var(--lp-ink); background: var(--lp-surface-2); }
 .lab-paper .lab-nav-link[aria-current="page"] { color: var(--lp-accent); }
 .lab-paper .lab-nav-link, .lab-paper .lab-menu-btn { position: relative; }

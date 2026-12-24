@@ -13,8 +13,9 @@ const NAV_LINKS = [
   { href: "/articles", labelKey: "nav.articles" },
   { href: "/leaderboard", labelKey: "nav.leaderboard" },
   { href: "/dashboard", labelKey: "nav.dashboard" },
-  // The footer links About, so phones drop it to keep the row on one line.
+  // The footer links these two, so phones drop them to keep the row on one line.
   { href: "/about", labelKey: "nav.about", itemClass: "hidden sm:list-item" },
+  { href: "/changelog", labelKey: "nav.changelog", itemClass: "hidden sm:list-item" },
 ] as const;
 
 const prefetchOf = (href: string) => (href === "/game" ? undefined : false);

@@ -22,7 +22,7 @@ beforeEach(() => {
 });
 
 describe("SiteNav", () => {
-  it("hides About below the sm breakpoint, where the footer still links it, and shows every other link", () => {
+  it("hides About and Changelog below the sm breakpoint, where the footer still links them, and shows every other link", () => {
     render(<SiteNav />);
 
     const items = within(nav()).getAllByRole("listitem");
@@ -33,10 +33,11 @@ describe("SiteNav", () => {
       ["Leaderboard", ""],
       ["Dashboard", ""],
       ["About", "hidden sm:list-item"],
+      ["Changelog", "hidden sm:list-item"],
     ]);
   });
 
-  it("links Play, Learn, Articles, Leaderboard, Dashboard and About in that order", () => {
+  it("links Play, Learn, Articles, Leaderboard, Dashboard, About and Changelog in that order", () => {
     render(<SiteNav />);
 
     const links = within(nav()).getAllByRole("link");
@@ -47,6 +48,7 @@ describe("SiteNav", () => {
       "Leaderboard",
       "Dashboard",
       "About",
+      "Changelog",
     ]);
     expect(links.map((link) => link.getAttribute("href"))).toEqual([
       "/game",
@@ -55,6 +57,7 @@ describe("SiteNav", () => {
       "/leaderboard",
       "/dashboard",
       "/about",
+      "/changelog",
     ]);
   });
 
@@ -148,7 +151,7 @@ describe("PageHeader navigation", () => {
   it("renders the nav on ordinary pages", () => {
     renderHeader();
 
-    expect(within(nav()).getAllByRole("link")).toHaveLength(6);
+    expect(within(nav()).getAllByRole("link")).toHaveLength(7);
   });
 
   it("leaves the nav out while a round is being memorised or placed", () => {

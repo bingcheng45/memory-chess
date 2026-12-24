@@ -11,18 +11,18 @@ import { ThemeToggle } from "./ThemeToggle";
 import "./lab-paper.css";
 import "./lab-header-fit.css";
 
-/** `extra` links leave the desktop row first and stay in the phone menu. Changelog lives in the footer and the phone menu only. */
+/** Links with a `foldClass` leave the desktop row when it runs out of room, About before Changelog, and stay in the phone menu. */
 const SITE_LINKS = [
   { href: "/game", key: "play" },
   { href: "/learn", key: "learn" },
   { href: "/articles", key: "articles" },
   { href: "/leaderboard", key: "leaderboard" },
   { href: "/dashboard", key: "dashboard" },
-  { href: "/about", key: "about", extra: true },
+  { href: "/about", key: "about", foldClass: "lab-nav-extra" },
+  { href: "/changelog", key: "changelog", foldClass: "lab-nav-changelog" },
 ] as const;
 
 const PLAY_HREF = "/game";
-const MENU_ONLY_LINKS = [{ href: "/changelog", key: "changelog" }] as const;
 
 export interface PageSectionLink {
   readonly href: `#${string}`;
@@ -106,7 +106,7 @@ function SectionLinks({ links, withHints, onPick }: { links: readonly PageSectio
   ));
 }
 
-type SiteLinkItem = (typeof SITE_LINKS)[number] | (typeof MENU_ONLY_LINKS)[number];
+type SiteLinkItem = (typeof SITE_LINKS)[number];
 
 interface SiteLinkWithDailyDotProps {
   readonly link: SiteLinkItem;
@@ -159,7 +159,7 @@ export function LabPaperHeader({ sections, playLabel, tools, showPlay = true }: 
                 key={link.href}
                 link={link}
                 dailyReady={dailyReady}
-                className={`lab-nav-link${"extra" in link ? " lab-nav-extra" : ""}`}
+                className={`lab-nav-link${"foldClass" in link ? ` ${link.foldClass}` : ""}`}
                 aria-current={currentOf(link.href)}
               />
             ))}
@@ -234,7 +234,7 @@ export function LabPaperHeader({ sections, playLabel, tools, showPlay = true }: 
             <div>
               <p className="lab-panel-label">{nav("site")}</p>
               <ul>
-                {[...SITE_LINKS, ...MENU_ONLY_LINKS].map((link) => (
+                {SITE_LINKS.map((link) => (
                   <li key={link.href}>
                     <SiteLinkWithDailyDot link={link} dailyReady={dailyReady} onClick={menu.close} aria-current={currentOf(link.href)} />
                   </li>

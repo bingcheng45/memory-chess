@@ -9,7 +9,7 @@
  *
  * --write: measures each header part's natural width per locale and page, with the chip warning the streak ends today,
  * and writes FIT_CSS: per locale, the viewport widths below which the chip drops the warning's words for its day count
- * and a dot, Play drops its long label, About leaves the row, and the nav and language picker fold into the menu. Each width is the narrowest at which the part fits on every page, so a link
+ * and a dot, Play drops its long label, About and then Changelog leave the row, and the nav and language picker fold into the menu. Each width is the narrowest at which the part fits on every page, so a link
  * is in the same place on every page. Rerun it after changing nav, Play or section-menu copy, then run the check.
  *
  *   npm run lab:personas && npm run lab:header-fit -- --base http://localhost:4531 --out <dir> [--only <locale>] [--write]
@@ -36,7 +36,7 @@ const CONCURRENCY = 4;
 // lab-paper.css: .lab-wrap is at most 1200px wide with a clamp(16px, 4vw, 48px) gutter, and the row's gaps.
 const WRAP_MAX = 1200;
 const GUTTER = { min: 16, vw: 0.04, max: 48 };
-const ROW_GAP = 24;
+const ROW_GAP = 16;
 const NAV_GAP = 2;
 const SECTIONS_MARGIN = 6;
 const TOOLS_GAP = 8;
@@ -95,7 +95,10 @@ const PARTS = `(() => {
   const parts = {
     chipExtra: chipLong - chipShort,
     wordmark: width(row.querySelector(".lab-wordmark")),
-    links: [...row.querySelectorAll(".lab-nav-link")].map((link) => ({ width: width(link), extra: link.classList.contains("lab-nav-extra") })),
+    links: [...row.querySelectorAll(".lab-nav-link")].map((link) => ({
+      width: width(link),
+      fold: link.classList.contains("lab-nav-extra") ? "about" : link.classList.contains("lab-nav-changelog") ? "changelog" : null,
+    })),
     sections: width(row.querySelector(".lab-nav-item")),
     tools: [...row.querySelector(".lab-header-tools").children].filter((tool) => tool !== play && !tool.matches(".lab-theme-toggle") && tool.checkVisibility()).map(width),
     theme: width(row.querySelector(".lab-header-tools .lab-theme-toggle")),
@@ -160,9 +163,10 @@ export default async function headerFit(page, { baseUrl, evidenceDir }) {
 
 const sum = (widths, gap) => (widths.length === 0 ? 0 : widths.reduce((total, width) => total + width, 0) + gap * (widths.length - 1));
 
-/** The row width a page's header needs, with or without About and Play's long label. */
-function rowNeed(part, { about, long, theme = false }) {
-  const links = part.links.filter((link) => about || !link.extra).map((link) => link.width);
+/** The row width a page's header needs, with or without About, Changelog and Play's long label. About never shows without Changelog. */
+function rowNeed(part, { about, changelog = about, long, theme = false }) {
+  const shows = { about, changelog };
+  const links = part.links.filter((link) => link.fold === null || shows[link.fold]).map((link) => link.width);
   const nav = sum(links, NAV_GAP) + (part.sections ? NAV_GAP + SECTIONS_MARGIN + part.sections : 0);
   const play = part.playLong ? [long ? part.playLong : part.playShort] : [];
   return Math.ceil(part.wordmark + ROW_GAP + nav + ROW_GAP + sum([...part.tools, ...(theme ? [part.theme] : []), ...play], TOOLS_GAP) + SLACK);
@@ -174,7 +178,7 @@ function viewportFor(need) {
   return null;
 }
 
-/** Per locale: the chip's warning words, Play's long label, About and the nav each show from these viewport widths; null never shows it. */
+/** Per locale: the chip's warning words, Play's long label, About, Changelog and the nav each show from these viewport widths; null never shows it. */
 function foldsOf(partsByPath) {
   const pages = Object.values(partsByPath);
   const widest = (needs) => (needs.includes(null) ? null : Math.max(...needs));
@@ -191,6 +195,7 @@ function foldsOf(partsByPath) {
     chip: fromTheme(need(all, { about: true, long: true }, chipExtra), need(all, { about: true, long: true, theme: true }, chipExtra)),
     long: fromTheme(need(hasLong, { about: true, long: true }), need(hasLong, { about: true, long: true, theme: true })),
     about: fromTheme(need(all, { about: true, long: false }), need(all, { about: true, long: false, theme: true })),
+    changelog: fromTheme(need(all, { about: false, changelog: true, long: false }), need(all, { about: false, changelog: true, long: false, theme: true })),
     theme,
     nav: need(all, { about: false, long: false }),
   };
@@ -204,6 +209,7 @@ const FOLDS = [
   { from: "chip", media: below, rules: [".lab-streak-long { display: none; }", ".lab-streak-short { display: inline; }"] },
   { from: "long", media: below, rules: labels(false) },
   { from: "about", media: below, rules: [".lab-nav-extra { display: none; }", ".lab-dropdown { left: auto; right: 0; }"] },
+  { from: "changelog", media: below, rules: [".lab-nav-changelog { display: none; }"] },
   { from: "theme", media: below, rules: [".lab-header-tools .lab-theme-toggle { display: none; }"] },
   {
     from: "nav",
@@ -229,13 +235,13 @@ function fitCss(foldsByLocale) {
     return `@media ${media} {\n${rules.join("\n")}\n}`;
   });
   const table = Object.entries(foldsByLocale).map(
-    ([locale, { chip, long, about, theme, nav }]) =>
-      ` * ${locale.padEnd(6)} chip ${String(chip ?? "never").padEnd(6)} long ${String(long ?? "never").padEnd(6)} about ${String(about ?? "never").padEnd(6)} theme ${String(theme ?? "never").padEnd(6)} nav ${nav}`,
+    ([locale, { chip, long, about, changelog, theme, nav }]) =>
+      ` * ${locale.padEnd(6)} chip ${String(chip ?? "never").padEnd(6)} long ${String(long ?? "never").padEnd(6)} about ${String(about ?? "never").padEnd(6)} changelog ${String(changelog ?? "never").padEnd(6)} theme ${String(theme ?? "never").padEnd(6)} nav ${nav}`,
   );
   return [
     "/* Generated by `npm run lab:header-fit -- --write` (scripts/lab/header-fit.mjs); do not edit by hand.",
     " * The viewport width from which each locale's header shows the streak chip's warning words, Play's long label, the",
-    " * About link, the theme toggle, and the nav with the language picker. Below the nav width they fold into the menu, where the long",
+    " * About and Changelog links, the theme toggle, and the nav with the language picker. Below the nav width they fold into the menu, where the long",
     " * label returns above phone widths.",
     ...table,
     " */",

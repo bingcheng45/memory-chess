@@ -35,6 +35,7 @@ const SITE = [
   ["Leaderboard", "/leaderboard"],
   ["Dashboard", "/dashboard"],
   ["About", "/about"],
+  ["Changelog", "/changelog"],
 ];
 
 const SECTIONS = [
@@ -107,11 +108,12 @@ describe("the Lab Paper header", () => {
       ["Bestenliste", null],
       ["Dashboard", null],
       ["Über", null],
+      ["Neuerungen (English)", "en"],
     ]);
     expect(screen.getByRole("button", { name: "Menü" })).toBeInTheDocument();
   });
 
-  it("opens a phone menu with the site's pages, Changelog and the language switcher", () => {
+  it("opens a phone menu with the site's pages and the language switcher", () => {
     renderWithIntl(<LabPaperHeader />);
     const menuButton = screen.getByRole("button", { name: "Menu" });
 
@@ -121,7 +123,7 @@ describe("the Lab Paper header", () => {
     expect(panel).toHaveAttribute("id", menuButton.getAttribute("aria-controls"));
     expect(menuButton).toHaveAttribute("aria-expanded", "true");
     expect(within(panel).getByText("Site")).toBeInTheDocument();
-    expect(hrefsOf(panel)).toEqual([...SITE, ["Changelog", "/changelog"]]);
+    expect(hrefsOf(panel)).toEqual(SITE);
     expect(within(panel).getByRole("button", { name: /change language/i })).toBeInTheDocument();
 
     fireEvent.keyDown(document, { key: "Escape" });
@@ -183,7 +185,6 @@ describe("the homepage's header", () => {
       ["Record", "#record"],
       ["Library", "#library"],
       ...SITE,
-      ["Changelog", "/changelog"],
     ]);
   });
 });

@@ -12,3 +12,5 @@ Game feedback, the contact form, saving to the sheet, leaderboard scores and pla
 ## No bypassing the gate
 
 `main` is protected, and admins are bound too. Never merge with `--admin`, push straight to `main`, skip hooks, or change branch protection, rulesets or required checks. Only the owner may lift the gate, in GitHub settings. A hook in `.claude/settings.json` enforces this.
+
+For any design work, use the design-reference skill first.

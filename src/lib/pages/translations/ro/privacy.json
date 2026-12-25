@@ -1,6 +1,6 @@
 {
-  "sourceHash": "ed16a51c45331c58574ac81b086b8ce9a52f6921f790bcf4f8e5c3276d8a93cb",
-  "approvedHash": "731f0f32ab76a778f00752f090ff835357442792f6de5b6e2d40892ac82c7755",
+  "sourceHash": "6fd1ef4ba1e33fc701e676b982ed2bc04382cea0994c58cf958120e3ee0ef636",
+  "approvedHash": "427fefeec781e7f03dd65513f9e90e7933777931ab786589f092ce53b24c2cf0",
   "sameAsEnglish": [],
   "text": {
     "meta": {
@@ -81,7 +81,7 @@
             "p": "Linkul din descriere deschide pagina proprie a cardului pe Memory Chess, iar cifrele cardului sunt scrise în linkul însuși. Un link de rezultat distribuit, sub /share/result/, mai conține tabla pe care ai studiat-o, tabla pe care ai reconstruit-o și ordinea și momentul fiecărei piese pe care ai așezat-o, cu excepția cazului în care runda a fost tabla de azi, al cărei link nu conține nicio poziție. Oricine deschide linkul le poate citi, iar Memory Chess le citește din link ca să afișeze pagina și previzualizarea ei. Un link este creat doar când distribui un card, iar Memory Chess nu îl salvează. Ca pentru orice pagină de pe site, instrumentele de analiză menționate mai sus înregistrează adresa paginii, inclusiv linkul, când cineva o deschide."
           },
           {
-            "p": "Google Analytics primește un eveniment lab_dashboard_share când un card de progres părăsește pagina și un eveniment result_share când o face un card de rezultat. Fiecare numește doar modul în care a plecat, ca metodă: native pentru meniul de distribuire, download pentru o imagine descărcată, copy_image pentru o imagine copiată, copy pentru o descriere copiată sau post pentru pagina de postare a unei rețele, cu acea rețea numită x, facebook, linkedin, reddit, whatsapp, threads sau bluesky. Niciunul dintre evenimente nu conține cifrele cardului, tablele lui sau linkul lui."
+            "p": "Google Analytics primește un eveniment lab_dashboard_share când un card de progres părăsește pagina și un eveniment result_share când o face un card de rezultat. Fiecare numește doar modul în care a plecat, ca metodă: native pentru meniul de distribuire, download pentru o imagine descărcată, copy_image pentru o imagine copiată, copy pentru o descriere copiată sau post pentru pagina de postare a unei rețele, cu acea rețea numită x, facebook, linkedin, reddit, whatsapp, threads sau bluesky. Niciunul dintre evenimente nu conține cifrele cardului, tablele lui sau linkul lui. Când distribui ca text un rezultat de la tabla zilei, evenimentul result_share numește copy_text pentru textul copiat sau native pentru meniul de distribuire și spune că tabla era tabla zilei. Linkul din acel text conține data tablei și nimic despre tine. Când cineva deschide site-ul dintr-un astfel de link, Google Analytics primește un eveniment share_link_open care spune doar că linkul ducea la tabla zilei."
           },
           {
             "p": "Butonul „Amintește-mi zilnic” de la tabla de azi salvează un eveniment zilnic de calendar ca fișier pe dispozitivul tău, iar fișierul nu este trimis către Memory Chess. Google Analytics primește un eveniment reminder_set când apeși butonul. Acesta numește doar unde era butonul, ca surface: result, dashboard sau daily. Nu conține fusul orar, ora sau tabla."

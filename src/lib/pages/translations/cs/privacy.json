@@ -1,6 +1,6 @@
 {
-  "sourceHash": "ed16a51c45331c58574ac81b086b8ce9a52f6921f790bcf4f8e5c3276d8a93cb",
-  "approvedHash": "ca579af73dafc07b22e83b05fa4d0a68f0fe2c8f94dbce928712c39e5c5fbfb3",
+  "sourceHash": "6fd1ef4ba1e33fc701e676b982ed2bc04382cea0994c58cf958120e3ee0ef636",
+  "approvedHash": "fb5984da3f34219e12f9bf70366fdf346411be1e577944adbf3b03f557b04139",
   "sameAsEnglish": [],
   "text": {
     "meta": {
@@ -81,7 +81,7 @@
             "p": "Odkaz v popisku otevře vlastní stránku karty na Memory Chess a údaje z karty jsou zapsané přímo v odkazu. Sdílený odkaz na výsledek, pod adresou /share/result/, obsahuje také šachovnici, kterou jste si prohlíželi, šachovnici, kterou jste poskládali, a pořadí a načasování každé figury, kterou jste umístili, ledaže šlo o desku dne, jejíž odkaz žádnou pozici neobsahuje. Kdokoli, kdo odkaz otevře, je může přečíst, a Memory Chess je z odkazu čte, aby vykreslil stránku a její náhled. Odkaz vzniká pouze tehdy, když kartu sdílíte, a Memory Chess ho neukládá. Stejně jako u každé stránky webu zaznamenávají výše uvedené analytické nástroje adresu stránky, včetně odkazu, když ji někdo otevře."
           },
           {
-            "p": "Google Analytics dostává událost lab_dashboard_share, když karta pokroku opustí stránku, a událost result_share, když ji opustí karta výsledku. Každá z nich uvádí jako metodu jen to, jakým způsobem karta odešla: native pro nabídku sdílení, download pro stažený obrázek, copy_image pro zkopírovaný obrázek, copy pro zkopírovaný popisek nebo post pro stránku pro publikování v síti, přičemž síť je uvedena jako x, facebook, linkedin, reddit, whatsapp, threads nebo bluesky. Žádná z událostí neobsahuje údaje z karty, její šachovnice ani její odkaz."
+            "p": "Google Analytics dostává událost lab_dashboard_share, když karta pokroku opustí stránku, a událost result_share, když ji opustí karta výsledku. Každá z nich uvádí jako metodu jen to, jakým způsobem karta odešla: native pro nabídku sdílení, download pro stažený obrázek, copy_image pro zkopírovaný obrázek, copy pro zkopírovaný popisek nebo post pro stránku pro publikování v síti, přičemž síť je uvedena jako x, facebook, linkedin, reddit, whatsapp, threads nebo bluesky. Žádná z událostí neobsahuje údaje z karty, její šachovnice ani její odkaz. Když sdílíte výsledek denní pozice jako text, událost result_share uvádí copy_text pro zkopírovaný text nebo native pro nabídku sdílení a to, že šlo o denní pozici. Odkaz v tomto textu obsahuje datum pozice a nic o vás. Když někdo z takového odkazu otevře web, Google Analytics dostane událost share_link_open, která uvádí jen to, že odkaz vedl na denní pozici."
           },
           {
             "p": "Tlačítko „Připomínat denně“ u dnešní šachovnice uloží denní událost kalendáře jako soubor do vašeho zařízení a tento soubor se do Memory Chess neodesílá. Google Analytics dostane událost reminder_set, když tlačítko stisknete. Uvádí jen to, kde tlačítko bylo, jako surface: result, dashboard nebo daily. Neobsahuje časové pásmo, čas ani šachovnici."

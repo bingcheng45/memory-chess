@@ -1,6 +1,6 @@
 {
-  "sourceHash": "ed16a51c45331c58574ac81b086b8ce9a52f6921f790bcf4f8e5c3276d8a93cb",
-  "approvedHash": "2f6d04512b4d271157e9d1d97d3358e8a1d145200a604f3db4c881a61a764886",
+  "sourceHash": "6fd1ef4ba1e33fc701e676b982ed2bc04382cea0994c58cf958120e3ee0ef636",
+  "approvedHash": "facbf1ad9f3b8581178dd5e5f86f48eb98bdf4e6462d5515063c674037556c97",
   "sameAsEnglish": [],
   "text": {
     "meta": {
@@ -81,7 +81,7 @@
             "p": "文案中的链接会打开该卡片在 Memory Chess 上的专属页面，卡片上的数据就写在链接本身里。位于 /share/result/ 下的分享结果链接还包含你观察的棋盘、你还原的棋盘，以及你放下每个棋子的顺序和时间；但如果该回合是今日棋局，链接中就不包含任何局面。任何打开链接的人都能读到这些内容，Memory Chess 也会从链接中读取它们来绘制页面及其预览。只有在你分享卡片时才会生成链接，Memory Chess 不会保存它。和网站上的任何页面一样，当有人打开该页面时，上述分析工具会记录页面地址，其中包括这个链接。"
           },
           {
-            "p": "当一张进度卡片离开页面时，Google Analytics 会收到一个 lab_dashboard_share 事件；当一张结果卡片离开页面时，会收到一个 result_share 事件。每个事件只以 method 写明它是如何离开的：native 表示分享面板，download 表示下载的图片，copy_image 表示复制的图片，copy 表示复制的文案，post 表示某个社交网络的发帖页面，并以 x、facebook、linkedin、reddit、whatsapp、threads 或 bluesky 写明是哪个网络。两个事件都不包含卡片上的数据、棋盘或链接。"
+            "p": "当一张进度卡片离开页面时，Google Analytics 会收到一个 lab_dashboard_share 事件；当一张结果卡片离开页面时，会收到一个 result_share 事件。每个事件只以 method 写明它是如何离开的：native 表示分享面板，download 表示下载的图片，copy_image 表示复制的图片，copy 表示复制的文案，post 表示某个社交网络的发帖页面，并以 x、facebook、linkedin、reddit、whatsapp、threads 或 bluesky 写明是哪个网络。两个事件都不包含卡片上的数据、棋盘或链接。当你以文本形式分享每日棋盘的结果时，result_share 事件会写明 copy_text（复制的文本）或 native（分享面板），并说明这是每日棋盘。该文本中的链接带有棋盘的日期，不包含任何关于你的信息。当有人通过这样的链接打开本网站时，Google Analytics 会收到一个 share_link_open 事件，它只说明该链接指向每日棋盘。"
           },
           {
             "p": "今日棋盘上的“每天提醒我”按钮会把一个每天重复的日历事件保存为文件，存放在你的设备上，该文件不会发送给 Memory Chess。你按下按钮时，Google Analytics 会收到一个 reminder_set 事件。它只说明按钮所在的位置，即 surface：result、dashboard 或 daily。它不包含时区、时间和棋盘。"

@@ -47,15 +47,17 @@
 .lab-paper .daily-score strong { display: block; font: 650 34px/1.1 var(--lp-ui); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; color: var(--lp-ink); }
 .lab-paper .daily-outcome { display: grid; grid-template-columns: repeat(8, 1fr); gap: 3px; width: 100%; max-width: 280px; }
 .lab-paper .daily-outcome i { aspect-ratio: 1; border-radius: 3px; background: var(--lp-surface-2); }
-.lab-paper .daily-outcome i[data-outcome="c"], .lab-paper .daily-key [data-outcome="c"]::before { background: var(--daily-c); }
-.lab-paper .daily-outcome i[data-outcome="w"], .lab-paper .daily-key [data-outcome="w"]::before { background: var(--daily-w); }
-.lab-paper .daily-outcome i[data-outcome="m"], .lab-paper .daily-key [data-outcome="m"]::before { background: var(--daily-m); }
-.lab-paper .daily-outcome i[data-outcome="x"], .lab-paper .daily-key [data-outcome="x"]::before { background: var(--daily-x); }
+.lab-paper .daily-outcome i[data-outcome="c"], .lab-paper .daily-share-cells i[data-outcome="c"], .lab-paper .daily-key [data-outcome="c"]::before { background: var(--daily-c); }
+.lab-paper .daily-outcome i[data-outcome="w"], .lab-paper .daily-share-cells i[data-outcome="w"], .lab-paper .daily-key [data-outcome="w"]::before { background: var(--daily-w); }
+.lab-paper .daily-outcome i[data-outcome="m"], .lab-paper .daily-share-cells i[data-outcome="m"], .lab-paper .daily-key [data-outcome="m"]::before { background: var(--daily-m); }
+.lab-paper .daily-outcome i[data-outcome="x"], .lab-paper .daily-share-cells i[data-outcome="x"], .lab-paper .daily-key [data-outcome="x"]::before { background: var(--daily-x); }
 .lab-paper .daily-key { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 0; padding: 0; list-style: none; font: 400 14px/1.4 var(--lp-body); color: var(--lp-ink-2); }
 .lab-paper .daily-key li::before { content: ""; display: inline-block; width: 10px; height: 10px; margin-right: 6px; border-radius: 2px; vertical-align: -1px; }
 
 .lab-paper .daily-share { display: flex; flex-direction: column; gap: 8px; padding-top: 16px; border-top: 1px solid var(--lp-line); }
 .lab-paper .daily-share-row { font-size: 20px; letter-spacing: 2px; overflow-wrap: anywhere; }
+.lab-paper .daily-share-cells { display: flex; flex-wrap: wrap; gap: 3px; margin-bottom: 8px; }
+.lab-paper .daily-share-cells i { width: 20px; height: 20px; border-radius: 3px; transform-origin: 0 0; }
 .lab-paper .daily-share-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
 .lab-paper .daily-share-text { margin: 0; padding: 12px; white-space: pre-wrap; font: 400 14px/1.5 var(--lp-data); background: var(--lp-surface-2); border-radius: var(--lp-r-sm); }
 

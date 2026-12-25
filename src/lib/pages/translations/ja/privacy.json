@@ -1,6 +1,6 @@
 {
-  "sourceHash": "ed16a51c45331c58574ac81b086b8ce9a52f6921f790bcf4f8e5c3276d8a93cb",
-  "approvedHash": "5cf358522f541b5eff2495bd37e6aaaaed243dd0146821b4008a2b6ca88874db",
+  "sourceHash": "6fd1ef4ba1e33fc701e676b982ed2bc04382cea0994c58cf958120e3ee0ef636",
+  "approvedHash": "7a59b30ef1b886b854638953131b88a30ec64190326d2fd84464dad7c113ed37",
   "sameAsEnglish": [],
   "text": {
     "meta": {
@@ -81,7 +81,7 @@
             "p": "キャプション内のリンクは、Memory Chess 上にあるそのカード専用のページを開き、カードの数値はリンク自体に書き込まれています。/share/result/ 以下のシェアされた結果のリンクには、覚えた盤面、並べ直した盤面、置いた駒一つひとつの順番とタイミングも含まれます。ただし、そのラウンドが今日の盤面だった場合は、リンクに局面は含まれません。リンクを開いた人は誰でもこれらを読み取ることができ、Memory Chess はページとそのプレビューを描画するために、リンクからこれらを読み取ります。リンクが作られるのはカードをシェアしたときだけで、Memory Chess はリンクを保存しません。サイト上のほかのページと同じく、誰かがそのページを開くと、上記のアクセス解析ツールが、リンクを含むページのアドレスを記録します。"
           },
           {
-            "p": "Google Analytics は、進捗カードがページから出ていくと lab_dashboard_share イベントを、結果カードが出ていくと result_share イベントを受け取ります。どちらのイベントも、どのように出ていったかだけを method として示します。値は、共有シートなら native、画像のダウンロードなら download、画像のコピーなら copy_image、キャプションのコピーなら copy、SNS の投稿ページなら post で、post の場合はその SNS が x、facebook、linkedin、reddit、whatsapp、threads、bluesky のいずれかで示されます。どちらのイベントにも、カードの数値、盤面、リンクは含まれません。"
+            "p": "Google Analytics は、進捗カードがページから出ていくと lab_dashboard_share イベントを、結果カードが出ていくと result_share イベントを受け取ります。どちらのイベントも、どのように出ていったかだけを method として示します。値は、共有シートなら native、画像のダウンロードなら download、画像のコピーなら copy_image、キャプションのコピーなら copy、SNS の投稿ページなら post で、post の場合はその SNS が x、facebook、linkedin、reddit、whatsapp、threads、bluesky のいずれかで示されます。どちらのイベントにも、カードの数値、盤面、リンクは含まれません。デイリー盤面の結果をテキストでシェアすると、result_share イベントは、テキストのコピーなら copy_text、共有シートなら native を示し、盤面がデイリー盤面だったことを示します。そのテキストのリンクには盤面の日付が含まれますが、あなたに関する情報は一切含まれません。そのようなリンクから誰かがサイトを開くと、Google Analytics は share_link_open イベントを受け取ります。このイベントが示すのは、リンク先がデイリー盤面だったことだけです。"
           },
           {
             "p": "今日のボードの「毎日リマインドする」ボタンは、毎日繰り返すカレンダーの予定をファイルとしてお使いの端末に保存します。このファイルが Memory Chess に送られることはありません。ボタンを押すと、Google Analytics に reminder_set イベントが送られます。このイベントが示すのは、ボタンがあった場所だけで、surface として result、dashboard、daily のいずれかです。タイムゾーン、時刻、ボードは含まれません。"

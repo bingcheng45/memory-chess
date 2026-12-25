@@ -227,18 +227,18 @@ Weeks count from deploy day, W0. E5 is not on it, since it runs on calendar date
 
 <!-- E7 starts -->
 ### E7. Shareable daily result
-- Status: planned, not built. Needs the owner's OK before it is built, and before any new paid product or service.
+- Status: built, waiting. The owner approved building it on 2026-12-25. It turns itself on with the board of 2027-01-23, the day after E2's last week (`DAILY_SHARE_FROM` in `src/lib/daily/dailyShare.ts`).
 - Principle served: 1 (more users, through the shared link) and 2 (retention, since a result worth posting is a reason to play tomorrow's board).
-- What it is: after a daily round, the result screen offers a copyable result line (a small emoji grid of right and wrong squares, or score text such as "Daily 19 Dec: 5/6, 2 tries") and a share link to that day's board.
+- What it is: the result on /daily, where a daily round ends, shows one coloured square per piece, sorted by outcome, and one button. On a phone it opens the share sheet; elsewhere it copies. The text is the score line with an emoji row and a link to /daily, which always opens the current board, so a link opened a day later shows the next one. The squares fly from the result grid into the row, unless the player asked for less motion.
 - Hypothesis: If a daily round ends with a one-tap copyable result and link, then devices sharing a result move from 5 to at least 20 per 28 days, and at least 15 visits arrive through shared links, because a short, spoiler-free line is easy to paste into a chat and the link opens the same board.
 - Metric and source: PostHog, distinct devices, W5 to W8. Shares: `result_share` (baseline 10 events, 5 devices per 28 days). Share clicks: a new event when a visit arrives through a shared link (baseline 0).
 - Pass: at least 20 devices share and at least 15 share-link visits by W8.   Fail: under 8 sharing devices by W8.   Minimum sample: 150 devices finishing a daily round in the window.
 - Unclear (8 to 19 sharing devices, or under 15 visits): keep it, since a copy button costs nothing to run.
 - Guardrail: rounds finished per round started, all devices, not below 89%.
-- Window: W5 to W8. It moves return, so it waits for E2 to end at W4 (rule 5).
+- Window: W5 to W8, 2027-01-23 to 2027-02-19. It moves return, so it waits for E2 to end at W4 (rule 5).
 - Decision, pass: show the share line after every round, not only daily ones, as its own entry.
-- Decision, fail: hide the share line with a one-line flag on the end date, and delete it and its strings in the next cleanup.
-- Tracking to add: `result_share` gains `method: copy_text` and `board_type: daily` for this line (reusing the existing event); `share_link_open { board_type }` when a visit lands with the share parameter. No board, score or square in the link parameter beyond the date.
+- Decision, fail: set `DAILY_SHARE_FROM = null` on the end date (one line; the plain copy button comes back), and delete `DailyShare.tsx` and `dailyShare.ts` in the next cleanup. It added no strings.
+- Tracking added: `result_share` with `board_type: daily` and `method` `native` or `copy_text`; `share_link_open { board_type: daily }` when a visit lands on /daily with `?shared=<date>`. The parameter then leaves the address. No board, score or square in the link beyond the date.
 - Safari and storage note: shares and share-link visits are counted within one session, so Safari clearing storage does not bias them. Return as a side effect is a floor, as everywhere.
 - Result: (fill in on the end date)
 

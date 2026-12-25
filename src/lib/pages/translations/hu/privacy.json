@@ -1,6 +1,6 @@
 {
-  "sourceHash": "ed16a51c45331c58574ac81b086b8ce9a52f6921f790bcf4f8e5c3276d8a93cb",
-  "approvedHash": "156fad481e0ecec1e4a61ca06852b68efa0baeea3e06b0bb1d4cdbee29ea07e0",
+  "sourceHash": "6fd1ef4ba1e33fc701e676b982ed2bc04382cea0994c58cf958120e3ee0ef636",
+  "approvedHash": "a7b756588fdd7afd9666b755153b2beaa41cba7ccfebb41444bc04fe39486a86",
   "sameAsEnglish": [],
   "text": {
     "meta": {
@@ -81,7 +81,7 @@
             "p": "A képaláírásban lévő link a kártya saját oldalát nyitja meg a Memory Chess-en, és a kártya adatai magába a linkbe vannak írva. Egy megosztott eredménylink, a /share/result/ alatt, a megfigyelt táblát, az újraépített táblát, valamint minden elhelyezett bábu sorrendjét és időzítését is tartalmazza, kivéve, ha a kör a mai tábla volt, amelynek linkje nem tartalmaz állást. Bárki, aki megnyitja a linket, el tudja olvasni ezeket, és a Memory Chess a linkből olvassa ki őket az oldal és az előnézete megjelenítéséhez. Link csak akkor készül, ha megosztasz egy kártyát, és a Memory Chess nem menti el. Mint az oldal bármely lapjánál, a fent említett analitikai eszközök rögzítik a lap címét, a linket is beleértve, amikor valaki megnyitja."
           },
           {
-            "p": "A Google Analytics lab_dashboard_share eseményt kap, amikor egy fejlődési kártya elhagyja az oldalt, és result_share eseményt, amikor egy eredménykártya. Mindegyik módszerként csak azt nevezi meg, hogyan távozott: native a megosztási menünél, download letöltött képnél, copy_image másolt képnél, copy másolt képaláírásnál, vagy post egy hálózat bejegyzésoldalánál, az adott hálózatot x, facebook, linkedin, reddit, whatsapp, threads vagy bluesky néven megnevezve. Egyik esemény sem tartalmazza a kártya adatait, tábláit vagy linkjét."
+            "p": "A Google Analytics lab_dashboard_share eseményt kap, amikor egy fejlődési kártya elhagyja az oldalt, és result_share eseményt, amikor egy eredménykártya. Mindegyik módszerként csak azt nevezi meg, hogyan távozott: native a megosztási menünél, download letöltött képnél, copy_image másolt képnél, copy másolt képaláírásnál, vagy post egy hálózat bejegyzésoldalánál, az adott hálózatot x, facebook, linkedin, reddit, whatsapp, threads vagy bluesky néven megnevezve. Egyik esemény sem tartalmazza a kártya adatait, tábláit vagy linkjét. Amikor a napi tábla eredményét szövegként osztod meg, a result_share esemény másolt szövegnél a copy_text, a megosztási menünél a native értéket nevezi meg, és jelzi, hogy a napi tábláról volt szó. A szövegben lévő link a tábla dátumát tartalmazza, rólad semmit. Amikor valaki egy ilyen linkről nyitja meg az oldalt, a Google Analytics egy share_link_open eseményt kap, amely csak annyit mond, hogy a link a napi táblára vezetett."
           },
           {
             "p": "A mai tábla „Emlékeztess naponta” gombja egy naponta ismétlődő naptáreseményt ment fájlként az eszközödre, és ez a fájl nem kerül el a Memory Chess-hez. A Google Analytics reminder_set eseményt kap, amikor megnyomod a gombot. Ez csak azt nevezi meg, hol volt a gomb, surface értékként: result, dashboard vagy daily. Nem tartalmaz sem időzónát, sem időpontot, sem táblát."

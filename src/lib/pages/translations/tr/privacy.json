@@ -1,6 +1,6 @@
 {
-  "sourceHash": "ed16a51c45331c58574ac81b086b8ce9a52f6921f790bcf4f8e5c3276d8a93cb",
-  "approvedHash": "e023df91b389482f0425c61c2d0a48f1df592471e6ce700e7cecd148bf4db8f7",
+  "sourceHash": "6fd1ef4ba1e33fc701e676b982ed2bc04382cea0994c58cf958120e3ee0ef636",
+  "approvedHash": "d9ffbd94c65f5ba8177b72d6514b5b8e77a396eaad722d619c7fd406c58ac0c6",
   "sameAsEnglish": [],
   "text": {
     "meta": {
@@ -81,7 +81,7 @@
             "p": "Açıklamadaki bağlantı, kartın Memory Chess üzerindeki kendi sayfasını açar ve kartın değerleri bağlantının içine yazılıdır. /share/result/ altındaki paylaşılan bir sonuç bağlantısı ayrıca incelediğin tahtayı, yeniden kurduğun tahtayı ve yerleştirdiğin her taşın sırasını ve zamanlamasını taşır. Tur bugünün tahtasıysa bu geçerli değildir; onun bağlantısı hiçbir konum taşımaz. Bağlantıyı açan herkes bunları okuyabilir ve Memory Chess sayfayı ve önizlemesini çizmek için bunları bağlantıdan okur. Bağlantı yalnızca bir kartı paylaştığında oluşturulur ve Memory Chess onu kaydetmez. Sitedeki her sayfada olduğu gibi, yukarıda adı geçen analitik araçları, biri sayfayı açtığında bağlantı dahil sayfanın adresini kaydeder."
           },
           {
-            "p": "Google Analytics, bir ilerleme kartı sayfadan çıktığında lab_dashboard_share olayı, bir sonuç kartı çıktığında ise result_share olayı alır. Her biri yöntem olarak yalnızca kartın nasıl çıktığını belirtir: paylaşım menüsü için native, indirilen resim için download, kopyalanan resim için copy_image, kopyalanan açıklama için copy ya da bir ağın gönderi sayfası için post; bu durumda ağ x, facebook, linkedin, reddit, whatsapp, threads veya bluesky olarak adlandırılır. İki olay da kartın değerlerini, tahtalarını veya bağlantısını taşımaz."
+            "p": "Google Analytics, bir ilerleme kartı sayfadan çıktığında lab_dashboard_share olayı, bir sonuç kartı çıktığında ise result_share olayı alır. Her biri yöntem olarak yalnızca kartın nasıl çıktığını belirtir: paylaşım menüsü için native, indirilen resim için download, kopyalanan resim için copy_image, kopyalanan açıklama için copy ya da bir ağın gönderi sayfası için post; bu durumda ağ x, facebook, linkedin, reddit, whatsapp, threads veya bluesky olarak adlandırılır. İki olay da kartın değerlerini, tahtalarını veya bağlantısını taşımaz. Günlük tahtanın sonucunu metin olarak paylaştığında result_share olayı, kopyalanan metin için copy_text ya da paylaşım menüsü için native değerini ve tahtanın günlük tahta olduğunu belirtir. Bu metindeki bağlantı tahtanın tarihini taşır, senin hakkında hiçbir şey taşımaz. Biri siteyi böyle bir bağlantıdan açtığında Google Analytics, yalnızca bağlantının günlük tahtaya götürdüğünü belirten bir share_link_open olayı alır."
           },
           {
             "p": "Bugünün tahtasındaki “Her gün hatırlat” düğmesi, günlük bir takvim etkinliğini cihazına dosya olarak kaydeder ve bu dosya Memory Chess'e gönderilmez. Düğmeye bastığında Google Analytics bir reminder_set olayı alır. Bu olay yalnızca düğmenin nerede olduğunu surface olarak bildirir: result, dashboard veya daily. Saat dilimi, saat ve tahta içermez."

@@ -1,6 +1,6 @@
 {
-  "sourceHash": "ed16a51c45331c58574ac81b086b8ce9a52f6921f790bcf4f8e5c3276d8a93cb",
-  "approvedHash": "cdd3eb77e820c1e83f3daca7ef45225b78bd2401ead076ac3be066e08693371a",
+  "sourceHash": "6fd1ef4ba1e33fc701e676b982ed2bc04382cea0994c58cf958120e3ee0ef636",
+  "approvedHash": "debfb026272c37595b17661f3991ffcc96013f5d5a55aa32776439172bf7c0af",
   "sameAsEnglish": [],
   "text": {
     "meta": {
@@ -81,7 +81,7 @@
             "p": "De link in het bijschrift opent de eigen pagina van de kaart op Memory Chess, en de cijfers van de kaart staan in de link zelf. Een gedeelde resultaatlink, onder /share/result/, bevat ook het bord dat je bestudeerde, het bord dat je opbouwde en de volgorde en timing van elk stuk dat je plaatste, tenzij de ronde het bord van de dag was, waarvan de link geen stelling bevat. Iedereen die de link opent, kan ze lezen, en Memory Chess leest ze uit de link om de pagina en de voorvertoning ervan te tekenen. Een link wordt alleen gemaakt wanneer je een kaart deelt, en Memory Chess slaat hem niet op. Zoals bij elke pagina van de site registreren de hierboven genoemde analysetools het adres van de pagina, inclusief de link, wanneer iemand die opent."
           },
           {
-            "p": "Google Analytics ontvangt een gebeurtenis lab_dashboard_share wanneer een voortgangskaart de pagina verlaat en een gebeurtenis result_share wanneer een resultaatkaart dat doet. Elke gebeurtenis noemt alleen hoe de kaart vertrok, als methode: native voor het deelmenu, download voor een gedownloade afbeelding, copy_image voor een gekopieerde afbeelding, copy voor een gekopieerd bijschrift, of post voor de plaatsingspagina van een netwerk, waarbij dat netwerk wordt genoemd als x, facebook, linkedin, reddit, whatsapp, threads of bluesky. Geen van beide gebeurtenissen bevat de cijfers van de kaart, de borden of de link."
+            "p": "Google Analytics ontvangt een gebeurtenis lab_dashboard_share wanneer een voortgangskaart de pagina verlaat en een gebeurtenis result_share wanneer een resultaatkaart dat doet. Elke gebeurtenis noemt alleen hoe de kaart vertrok, als methode: native voor het deelmenu, download voor een gedownloade afbeelding, copy_image voor een gekopieerde afbeelding, copy voor een gekopieerd bijschrift, of post voor de plaatsingspagina van een netwerk, waarbij dat netwerk wordt genoemd als x, facebook, linkedin, reddit, whatsapp, threads of bluesky. Geen van beide gebeurtenissen bevat de cijfers van de kaart, de borden of de link. Wanneer je een resultaat van het dagbord als tekst deelt, noemt de gebeurtenis result_share copy_text voor gekopieerde tekst of native voor het deelmenu, en geeft die aan dat het bord het dagbord was. De link in die tekst bevat de datum van het bord en niets over jou. Wanneer iemand de site via zo'n link opent, ontvangt Google Analytics een gebeurtenis share_link_open die alleen zegt dat de link naar het dagbord leidde."
           },
           {
             "p": "De knop “Herinner me dagelijks” bij het bord van vandaag slaat een dagelijks agenda-item op als bestand op je apparaat, en dat bestand wordt niet naar Memory Chess gestuurd. Google Analytics ontvangt een reminder_set-gebeurtenis wanneer je op de knop drukt. Die noemt alleen waar de knop stond, als surface: result, dashboard of daily. Er zit geen tijdzone, tijd of bord in."

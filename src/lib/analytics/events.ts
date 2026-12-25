@@ -204,7 +204,12 @@ export type FunnelEvent =
   /** The same for a round's result card on /game. Never the round's score or position. */
   | {
       name: "result_share";
-      params: ShareParams;
+      params: ShareParams | DailyShareParams;
+    }
+  /** A visit opened from a shared daily result (experiment E7). Never the board's date or who shared it. */
+  | {
+      name: "share_link_open";
+      params: { board_type: "daily" };
     }
   /** A shop link followed from a guide. GA4's page_location already names the guide; `placement` names the link and `item` the shelf entry. */
   | {
@@ -319,6 +324,9 @@ export type LearnSearchSurface = "hub" | "server";
 export type ShareMethod = "native" | "download" | "copy_image" | "copy" | "post";
 
 export type ShareParams = { method: Exclude<ShareMethod, "post"> } | { method: "post"; network: ShareNetwork };
+
+/** The daily result shared as text with its link: the phone's share sheet, or the clipboard. */
+export type DailyShareParams = { method: "native" | "copy_text"; board_type: "daily" };
 
 /** Where a share dialog opens, and the event it reports under: each surface keeps its own name, so neither one's counts need a custom dimension to read apart. */
 export const SHARE_EVENTS = { dashboard: "lab_dashboard_share", result: "result_share" } as const satisfies Record<string, FunnelEvent["name"]>;

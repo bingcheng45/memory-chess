@@ -1,6 +1,6 @@
 {
-  "sourceHash": "ed16a51c45331c58574ac81b086b8ce9a52f6921f790bcf4f8e5c3276d8a93cb",
-  "approvedHash": "92518c96a14ef59fa33b1cc555b0d6b2bc35d2bca5bfc8af4e1818709a1a158b",
+  "sourceHash": "6fd1ef4ba1e33fc701e676b982ed2bc04382cea0994c58cf958120e3ee0ef636",
+  "approvedHash": "d36d972f8569e97a117a3661a401556d640ad4ec094535b5291958b1a43c670f",
   "sameAsEnglish": [],
   "text": {
     "meta": {
@@ -81,7 +81,7 @@
             "p": "Liên kết trong chú thích mở trang riêng của thẻ trên Memory Chess, và các số liệu của thẻ được ghi ngay trong liên kết. Một liên kết kết quả được chia sẻ, nằm dưới /share/result/, còn mang theo bàn cờ bạn đã quan sát, bàn cờ bạn đã dựng lại, cùng thứ tự và thời điểm đặt từng quân, trừ khi ván đó là bàn cờ hôm nay, vì liên kết của nó không mang thế cờ nào. Bất kỳ ai mở liên kết đều có thể đọc được những thông tin này, và Memory Chess đọc chúng từ liên kết để vẽ trang và bản xem trước của trang. Liên kết chỉ được tạo khi bạn chia sẻ một thẻ, và Memory Chess không lưu liên kết đó. Như với mọi trang khác trên trang web, các công cụ phân tích nêu ở trên ghi lại địa chỉ của trang, bao gồm cả liên kết, khi có người mở nó."
           },
           {
-            "p": "Google Analytics nhận một sự kiện lab_dashboard_share khi một thẻ tiến bộ rời khỏi trang và một sự kiện result_share khi một thẻ kết quả rời khỏi trang. Mỗi sự kiện chỉ nêu cách thẻ rời đi, dưới dạng method của nó: native cho bảng chia sẻ, download cho hình ảnh được tải xuống, copy_image cho hình ảnh được sao chép, copy cho chú thích được sao chép, hoặc post cho trang đăng bài của một mạng xã hội, với tên mạng đó là x, facebook, linkedin, reddit, whatsapp, threads hoặc bluesky. Không sự kiện nào mang theo số liệu, bàn cờ hay liên kết của thẻ."
+            "p": "Google Analytics nhận một sự kiện lab_dashboard_share khi một thẻ tiến bộ rời khỏi trang và một sự kiện result_share khi một thẻ kết quả rời khỏi trang. Mỗi sự kiện chỉ nêu cách thẻ rời đi, dưới dạng method của nó: native cho bảng chia sẻ, download cho hình ảnh được tải xuống, copy_image cho hình ảnh được sao chép, copy cho chú thích được sao chép, hoặc post cho trang đăng bài của một mạng xã hội, với tên mạng đó là x, facebook, linkedin, reddit, whatsapp, threads hoặc bluesky. Không sự kiện nào mang theo số liệu, bàn cờ hay liên kết của thẻ. Khi bạn chia sẻ kết quả bàn cờ hằng ngày dưới dạng văn bản, sự kiện result_share nêu copy_text cho văn bản được sao chép hoặc native cho bảng chia sẻ, và cho biết đó là bàn cờ hằng ngày. Liên kết trong văn bản đó mang ngày của bàn cờ và không có gì về bạn. Khi ai đó mở trang web từ một liên kết như vậy, Google Analytics nhận một sự kiện share_link_open chỉ cho biết liên kết đó dẫn đến bàn cờ hằng ngày."
           },
           {
             "p": "Nút “Nhắc tôi mỗi ngày” trên bàn cờ hôm nay lưu một sự kiện lịch hằng ngày thành tệp trên thiết bị của bạn, và tệp đó không được gửi đến Memory Chess. Google Analytics nhận một sự kiện reminder_set khi bạn nhấn nút. Sự kiện chỉ nêu nút nằm ở đâu, dưới dạng surface: result, dashboard hoặc daily. Sự kiện không mang múi giờ, giờ hay bàn cờ."

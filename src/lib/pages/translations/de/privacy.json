@@ -1,6 +1,6 @@
 {
-  "sourceHash": "ed16a51c45331c58574ac81b086b8ce9a52f6921f790bcf4f8e5c3276d8a93cb",
-  "approvedHash": "e7077c81678c85c5fc7b3723b0793350f7a4032f1f3dac427ba4cd7c24b72cee",
+  "sourceHash": "6fd1ef4ba1e33fc701e676b982ed2bc04382cea0994c58cf958120e3ee0ef636",
+  "approvedHash": "6e355acf508f0799258b2ac6d4510758a6f62bb6b424bcd390c258faca246aab",
   "sameAsEnglish": [],
   "text": {
     "meta": {
@@ -81,7 +81,7 @@
             "p": "Der Link in der Bildunterschrift öffnet die eigene Seite der Karte auf Memory Chess, und die Werte der Karte stehen im Link selbst. Ein geteilter Ergebnis-Link unter /share/result/ enthält außerdem das Brett, das du studiert hast, das Brett, das du aufgebaut hast, sowie Reihenfolge und Zeitpunkt jeder Figur, die du gesetzt hast, es sei denn, die Runde war das Tagesbrett, dessen Link keine Stellung enthält. Jeder, der den Link öffnet, kann diese Angaben lesen, und Memory Chess liest sie aus dem Link, um die Seite und ihre Vorschau darzustellen. Ein Link wird nur erstellt, wenn du eine Karte teilst, und Memory Chess speichert ihn nicht. Wie bei jeder Seite der Website erfassen die oben genannten Analysedienste die Adresse der Seite, einschließlich des Links, wenn jemand sie öffnet."
           },
           {
-            "p": "Google Analytics erhält ein Ereignis lab_dashboard_share, wenn eine Fortschrittskarte die Seite verlässt, und ein Ereignis result_share, wenn eine Ergebniskarte sie verlässt. Jedes nennt als Methode nur, auf welchem Weg sie die Seite verlassen hat: native für das Teilen-Menü, download für ein heruntergeladenes Bild, copy_image für ein kopiertes Bild, copy für eine kopierte Bildunterschrift oder post für die Seite zum Posten eines Netzwerks, wobei dieses Netzwerk als x, facebook, linkedin, reddit, whatsapp, threads oder bluesky benannt wird. Keines der beiden Ereignisse enthält die Werte der Karte, ihre Bretter oder ihren Link."
+            "p": "Google Analytics erhält ein Ereignis lab_dashboard_share, wenn eine Fortschrittskarte die Seite verlässt, und ein Ereignis result_share, wenn eine Ergebniskarte sie verlässt. Jedes nennt als Methode nur, auf welchem Weg sie die Seite verlassen hat: native für das Teilen-Menü, download für ein heruntergeladenes Bild, copy_image für ein kopiertes Bild, copy für eine kopierte Bildunterschrift oder post für die Seite zum Posten eines Netzwerks, wobei dieses Netzwerk als x, facebook, linkedin, reddit, whatsapp, threads oder bluesky benannt wird. Keines der beiden Ereignisse enthält die Werte der Karte, ihre Bretter oder ihren Link. Wenn du ein Ergebnis des Tagesbretts als Text teilst, nennt das Ereignis result_share copy_text für kopierten Text oder native für das Teilen-Menü und gibt an, dass es das Tagesbrett war. Der Link in diesem Text enthält das Datum des Bretts und nichts über dich. Wenn jemand die Website über einen solchen Link öffnet, erhält Google Analytics ein Ereignis share_link_open, das nur besagt, dass der Link zum Tagesbrett führte."
           },
           {
             "p": "Die Schaltfläche „Täglich erinnern“ beim heutigen Brett speichert einen täglichen Kalendereintrag als Datei auf deinem Gerät, und die Datei wird nicht an Memory Chess gesendet. Google Analytics erhält ein reminder_set-Ereignis, wenn du die Schaltfläche drückst. Es nennt nur, wo die Schaltfläche war, als surface: result, dashboard oder daily. Es enthält keine Zeitzone, keine Uhrzeit und kein Brett."

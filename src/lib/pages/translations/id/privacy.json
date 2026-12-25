@@ -1,6 +1,6 @@
 {
-  "sourceHash": "ed16a51c45331c58574ac81b086b8ce9a52f6921f790bcf4f8e5c3276d8a93cb",
-  "approvedHash": "f54f3f885717ddd0bbf0c9e58c7db0cc599a309c731dee806c029b5b81f8560b",
+  "sourceHash": "6fd1ef4ba1e33fc701e676b982ed2bc04382cea0994c58cf958120e3ee0ef636",
+  "approvedHash": "5ea5bcc2cbb4213c43f33aa5fb3ca9096e8455584843f8bd4da47362bc04260c",
   "sameAsEnglish": [],
   "text": {
     "meta": {
@@ -81,7 +81,7 @@
             "p": "Tautan di dalam keterangan membuka halaman kartu itu sendiri di Memory Chess, dan angka-angka kartu ditulis langsung di dalam tautan. Tautan hasil yang dibagikan, di bawah /share/result/, juga membawa papan yang Anda amati, papan yang Anda susun ulang, serta urutan dan waktu setiap bidak yang Anda letakkan, kecuali jika ronde itu adalah papan hari ini, yang tautannya tidak membawa posisi apa pun. Siapa pun yang membuka tautan itu dapat membacanya, dan Memory Chess membacanya dari tautan untuk menggambar halaman dan pratinjaunya. Tautan hanya dibuat ketika Anda membagikan sebuah kartu, dan Memory Chess tidak menyimpannya. Seperti halaman mana pun di situs ini, alat analitik yang disebutkan di atas mencatat alamat halaman, termasuk tautannya, ketika seseorang membukanya."
           },
           {
-            "p": "Google Analytics menerima peristiwa lab_dashboard_share ketika kartu kemajuan keluar dari halaman dan peristiwa result_share ketika kartu hasil keluar. Masing-masing hanya menyebutkan cara kartu itu keluar, sebagai method-nya: native untuk lembar berbagi, download untuk gambar yang diunduh, copy_image untuk gambar yang disalin, copy untuk keterangan yang disalin, atau post untuk halaman posting sebuah jaringan, dengan jaringan itu disebut sebagai x, facebook, linkedin, reddit, whatsapp, threads, atau bluesky. Tidak satu pun dari kedua peristiwa itu membawa angka-angka kartu, papannya, atau tautannya."
+            "p": "Google Analytics menerima peristiwa lab_dashboard_share ketika kartu kemajuan keluar dari halaman dan peristiwa result_share ketika kartu hasil keluar. Masing-masing hanya menyebutkan cara kartu itu keluar, sebagai method-nya: native untuk lembar berbagi, download untuk gambar yang diunduh, copy_image untuk gambar yang disalin, copy untuk keterangan yang disalin, atau post untuk halaman posting sebuah jaringan, dengan jaringan itu disebut sebagai x, facebook, linkedin, reddit, whatsapp, threads, atau bluesky. Tidak satu pun dari kedua peristiwa itu membawa angka-angka kartu, papannya, atau tautannya. Saat Anda membagikan hasil papan harian sebagai teks, peristiwa result_share menyebutkan copy_text untuk teks yang disalin atau native untuk lembar berbagi, dan bahwa papannya adalah papan harian. Tautan dalam teks itu memuat tanggal papan dan tidak memuat apa pun tentang Anda. Ketika seseorang membuka situs dari tautan seperti itu, Google Analytics menerima peristiwa share_link_open yang hanya menyatakan bahwa tautan itu menuju papan harian."
           },
           {
             "p": "Tombol “Ingatkan saya setiap hari” pada papan hari ini menyimpan acara kalender harian sebagai file di perangkat Anda, dan file itu tidak dikirim ke Memory Chess. Google Analytics menerima peristiwa reminder_set saat Anda menekan tombol. Peristiwa itu hanya menyebut di mana tombol berada, sebagai surface: result, dashboard, atau daily. Peristiwa itu tidak membawa zona waktu, waktu, maupun papan."

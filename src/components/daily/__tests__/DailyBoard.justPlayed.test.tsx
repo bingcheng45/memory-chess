@@ -89,3 +89,30 @@ describe("today's board straight after the round", () => {
     expect(window.gtag).not.toHaveBeenCalledWith("event", "daily_come_back_shown", {});
   });
 });
+
+describe("a visit from a shared daily result", () => {
+  const opens = () => jest.mocked(window.gtag!).mock.calls.filter(([, name]) => name === "share_link_open");
+
+  it("is counted once, naming only the kind of board, and the marker leaves the address", async () => {
+    window.gtag = jest.fn();
+    window.history.pushState({}, "", "/daily?shared=2026-10-14&x=1");
+
+    render(<DailyBoard rendered={FAILED_SERVER_READ} />);
+    await act(async () => {});
+
+    expect(opens()).toEqual([["event", "share_link_open", { board_type: "daily" }]]);
+    expect(window.location.pathname + window.location.search).toBe("/daily?x=1");
+  });
+
+  it("is not counted on an ordinary visit or a made-up date", async () => {
+    window.gtag = jest.fn();
+    for (const address of ["/daily", "/daily?shared=yes"]) {
+      window.history.pushState({}, "", address);
+      const { unmount } = render(<DailyBoard rendered={FAILED_SERVER_READ} />);
+      await act(async () => {});
+      unmount();
+    }
+
+    expect(opens()).toEqual([]);
+  });
+});

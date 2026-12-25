@@ -23,9 +23,9 @@ it("prints the owner's three answers, each marked as theirs", () => {
 
   const answers = Array.from(document.querySelectorAll("[data-owner-words]"), (node) => node.textContent);
   expect(answers).toEqual([
-    "BingWhen I was making Memory Chess, there was one version, I recall, where I allowed both clicking and drag and drop. I was testing it with the new UI skin, the look was clean, and ten rounds went by very quickly as I tried to improve my score. That’s when it clicked.",
-    "BingRight now, in the first two seconds, I usually look out for the key positions, such as the kings. Every board has kings, so let’s make sure we remember them.",
-    "BingIf you just got zero, don’t give up. Just make the settings easy, and spend as much time as you need to memorize one piece at a time. Focus on the kings first, since we always show the kings.",
+    "Bing ChengWhen I was making Memory Chess, there was one version, I recall, where I allowed both clicking and drag and drop. I was testing it with the new UI skin, the look was clean, and ten rounds went by very quickly as I tried to improve my score. That’s when it clicked.",
+    "Bing ChengRight now, in the first two seconds, I usually look out for the key positions, such as the kings. Every board has kings, so let’s make sure we remember them.",
+    "Bing ChengIf you just got zero, don’t give up. Just make the settings easy, and spend as much time as you need to memorize one piece at a time. Focus on the kings first, since we always show the kings.",
   ]);
 });
 
@@ -34,7 +34,7 @@ it("says what the owner wrote and what AI drafted, under a byline", () => {
 
   expect(within(main()).getByRole("link", { name: "Bing Cheng" })).toHaveAttribute("href", "/about");
   expect(document.querySelector("[data-authorship-note]")).toHaveTextContent(
-    "The three parts marked “Bing” are my own answers, with the spelling and grammar tidied. AI drafted the rest from our play data, and I approved it.",
+    "The three parts marked “Bing Cheng” are my own answers, with the spelling and grammar tidied. AI drafted the rest from our play data, and I approved it.",
   );
 });
 

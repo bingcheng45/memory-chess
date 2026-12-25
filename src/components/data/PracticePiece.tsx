@@ -27,7 +27,7 @@ const OUTCOMES = [
 function OwnerWords({ children }: { readonly children: ReactNode }) {
   return (
     <div className="practice-own" data-owner-words>
-      <p className="practice-own-by">Bing</p>
+      <p className="practice-own-by">{LEARN_AUTHOR.name}</p>
       <p>{children}</p>
     </div>
   );
@@ -60,8 +60,8 @@ function Byline() {
         By <Link href={AUTHOR_PATH}>{LEARN_AUTHOR.name}</Link>, <time dateTime={PRACTICE_PUBLISHED_AT}>{englishDay(PRACTICE_PUBLISHED_AT)}</time>
       </p>
       <p data-authorship-note>
-        The three parts marked “Bing” are my own answers, with the spelling and grammar tidied. AI drafted the rest from our play data, and I
-        approved it.
+        The three parts marked “{LEARN_AUTHOR.name}” are my own answers, with the spelling and grammar tidied. AI drafted the rest from our play
+        data, and I approved it.
       </p>
     </div>
   );

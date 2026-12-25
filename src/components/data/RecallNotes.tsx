@@ -40,8 +40,7 @@ export function RecallNotes({ data }: { readonly data: RecallDataset }) {
         </p>
         <p>
           Four settings are one-click presets: 2 pieces at 10 seconds (Easy), 6 at 10 (Medium), 12 at 8 (Hard) and 20 at 5
-          (Grandmaster). Those rows can include rounds from players who clicked a preset rather than picked a setting. 20 at 5 has too
-          few rounds to show.
+          (Grandmaster). Those rows can include rounds from players who clicked a preset rather than picked a setting.
         </p>
         <p>
           The Google Analytics reports behind this release were unsampled and had no &ldquo;(other)&rdquo; row, so every setting is
@@ -68,6 +67,11 @@ export function RecallNotes({ data }: { readonly data: RecallDataset }) {
           <li>
             Review rounds, which replay a board the player saw before, and the daily board, the same seeded position for everyone that
             day, are pooled with the other rounds. The data cannot separate them.
+          </li>
+          <li>
+            Blindfold rounds, studied as notation with no pieces on the board, joined the game on October 20 and are pooled too. A
+            second analytics tool counted them as 3% of all rounds from November 21 to December 22, but as most of the rounds with 3
+            pieces and 15 seconds, so that row says little about ordinary play.
           </li>
           <li>
             The game changed during this release. The calibration round&apos;s event, review rounds, the daily board and the free skip

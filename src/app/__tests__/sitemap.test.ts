@@ -1,3 +1,4 @@
+import { RECALL_DATA } from "@/lib/data/recall";
 import sitemap from "@/app/sitemap";
 import { ARTICLES, ARTICLES_LAST_UPDATED } from "@/lib/articles";
 import { CHANGELOG_ENTRIES } from "@/lib/changelog";
@@ -134,7 +135,7 @@ describe("sitemap", () => {
     const data = (await sitemap()).filter((entry) => /\/data$/.test(entry.url));
 
     expect(data.map((entry) => [entry.url, entry.alternates])).toEqual([["https://thememorychess.com/data", undefined]]);
-    expect(data[0].lastModified).toEqual(new Date("2026-10-19T00:00:00.000Z"));
+    expect(data[0].lastModified).toEqual(new Date(`${RECALL_DATA.end}T00:00:00.000Z`));
     expect(robotsFor("/data", "de")).toMatchObject({ index: false, follow: true });
     expect(robotsFor("/data", "en")).toBeUndefined();
   });

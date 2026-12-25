@@ -132,13 +132,14 @@ describe("hasCountsToSortBy", () => {
   it.each([
     ["no counts at all", NO_ARTICLE_STATS],
     ["counts that are all zero", { alder: { views: 0, likes: 0 }, birch: { views: 0, likes: 0 } }],
+    ["a view count too low to show", { birch: { views: 49, likes: 0 } }],
     ["counts for an article that is not listed", { juniper: { views: 9, likes: 9 } }],
   ])("finds nothing to sort by with %s", (_, stats) => {
     expect(hasCountsToSortBy(NEWEST_FIRST, stats)).toBe(false);
   });
 
   it.each([
-    ["one view", { birch: { views: 1, likes: 0 } }],
+    ["a view count that shows", { birch: { views: 50, likes: 0 } }],
     ["one like", { birch: { views: 0, likes: 1 } }],
   ])("finds something to sort by with %s", (_, stats) => {
     expect(hasCountsToSortBy(NEWEST_FIRST, stats)).toBe(true);

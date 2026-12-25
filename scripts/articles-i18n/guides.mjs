@@ -156,7 +156,7 @@ function verifyGuides(repo, { readInstalled, failuresOf }) {
   return {
     failures: [],
     warnings,
-    summary: `ok verify --guides: ${count} of ${slugs.length * locales.length} translations served, in ${locales.join(", ")}`,
+    summary: `ok verify --guides: ${count} of ${slugs.length * locales.length} translations served${locales.length > 0 ? `, in ${locales.join(", ")}` : ""}`,
   };
 }
 

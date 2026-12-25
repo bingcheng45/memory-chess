@@ -180,4 +180,17 @@ describe("audit-adsense boilerplate prose", () => {
 
     expect(prose).toBe("Les joueurs qui débutent aux échecs à l’aveugle. ¶");
   });
+
+  it("drops the Amazon disclosure that every page with a shop link must print, and keeps what the shelf says", () => {
+    const html = [
+      "<main>",
+      "<p>A paperback of blindfold exercises.</p>",
+      '<p data-affiliate-disclosure="true" class="lg-shelf-note">As an Amazon Associate, Memory Chess earns from qualifying purchases.</p>',
+      "</main>",
+    ].join("");
+
+    const prose = runAudit(`audit.parsePage("http://127.0.0.1/learn/x", 200, ${JSON.stringify(html)}).proseText`);
+
+    expect(prose).toBe("A paperback of blindfold exercises. ¶");
+  });
 });

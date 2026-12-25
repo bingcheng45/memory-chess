@@ -3,6 +3,9 @@ import { NextRequest } from "next/server";
 
 const mockForwarded: NextRequest[] = [];
 
+jest.mock("@/lib/seo/learn/translatedGuides");
+jest.mock("@/lib/seo/learn/servedGuides.json");
+
 jest.mock("next-intl/middleware", () => ({
   __esModule: true,
   default: () => (request: NextRequest) => {

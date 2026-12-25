@@ -2,7 +2,9 @@
 import { buildLearnPageMetadata } from "@/lib/seo/learnMetadata";
 import { EN_LEARN_PAGES as LEARN_PAGES } from "@/lib/seo/learn";
 import type { LearnPage } from "@/lib/seo/learn";
-import { loadGuide } from "@/lib/seo/learn/load";
+
+jest.mock("@/lib/seo/learn/translatedGuides");
+jest.mock("@/lib/seo/learn/servedGuides.json");
 
 function pageFor(slug: string): LearnPage {
   const page = LEARN_PAGES.find((entry) => entry.meta.slug === slug);
@@ -84,13 +86,11 @@ describe("buildLearnPageMetadata", () => {
     ]);
   });
 
-  it("ships the German blindfold guide's own title and description, not the English search copy", async () => {
-    const guide = await loadGuide("blindfold-chess-training-for-beginners", "de");
-    if (!guide) throw new Error("German blindfold guide did not load");
-    const metadata = buildLearnPageMetadata(guide.page, "de");
-    const title = "Blindschach-Training für Anfänger: 4 Stufen";
-    const description =
-      "Rechne mit etwa fünf Wochen Blindschach-Training bis zur ersten ganzen Blindpartie. Vier Wochen 3 bis 6 Minuten täglich, dann jeden zweiten Tag eine Partie.";
+  it("ships a translated blindfold guide's own title and description, not the English search copy", () => {
+    const english = pageFor("blindfold-chess-training-for-beginners");
+    const title = "Blindschach-Training: 4 Stufen";
+    const description = "Vier Stufen bis zur ersten Blindpartie.";
+    const metadata = buildLearnPageMetadata({ ...english, meta: { ...english.meta, title, description } } as LearnPage, "de");
 
     expect([metadata.title, metadata.openGraph?.title, metadata.twitter?.title]).toEqual([title, title, title]);
     expect([metadata.description, metadata.openGraph?.description, metadata.twitter?.description]).toEqual([

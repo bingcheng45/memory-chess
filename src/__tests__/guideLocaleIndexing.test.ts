@@ -1,17 +1,10 @@
 /** @jest-environment node */
-import { GUIDE_LOCALE_INDEXING, TRANSLATED_GUIDE_LOCALES, isIndexedGuideLocale } from "@/lib/seo/learn/translatedGuides";
+import { TRANSLATED_GUIDE_LOCALES, isIndexedGuideLocale } from "@/lib/seo/learn/translatedGuides";
 
 describe("which translated guide locales are indexed", () => {
-  it("lists ru, pt-BR, fr, de and es, and indexes none of them yet", () => {
-    expect(TRANSLATED_GUIDE_LOCALES).toEqual(["ru", "pt-BR", "fr", "de", "es"]);
-    expect(TRANSLATED_GUIDE_LOCALES.map((locale) => [locale, isIndexedGuideLocale(locale)])).toEqual([
-      ["ru", false],
-      ["pt-BR", false],
-      ["fr", false],
-      ["de", false],
-      ["es", false],
-    ]);
-    expect(GUIDE_LOCALE_INDEXING.de).toEqual({ indexed: false });
+  it("lists none, since the translated guides are retired", () => {
+    expect(TRANSLATED_GUIDE_LOCALES).toEqual([]);
+    expect(isIndexedGuideLocale("de")).toBe(false);
   });
 
   it("indexes exactly the locales a config turns on, whichever approval it waits on", () => {

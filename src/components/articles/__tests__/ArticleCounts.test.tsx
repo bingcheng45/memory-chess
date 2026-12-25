@@ -4,8 +4,7 @@ import { GERMAN_MESSAGES } from "@/components/articles/__tests__/chromeCatalogue
 
 describe("the view and like counts", () => {
   it.each([
-    [1, "1 view", "1 like"],
-    [2, "2 views", "2 likes"],
+    [50, "50 views", "50 likes"],
     [187, "187 views", "187 likes"],
     [2140, "2,140 views", "2,140 likes"],
     [1000000, "1,000,000 views", "1,000,000 likes"],
@@ -21,7 +20,7 @@ describe("the view and like counts", () => {
   });
 
   it.each([
-    [1, "1 Aufruf", "1 Empfehlung"],
+    [50, "50 Aufrufe", "50 Empfehlungen"],
     [2140, "2.140 Aufrufe", "2.140 Empfehlungen"],
   ])("write %i in the plural form and the digit grouping of the page's language", (count, views, likes) => {
     const { container } = render(
@@ -40,15 +39,26 @@ describe("the view and like counts", () => {
       <p>
         <ViewCount count={undefined} />
         <LikeCount count={0} />
-        <ViewCount count={3} />
+        <ViewCount count={90} />
       </p>,
     );
 
-    expect(container.querySelector("p")?.textContent).toBe("3 views");
+    expect(container.querySelector("p")?.textContent).toBe("90 views");
+  });
+
+  it("hold a view count back until it reaches 50, and show a like from the first one", () => {
+    const { container } = render(
+      <p>
+        <ViewCount count={49} />
+        <LikeCount count={1} />
+      </p>,
+    );
+
+    expect(container.querySelector("p")?.textContent).toBe("1 like");
   });
 
   it("keep the icon out of the accessibility tree", () => {
-    const { container } = render(<ViewCount count={3} />);
+    const { container } = render(<ViewCount count={90} />);
 
     expect(container.querySelector("svg")).toHaveAttribute("aria-hidden", "true");
   });

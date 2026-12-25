@@ -169,8 +169,20 @@ events that reach `round_complete`. A rise in starts with no rise in finished ro
   URLs drew 22 landings and no engaged session in 60 days, and Google had left 21 of 23 translated contact pages
   discovered but not indexed.
 - Guide `updatedAt` dates are truthful and are not bumped to look fresh.
-- Articles are readable in all 24 languages and indexed only in English, decided 2026-10-04 at the operator's
-  request. The decision stands. What it rests on, as of fix round 3 of PR 39 on 2026-10-05:
+- Articles and guides are served in English only, decided 2026-12-25 at the operator's request after the sixth
+  rejection. This reverses the 2026-10-04 decision to serve articles in all 24 languages.
+  - What it removes. 207 translated articles, 23 translated article lists and 25 translated guides (five guides in
+    ru, pt-BR, fr, de and es). Each URL answers one 308 to its English page.
+  - Why. No native speaker had read any of it, all of it was `noindex`, and `noindex` does not take a page out of
+    AdSense review. A reviewer could open 255 of these pages.
+  - What stays. Home and /game stay in 24 languages, as decided above. /daily, /leaderboard, /contact-us, About,
+    Privacy and Terms still answer in every language.
+  - How to bring a language back. The translation files stay in `src/lib/articles/translations/` and
+    `src/lib/seo/learn/translations/`, and the tooling still works. Have a native speaker read the text, bring it up
+    to date with the English, then add the locale to `TRANSLATED_ARTICLE_LOCALES` or `GUIDE_LOCALE_INDEXING`.
+    `src/__tests__/retiredTranslations.test.ts` fails until it is changed with that decision.
+- The record of the earlier decision, kept for the gates it describes. Articles were readable in all 24 languages and
+  indexed only in English, from 2026-10-04 to 2026-12-25. What it rested on, as of fix round 3 of PR 39 on 2026-10-05:
   - Who wrote the text. AI agents translated the 23 other languages and other AI agents reviewed them. No native
     speaker has read any of it. Each translated page says it was translated from English with AI assistance and
     links to the English article.

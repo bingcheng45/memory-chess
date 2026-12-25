@@ -5,6 +5,10 @@ import { loadArticleText, type TranslationSource } from "@/lib/articles/translat
 import { ENGLISH_ONLY_ARTICLE_SLUGS } from "@/lib/articles/translatedLocales";
 import { markEveryString, reviewedTranslationOf } from "./fixtures";
 
+jest.mock("@/lib/articles/translatedLocales", () => ({
+  TRANSLATED_ARTICLE_LOCALES: jest.requireActual("@/i18n/routing").LOCALES.filter((locale: string) => locale !== "en"),
+  ENGLISH_ONLY_ARTICLE_SLUGS: [],
+}));
 jest.mock("@/lib/articles/translations", () => ({ loadArticleText: jest.fn() }));
 jest.mock("@/lib/articles/chrome", () => ({
   loadArticleChrome: jest.fn(async (locale: string) => {

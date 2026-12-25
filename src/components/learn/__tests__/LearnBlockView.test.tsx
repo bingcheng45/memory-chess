@@ -5,6 +5,9 @@ import { LEARN_GUIDE_COPY } from "@/lib/seo/learn/guideCopy";
 import type { LearnBlock } from "@/lib/seo/learn/schema";
 import { AFFILIATE } from "@/lib/affiliate/amazon";
 
+jest.mock("@/lib/seo/learn/translatedGuides");
+jest.mock("@/lib/seo/learn/servedGuides.json");
+
 jest.mock("next/link", () => {
   function MockNextLink({ children, href, prefetch, ...props }: ComponentProps<"a"> & { prefetch?: boolean | null }) {
     return (

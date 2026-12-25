@@ -9,8 +9,8 @@
 - `article-page` renders the portrait, the photo credit, the fact file, the body, the drill link, the sources and the next-article link.
 - `article-rail` keeps the portrait and fact file in a 280px left rail from 821px wide, and the rail is always sticky there. A rail that fits the viewport with 20px below the 64px sticky Lab Paper header and 20px below it pins 20px under the header. A taller rail scrolls until its bottom is 20px above the viewport bottom and pins there, so all of it can be reached. `ArticleRail.tsx` measures the rail with one `ResizeObserver` and writes `--rail-height` on it, and `articlePage.css` computes `top` from that. Below 821px the order is portrait, heading block, fact file, body.
 - `article-drill` opens `/game?pieceCount=<n>&memorizeTime=<s>`, which starts the round at once, or on a player's first-ever round shows the one-line rule and `Start` first.
-- `articles-translated` serves `/<locale>/articles[/slug]` for a locale in `TRANSLATED_ARTICLE_LOCALES`: `lang` is the locale, `robots` is `noindex, follow`, the canonical is the page itself, there is no `hreflang` in the HTML or the `Link` header, and the sitemap does not list it. A paragraph with `data-authorship-note` and `data-translation-note` says the page was translated from English with AI assistance and links to the English page with `hreflang="en"`. On an article it sits directly under the authorship note. On the list it ends the "How these articles are made" section.
-- `articles-untranslated-redirect` redirects `/en/articles[/slug]` to the bare URL in one 308. A locale outside the list would get the same redirect. No shipped locale is outside it, so only Jest reaches that branch, with the one-locale list in `src/lib/articles/__mocks__/translatedLocales.ts`.
+- `articles-translated` is off since 2026-12-25: `TRANSLATED_ARTICLE_LOCALES` is empty, so no locale serves translated articles. If a locale is put back, it serves `/<locale>/articles[/slug]` with `lang` set to the locale, `robots` `noindex, follow`, a self canonical, no `hreflang` and no sitemap entry, and a paragraph with `data-translation-note` that links to the English page.
+- `articles-untranslated-redirect` redirects `/<locale>/articles[/slug]` to the bare English URL in one 308, for every locale. `curl -sI http://127.0.0.1:<port>/de/articles/magnus-carlsen` shows it.
 - `articles-unknown-locale` answers 404 for a prefix the site does not ship, such as `/xx/articles/<slug>`.
 - `articles-bare-url-english` answers the bare `/articles[/slug]` in English whatever the `NEXT_LOCALE` cookie or `Accept-Language` says. A translated article lives only under its prefix.
 - `article-reading-face` sets the body in Open Sans through the shell's `--lp-body` stack, 18px with a 1.7 line height (17px below 561px wide). A script Open Sans lacks (`hi`, `ja`, `ko`, `zh-CN`, `zh-TW`) falls through that stack to Geist and the system face.
@@ -29,7 +29,7 @@
 - Click a card on `/articles`.
 - Click the next-article link at the end of an article.
 - Open an article directly, such as `/articles/magnus-carlsen`.
-- Open `/<locale>/articles`, such as `/de/articles`, or click Articles in the header of a page in that language.
+- Click Articles in the header of a page in any language. It opens the English list.
 - Pick another language in the switcher on an article. All 24 are enabled, and the reader stays on the same article.
 - Follow the translation note's link from a translated page to the English one.
 - Follow a link to `/en/articles` and land on the bare English URL.
@@ -66,7 +66,8 @@ Preconditions:
 
 ## Gotchas
 
-- The audit strips link text, `<cite>` and `data-authorship-note` before it looks for repeated sentences. The photo credit sits in `<cite>`, the drill sentence sits inside the drill link, and the authorship note carries the attribute. Moving any of them out fails the `boilerplate` rule once four articles exist. `src/components/articles/__tests__/articleAudit.test.tsx` proves it with thirteen fixtures.
+- A view count shows from 50 views (`MIN_VIEWS_SHOWN` in `src/lib/articles/stats.ts`), a like count from 1. A fixture row under 50 views with no likes prints no counts row.
+- The audit strips link text, `<cite>`, `data-authorship-note` and `data-affiliate-disclosure` before it looks for repeated sentences. The photo credit sits in `<cite>`, the drill sentence sits inside the drill link, and the authorship note carries the attribute. Moving any of them out fails the `boilerplate` rule once four articles exist. `src/components/articles/__tests__/articleAudit.test.tsx` proves it with thirteen fixtures.
 - The fact file and the source list put two shared `h2` headings on every article, so an entry needs at least three sections of its own or the `heading-template` rule fails.
 - The list page needs 300 main-content words. Three cards do not reach that, so the page carries a section on how the articles are made.
 - Open Sans is the shell's face (`src/components/lab-paper/shell.ts`), not preloaded, so it downloads only on a page that draws text in it.
@@ -76,7 +77,7 @@ Preconditions:
 - The shell guard of an agent worktree refuses a command line that contains the bare word `source`, which is why the recipes export the English text to `.verify-evidence/i18n/english`.
 - The `articles` message namespace reaches client components only under the articles routes. The root layout sends every other namespace, and `src/app/[locale]/articles/layout.tsx` adds `articles` through `ArticlesMessagesProvider`. A client component outside those routes that reads an `articles.*` key renders the key path and logs `MISSING_MESSAGE`, and neither the build nor lint catches it. Give its route the group it needs the same way.
 - The build fails on a translated locale whose article file or section strings are missing, stale, unapproved or edited after approval. `loadArticleText` and `loadArticleChrome` throw while a translated page prerenders. Approval is the `approvedHash` the lever's `approve` writes, a hash of the approved text, its locale and its article, so a file copied from another locale is not approved, and a hand edit to a translation or to the `articles` strings of `messages/<locale>.json` needs `node scripts/articles-i18n.mjs approve <locale>` after a review.
-- The switcher reads the same list as the routes. On an article it would disable a language other than English that is outside `TRANSLATED_ARTICLE_LOCALES`. With the other 23 in the list it offers every language and shows no note.
+- The switcher reads the same list as the routes. On an article it offers English and disables every language outside `TRANSLATED_ARTICLE_LOCALES`, which today is all 23.
 - On a phone the body starts below the fold, so after a card tap the text types only once the reader scrolls it into view. A drive script at 375 wide has to scroll, for example with `Input.synthesizeScrollGesture`, before it waits for the Show all text control.
 - The rail sticks because the Lab Paper shell sets `overflow-x: visible` on `html` and `body` and clips each `.lab-paper` block instead. `globals.css` sets `overflow-x: hidden` on both, which would make `body` a scroll container that never scrolls, and `position: sticky` would do nothing. Never set `overflow-x` on `body` for this page.
 - Until `ArticleRail` hydrates, `--rail-height` is unset, the rail's `top` is invalid at computed-value time, and the rail does not stick. At scroll 0 that is where it sits anyway, so nothing moves when the height arrives. After a reload on a scrolled page the rail is off screen for the first frames and appears when the height arrives.

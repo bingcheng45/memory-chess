@@ -73,7 +73,8 @@ describe("toArticleStats", () => {
 
 describe("hasCounts", () => {
   it.each([
-    [{ views: 1, likes: 0 }, true],
+    [{ views: 50, likes: 0 }, true],
+    [{ views: 49, likes: 0 }, false],
     [{ views: 0, likes: 1 }, true],
     [{ views: 0, likes: 0 }, false],
     [undefined, false],

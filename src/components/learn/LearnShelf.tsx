@@ -41,7 +41,7 @@ export default function LearnShelf({ shelf }: { readonly shelf: Shelf }) {
           );
         })}
       </ul>
-      <p className="lg-shelf-note">{AMAZON_DISCLOSURE}</p>
+      <p data-affiliate-disclosure className="lg-shelf-note">{AMAZON_DISCLOSURE}</p>
     </section>
   );
 }

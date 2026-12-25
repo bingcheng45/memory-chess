@@ -81,7 +81,7 @@ describe("the chess memory test answer on /game", () => {
     expect(text).toContain(
       "In 2.345 Runden Memory Chess mit 6 Figuren und 10 Sekunden Einprägezeit, gespielt vom 11. August 2026 bis zum 8. September 2026, lag die Genauigkeit im Schnitt bei 51\u00a0%, und 10\u00a0% der Runden waren fehlerfrei. Mit 2 Figuren lag der Schnitt bei 79\u00a0% (310 Runden), mit 12 Figuren in 8 Sekunden bei 37\u00a0% (45 Runden).",
     );
-    expect(html).toContain('href="/de/articles/adriaan-de-groot"');
+    expect(html).toContain('<a hrefLang="en" href="/articles/adriaan-de-groot">Adriaan de Groot (English)</a>');
     expect(html).toContain('<a href="/de/data">Die Datenseite');
   });
 

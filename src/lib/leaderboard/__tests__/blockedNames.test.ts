@@ -24,6 +24,34 @@ describe('isBlockedName', () => {
     expect(isBlockedName(name)).toBe(false);
   });
 
+  it.each([
+    'Bomboclat', 'bumboclaat', 'Bloodclaat', 'diznuts', 'Deez Nuts', 'D33zNuts', 'sexy', 'S3XY', 'Sex God', 'xXSexyXx', 'Horny', 'Hentai', 'Milfs',
+  ])('blocks the crude name %s', (name) => {
+    expect(isBlockedName(name)).toBe(true);
+  });
+
+  it.each([
+    ['Spanish', 'Puta'], ['Spanish', 'mierda'], ['Spanish', 'Cabrón'], ['Portuguese', 'caralho'], ['Portuguese', 'xx_porra_xx'],
+    ['French', 'Enculé'], ['French', 'putain'], ['German', 'Scheiße'], ['German', 'Arschloch'], ['German', 'Hurensohn1'],
+    ['Italian', 'Vaffanculo'], ['Italian', 'cazzo'], ['Polish', 'Kurwa'], ['Turkish', 'orospu'], ['Turkish', 'Siktir'],
+    ['Romanian', 'Muie'], ['Hungarian', 'fasz'], ['Finnish', 'vittu'], ['Swedish', 'fitta'], ['Dutch', 'klootzak'],
+    ['Indonesian', 'kontol'], ['Filipino', 'PutangIna'], ['Hindi', 'Madarchod'], ['Hindi', 'चूतिया'],
+    ['Vietnamese', 'địt mẹ'], ['Vietnamese', 'cái lồn'], ['Russian', 'Блять'], ['Russian', 'Сука 123'],
+    ['Russian', 'cyka blyat'], ['Korean', '씨발놈아'], ['Korean', '시 발 새 끼'], ['Japanese', 'チンコ大王'], ['Japanese', 'ﾁﾝﾎﾟ！'],
+    ['Chinese', '你是傻逼'], ['Chinese', '幹你娘啊'], ['Arabic', 'شرموطة'], ['Arabic', 'كس امك'],
+  ])('blocks a %s swear word: %s', (_language, name) => {
+    expect(isBlockedName(name)).toBe(true);
+  });
+
+  it.each([
+    'Essex', 'Sussex', 'Sexton', 'Middlesex', 'Amputate', 'Computador', 'Reputation', 'Disputa', 'Marica', 'Randi', 'Huy Nguyen', 'Lund',
+    'Verga', 'Kokot', 'Hora', 'Pula', 'Suka Chess', 'Nudelman', 'Walnuts', 'Donuts', 'Cazzoli', 'Porras', 'Merdan',
+    '내아래다바보', '양천구체스대장박상혁', 'بدر الدين', 'نيكولا', 'Сукачёв', 'Себастьян',
+    'lê hải lâm', 'Lôn Vũ', '山田太郎', '李小龙', 'राहुल',
+  ])('allows the ordinary name %s', (name) => {
+    expect(isBlockedName(name)).toBe(false);
+  });
+
   it.each(['f u c k', 'F.U.C.K', 's h i t'])('misses the spaced short spelling %s, a known gap', (name) => {
     expect(isBlockedName(name)).toBe(false);
   });

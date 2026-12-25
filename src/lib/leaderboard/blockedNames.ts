@@ -1,12 +1,41 @@
 const CONTAINED_ANYWHERE = [
   'fuck', 'fvck', 'phuck', 'penis', 'pussy', 'bitch', 'whore', 'vagina', 'nigger', 'nigga', 'niqqer',
-  'faggot', 'hitler', 'dildo', 'asshole', 'dickhead', 'bigdick', 'bigcock', 'pedophile',
+  'faggot', 'hitler', 'dildo', 'asshole', 'dickhead', 'bigdick', 'bigcock', 'pedophile', 'blowjob', 'pornhub', 'onlyfans',
+  'deeznut', 'diznut', 'bomboclat', 'bomboclaat', 'bumboclat', 'bumboclaat', 'bloodclat', 'bloodclaat',
+  'caralho', 'vaffanculo', 'hurensohn', 'arschloch', 'klootzak', 'putangina', 'madarchod', 'behenchod', 'bhenchod', 'bhosdike',
 ];
 
 const WHOLE_WORD = [
   'dick', 'cock', 'cunt', 'cvnt', 'cum', 'anus', 'ass', 'tit', 'slut', 'rape', 'rapist', 'nazi', 'fag', 'twat',
-  'wank', 'wanker', 'porn', 'fck', 'fuk', 'retard', 'retarded', 'pedo',
+  'wank', 'wanker', 'porn', 'porno', 'fck', 'fuk', 'retard', 'retarded', 'pedo', 'sex', 'sexy', 'sexo', 'boob', 'milf', 'horny',
+  'hentai', 'nude', 'orgasm', 'chink', 'gook',
+  ...['puta', 'puto', 'mierda', 'pendejo', 'cabron', 'maricon'],
+  ...['porra', 'buceta', 'foda', 'viado', 'merda'],
+  ...['putain', 'pute', 'merde', 'salope', 'connard', 'encule'],
+  ...['scheisse', 'fotze', 'wichser', 'schlampe'],
+  ...['cazzo', 'stronzo', 'puttana', 'minchia'],
+  ...['kurwa', 'kurva', 'chuj', 'pizda', 'zmrd', 'fasz', 'muie'],
+  ...['orospu', 'siktir', 'amk', 'yarrak'],
+  ...['fitta', 'fitte', 'vittu', 'kutwijf'],
+  ...['kontol', 'memek', 'ngentot', 'bangsat', 'tangina', 'chutiya', 'gandu'],
+  ...['blyat', 'cyka', 'mudak', 'pidor', 'pidoras'],
 ];
+
+/**
+ * Terms in letters the readings below drop, for the languages the site is in, and Arabic, which players already write
+ * their names in. These match inside a word.
+ */
+const OTHER_LETTERS = [
+  ...['хуй', 'пизд', 'блят', 'бляд', 'ебан', 'мудак', 'пидор', 'пидар'],
+  ...['시발', '씨발', '병신', '개새끼', '지랄', '창녀', '섹스'],
+  ...['ちんこ', 'チンコ', 'ちんぽ', 'チンポ', 'まんこ', 'マンコ', 'セックス', 'レイプ'],
+  ...['傻逼', '傻屄', '操你', '鸡巴', '雞巴', '妈逼', '媽逼', '他妈的', '他媽的', '干你娘', '幹你娘', '婊子', '强奸', '強姦'],
+  ...['شرموط', 'قحبة', 'منيوك'],
+  ...['चूतिया', 'मादरचोद', 'बहनचोद', 'भेनचोद', 'भोसड', 'रंडी'],
+];
+
+/** Also in other letters, but short enough to sit inside real names (Сукачёв), so they match a whole word. */
+const OTHER_LETTERS_WHOLE_WORD = new Set(['сука', 'бля', 'địt', 'đụ', 'lồn', 'cặc', 'đéo', 'كس', 'طيز', 'زب']);
 
 const COMPOUNDS_WITHIN_WORD = ['bullshit', 'horseshit', 'dipshit', 'batshit', 'apeshit'];
 
@@ -16,7 +45,7 @@ const SHIT_AT_WORD_START = /^shit(?![aiou])/;
 const WHOLE_WORDS = new Set(WHOLE_WORD.flatMap((word) => [word, `${word}s`]));
 
 /** Real words and places that contain a blocked term. */
-const ALLOWED_WORD = /^(shi+takes?|mishits?|snigger(s|ed|ing)?|peniston(e)?|bitchin|pussycats?)$/;
+const ALLOWED_WORD = /^(shi+takes?|mishits?|snigger(s|ed|ing)?|peniston(e)?|bitchin|pussycats?|porras)$/;
 
 const MIN_LENGTH_ACROSS_WORDS = 5;
 
@@ -28,6 +57,7 @@ function plainWords(name: string): string[] {
     .replace(/\p{M}/gu, '')
     .replace(/(?<=\p{Ll})(?=\p{Lu})|(?<=\p{Lu})(?=\p{Lu}\p{Ll})/gu, ' ')
     .toLowerCase()
+    .replaceAll('ß', 'ss')
     .split(/[^a-z0-9@$!]+/)
     .filter((word) => word !== '' && !ALLOWED_WORD.test(word));
 }
@@ -45,6 +75,13 @@ function hasTerm(text: string, terms: readonly string[]): boolean {
   return terms.some((term) => text.includes(term));
 }
 
+/** Letters spaced out one by one read as one word; whole words are never joined, since two innocent ones can meet in a term. */
+function hasTermInOtherLetters(name: string): boolean {
+  const words = name.normalize('NFKC').toLowerCase().split(/[^\p{L}\p{M}\p{N}]+/u).filter(Boolean);
+  const spacedOut = words.every((word) => [...word].length === 1);
+  return (spacedOut ? [words.join('')] : words).some((word) => OTHER_LETTERS_WHOLE_WORD.has(word) || hasTerm(word, OTHER_LETTERS));
+}
+
 /**
  * Whole-word terms such as "dick" and "ass" would flag "Cassandra" or "Scunthorpe" if they matched inside a word,
  * so they match only a name's separate words, camel-case parts included ("BigDick"). Longer terms match anywhere,
@@ -54,6 +91,7 @@ function hasTerm(text: string, terms: readonly string[]): boolean {
 export function isBlockedName(name: string): boolean {
   const words = plainWords(name);
   if (PUSSY_CAT_NAME.test(words.join(' '))) return false;
+  if (hasTermInOtherLetters(name)) return true;
   const wordsHit = words.some((word) =>
     readings(word).some(
       (reading) =>

@@ -6,9 +6,9 @@
 .lab-paper .practice-own-by { margin-bottom: 4px; font: 600 14px/1.4 var(--lp-ui); color: var(--lp-ink-2); }
 .lab-paper .lab-prose .practice-players { margin-block: 28px; }
 .lab-paper .practice-marks { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px; }
-.lab-paper .practice-marks i, .lab-paper .practice-key li::before { box-sizing: border-box; width: 16px; height: 16px; border: 2px solid var(--lp-line-strong); border-radius: 4px; }
+.lab-paper .practice-marks i, .lab-paper .practice-key li::before { box-sizing: border-box; width: 16px; height: 16px; border: 2px solid var(--lp-muted); border-radius: 4px; }
 .lab-paper .practice-key li::before { content: ""; flex: none; }
 .lab-paper .practice-marks [data-outcome="improved"], .lab-paper .practice-key [data-key="improved"]::before { border-color: var(--lp-accent); background: var(--lp-accent); }
-.lab-paper .practice-marks [data-outcome="level"], .lab-paper .practice-key [data-key="level"]::before { background: var(--lp-line-strong); }
+.lab-paper .practice-marks [data-outcome="level"], .lab-paper .practice-key [data-key="level"]::before { background: var(--lp-muted); }
 .lab-paper .recall-chart .practice-key { display: flex; flex-wrap: wrap; gap: 4px 20px; margin-top: 12px; padding: 0; list-style: none; font: 500 15px/1.4 var(--lp-ui); color: var(--lp-ink-2); }
 .lab-paper .recall-chart .practice-key li { display: flex; align-items: center; gap: 8px; margin: 0; }

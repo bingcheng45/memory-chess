@@ -69,6 +69,7 @@ describe("middleware on English-only routes", () => {
   it.each([
     ["https://thememorychess.com/de/changelog", "https://thememorychess.com/changelog"],
     ["https://thememorychess.com/ja/learn", "https://thememorychess.com/learn"],
+    ["https://thememorychess.com/fr/data/does-practice-help", "https://thememorychess.com/data/does-practice-help"],
     [
       "https://thememorychess.com/pt-BR/learn/chess-memory-training?ref=x",
       "https://thememorychess.com/learn/chess-memory-training?ref=x",

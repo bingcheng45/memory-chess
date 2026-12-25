@@ -15,6 +15,7 @@ const EASY_PIECES = 2;
 const EASY_ROUND_HREF = playHref(EASY_PIECES, DEFAULT_ROUND_SECONDS, "article_cta");
 const SAME_PLAYERS_ID = "practice-same-players";
 const roundCount = new Intl.NumberFormat("en");
+const [FIRST, NEXT, LATER] = FIRST_ROUNDS;
 
 const OUTCOMES = [
   { outcome: "improved", count: SAME_PLAYERS.improved, label: "improved" },
@@ -71,7 +72,7 @@ export function PracticePiece() {
     <LabReadingPage
       kicker="From the play data"
       title={PRACTICE_COPY.title}
-      lede="If your first round went badly, you are in good company. Between November 21 and December 24, 2026, 673 people played their first round on the default setting: 6 pieces, seen for 10 seconds. They averaged 42%. About one in five scored zero."
+      lede={`If your first round went badly, you are in good company. Between November 21 and December 24, 2026, ${FIRST.players} people played their first round on the default setting: 6 pieces, seen for 10 seconds. They averaged ${FIRST.accuracy}%, and ${FIRST.zeroShare}% of them scored zero.`}
       notice={<Byline />}
     >
       <section className="lab-read-sec practice-rounds">
@@ -91,8 +92,8 @@ export function PracticePiece() {
             the new UI skin, the look was clean, and ten rounds went by very quickly as I tried to improve my score. That’s when it clicked.
           </OwnerWords>
           <p>
-            Scores rise quickly after the first round. Rounds 2 to 5 average 54.9%. From the sixth round on, the average is 63.5%, and only 4.4%
-            of rounds score zero.
+            Scores rise quickly after the first round. Rounds 2 to 5 average {NEXT.accuracy}%. From the sixth round on, the average is{" "}
+            {LATER.accuracy}%, and only {LATER.zeroShare}% of rounds score zero.
           </p>
           <p>
             There is a catch. People who do badly may give up, so the later rounds could simply belong to players who were stronger from the
@@ -128,13 +129,14 @@ export function PracticePiece() {
       </LabReadingSection>
       <LabReadingSection title="How these rounds were counted">
         <p>
-          These are rounds on the default setting from November 21 to December 24, 2026, without our own test rounds or blindfold rounds. The
-          averages by round number leave out 231 rounds that didn’t record how many the player had done. A score is the share of pieces put back on
-          the right square, minus 10 points for each extra piece. A skipped round counts as zero.
+          These are rounds on the default setting from November 21 to December 24, 2026, without our own test rounds or blindfold rounds. We
+          put each visitor’s rounds in order, so “first” means the first one we saw in those days. Someone who had played before, or who switched
+          devices, counts as new. A score is the share of pieces put back on the right square, minus 10 points for each extra piece. A skipped
+          round counts as zero.
         </p>
         <p>
-          The numbers come from PostHog, one of the two analytics tools on this site. <Link href={RECALL_PATH}>The data page</Link> uses the other,
-          Google Analytics, so its figures differ a little.
+          The numbers come from PostHog, one of the analytics tools on this site. <Link href={RECALL_PATH}>The data page</Link> uses Google
+          Analytics. It also covers other dates and includes blindfold rounds, so its figures differ a little.
         </p>
       </LabReadingSection>
     </LabReadingPage>

@@ -43,8 +43,8 @@ it("draws the accuracy bars to scale with their rounds", () => {
 
   const chart = screen.getByRole("figure", { name: "Average accuracy, by how many rounds a player has done" });
   const bars = within(chart).getAllByRole("listitem");
-  expect(bars.map((bar) => bar.textContent)).toEqual(["First round42.0%673 rounds", "Rounds 2 to 554.9%616 rounds", "Round 6 on63.5%1,282 rounds"]);
-  expect(bars.map((bar) => (bar.querySelector("i") as HTMLElement).style.width)).toEqual(["42%", "54.9%", "63.5%"]);
+  expect(bars.map((bar) => bar.textContent)).toEqual(["First round44.4%840 rounds", "Rounds 2 to 555.7%1,016 rounds", "Round 6 on66.0%946 rounds"]);
+  expect(bars.map((bar) => (bar.querySelector("i") as HTMLElement).style.width)).toEqual(["44.4%", "55.7%", "66%"]);
 });
 
 it("draws one mark per player in the ten-round group, and names each outcome", () => {
@@ -62,10 +62,21 @@ it("quotes the figures the charts draw", () => {
   const text = main().textContent ?? "";
   const [first, next, later] = FIRST_ROUNDS;
   expect(text).toContain(`${first.players} people played their first round`);
+  expect(text).toContain(`They averaged ${first.accuracy}%, and ${first.zeroShare}% of them scored zero`);
+  expect(generateMetadata().description).toContain(`${first.players} people averaged ${first.accuracy}%`);
+  expect(generateMetadata().description).toContain(`the average is ${later.accuracy}%`);
   expect(text).toContain(`Rounds 2 to 5 average ${next.accuracy}%`);
   expect(text).toContain(`the average is ${later.accuracy}%, and only ${later.zeroShare}% of rounds score zero`);
   const { improved, worse, level } = SAME_PLAYERS;
   expect(text).toContain(`Of the ${improved + worse + level}, ${improved} improved, ${worse} got worse and ${level} stayed level`);
+});
+
+it("says how rounds were put in order, and never leans on the stored round count", () => {
+  render(<PracticePage />);
+
+  // The privacy policy keeps that count for one use only: learning how many players come back.
+  expect(main()).toHaveTextContent("We put each visitor’s rounds in order, so “first” means the first one we saw in those days.");
+  expect(main()).not.toHaveTextContent("didn’t record how many the player had done");
 });
 
 it("ends with an easy round and the data page", () => {
@@ -87,7 +98,7 @@ it("names the owner as the author in its structured data", () => {
   });
 });
 
-it("is one English page: indexed at its bare URL, redirected to from every locale, listed once", async () => {
+it("is one English page: indexed at its bare URL and listed once", async () => {
   expect(generateMetadata().alternates?.canonical).toBe(PRACTICE_PATH);
   expect(robotsFor(PRACTICE_PATH, "en")).toBeUndefined();
   expect(isServedAtBareEnglishUrl(PRACTICE_PATH, "de")).toBe(true);

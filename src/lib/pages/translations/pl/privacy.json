@@ -1,6 +1,6 @@
 {
-  "sourceHash": "ed16a51c45331c58574ac81b086b8ce9a52f6921f790bcf4f8e5c3276d8a93cb",
-  "approvedHash": "6006f838fb5ce4278c50ce3e66422eb031d95bfe2645941a16d78abb001aec7a",
+  "sourceHash": "6fd1ef4ba1e33fc701e676b982ed2bc04382cea0994c58cf958120e3ee0ef636",
+  "approvedHash": "179215c0f7ede5842e8b26cff6489b537ca3063f4153b71f83da0f23fff4081f",
   "sameAsEnglish": [],
   "text": {
     "meta": {
@@ -81,7 +81,7 @@
             "p": "Link w opisie otwiera własną stronę karty w Memory Chess, a dane z karty są zapisane w samym linku. Udostępniony link do wyniku, pod adresem /share/result/, zawiera też pozycję, którą oglądano, pozycję, którą odtworzono, oraz kolejność i czas ustawienia każdej figury, chyba że runda była planszą dnia, której link nie zawiera żadnej pozycji. Każdy, kto otworzy link, może je odczytać, a Memory Chess odczytuje je z linku, żeby narysować stronę i jej podgląd. Link powstaje tylko wtedy, gdy udostępniasz kartę, a Memory Chess go nie zapisuje. Tak jak w przypadku każdej strony serwisu, wymienione wyżej narzędzia analityczne rejestrują adres strony, łącznie z linkiem, gdy ktoś ją otwiera."
           },
           {
-            "p": "Google Analytics otrzymuje zdarzenie lab_dashboard_share, gdy karta postępów opuszcza stronę, i zdarzenie result_share, gdy robi to karta wyniku. Każde z nich podaje jako metodę tylko sposób, w jaki karta opuściła stronę: native dla menu udostępniania, download dla pobranego obrazu, copy_image dla skopiowanego obrazu, copy dla skopiowanego opisu lub post dla strony publikowania w serwisie, przy czym serwis jest podawany jako x, facebook, linkedin, reddit, whatsapp, threads lub bluesky. Żadne z tych zdarzeń nie zawiera danych z karty, jej pozycji ani jej linku."
+            "p": "Google Analytics otrzymuje zdarzenie lab_dashboard_share, gdy karta postępów opuszcza stronę, i zdarzenie result_share, gdy robi to karta wyniku. Każde z nich podaje jako metodę tylko sposób, w jaki karta opuściła stronę: native dla menu udostępniania, download dla pobranego obrazu, copy_image dla skopiowanego obrazu, copy dla skopiowanego opisu lub post dla strony publikowania w serwisie, przy czym serwis jest podawany jako x, facebook, linkedin, reddit, whatsapp, threads lub bluesky. Żadne z tych zdarzeń nie zawiera danych z karty, jej pozycji ani jej linku. Gdy udostępniasz wynik szachownicy dnia jako tekst, zdarzenie result_share podaje copy_text dla skopiowanego tekstu lub native dla menu udostępniania oraz to, że była to szachownica dnia. Link w tym tekście zawiera datę szachownicy i nic o tobie. Gdy ktoś otworzy stronę z takiego linku, Google Analytics otrzymuje zdarzenie share_link_open, które mówi tylko, że link prowadził do szachownicy dnia."
           },
           {
             "p": "Przycisk „Przypominaj codziennie” przy dzisiejszej planszy zapisuje codzienne wydarzenie kalendarza jako plik na twoim urządzeniu, a ten plik nie jest wysyłany do Memory Chess. Google Analytics otrzymuje zdarzenie reminder_set, gdy naciśniesz przycisk. Podaje ono tylko, gdzie był przycisk, jako surface: result, dashboard lub daily. Nie zawiera strefy czasowej, godziny ani planszy."

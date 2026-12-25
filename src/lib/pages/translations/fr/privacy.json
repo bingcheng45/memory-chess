@@ -1,6 +1,6 @@
 {
-  "sourceHash": "ed16a51c45331c58574ac81b086b8ce9a52f6921f790bcf4f8e5c3276d8a93cb",
-  "approvedHash": "84227ce11c62e9244526bb4c410800b2232c6b2527f3de717150ee1f729ce1dd",
+  "sourceHash": "6fd1ef4ba1e33fc701e676b982ed2bc04382cea0994c58cf958120e3ee0ef636",
+  "approvedHash": "30d6e3b117894cddc6a5f8b8e0e98535f1c1eaeebd43bf3d59de0e861c975786",
   "sameAsEnglish": [],
   "text": {
     "meta": {
@@ -81,7 +81,7 @@
             "p": "Le lien de la légende ouvre la page propre à la carte sur Memory Chess, et les chiffres de la carte sont inscrits dans le lien lui-même. Un lien de résultat partagé, sous /share/result/, contient aussi l’échiquier que vous avez étudié, celui que vous avez reconstruit, ainsi que l’ordre et le moment de chaque pièce que vous avez placée, sauf si la partie était le plateau du jour, dont le lien ne contient aucune position. Toute personne qui ouvre le lien peut les lire, et Memory Chess les lit dans le lien pour afficher la page et son aperçu. Un lien n’est créé que lorsque vous partagez une carte, et Memory Chess ne l’enregistre pas. Comme pour toute page du site, les outils d’analyse cités plus haut enregistrent l’adresse de la page, lien compris, lorsque quelqu’un l’ouvre."
           },
           {
-            "p": "Google Analytics reçoit un événement lab_dashboard_share lorsqu’une carte de progression quitte la page, et un événement result_share lorsqu’une carte de résultat la quitte. Chacun indique uniquement la manière dont la carte est partie, sous forme de méthode : native pour la feuille de partage, download pour une image téléchargée, copy_image pour une image copiée, copy pour une légende copiée, ou post pour la page de publication d’un réseau, ce réseau étant désigné par x, facebook, linkedin, reddit, whatsapp, threads ou bluesky. Aucun des deux événements ne contient les chiffres de la carte, ses échiquiers ni son lien."
+            "p": "Google Analytics reçoit un événement lab_dashboard_share lorsqu’une carte de progression quitte la page, et un événement result_share lorsqu’une carte de résultat la quitte. Chacun indique uniquement la manière dont la carte est partie, sous forme de méthode : native pour la feuille de partage, download pour une image téléchargée, copy_image pour une image copiée, copy pour une légende copiée, ou post pour la page de publication d’un réseau, ce réseau étant désigné par x, facebook, linkedin, reddit, whatsapp, threads ou bluesky. Aucun des deux événements ne contient les chiffres de la carte, ses échiquiers ni son lien. Lorsque vous partagez un résultat du plateau du jour sous forme de texte, l’événement result_share indique copy_text pour un texte copié ou native pour la feuille de partage, et précise qu’il s’agissait du plateau du jour. Le lien contenu dans ce texte porte la date du plateau et rien sur vous. Lorsque quelqu’un ouvre le site depuis un tel lien, Google Analytics reçoit un événement share_link_open qui indique seulement que le lien menait au plateau du jour."
           },
           {
             "p": "Le bouton « Me le rappeler chaque jour » du plateau du jour enregistre un événement de calendrier quotidien sous forme de fichier sur votre appareil, et ce fichier n’est pas envoyé à Memory Chess. Google Analytics reçoit un événement reminder_set lorsque vous appuyez sur le bouton. Il indique seulement où se trouvait le bouton, comme sa surface : result, dashboard ou daily. Il ne contient ni fuseau horaire, ni heure, ni plateau."

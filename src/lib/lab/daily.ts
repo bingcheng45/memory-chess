@@ -64,7 +64,7 @@ export function dailyBoardOf(records: readonly RoundRecord[], day: string, opene
 }
 
 /** Squares only, never pieces, so the grid shows how the board went without naming what stood where. */
-export const OUTCOME_CELLS: Readonly<Record<SquareOutcome, string>> = { ".": "⬜", c: "🟩", w: "🟨", m: "🟥", x: "🟧" };
+export const OUTCOME_CELLS: Readonly<Record<SquareOutcome, string>> = { ".": "⬜", c: "🟩", w: "🟨", m: "🟥", x: "🟪" };
 
 /** The player's own view of the board. Never copied: everyone plays the same board that day, so the squares would give it away. */
 export function boardGrid(squares: string): string {

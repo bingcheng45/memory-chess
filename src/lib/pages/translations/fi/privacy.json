@@ -1,6 +1,6 @@
 {
-  "sourceHash": "ed16a51c45331c58574ac81b086b8ce9a52f6921f790bcf4f8e5c3276d8a93cb",
-  "approvedHash": "181fb9289014ed6edc129b504b565030ead940007593614e96e997fcb88d623d",
+  "sourceHash": "6fd1ef4ba1e33fc701e676b982ed2bc04382cea0994c58cf958120e3ee0ef636",
+  "approvedHash": "62c04cbe90f880a5899d7ba8ee07f12e713cf676829e5d0139c9a503291c125f",
   "sameAsEnglish": [],
   "text": {
     "meta": {
@@ -81,7 +81,7 @@
             "p": "Saatetekstin linkki avaa kortin oman sivun Memory Chessissä, ja kortin luvut on kirjoitettu itse linkkiin. Jaettu tuloslinkki, polussa /share/result/, sisältää myös tutkimasi laudan, uudelleen rakentamasi laudan sekä jokaisen asettamasi nappulan järjestyksen ja ajoituksen, paitsi jos kierros oli päivän lauta, jolloin linkki ei sisällä asemaa. Kuka tahansa linkin avaava voi lukea ne, ja Memory Chess lukee ne linkistä piirtääkseen sivun ja sen esikatselun. Linkki luodaan vain, kun jaat kortin, eikä Memory Chess tallenna sitä. Kuten millä tahansa sivuston sivulla, edellä mainitut analytiikkatyökalut tallentavat sivun osoitteen, linkki mukaan lukien, kun joku avaa sen."
           },
           {
-            "p": "Google Analytics saa lab_dashboard_share-tapahtuman, kun edistymiskortti lähtee sivulta, ja result_share-tapahtuman, kun tuloskortti lähtee. Kumpikin nimeää menetelmänään vain sen, miten kortti lähti: native jakovalikolle, download ladatulle kuvalle, copy_image kopioidulle kuvalle, copy kopioidulle saatetekstille tai post verkoston julkaisusivulle, jolloin verkosto nimetään arvolla x, facebook, linkedin, reddit, whatsapp, threads tai bluesky. Kumpikaan tapahtuma ei sisällä kortin lukuja, sen lautoja eikä sen linkkiä."
+            "p": "Google Analytics saa lab_dashboard_share-tapahtuman, kun edistymiskortti lähtee sivulta, ja result_share-tapahtuman, kun tuloskortti lähtee. Kumpikin nimeää menetelmänään vain sen, miten kortti lähti: native jakovalikolle, download ladatulle kuvalle, copy_image kopioidulle kuvalle, copy kopioidulle saatetekstille tai post verkoston julkaisusivulle, jolloin verkosto nimetään arvolla x, facebook, linkedin, reddit, whatsapp, threads tai bluesky. Kumpikaan tapahtuma ei sisällä kortin lukuja, sen lautoja eikä sen linkkiä. Kun jaat päivän laudan tuloksen tekstinä, result_share-tapahtuma nimeää arvon copy_text kopioidulle tekstille tai native jakovalikolle ja kertoo, että lauta oli päivän lauta. Tekstin linkki sisältää laudan päivämäärän eikä mitään sinusta. Kun joku avaa sivuston tällaisesta linkistä, Google Analytics saa share_link_open-tapahtuman, joka kertoo vain, että linkki johti päivän lautaan."
           },
           {
             "p": "Päivän laudan painike ”Muistuta joka päivä” tallentaa päivittäisen kalenteritapahtuman tiedostona laitteellesi, eikä tiedostoa lähetetä Memory Chessille. Google Analytics saa reminder_set-tapahtuman, kun painat painiketta. Se kertoo vain, missä painike oli, surface-arvona: result, dashboard tai daily. Siinä ei ole aikavyöhykettä, kellonaikaa eikä lautaa."

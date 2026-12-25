@@ -11,8 +11,10 @@ import type { SquareOutcome } from "@/lib/lab/record";
 import { CommunityInvite } from "@/components/community/CommunityLink";
 import { DailyJoinForm } from "./DailyJoinForm";
 import { DailyOpenCard, HiddenBoard } from "./DailyOpenCard";
+import { DailyShare } from "./DailyShare";
 import { trackEvent } from "@/lib/analytics/events";
 import { DAILY_PROMPT_ENABLED } from "@/lib/daily/dailyPrompt";
+import { showsDailyShare } from "@/lib/daily/dailyShare";
 
 type Translate = ReturnType<typeof useTranslations<"daily.page">>;
 
@@ -59,12 +61,12 @@ export function DailyCard({ board, setting, joined, standing, onJoined, justPlay
   return <DailyOpenCard setting={setting} streak={board?.streak?.current ?? 0} firstToday={firstToday} />;
 }
 
-/** Scrolls the prompt to the top, the join form under it, and puts the cursor in the name field, once, when the card starts prompting. */
+/** Scrolls the share row, or the prompt where there is none, to the top, the join form under it, and puts the cursor in the name field, once, when the card starts prompting. */
 function useJoinPrompt(prompting: boolean) {
   const card = useRef<HTMLElement>(null);
   useEffect(() => {
     if (!prompting || !card.current) return;
-    card.current.querySelector(".daily-prompt")?.scrollIntoView?.({ block: "start" });
+    card.current.querySelector(".daily-share-lead, .daily-prompt")?.scrollIntoView?.({ block: "start" });
     card.current.querySelector<HTMLInputElement>("input")?.focus({ preventScroll: true });
   }, [prompting]);
   return card;
@@ -95,9 +97,7 @@ function Result({ t, round, titleId }: { t: Translate; round: DailyRound; titleI
   const format = useFormatter();
   const counts = tally(round.squares);
   const seconds = format.number(round.solveMs / 1000, { maximumFractionDigits: 1, minimumFractionDigits: 1 });
-  const row = shareRow(round.squares);
-  const text = t("shareText", { day: round.dailyDay, row, correct: round.correct, pieceCount: round.config.pieceCount });
-  const { state: copy, copy: copyResult, textRef } = useCopyText(text);
+  const board = useRef<HTMLDivElement>(null);
 
   return (
     <>
@@ -107,7 +107,7 @@ function Result({ t, round, titleId }: { t: Translate; round: DailyRound; titleI
           <strong>{t("score", { correct: round.correct, pieceCount: round.config.pieceCount })}</strong> <span>{t("rebuild", { seconds })}</span>
         </p>
       </div>
-      <div className="daily-outcome" role="img" aria-label={t("gridAria", { correct: counts.c, wrong: counts.w, missed: counts.m, extra: counts.x })}>
+      <div ref={board} className="daily-outcome" role="img" aria-label={t("gridAria", { correct: counts.c, wrong: counts.w, missed: counts.m, extra: counts.x })}>
         {[...round.squares].map((outcome, index) => (
           <i key={index} data-outcome={outcome === "." ? undefined : outcome} />
         ))}
@@ -119,24 +119,35 @@ function Result({ t, round, titleId }: { t: Translate; round: DailyRound; titleI
           </li>
         ))}
       </ul>
-      <div className="daily-share">
-        <p className="daily-note">{t("shareLabel")}</p>
-        <p className="daily-share-row">{row}</p>
-        <div className="daily-share-actions">
-          <button type="button" className="lab-btn lab-btn-secondary lab-btn-sm" onClick={copyResult}>
-            {t("copy")}
-          </button>
-          <span className="daily-note" role="status">
-            {copy === "idle" ? "" : t(copy === "copied" ? "copied" : "copyFailed")}
-          </span>
-        </div>
-        {copy === "failed" && (
-          <pre ref={textRef} className="daily-share-text">
-            {text}
-          </pre>
-        )}
-      </div>
+      {showsDailyShare(round.dailyDay) ? <DailyShare round={round} board={board} /> : <CopyResult t={t} round={round} />}
     </>
+  );
+}
+
+/** The result as plain text, for boards before the daily share starts. */
+function CopyResult({ t, round }: { t: Translate; round: DailyRound }) {
+  const row = shareRow(round.squares);
+  const text = t("shareText", { day: round.dailyDay, row, correct: round.correct, pieceCount: round.config.pieceCount });
+  const { state: copy, copy: copyResult, textRef } = useCopyText(text);
+
+  return (
+    <div className="daily-share">
+      <p className="daily-note">{t("shareLabel")}</p>
+      <p className="daily-share-row">{row}</p>
+      <div className="daily-share-actions">
+        <button type="button" className="lab-btn lab-btn-secondary lab-btn-sm" onClick={copyResult}>
+          {t("copy")}
+        </button>
+        <span className="daily-note" role="status">
+          {copy === "idle" ? "" : t(copy === "copied" ? "copied" : "copyFailed")}
+        </span>
+      </div>
+      {copy === "failed" && (
+        <pre ref={textRef} className="daily-share-text">
+          {text}
+        </pre>
+      )}
+    </div>
   );
 }
 

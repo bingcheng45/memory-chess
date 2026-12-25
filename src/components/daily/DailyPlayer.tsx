@@ -3,6 +3,8 @@
 import { useEffect, useState } from "react";
 import { useFormatter, useTranslations } from "next-intl";
 import { useLabData } from "@/hooks/useLabData";
+import { trackEvent } from "@/lib/analytics/events";
+import { DAILY_SHARED_PARAM, sharedDailyDay } from "@/lib/daily/dailyShare";
 import type { DailySetting } from "@/lib/daily/schedule";
 import { DAILY_PLAYED_PARAM, dailyBoardOf, readDailyOpened, utcDayOf, type DailyRound } from "@/lib/lab/daily";
 import { DAY_MS } from "@/lib/lab/readiness";
@@ -27,6 +29,7 @@ export function DailyPlayer({ day, setting, joined, onJoined, onPlayed, firstTod
   const late = read ? dailyBoardOf(lab.records, utcDayOf(Date.parse(`${day}T00:00:00Z`) - DAY_MS), null) : null;
   const standing = useDailyStanding(joined);
   const justPlayed = useJustPlayed();
+  useSharedOpen();
   const played = board?.status === "played";
 
   useEffect(() => onPlayed(played), [played, onPlayed]);
@@ -39,19 +42,31 @@ export function DailyPlayer({ day, setting, joined, onJoined, onPlayed, firstTod
   );
 }
 
-/**
- * Whether the game sent the player here straight after today's round. The marker is taken off the address, so a
- * refresh or a shared link reads as an ordinary visit.
- */
+/** Takes a marker off the address, so a refresh or a copied link reads as an ordinary visit. */
+function dropParam(name: string) {
+  const params = new URLSearchParams(window.location.search);
+  params.delete(name);
+  const query = params.toString();
+  window.history.replaceState(window.history.state, "", `${window.location.pathname}${query ? `?${query}` : ""}${window.location.hash}`);
+}
+
+/** Counts a visit that a shared daily result brought (experiment E7). */
+function useSharedOpen() {
+  useEffect(() => {
+    if (sharedDailyDay(window.location.search) === null) return;
+    // First, so the page address that analytics adds to the event no longer holds the board's date.
+    dropParam(DAILY_SHARED_PARAM);
+    trackEvent({ name: "share_link_open", params: { board_type: "daily" } });
+  }, []);
+}
+
+/** Whether the game sent the player here straight after today's round. */
 function useJustPlayed(): boolean {
   const [justPlayed, setJustPlayed] = useState(false);
   useEffect(() => {
-    const params = new URLSearchParams(window.location.search);
-    if (!params.has(DAILY_PLAYED_PARAM)) return;
+    if (!new URLSearchParams(window.location.search).has(DAILY_PLAYED_PARAM)) return;
     setJustPlayed(true);
-    params.delete(DAILY_PLAYED_PARAM);
-    const query = params.toString();
-    window.history.replaceState(window.history.state, "", `${window.location.pathname}${query ? `?${query}` : ""}${window.location.hash}`);
+    dropParam(DAILY_PLAYED_PARAM);
   }, []);
   return justPlayed;
 }

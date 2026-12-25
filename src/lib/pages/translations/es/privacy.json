@@ -1,6 +1,6 @@
 {
-  "sourceHash": "ed16a51c45331c58574ac81b086b8ce9a52f6921f790bcf4f8e5c3276d8a93cb",
-  "approvedHash": "cf26b80a8b67956f9fb5a146da76260d2d987a315a863070e9e6df7f9734417f",
+  "sourceHash": "6fd1ef4ba1e33fc701e676b982ed2bc04382cea0994c58cf958120e3ee0ef636",
+  "approvedHash": "6a107221008b5d21fbd0a737c22fa6eff14d3df9d847e46e7ac8a008f4f86a17",
   "sameAsEnglish": [],
   "text": {
     "meta": {
@@ -81,7 +81,7 @@
             "p": "El enlace del pie de texto abre la página propia de la tarjeta en Memory Chess, y las cifras de la tarjeta van escritas en el propio enlace. Un enlace de resultado compartido, bajo /share/result/, lleva además el tablero que estudiaste, el que reconstruiste y el orden y el momento de cada pieza que colocaste, salvo que la ronda fuera el tablero de hoy, cuyo enlace no lleva ninguna posición. Cualquiera que abra el enlace puede leerlos, y Memory Chess los lee del enlace para dibujar la página y su vista previa. Solo se crea un enlace cuando compartes una tarjeta, y Memory Chess no lo guarda. Como en cualquier página del sitio, las herramientas de analítica mencionadas arriba registran la dirección de la página, enlace incluido, cuando alguien la abre."
           },
           {
-            "p": "Google Analytics recibe un evento lab_dashboard_share cuando una tarjeta de progreso sale de la página y un evento result_share cuando lo hace una tarjeta de resultado. Cada uno indica solo cómo salió, como su método: native para el menú para compartir, download para una imagen descargada, copy_image para una imagen copiada, copy para un pie de texto copiado, o post para la página de publicación de una red, con esa red indicada como x, facebook, linkedin, reddit, whatsapp, threads o bluesky. Ninguno de los dos eventos lleva las cifras de la tarjeta, sus tableros ni su enlace."
+            "p": "Google Analytics recibe un evento lab_dashboard_share cuando una tarjeta de progreso sale de la página y un evento result_share cuando lo hace una tarjeta de resultado. Cada uno indica solo cómo salió, como su método: native para el menú para compartir, download para una imagen descargada, copy_image para una imagen copiada, copy para un pie de texto copiado, o post para la página de publicación de una red, con esa red indicada como x, facebook, linkedin, reddit, whatsapp, threads o bluesky. Ninguno de los dos eventos lleva las cifras de la tarjeta, sus tableros ni su enlace. Cuando compartes como texto un resultado del tablero diario, el evento result_share indica copy_text para el texto copiado o native para el menú para compartir, y que el tablero era el diario. El enlace de ese texto lleva la fecha del tablero y nada sobre ti. Cuando alguien abre el sitio desde uno de esos enlaces, Google Analytics recibe un evento share_link_open que solo dice que el enlace llevaba al tablero diario."
           },
           {
             "p": "El botón «Recordármelo cada día» del tablero de hoy guarda un evento diario de calendario como archivo en tu dispositivo, y el archivo no se envía a Memory Chess. Google Analytics recibe un evento reminder_set cuando pulsas el botón. Solo indica dónde estaba el botón, como su surface: result, dashboard o daily. No incluye zona horaria, hora ni tablero."

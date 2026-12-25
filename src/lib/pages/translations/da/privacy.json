@@ -1,6 +1,6 @@
 {
-  "sourceHash": "ed16a51c45331c58574ac81b086b8ce9a52f6921f790bcf4f8e5c3276d8a93cb",
-  "approvedHash": "3a32ecbf7a8ab6418aaf79775a06acb3bfa3c05da6b6593ac5ab8b7ebdc2aceb",
+  "sourceHash": "6fd1ef4ba1e33fc701e676b982ed2bc04382cea0994c58cf958120e3ee0ef636",
+  "approvedHash": "9b5f84fa063929e5da8b03e2cf8850a099383d6401540537831b84c43eb2bb40",
   "sameAsEnglish": [],
   "text": {
     "meta": {
@@ -81,7 +81,7 @@
             "p": "Linket i billedteksten åbner kortets egen side på Memory Chess, og kortets tal står i selve linket. Et delt resultatlink, under /share/result/, indeholder også det bræt, du studerede, det bræt, du genopbyggede, og rækkefølgen og tidspunktet for hver brik, du placerede, medmindre runden var dagens bræt, hvis link ikke indeholder nogen stilling. Alle, der åbner linket, kan læse dem, og Memory Chess læser dem fra linket for at vise siden og dens forhåndsvisning. Et link oprettes kun, når du deler et kort, og Memory Chess gemmer det ikke. Som for enhver side på sitet registrerer de analyseværktøjer, der er nævnt ovenfor, sidens adresse, linket inklusive, når nogen åbner den."
           },
           {
-            "p": "Google Analytics modtager en hændelse lab_dashboard_share, når et fremskridtskort forlader siden, og en hændelse result_share, når et resultatkort gør det. Hver af dem nævner kun, hvordan kortet forlod siden, som sin metode: native for delingsmenuen, download for et downloadet billede, copy_image for et kopieret billede, copy for en kopieret billedtekst eller post for et netværks opslagsside, hvor netværket nævnes som x, facebook, linkedin, reddit, whatsapp, threads eller bluesky. Ingen af hændelserne indeholder kortets tal, dets brætter eller dets link."
+            "p": "Google Analytics modtager en hændelse lab_dashboard_share, når et fremskridtskort forlader siden, og en hændelse result_share, når et resultatkort gør det. Hver af dem nævner kun, hvordan kortet forlod siden, som sin metode: native for delingsmenuen, download for et downloadet billede, copy_image for et kopieret billede, copy for en kopieret billedtekst eller post for et netværks opslagsside, hvor netværket nævnes som x, facebook, linkedin, reddit, whatsapp, threads eller bluesky. Ingen af hændelserne indeholder kortets tal, dets brætter eller dets link. Når du deler et resultat fra dagens bræt som tekst, nævner hændelsen result_share copy_text for kopieret tekst eller native for delingsmenuen, og at brættet var dagens bræt. Linket i teksten indeholder brættets dato og intet om dig. Når nogen åbner webstedet fra et sådant link, modtager Google Analytics en hændelse share_link_open, der kun siger, at linket førte til dagens bræt."
           },
           {
             "p": "Knappen “Mind mig om det hver dag” ved dagens bræt gemmer en daglig kalenderbegivenhed som en fil på din enhed, og filen sendes ikke til Memory Chess. Google Analytics modtager en reminder_set-hændelse, når du trykker på knappen. Den angiver kun, hvor knappen var, som surface: result, dashboard eller daily. Den indeholder ingen tidszone, intet tidspunkt og intet bræt."

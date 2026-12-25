@@ -202,6 +202,16 @@ describe("PrivacyPage", () => {
     ).toBeInTheDocument();
   });
 
+  it("says what sharing a daily result as text sends, and what its link carries", async () => {
+    render(await PrivacyPage(IN_ENGLISH));
+
+    expect(
+      screen.getByText(
+        /names copy_text for copied text or native for the share sheet, and says that the board was the daily one\. The link in that text carries the date of the board and nothing about you\. .* share_link_open event that says only that the link led to the daily board\./,
+      ),
+    ).toBeInTheDocument();
+  });
+
   it("says the reading card goes only to the clipboard and the record note is kept as seen", async () => {
     render(await PrivacyPage(IN_ENGLISH));
 

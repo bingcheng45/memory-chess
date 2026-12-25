@@ -1,6 +1,6 @@
 {
-  "sourceHash": "ed16a51c45331c58574ac81b086b8ce9a52f6921f790bcf4f8e5c3276d8a93cb",
-  "approvedHash": "b4bd52e16cac1f0baff4aafaa4ffe48f0f9d632cac797e09bf644a48e1f76703",
+  "sourceHash": "6fd1ef4ba1e33fc701e676b982ed2bc04382cea0994c58cf958120e3ee0ef636",
+  "approvedHash": "625822cdb7985575c3c0058ebfbb381e8bb1441893b2389766ba309655f79f31",
   "sameAsEnglish": [],
   "text": {
     "meta": {
@@ -81,7 +81,7 @@
             "p": "Il link nella didascalia apre la pagina dedicata della scheda su Memory Chess, e i dati della scheda sono scritti nel link stesso. Un link a un risultato condiviso, sotto /share/result/, contiene anche la scacchiera che hai studiato, quella che hai ricostruito e l’ordine e i tempi di ogni pezzo che hai posizionato, a meno che la partita non fosse la scacchiera di oggi, il cui link non contiene alcuna posizione. Chiunque apra il link può leggerli, e Memory Chess li legge dal link per disegnare la pagina e la sua anteprima. Un link viene creato solo quando condividi una scheda, e Memory Chess non lo salva. Come per qualsiasi pagina del sito, gli strumenti di analisi citati sopra registrano l’indirizzo della pagina, link compreso, quando qualcuno la apre."
           },
           {
-            "p": "Google Analytics riceve un evento lab_dashboard_share quando una scheda dei progressi lascia la pagina e un evento result_share quando lo fa una scheda del risultato. Ciascuno indica solo il modo in cui la scheda è uscita, come metodo: native per il menu di condivisione, download per un’immagine scaricata, copy_image per un’immagine copiata, copy per una didascalia copiata, oppure post per la pagina di pubblicazione di un social network, con quel network indicato come x, facebook, linkedin, reddit, whatsapp, threads o bluesky. Nessuno dei due eventi contiene i dati della scheda, le sue scacchiere o il suo link."
+            "p": "Google Analytics riceve un evento lab_dashboard_share quando una scheda dei progressi lascia la pagina e un evento result_share quando lo fa una scheda del risultato. Ciascuno indica solo il modo in cui la scheda è uscita, come metodo: native per il menu di condivisione, download per un’immagine scaricata, copy_image per un’immagine copiata, copy per una didascalia copiata, oppure post per la pagina di pubblicazione di un social network, con quel network indicato come x, facebook, linkedin, reddit, whatsapp, threads o bluesky. Nessuno dei due eventi contiene i dati della scheda, le sue scacchiere o il suo link. Quando condividi come testo un risultato della scacchiera del giorno, l’evento result_share indica copy_text per il testo copiato o native per il menu di condivisione, e che la scacchiera era quella del giorno. Il link in quel testo contiene la data della scacchiera e nulla su di te. Quando qualcuno apre il sito da un link di questo tipo, Google Analytics riceve un evento share_link_open che dice solo che il link portava alla scacchiera del giorno."
           },
           {
             "p": "Il pulsante «Ricordamelo ogni giorno» della scacchiera di oggi salva un evento di calendario giornaliero come file sul tuo dispositivo, e il file non viene inviato a Memory Chess. Google Analytics riceve un evento reminder_set quando premi il pulsante. Indica solo dove si trovava il pulsante, come surface: result, dashboard o daily. Non contiene fuso orario, ora né scacchiera."

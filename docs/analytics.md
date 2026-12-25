@@ -46,6 +46,8 @@ they key their data by the raw page address, which the scrubber can't fully clea
 | `score_submit` | `difficulty` (a tier or `daily`), `piece_count`, `round_mode?` | A score was sent to a leaderboard or the daily board. |
 | `result_view_select` | `result_view` (`side`, `overlay`) | The result screen layout was switched. |
 | `result_share` / `lab_dashboard_share` | `method` (`native`, `download`, `copy_image`, `copy`, `post`), `network?` | A result card or progress card left the page. |
+| `result_share` with `board_type` `daily` | `method` (`native`, `copy_text`) | A daily result was shared as text with its link, from /daily (experiment E7). |
+| `share_link_open` | `board_type` (`daily`) | A visit landed on /daily from a shared daily result. The event never carries the date or who shared it. The landing page view still has the full address, date included. Experiment E7. |
 | `reminder_set` | `surface` (`result`, `dashboard`, `daily`) | The daily board's calendar reminder was downloaded. |
 | `daily_prompt_shown` | `trigger` (`round3`, `later_day`), `rounds_played` (`1`, `2-5`, `6+`) | The result screen offered today's daily board, at most once a local day per device (experiment E2). `round3`: the third round of the first day. `later_day`: any round on a later day. Never when today's board was already opened. |
 | `daily_prompt_click` | `trigger` | That offer was followed. The round it starts is counted by `round_start` with `round_source` `daily`, as every daily round is. |

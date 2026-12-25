@@ -1,6 +1,6 @@
 {
-  "sourceHash": "ed16a51c45331c58574ac81b086b8ce9a52f6921f790bcf4f8e5c3276d8a93cb",
-  "approvedHash": "628de87a6ea9fcd52e4472272d37cae1a0b2fd55d6e4a3e04da48cc7aed47aa0",
+  "sourceHash": "6fd1ef4ba1e33fc701e676b982ed2bc04382cea0994c58cf958120e3ee0ef636",
+  "approvedHash": "3b6277175acf40fea0c15876cbcdf9dc4c31f5c3f52f5ca2f88706eb8b22b2d3",
   "sameAsEnglish": [],
   "text": {
     "meta": {
@@ -81,7 +81,7 @@
             "p": "캡션 속 링크는 Memory Chess에 있는 그 카드 전용 페이지를 열며, 카드의 수치는 링크 자체에 기록되어 있습니다. /share/result/ 아래의 공유된 결과 링크에는 살펴본 보드, 다시 세운 보드, 놓은 기물 하나하나의 순서와 타이밍도 담깁니다. 단, 그 라운드가 오늘의 보드였다면 링크에 국면이 담기지 않습니다. 링크를 연 사람은 누구나 이 내용을 읽을 수 있으며, Memory Chess는 페이지와 그 미리보기를 그리기 위해 링크에서 이 내용을 읽습니다. 링크는 카드를 공유할 때에만 만들어지며, Memory Chess는 링크를 저장하지 않습니다. 사이트의 다른 페이지와 마찬가지로, 누군가 그 페이지를 열면 위에 언급한 분석 도구가 링크를 포함한 페이지 주소를 기록합니다."
           },
           {
-            "p": "Google Analytics는 진행 상황 카드가 페이지를 떠날 때 lab_dashboard_share 이벤트를, 결과 카드가 떠날 때 result_share 이벤트를 받습니다. 두 이벤트 모두 어떻게 떠났는지만 method로 나타냅니다. 공유 시트는 native, 내려받은 그림은 download, 복사한 그림은 copy_image, 복사한 캡션은 copy, 소셜 네트워크의 게시 페이지는 post이며, post일 때는 그 네트워크가 x, facebook, linkedin, reddit, whatsapp, threads 또는 bluesky로 표시됩니다. 두 이벤트 모두 카드의 수치, 보드, 링크를 담지 않습니다."
+            "p": "Google Analytics는 진행 상황 카드가 페이지를 떠날 때 lab_dashboard_share 이벤트를, 결과 카드가 떠날 때 result_share 이벤트를 받습니다. 두 이벤트 모두 어떻게 떠났는지만 method로 나타냅니다. 공유 시트는 native, 내려받은 그림은 download, 복사한 그림은 copy_image, 복사한 캡션은 copy, 소셜 네트워크의 게시 페이지는 post이며, post일 때는 그 네트워크가 x, facebook, linkedin, reddit, whatsapp, threads 또는 bluesky로 표시됩니다. 두 이벤트 모두 카드의 수치, 보드, 링크를 담지 않습니다. 데일리 보드 결과를 텍스트로 공유하면 result_share 이벤트는 복사한 텍스트는 copy_text, 공유 시트는 native로 나타내고, 그 보드가 데일리 보드였음을 알립니다. 그 텍스트의 링크에는 보드의 날짜가 들어 있으며, 귀하에 관한 정보는 들어 있지 않습니다. 누군가 그런 링크로 사이트를 열면 Google Analytics는 share_link_open 이벤트를 받으며, 이 이벤트는 링크가 데일리 보드로 연결되었다는 것만 알립니다."
           },
           {
             "p": "오늘의 보드에 있는 “매일 알림 받기” 버튼은 매일 반복되는 캘린더 일정을 파일로 기기에 저장하며, 이 파일은 Memory Chess로 전송되지 않습니다. 버튼을 누르면 Google Analytics가 reminder_set 이벤트를 받습니다. 이 이벤트는 버튼이 있던 위치만 surface로 알려 주며, 값은 result, dashboard, daily 중 하나입니다. 시간대, 시각, 보드는 담기지 않습니다."

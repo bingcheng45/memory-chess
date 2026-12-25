@@ -1,6 +1,6 @@
 {
-  "sourceHash": "78b7a50512536de927ce31fb1f7f5e1e9796a4cb6edf227efa065caee89ce8e9",
-  "approvedHash": "f5124a16eb9d97ff675c5dd7fcba658007edccfeafc14edbda714b4e5cf5e342",
+  "sourceHash": "e502cdead6fda72481f5feb7b67cf13c7179b1cd2692e25568f560475ec5e9ee",
+  "approvedHash": "f3c3eb5c78d02348af27c92446f924f8b973d3a526d4e66b57b29d812bff43d4",
   "sameAsEnglish": [],
   "text": {
     "meta": {
@@ -70,6 +70,9 @@
           },
           {
             "p": "Một ván bạn chơi xong trong trò chơi cũng cho Google Analytics biết đã bao nhiêu ngày trôi qua kể từ ván đầu tiên của bạn trên thiết bị này, bạn đã chơi khoảng bao nhiêu ván trên thiết bị đó (1, từ 2 đến 5, hoặc từ 6 trở lên) và đó có phải là bàn cờ hôm nay không. Để tính những điều này, bộ nhớ cục bộ trên thiết bị này lưu ngày của ván đầu tiên của bạn, chỉ là ngày và không bao giờ là giờ, cùng với số ván của bạn. Không thông tin nào trong số này nêu tên hay nhận dạng bạn, và chúng tôi chỉ dùng nó để biết có bao nhiêu người chơi quay lại. Khi bạn yêu cầu sao lưu giữa các thiết bị từ màn hình kết quả của trò chơi, sự kiện đó cũng cho biết nó đến từ màn hình kết quả. Phần giới thiệu trên trang chủ tự phát tối đa một lần, và bộ nhớ cục bộ ghi lại rằng nó đã phát. Google Analytics nhận một sự kiện khi phần giới thiệu phát, được phát lại, bị bỏ qua hoặc kết thúc. Khi bị bỏ qua, sự kiện nêu bước đã tới, khi bị bỏ qua hoặc kết thúc, sự kiện cho biết đó có phải là lần phát lại không, và một ván bắt đầu từ phần giới thiệu sẽ nêu phần giới thiệu là nơi ván đó bắt đầu."
+          },
+          {
+            "p": "Các sự kiện được gửi khi bạn bắt đầu hoặc chơi xong một ván, hoặc gửi điểm, cũng cho biết đó có phải là ván bịt mắt hay không."
           },
           {
             "p": "Trang tiến bộ đọc cùng hồ sơ đó trong trình duyệt của bạn và không gửi gì trong đó đi. Chỉ khi bạn nhấn “Chia sẻ tiến bộ của tôi”, trình duyệt của bạn mới vẽ một hình ảnh gồm các số liệu mà hồ sơ đọc được: tầm nhớ, điểm kỹ năng, số quân nhớ được, tốc độ, độ chính xác tốt nhất và gần đây, chuỗi thắng, số ngày liên tiếp, số ván đã chơi và số ngày đã chơi của bạn. Chỉ khi bạn nhấn “Chia sẻ kết quả” trên màn hình kết quả của trò chơi, trình duyệt của bạn mới vẽ một hình ảnh của ván đó: độ chính xác, số quân bạn nhớ được, số quân, thời gian ghi nhớ được cho và đã dùng, thời gian dựng lại, và, trừ khi là ván ôn tập, điểm kỹ năng của bạn, mức thay đổi của nó và chuỗi thắng nếu có, và, trừ khi là bàn cờ hôm nay, bàn cờ bạn đã quan sát và bàn cờ bạn đã dựng lại."

@@ -1,6 +1,6 @@
 {
-  "sourceHash": "78b7a50512536de927ce31fb1f7f5e1e9796a4cb6edf227efa065caee89ce8e9",
-  "approvedHash": "e5362e5b1d4c6dd378745ea27af603756742006217ba038b7c7575698845ad37",
+  "sourceHash": "e502cdead6fda72481f5feb7b67cf13c7179b1cd2692e25568f560475ec5e9ee",
+  "approvedHash": "97f1a9d4f6a9e67413229e9018de26c4b3d3a10be5130cea395131bfbf124979",
   "sameAsEnglish": [],
   "text": {
     "meta": {
@@ -70,6 +70,9 @@
           },
           {
             "p": "En runde du fullfører i spillet forteller også Google Analytics hvor mange dager som har gått siden din første runde på denne enheten, omtrent hvor mange runder du har spilt på den (1, 2 til 5, eller 6 eller flere), og om det var dagens brett. For å regne ut dette tar lokal lagring på denne enheten vare på dagen for din første runde, en dato og aldri et klokkeslett, og antallet runder du har spilt. Ingenting av dette navngir eller identifiserer deg, og vi bruker det bare til å se hvor mange spillere som kommer tilbake. Når du ber om sikkerhetskopi på tvers av enheter fra spillets resultatskjerm, oppgir den hendelsen også at den kom fra resultatskjermen. Introen på forsiden spilles av seg selv høyst én gang, og lokal lagring noterer at den er spilt. Google Analytics mottar en hendelse når introen spilles, spilles på nytt, hoppes over eller er ferdig. Et hopp over oppgir steget den nådde, et hopp over eller en avslutning oppgir om det var en ny avspilling, og en runde startet fra introen oppgir den som stedet der runden startet."
+          },
+          {
+            "p": "Hendelsene som sendes når du starter eller fullfører en runde, eller sender inn en poengsum, oppgir også om det var en blindrunde."
           },
           {
             "p": "Fremgangssiden leser den samme journalen i nettleseren din og sender ingenting av den. Bare når du trykker på Del fremgangen min, tegner nettleseren et bilde av tallene journalen kan lese: hukommelsesspenn, ferdighetsrating, husket brikker, tempo, beste og nylige treffsikkerhet, seiersrekke, dager på rad, spilte runder og spilledager. Bare når du trykker på Del resultat på spillets resultatskjerm, tegner nettleseren et bilde av den runden: treffsikkerheten, brikkene du husket, antall brikker, studietiden som var tillatt og som ble brukt, tiden for oppbyggingen og, unntatt ved en repetisjon, ratingen din, endringen i den og eventuell seiersrekke, og, unntatt ved dagens brett, brettet du studerte og brettet du bygde opp igjen."

@@ -1,6 +1,6 @@
 {
-  "sourceHash": "78b7a50512536de927ce31fb1f7f5e1e9796a4cb6edf227efa065caee89ce8e9",
-  "approvedHash": "163c6a4be1b197aaacb1a61dd8d41a92523c03649c1239194300b3fa0012d156",
+  "sourceHash": "e502cdead6fda72481f5feb7b67cf13c7179b1cd2692e25568f560475ec5e9ee",
+  "approvedHash": "3c3b9d8039fc5d629c3f608424b91226bd238c9478ed2cc65dd5686cce9bd010",
   "sameAsEnglish": [],
   "text": {
     "meta": {
@@ -70,6 +70,9 @@
           },
           {
             "p": "Una partita che finisci nel gioco comunica anche a Google Analytics quanti giorni sono passati dalla tua prima partita su questo dispositivo, circa quante partite ci hai giocato (1, da 2 a 5, o 6 o più) e se era la scacchiera di oggi. Per calcolarli, la memoria locale di questo dispositivo conserva il giorno della tua prima partita, una data e mai un orario, e un conteggio delle tue partite. Nulla di tutto ciò ti nomina o ti identifica, e lo usiamo solo per sapere quanti giocatori tornano. Quando chiedi il backup tra dispositivi dalla schermata dei risultati del gioco, quell’evento indica anche che è arrivato dalla schermata dei risultati. L’introduzione della home page parte da sola al massimo una volta, e la memoria locale annota che è già partita. Google Analytics riceve un evento quando l’introduzione parte, viene rivista, viene saltata o finisce. Un salto indica il passaggio raggiunto, un salto o una fine indica se si trattava di una nuova visione, e una partita avviata dall’introduzione la indica come il punto in cui la partita è iniziata."
+          },
+          {
+            "p": "Gli eventi inviati quando inizi o concludi una partita, o invii un punteggio, indicano anche se si trattava di una partita alla cieca."
           },
           {
             "p": "La pagina dei progressi legge lo stesso registro nel tuo browser e non ne invia nulla. Solo quando premi Condividi i miei progressi il tuo browser disegna un’immagine con i dati che il registro può ricavare: il tuo span di memoria, il punteggio di abilità, i pezzi ricordati, la velocità, la precisione migliore e quella recente, la serie di vittorie, i giorni consecutivi, le partite giocate e i giorni giocati. Solo quando premi Condividi il risultato nella schermata dei risultati del gioco il tuo browser disegna un’immagine di quella partita: la sua precisione, i pezzi che hai ricordato, il numero di pezzi, il tempo di studio concesso e quello impiegato, il tempo di ricostruzione e, tranne che in un ripasso, il tuo punteggio, la sua variazione ed eventuali serie di vittorie, e, tranne che nella scacchiera di oggi, la scacchiera che hai studiato e quella che hai ricostruito."

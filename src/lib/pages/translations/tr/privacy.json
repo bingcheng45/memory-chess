@@ -1,6 +1,6 @@
 {
-  "sourceHash": "78b7a50512536de927ce31fb1f7f5e1e9796a4cb6edf227efa065caee89ce8e9",
-  "approvedHash": "feeb4452e4d55fdf754f840a2393df0d5e8c4fa1e9f4989d108b5cf9fe53fa2e",
+  "sourceHash": "e502cdead6fda72481f5feb7b67cf13c7179b1cd2692e25568f560475ec5e9ee",
+  "approvedHash": "1fc1e0c08f2d34e9e311df1306d528f340f0d51af057f7382795889e2428a0c1",
   "sameAsEnglish": [],
   "text": {
     "meta": {
@@ -70,6 +70,9 @@
           },
           {
             "p": "Oyunda bitirdiğin bir tur, Google Analytics'e ayrıca bu cihazdaki ilk turundan bu yana kaç gün geçtiğini, bu cihazda yaklaşık kaç tur oynadığını (1, 2 ila 5 ya da 6 ve üzeri) ve bunun bugünün tahtası olup olmadığını bildirir. Bunları hesaplamak için bu cihazdaki yerel depolama, ilk turunun gününü asla saat olarak değil, yalnızca tarih olarak, ve turlarının sayısını saklar. Bunların hiçbiri adını söylemez ya da seni tanımlamaz ve bunları yalnızca kaç oyuncunun geri geldiğini öğrenmek için kullanırız. Oyunun sonuç ekranından cihazlar arası yedekleme istediğinde, o olay sonuç ekranından geldiğini de belirtir. Ana sayfadaki tanıtım kendiliğinden en fazla bir kez oynar ve yerel depolama oynadığını not eder. Tanıtım oynadığında, yeniden oynatıldığında, atlandığında ya da bittiğinde Google Analytics bir olay alır. Atlama ulaşılan adımı belirtir, atlama ya da bitiş bunun yeniden oynatma olup olmadığını belirtir ve tanıtımdan başlatılan bir tur, turun başladığı yer olarak tanıtımı belirtir."
+          },
+          {
+            "p": "Bir tura başladığında, bir turu bitirdiğinde veya bir skor gönderdiğinde gönderilen olaylar, bunun körleme bir tur olup olmadığını da belirtir."
           },
           {
             "p": "İlerleme sayfası aynı kaydı tarayıcında okur ve ondan hiçbir şey göndermez. Yalnızca “İlerlememi paylaş” düğmesine bastığında tarayıcın, kaydın okuyabildiği değerlerin bir resmini çizer: bellek kapasiten, beceri puanın, akılda tutulan taşlar, hız, en iyi ve son isabet, galibiyet serisi, üst üste günler, oynanan turlar ve oynanan günler. Yalnızca oyunun sonuç ekranında “Sonucu paylaş” düğmesine bastığında tarayıcın o turun bir resmini çizer: turun isabeti, hatırladığın taşlar, taş sayısı, izin verilen ve kullanılan inceleme süresi, yerleştirme süresi; tekrar turları hariç beceri puanın, puanındaki değişim ve varsa galibiyet serin; bugünün tahtası hariç de incelediğin tahta ve yeniden kurduğun tahta."

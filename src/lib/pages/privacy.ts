@@ -70,6 +70,9 @@ const privacy: PageText = {
           p: "A round you finish in the game also tells Google Analytics how many days have passed since your first round on this device, roughly how many rounds you have played on it (1, 2 to 5, or 6 or more), and whether it was today's board. To work these out, local storage on this device keeps the day of your first round, a date and never a time, and a count of your rounds. None of this names or identifies you, and we use it only to learn how many players come back. When you ask for cross-device backup from the game's result screen, that event also says it came from the result screen. The intro on the homepage plays by itself at most once, and local storage notes that it has played. Google Analytics receives an event when the intro plays, is replayed, is skipped or finishes. A skip names the step it reached, a skip or a finish says whether it was a replay, and a round started from the intro names it as where the round started.",
         },
         {
+          p: "The events sent when you start or finish a round, or submit a score, also say if it was a blindfold round.",
+        },
+        {
           p: "The progress page reads the same record in your browser and sends none of it. Only when you press Share my progress does your browser draw a picture of the figures the record can read: your memory span, skill rating, pieces held, speed, best and recent accuracy, win streak, days in a row, rounds played and days played. Only when you press Share result on the game's result screen does your browser draw a picture of that round: its accuracy, the pieces you recalled, the number of pieces, the study time allowed and taken, the rebuild time, and, except on a review, your rating, its change and any win streak, and, except on today's board, the board you studied and the board you rebuilt.",
         },
         {

@@ -1,6 +1,6 @@
 {
-  "sourceHash": "78b7a50512536de927ce31fb1f7f5e1e9796a4cb6edf227efa065caee89ce8e9",
-  "approvedHash": "b7e876b0a9eff925feab22cdbcacba56d01fe9a8bc712be9a64c1ef7ffe7d52d",
+  "sourceHash": "e502cdead6fda72481f5feb7b67cf13c7179b1cd2692e25568f560475ec5e9ee",
+  "approvedHash": "6a232699af541450d180bf2dcb59b6a0411109f70ce5c763ca69b12de582fa84",
   "sameAsEnglish": [],
   "text": {
     "meta": {
@@ -70,6 +70,9 @@
           },
           {
             "p": "Kolo, které ve hře dokončíte, také sdělí službě Google Analytics, kolik dní uplynulo od vašeho prvního kola na tomto zařízení, přibližně kolik kol jste na něm odehráli (1, 2 až 5, nebo 6 a více) a zda šlo o desku dne. Aby to bylo možné spočítat, uchovává místní úložiště tohoto zařízení den vašeho prvního kola, jako datum a nikdy jako čas, a počet vašich kol. Nic z toho vás nejmenuje ani neidentifikuje a používáme to jen ke zjištění, kolik hráčů se vrací. Když na obrazovce s výsledkem hry požádáte o zálohu mezi zařízeními, tato událost také uvede, že přišla z obrazovky s výsledkem. Úvod na domovské stránce se sám přehraje nejvýše jednou a místní úložiště si poznamená, že už se přehrál. Google Analytics obdrží událost, když se úvod přehraje, přehraje znovu, přeskočí nebo skončí. Přeskočení uvede krok, kam úvod došel, přeskočení nebo konec uvede, zda šlo o opakované přehrání, a kolo spuštěné z úvodu jej uvede jako místo, kde kolo začalo."
+          },
+          {
+            "p": "Události odesílané, když začnete nebo dokončíte kolo nebo odešlete skóre, také uvádějí, zda šlo o kolo naslepo."
           },
           {
             "p": "Stránka pokroku čte stejný záznam ve vašem prohlížeči a nic z něj neodesílá. Pouze když stisknete Sdílet můj pokrok, vykreslí prohlížeč obrázek s údaji, které záznam dokáže vyčíst: paměťový rozsah, hodnocení dovednosti, zapamatované figury, rychlost, nejlepší a nedávná přesnost, vítězná série, dny za sebou, odehraná kola a herní dny. Pouze když na obrazovce s výsledkem hry stisknete Sdílet výsledek, vykreslí prohlížeč obrázek daného kola: jeho přesnost, figury, které jste si vybavili, počet figur, povolenou a využitou dobu na zapamatování, dobu skládání a, kromě opakování, vaše hodnocení, jeho změnu a případnou vítěznou sérii, a kromě desky dne také šachovnici, kterou jste si prohlíželi, a šachovnici, kterou jste poskládali."

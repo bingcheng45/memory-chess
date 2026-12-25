@@ -1,6 +1,6 @@
 {
-  "sourceHash": "78b7a50512536de927ce31fb1f7f5e1e9796a4cb6edf227efa065caee89ce8e9",
-  "approvedHash": "89a6b7b52a0a2af8e0b0f6543bdec2ae4ee68d54707886fa49b01123807f4762",
+  "sourceHash": "e502cdead6fda72481f5feb7b67cf13c7179b1cd2692e25568f560475ec5e9ee",
+  "approvedHash": "057f993356c93c61223f5deb5e1dfdcf3b8562b04cc02cd8d0be66577d8f5d6b",
   "sameAsEnglish": [],
   "text": {
     "meta": {
@@ -70,6 +70,9 @@
           },
           {
             "p": "En runda som du avslutar i spelet talar också om för Google Analytics hur många dagar som har gått sedan din första runda på den här enheten, ungefär hur många rundor du har spelat på den (1, 2 till 5, eller 6 eller fler) och om det var dagens bräde. För att räkna ut det sparar den lokala lagringen på den här enheten dagen för din första runda, ett datum och aldrig en tidpunkt, och antalet rundor du har spelat. Inget av detta namnger eller identifierar dig, och vi använder det bara för att se hur många spelare som kommer tillbaka. När du ber om säkerhetskopiering mellan enheter från spelets resultatskärm anger den händelsen också att den kom från resultatskärmen. Introt på startsidan spelas av sig självt högst en gång, och den lokala lagringen noterar att det har spelats. Google Analytics får en händelse när introt spelas, spelas igen, hoppas över eller tar slut. En överhoppning anger steget det nådde, en överhoppning eller ett slut anger om det var en omspelning, och en runda som startas från introt anger det som platsen där rundan startade."
+          },
+          {
+            "p": "Händelserna som skickas när du startar eller slutför en runda, eller skickar in ett resultat, anger också om det var en blindrunda."
           },
           {
             "p": "Framstegssidan läser samma journal i din webbläsare och skickar ingenting av den. Bara när du trycker på Dela mina framsteg ritar webbläsaren en bild av de värden som journalen kan läsa av: ditt minnesspann, din färdighetsrating, hållna pjäser, tempo, bästa och senaste träffsäkerhet, vinstsvit, dagar i rad, spelade rundor och spelade dagar. Bara när du trycker på Dela resultat på spelets resultatskärm ritar webbläsaren en bild av den rundan: dess träffsäkerhet, pjäserna du kom ihåg, antalet pjäser, tillåten och använd studietid, uppbyggnadstiden och, utom vid en repetition, din rating, dess förändring och en eventuell vinstsvit, samt, utom vid dagens bräde, brädet du studerade och brädet du byggde upp."

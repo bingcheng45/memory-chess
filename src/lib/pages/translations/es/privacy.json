@@ -1,6 +1,6 @@
 {
-  "sourceHash": "78b7a50512536de927ce31fb1f7f5e1e9796a4cb6edf227efa065caee89ce8e9",
-  "approvedHash": "541045c8952bdbeed0f000aa0ae5430fd381b0b2f4e735c88f1e9e9bf17b6198",
+  "sourceHash": "e502cdead6fda72481f5feb7b67cf13c7179b1cd2692e25568f560475ec5e9ee",
+  "approvedHash": "837176791db44310cf86ed1ea581be408bd7d5ebad80bfd75ecd612c835f3625",
   "sameAsEnglish": [],
   "text": {
     "meta": {
@@ -70,6 +70,9 @@
           },
           {
             "p": "Una ronda que terminas en el juego también le indica a Google Analytics cuántos días han pasado desde tu primera ronda en este dispositivo, aproximadamente cuántas rondas has jugado en él (1, de 2 a 5, o 6 o más) y si era el tablero de hoy. Para calcularlo, el almacenamiento local de este dispositivo guarda el día de tu primera ronda, una fecha y nunca una hora, y un recuento de tus rondas. Nada de esto te nombra ni te identifica, y solo lo usamos para saber cuántos jugadores vuelven. Cuando pides la copia de seguridad entre dispositivos desde la pantalla de resultados del juego, ese evento también indica que vino de la pantalla de resultados. La introducción de la página de inicio se reproduce sola como máximo una vez, y el almacenamiento local anota que ya se reprodujo. Google Analytics recibe un evento cuando la introducción se reproduce, se vuelve a ver, se salta o termina. Un salto indica el paso al que llegó, un salto o un final indica si era una repetición, y una ronda iniciada desde la introducción la nombra como el lugar donde empezó la ronda."
+          },
+          {
+            "p": "Los eventos que se envían cuando empiezas o terminas una ronda, o envías una puntuación, también indican si fue una ronda a ciegas."
           },
           {
             "p": "La página de progreso lee el mismo registro en tu navegador y no envía nada de él. Solo cuando pulsas Compartir mi progreso tu navegador dibuja una imagen con las cifras que el registro puede calcular: tu amplitud de memoria, tu puntuación de habilidad, tus piezas retenidas, tu velocidad, tu mejor precisión y tu precisión reciente, tu racha de victorias, tus días seguidos, tus rondas jugadas y tus días jugados. Solo cuando pulsas Compartir resultado en la pantalla de resultados del juego tu navegador dibuja una imagen de esa ronda: su precisión, las piezas que recordaste, el número de piezas, el tiempo de estudio permitido y el empleado, el tiempo de reconstrucción y, salvo en un repaso, tu puntuación de habilidad, su variación y la racha de victorias que tengas, y, salvo en el tablero de hoy, el tablero que estudiaste y el que reconstruiste."

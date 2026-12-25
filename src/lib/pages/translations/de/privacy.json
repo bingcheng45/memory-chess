@@ -1,6 +1,6 @@
 {
-  "sourceHash": "78b7a50512536de927ce31fb1f7f5e1e9796a4cb6edf227efa065caee89ce8e9",
-  "approvedHash": "fa6bcbb9ee066d6e39b41b7797f9f9f5d77c17cd190355e9cf5338e6bec2db29",
+  "sourceHash": "e502cdead6fda72481f5feb7b67cf13c7179b1cd2692e25568f560475ec5e9ee",
+  "approvedHash": "5923481a02ffda239c961626c85f095f6bff251ee1091557804d52fe435f49d6",
   "sameAsEnglish": [],
   "text": {
     "meta": {
@@ -70,6 +70,9 @@
           },
           {
             "p": "Eine Runde, die du im Spiel beendest, teilt Google Analytics außerdem mit, wie viele Tage seit deiner ersten Runde auf diesem Gerät vergangen sind, ungefähr wie viele Runden du darauf gespielt hast (1, 2 bis 5 oder 6 und mehr) und ob es das Tagesbrett war. Um das zu ermitteln, hält der lokale Speicher auf diesem Gerät den Tag deiner ersten Runde fest, als Datum und nie als Uhrzeit, sowie die Anzahl deiner Runden. Nichts davon nennt oder identifiziert dich, und wir nutzen es nur, um zu erfahren, wie viele Spieler zurückkommen. Wenn du auf dem Ergebnisbildschirm des Spiels nach einer geräteübergreifenden Sicherung fragst, gibt dieses Ereignis zusätzlich an, dass es vom Ergebnisbildschirm kam. Das Intro auf der Startseite läuft höchstens einmal von selbst, und der lokale Speicher vermerkt, dass es gelaufen ist. Google Analytics erhält ein Ereignis, wenn das Intro läuft, erneut abgespielt, übersprungen oder beendet wird. Ein Überspringen nennt den erreichten Schritt, ein Überspringen oder Beenden gibt an, ob es eine erneute Wiedergabe war, und eine aus dem Intro gestartete Runde nennt das Intro als ihren Startpunkt."
+          },
+          {
+            "p": "Die Ereignisse, die gesendet werden, wenn du eine Runde beginnst oder beendest oder ein Ergebnis einreichst, geben auch an, ob es eine Blindrunde war."
           },
           {
             "p": "Die Fortschrittsseite liest denselben Bericht in deinem Browser und sendet nichts davon. Nur wenn du auf Fortschritt teilen drückst, zeichnet dein Browser ein Bild mit den Werten, die der Bericht auslesen kann: deine Gedächtnisspanne, Wertungszahl, gehaltene Figuren, Tempo, beste und jüngste Genauigkeit, Siegesserie, Tage in Folge, gespielte Runden und gespielte Tage. Nur wenn du auf dem Ergebnisbildschirm des Spiels auf Ergebnis teilen drückst, zeichnet dein Browser ein Bild dieser Runde: ihre Genauigkeit, die Figuren, die du richtig erinnert hast, die Anzahl der Figuren, die erlaubte und die genutzte Einprägezeit, die Aufbauzeit und, außer bei einer Wiederholung, deine Wertung, ihre Veränderung und eine etwaige Siegesserie sowie, außer beim Tagesbrett, das Brett, das du studiert hast, und das Brett, das du aufgebaut hast."

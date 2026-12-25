@@ -1,6 +1,6 @@
 {
-  "sourceHash": "78b7a50512536de927ce31fb1f7f5e1e9796a4cb6edf227efa065caee89ce8e9",
-  "approvedHash": "2bbd9d5c618681b9803365c62777516522d91a9c87143bbfd5cc763e16fd9bd8",
+  "sourceHash": "e502cdead6fda72481f5feb7b67cf13c7179b1cd2692e25568f560475ec5e9ee",
+  "approvedHash": "194725e419bb854239fbfdcb93e375f349178282f1b08e250163b9e3f0133220",
   "sameAsEnglish": [],
   "text": {
     "meta": {
@@ -70,6 +70,9 @@
           },
           {
             "p": "O rundă pe care o termini în joc îi spune și Google Analytics câte zile au trecut de la prima ta rundă pe acest dispozitiv, cam câte runde ai jucat pe el (1, între 2 și 5, sau 6 ori mai multe) și dacă a fost tabla de azi. Pentru a le calcula, stocarea locală de pe acest dispozitiv păstrează ziua primei tale runde, o dată și niciodată o oră, și numărul rundelor tale. Nimic din toate acestea nu te numește și nu te identifică, iar noi le folosim doar ca să aflăm câți jucători revin. Când ceri backupul pe mai multe dispozitive de pe ecranul de rezultat al jocului, acel eveniment spune și că a venit de pe ecranul de rezultat. Introducerea de pe pagina principală pornește singură cel mult o dată, iar stocarea locală notează că a rulat. Google Analytics primește un eveniment când introducerea rulează, este redată din nou, este sărită sau se termină. O săritură numește pasul la care a ajuns, o săritură sau un final spune dacă a fost o redare repetată, iar o rundă pornită din introducere o numește drept locul de unde a început runda."
+          },
+          {
+            "p": "Evenimentele trimise când începi sau termini o rundă ori când trimiți un scor indică și dacă a fost o rundă pe orbește."
           },
           {
             "p": "Pagina de progres citește același jurnal în browserul tău și nu trimite nimic din el. Doar când apeși „Distribuie progresul meu”, browserul tău desenează o imagine cu cifrele pe care le poate citi jurnalul: capacitatea ta de memorie, ratingul de abilitate, piesele reținute, viteza, cea mai bună precizie și precizia recentă, seria de victorii, zilele la rând, rundele jucate și zilele jucate. Doar când apeși „Distribuie rezultatul” pe ecranul de rezultat al jocului, browserul tău desenează o imagine a acelei runde: precizia ei, piesele pe care ți le-ai amintit, numărul de piese, timpul de studiu permis și cel folosit, timpul de reconstruire și, cu excepția unei recapitulări, ratingul tău, schimbarea lui și eventuala serie de victorii, iar, cu excepția tablei de azi, tabla pe care ai studiat-o și tabla pe care ai reconstruit-o."

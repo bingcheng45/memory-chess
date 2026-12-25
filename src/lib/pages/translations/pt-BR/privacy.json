@@ -1,6 +1,6 @@
 {
-  "sourceHash": "78b7a50512536de927ce31fb1f7f5e1e9796a4cb6edf227efa065caee89ce8e9",
-  "approvedHash": "5fe467af858744fe3294ca0736839910f9ce68903bc50f04fc286883d4a251f7",
+  "sourceHash": "e502cdead6fda72481f5feb7b67cf13c7179b1cd2692e25568f560475ec5e9ee",
+  "approvedHash": "571b01892b4100b8f824f901ae5ed5cb1795d9d7546848d4cf64db713ee12efb",
   "sameAsEnglish": [],
   "text": {
     "meta": {
@@ -70,6 +70,9 @@
           },
           {
             "p": "Uma rodada que você termina no jogo também informa ao Google Analytics quantos dias se passaram desde a sua primeira rodada neste dispositivo, aproximadamente quantas rodadas você jogou nele (1, de 2 a 5, ou 6 ou mais) e se era o tabuleiro de hoje. Para calcular isso, o armazenamento local deste dispositivo guarda o dia da sua primeira rodada, uma data e nunca um horário, e uma contagem das suas rodadas. Nada disso nomeia ou identifica você, e usamos isso apenas para saber quantos jogadores voltam. Quando você pede o backup entre dispositivos na tela de resultado do jogo, esse evento também informa que veio da tela de resultado. A introdução da página inicial é reproduzida sozinha no máximo uma vez, e o armazenamento local registra que ela já foi reproduzida. O Google Analytics recebe um evento quando a introdução é reproduzida, é vista de novo, é pulada ou termina. Um pulo informa a etapa a que ela chegou, um pulo ou um término informa se era uma repetição, e uma rodada iniciada pela introdução a indica como o lugar onde a rodada começou."
+          },
+          {
+            "p": "Os eventos enviados quando você inicia ou termina uma rodada, ou envia uma pontuação, também informam se foi uma rodada às cegas."
           },
           {
             "p": "A página de progresso lê o mesmo registro no seu navegador e não envia nada dele. Só quando você pressiona Compartilhar meu progresso o seu navegador desenha uma imagem com os números que o registro consegue calcular: a sua amplitude de memória, o seu rating de habilidade, as suas peças retidas, a sua velocidade, a sua melhor precisão e a precisão recente, a sua sequência de vitórias, os dias seguidos, as rodadas jogadas e os dias jogados. Só quando você pressiona Compartilhar resultado na tela de resultado do jogo o seu navegador desenha uma imagem daquela rodada: a precisão, as peças que você lembrou, o número de peças, o tempo de estudo permitido e o usado, o tempo de reconstrução e, exceto em uma revisão, o seu rating, a variação dele e qualquer sequência de vitórias, e, exceto no tabuleiro de hoje, o tabuleiro que você estudou e o que você reconstruiu."

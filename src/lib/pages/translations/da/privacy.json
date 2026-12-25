@@ -1,6 +1,6 @@
 {
-  "sourceHash": "78b7a50512536de927ce31fb1f7f5e1e9796a4cb6edf227efa065caee89ce8e9",
-  "approvedHash": "663c367c80499b9124161c814e5a5bfb37cfb5d3169d9512cea543a5dd5c3c29",
+  "sourceHash": "e502cdead6fda72481f5feb7b67cf13c7179b1cd2692e25568f560475ec5e9ee",
+  "approvedHash": "7c5c6c80d57afaad36598fbe098ed2661844d660df208c4269f961783994e0e3",
   "sameAsEnglish": [],
   "text": {
     "meta": {
@@ -70,6 +70,9 @@
           },
           {
             "p": "En runde, du afslutter i spillet, fortæller også Google Analytics, hvor mange dage der er gået siden din første runde på denne enhed, omtrent hvor mange runder du har spillet på den (1, 2 til 5 eller 6 eller flere), og om det var dagens bræt. For at regne det ud gemmer lokal lagring på denne enhed dagen for din første runde, en dato og aldrig et klokkeslæt, og antallet af runder, du har spillet. Intet af dette nævner dig ved navn eller identificerer dig, og vi bruger det kun til at se, hvor mange spillere der kommer tilbage. Når du beder om sikkerhedskopi på tværs af enheder fra spillets resultatskærm, angiver den hændelse også, at den kom fra resultatskærmen. Introen på forsiden afspilles af sig selv højst én gang, og lokal lagring noterer, at den er afspillet. Google Analytics modtager en hændelse, når introen afspilles, afspilles igen, springes over eller slutter. Et overspring angiver det trin, den nåede, et overspring eller en afslutning angiver, om det var en genafspilning, og en runde startet fra introen angiver den som stedet, hvor runden startede."
+          },
+          {
+            "p": "De hændelser, der sendes, når du starter eller gennemfører en runde eller indsender en score, angiver også, om det var en blindrunde."
           },
           {
             "p": "Fremskridtssiden læser den samme journal i din browser og sender intet af den. Kun når du trykker på Del mine fremskridt, tegner din browser et billede af de tal, journalen kan aflæse: dit hukommelsesspænd, din færdighedsrating, huskede brikker, tempo, bedste og seneste præcision, sejre i træk, dage i træk, spillede runder og spillede dage. Kun når du trykker på Del resultat på spillets resultatskærm, tegner din browser et billede af den runde: dens præcision, de brikker du huskede, antallet af brikker, den tilladte og den brugte studietid, genopbygningstiden og, undtagen ved en gentagelse, din rating, dens ændring og en eventuel sejrsstime samt, undtagen ved dagens bræt, det bræt du studerede, og det bræt du genopbyggede."

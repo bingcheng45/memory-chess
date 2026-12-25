@@ -1,6 +1,6 @@
 {
-  "sourceHash": "78b7a50512536de927ce31fb1f7f5e1e9796a4cb6edf227efa065caee89ce8e9",
-  "approvedHash": "aff2f6f30ed4954bea621f6ea5d44c81ebf0e9b86f77588a24cbefd40a295b78",
+  "sourceHash": "e502cdead6fda72481f5feb7b67cf13c7179b1cd2692e25568f560475ec5e9ee",
+  "approvedHash": "c4e04abc4dd28adb1fa14dc97cd20381a79996db489fd57b9a7f1396618a45a8",
   "sameAsEnglish": [],
   "text": {
     "meta": {
@@ -70,6 +70,9 @@
           },
           {
             "p": "Une partie que vous terminez dans le jeu indique aussi à Google Analytics combien de jours se sont écoulés depuis votre première partie sur cet appareil, environ combien de parties vous y avez jouées (1, de 2 à 5, ou 6 ou plus) et s’il s’agissait du plateau du jour. Pour les calculer, le stockage local de cet appareil conserve le jour de votre première partie, une date et jamais une heure, ainsi qu’un compte de vos parties. Rien de tout cela ne vous nomme ni ne vous identifie, et nous ne l’utilisons que pour savoir combien de joueurs reviennent. Lorsque vous demandez la sauvegarde entre appareils depuis l’écran de résultat du jeu, cet événement indique aussi qu’il vient de l’écran de résultat. L’introduction de la page d’accueil se lance d’elle-même une fois au plus, et le stockage local note qu’elle a été jouée. Google Analytics reçoit un événement lorsque l’introduction se lance, est rejouée, est passée ou se termine. L’événement d’une introduction passée indique l’étape atteinte, celui d’une introduction passée ou terminée indique s’il s’agissait d’une relecture, et une partie lancée depuis l’introduction la nomme comme l’endroit où elle a commencé."
+          },
+          {
+            "p": "Les événements envoyés lorsque vous commencez ou terminez une partie, ou que vous soumettez un score, indiquent aussi s’il s’agissait d’une partie à l’aveugle."
           },
           {
             "p": "La page de progression lit le même registre dans votre navigateur et n’en envoie rien. Ce n’est que lorsque vous appuyez sur « Partager mes progrès » que votre navigateur dessine une image des chiffres que le registre permet d’établir : votre empan mémoriel, votre cote de niveau, vos pièces retenues, votre vitesse, votre meilleure précision et votre précision récente, votre série de victoires, vos jours consécutifs, vos parties jouées et vos jours joués. Ce n’est que lorsque vous appuyez sur « Partager le résultat » sur l’écran de résultat du jeu que votre navigateur dessine une image de cette partie : sa précision, les pièces dont vous vous êtes souvenu, le nombre de pièces, le temps d’étude accordé et utilisé, le temps de reconstruction et, sauf pour une révision, votre cote, son évolution et votre éventuelle série de victoires, ainsi que, sauf pour le plateau du jour, l’échiquier que vous avez étudié et celui que vous avez reconstruit."

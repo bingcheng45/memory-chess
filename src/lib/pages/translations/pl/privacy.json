@@ -1,6 +1,6 @@
 {
-  "sourceHash": "78b7a50512536de927ce31fb1f7f5e1e9796a4cb6edf227efa065caee89ce8e9",
-  "approvedHash": "d0f7bd409c526dcea57b042bed311f396e24c9ca6bc42de2a4e620ea044d3f18",
+  "sourceHash": "e502cdead6fda72481f5feb7b67cf13c7179b1cd2692e25568f560475ec5e9ee",
+  "approvedHash": "cd6f50689e3cce74f5e3780bb3c6773528b63d7fc07fa2d265758c46d1232779",
   "sameAsEnglish": [],
   "text": {
     "meta": {
@@ -70,6 +70,9 @@
           },
           {
             "p": "Runda, którą kończysz w grze, przekazuje też Google Analytics, ile dni minęło od twojej pierwszej rundy na tym urządzeniu, mniej więcej ile rund zostało na nim rozegranych (1, od 2 do 5 albo 6 lub więcej) i czy była to plansza dnia. Aby to obliczyć, pamięć lokalna tego urządzenia przechowuje dzień twojej pierwszej rundy, jako datę i nigdy jako godzinę, oraz liczbę twoich rund. Nic z tego nie podaje twojego imienia ani cię nie identyfikuje, a używamy tego wyłącznie po to, by wiedzieć, ilu graczy wraca. Gdy na ekranie wyników gry prosisz o kopię zapasową na wielu urządzeniach, to zdarzenie podaje też, że pochodzi z ekranu wyników. Wprowadzenie na stronie głównej odtwarza się samo najwyżej raz, a pamięć lokalna zapisuje, że zostało odtworzone. Google Analytics otrzymuje zdarzenie, gdy wprowadzenie się odtwarza, jest odtwarzane ponownie, zostaje pominięte lub się kończy. Pominięcie podaje osiągnięty krok, pominięcie lub zakończenie podaje, czy było to ponowne odtworzenie, a runda rozpoczęta z wprowadzenia wskazuje je jako miejsce, w którym runda się zaczęła."
+          },
+          {
+            "p": "Zdarzenia wysyłane, gdy zaczynasz lub kończysz rundę albo przesyłasz wynik, podają też, czy była to runda na ślepo."
           },
           {
             "p": "Strona postępów odczytuje ten sam dziennik w twojej przeglądarce i niczego z niego nie wysyła. Dopiero gdy naciśniesz Udostępnij moje postępy, przeglądarka rysuje obraz z danymi, które dziennik może odczytać: zakresem pamięci, oceną umiejętności, zapamiętanymi figurami, tempem, najlepszą i ostatnią celnością, serią wygranych, dniami z rzędu, rozegranymi rundami i dniami gry. Dopiero gdy naciśniesz Udostępnij wynik na ekranie wyników gry, przeglądarka rysuje obraz tej rundy: jej celność, zapamiętane figury, liczbę figur, dozwolony i wykorzystany czas na zapamiętanie, czas odtwarzania oraz, z wyjątkiem powtórki, twoją ocenę, jej zmianę i ewentualną serię wygranych, a z wyjątkiem planszy dnia także pozycję, którą oglądano, i pozycję, którą odtworzono."

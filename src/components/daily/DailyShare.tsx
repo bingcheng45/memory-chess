@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, type RefObject } from "react";
+import type { RefObject } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Copy, Share2 } from "lucide-react";
 import { useCopyText } from "@/components/home/useCopyText";
@@ -13,19 +13,35 @@ const FLIGHT_MS = 300;
 /** The last square leaves within this long of the first, however many pieces the board had. */
 const TAKE_OFF_MS = 500;
 const MAX_GAP_MS = 60;
+const DROP_PX = 12;
+/** Nearly the whole row, so no square moves below the edge of the screen. */
+const ROW_IN_VIEW = 0.9;
+/** The player closed the sheet, or pressed again while it was opening. Neither is a sheet that failed. */
+const NOT_A_FAILURE: readonly string[] = ["AbortError", "InvalidStateError"];
 
 /** The board's squares in the row's order. */
 const landingOrder = (board: HTMLElement) => SHARE_ORDER.flatMap((outcome) => [...board.querySelectorAll(`[data-outcome="${outcome}"]`)]);
 
-/** Each square leaves its place on the board for its place in the row, which shows that a shared row keeps the colours and drops the places. */
+/** Straight after a round the page lands on the row, with the board behind the sticky header. */
+const isBehindHeader = (board: HTMLElement) =>
+  board.getBoundingClientRect().top < (parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0);
+
+/**
+ * Each square leaves its place on the board for its place in the row, which shows that a shared row keeps the colours
+ * and drops the places. With the board out of sight there is no place to leave, so each drops a short way instead.
+ */
 function flyToRow(board: HTMLElement, row: HTMLElement) {
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   const squares = landingOrder(board);
   const gap = Math.min(MAX_GAP_MS, TAKE_OFF_MS / squares.length);
+  const drops = isBehindHeader(board);
   [...row.children].forEach((cell, index) => {
     const from = squares[index].getBoundingClientRect();
     const to = cell.getBoundingClientRect();
-    cell.animate?.([{ transform: `translate(${from.left - to.left}px, ${from.top - to.top}px) scale(${from.width / to.width})` }, { transform: "none" }], {
+    const start = drops
+      ? { transform: `translateY(-${DROP_PX}px)`, opacity: 0 }
+      : { transform: `translate(${from.left - to.left}px, ${from.top - to.top}px) scale(${from.width / to.width})`, opacity: 1 };
+    cell.animate?.([start, { transform: "none", opacity: 1 }], {
       duration: FLIGHT_MS,
       delay: index * gap,
       easing: "cubic-bezier(0.22, 1, 0.36, 1)",
@@ -50,10 +66,9 @@ export function DailyShare({ round, board }: DailyShareProps) {
   const row = shareRow(round.squares);
   const text = `${t("shareText", { day: round.dailyDay, row, correct: round.correct, pieceCount: round.config.pieceCount })}\n${dailyShareLink(round.dailyDay, locale)}`;
   const { state: copy, copy: copyText, textRef } = useCopyText(text);
-  const rowRef = useRef<HTMLParagraphElement>(null);
-  const block = useFirstSight<HTMLDivElement>(() => {
-    if (board.current && rowRef.current) flyToRow(board.current, rowRef.current);
-  });
+  const rowRef = useFirstSight<HTMLParagraphElement>((cells) => {
+    if (board.current) flyToRow(board.current, cells);
+  }, ROW_IN_VIEW);
   const opensSheet = canOpenShareSheet();
 
   const track = (method: "native" | "copy_text") => trackEvent({ name: "result_share", params: { method, board_type: "daily" } });
@@ -67,12 +82,12 @@ export function DailyShare({ round, board }: DailyShareProps) {
       await navigator.share({ text });
       track("native");
     } catch (error) {
-      if (!(error instanceof DOMException && error.name === "AbortError")) await copyResult();
+      if (!(error instanceof DOMException && NOT_A_FAILURE.includes(error.name))) await copyResult();
     }
   };
 
   return (
-    <div ref={block} className="daily-share daily-share-lead">
+    <div className="daily-share daily-share-lead">
       <p className="daily-note">{t("shareLabel")}</p>
       <p ref={rowRef} className="daily-share-cells" aria-hidden="true">
         {SHARE_ORDER.flatMap((outcome) => [...round.squares].filter((square) => square === outcome)).map((outcome, index) => (

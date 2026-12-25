@@ -7,7 +7,7 @@ jest.mock("@/lib/analytics/events", () => ({ ...jest.requireActual("@/lib/analyt
 
 const FIRST_SHARED_DAY = "2027-01-23";
 const SQUARES = "x" + "m" + "." + "c" + "w" + "c" + ".".repeat(58);
-const RESULT = `Memory Chess daily board ${FIRST_SHARED_DAY}\n🟩🟩🟨🟥🟧 2/4`;
+const RESULT = `Memory Chess daily board ${FIRST_SHARED_DAY}\n🟩🟩🟨🟥🟪 2/4`;
 const SHARED = `${RESULT}\nhttps://thememorychess.com/daily?shared=${FIRST_SHARED_DAY}`;
 
 const played = (day: string): DailyBoard => ({
@@ -80,9 +80,12 @@ describe("sharing the daily result", () => {
     expect(shares()).toEqual([{ name: "result_share", params: { method: "native", board_type: "daily" } }]);
   });
 
-  it("counts nothing and copies nothing when the player closes the share sheet", async () => {
+  it.each([
+    ["the player closes the share sheet", "AbortError"],
+    ["a second press lands while the sheet is still opening", "InvalidStateError"],
+  ])("counts nothing and copies nothing when %s", async (_, name) => {
     mediaMatches = ["(pointer: coarse)"];
-    Object.defineProperty(navigator, "share", { configurable: true, value: jest.fn().mockRejectedValue(new DOMException("closed", "AbortError")) });
+    Object.defineProperty(navigator, "share", { configurable: true, value: jest.fn().mockRejectedValue(new DOMException("refused", name)) });
 
     show();
     await press("Share");
@@ -119,19 +122,25 @@ describe("the row that is shared", () => {
     expect(cells().map((cell) => cell.dataset.outcome)).toEqual(["c", "c", "w", "m", "x"]);
   });
 
-  it("flies each square from its place on the board once the row is on screen", () => {
-    const flown: Element[] = [];
-    Element.prototype.animate = function (this: Element) {
-      flown.push(this);
+  it.each([
+    ["flies each square from its place on the board", 200, "translate(0px, 200px) scale(1)"],
+    ["drops each square a short way when the header hides the board", -300, "translateY(-12px)"],
+  ])("%s, once the row is on screen", (_, boardTop, start) => {
+    const flown: [Element, string][] = [];
+    Element.prototype.animate = function (this: Element, [from]: Keyframe[]) {
+      flown.push([this, String(from.transform)]);
       return {} as Animation;
     } as never;
+    jest.spyOn(Element.prototype, "getBoundingClientRect").mockImplementation(function (this: Element) {
+      return { left: 0, top: this.closest(".daily-outcome") ? boardTop : 0, width: 20 } as DOMRect;
+    });
 
     show();
     expect(flown).toEqual([]);
     act(() => onScreen.forEach((arrive) => arrive()));
 
-    expect(flown).toHaveLength(5);
-    expect(flown).toEqual(cells());
+    expect(flown).toEqual(cells().map((cell) => [cell, start]));
+    jest.restoreAllMocks();
   });
 
   it("stays still for a player who asked for less motion", () => {

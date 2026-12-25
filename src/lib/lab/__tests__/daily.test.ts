@@ -99,7 +99,7 @@ describe("the player's own board grid", () => {
         "⬜⬜⬜⬜⬜⬜⬜⬜",
         "⬜⬜⬜⬜⬜⬜🟨⬜",
         "⬜⬜⬜⬜⬜⬜⬜⬜",
-        "🟧⬜⬜⬜⬜⬜⬜🟩",
+        "🟪⬜⬜⬜⬜⬜⬜🟩",
       ].join("\n"),
     );
   });
@@ -109,7 +109,7 @@ describe("the shared result row", () => {
   it("gives one cell per piece in outcome order, correct first, never in square order", () => {
     const squares = `x${".".repeat(9)}m${".".repeat(20)}c${".".repeat(10)}w${".".repeat(5)}c${".".repeat(9)}cc...c`;
 
-    expect(shareRow(squares)).toBe("🟩🟩🟩🟩🟩🟨🟥🟧");
+    expect(shareRow(squares)).toBe("🟩🟩🟩🟩🟩🟨🟥🟪");
   });
 
   it("reads the same for two boards with the same outcomes on different squares", () => {

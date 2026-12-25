@@ -54,8 +54,9 @@ function dropParam(name: string) {
 function useSharedOpen() {
   useEffect(() => {
     if (sharedDailyDay(window.location.search) === null) return;
-    trackEvent({ name: "share_link_open", params: { board_type: "daily" } });
+    // First, so the page address that analytics adds to the event no longer holds the board's date.
     dropParam(DAILY_SHARED_PARAM);
+    trackEvent({ name: "share_link_open", params: { board_type: "daily" } });
   }, []);
 }
 

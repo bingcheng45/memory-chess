@@ -1,6 +1,9 @@
 import { Link } from "@/i18n/navigation";
 import { LabReadingSection } from "@/components/lab-paper/LabReadingPage";
+import EnglishOnlyLink from "@/components/ui/EnglishOnlyLink";
 import { articlePath } from "@/lib/articles/paths";
+import { FIRST_ROUNDS, PRACTICE_COPY } from "@/lib/data/practice";
+import { PRACTICE_PATH } from "@/lib/data/practicePath";
 import { DEFAULT_ROUND_PIECES, DEFAULT_ROUND_SECONDS, RECALL_CSV_PAGE, RECALL_README_PAGE, findCell, type RecallDataset } from "@/lib/data/recall";
 
 const englishNumber = new Intl.NumberFormat("en");
@@ -16,6 +19,13 @@ export function RecallNotes({ data }: { readonly data: RecallDataset }) {
 
   return (
     <>
+      <LabReadingSection title="A closer look" id="closer-look">
+        <p>
+          <EnglishOnlyLink href={PRACTICE_PATH}>{(suffix) => `${PRACTICE_COPY.title}${suffix}`}</EnglishOnlyLink> First rounds
+          average {FIRST_ROUNDS[0].accuracy}%. From the sixth round on, the average is {FIRST_ROUNDS[2].accuracy}%. Those figures come from
+          PostHog, a second analytics tool, not from the table above.
+        </p>
+      </LabReadingSection>
       <LabReadingSection title="Method" id="method">
         <p>
           Every number here comes from the game. When a round&apos;s result shows, Memory Chess sends one Google Analytics 4 event,

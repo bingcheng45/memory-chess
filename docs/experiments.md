@@ -69,6 +69,12 @@ Weeks count from deploy day, W0. E5 is not on it, since it runs on calendar date
 - Principle served: none today. The article pages earn almost no landings (the Magnus Carlsen article had 30 landing sessions and a 7% round-start rate, no other article reached the top landing pages), and with AdSense paused they do not reach principle 3 either.
 - Decision, 2026-12-19: no new articles and no new article translations until a Search Console read shows article pages above 100 clicks a month in total, or the owner restarts the program. Existing articles stay live. Changing this needs a new entry here.
 
+### D2. Owner-written pieces from play data are allowed, translations are retired
+- Principle served: 3. AdSense has rejected the site six times for low-value content, and the site has no piece written by its owner. The play data is the one thing here that no other site has.
+- Decision, 2026-12-25: the owner writes three short pieces from Memory Chess's own play data, published in three different weeks. D1 still pauses every other new article. AI may pull the numbers and draw the charts; the words are the owner's.
+- Also decided: the translated guides and articles redirect to English (`docs/adsense-resubmission.md`, "Decided and not to be redone").
+- Check before reapplying, in March 2027 at the earliest: three owner-written pieces live, and returning visitors above the baseline for 4 weeks in a row.
+
 <!-- E1 starts -->
 
 ### E1. Search titles and descriptions for three guides

@@ -7,6 +7,9 @@ import {
   servedLocalesOf,
 } from "@/lib/seo/englishOnly";
 
+jest.mock("@/lib/seo/learn/translatedGuides");
+jest.mock("@/lib/seo/learn/servedGuides.json");
+
 const BLINDFOLD = "/learn/blindfold-chess-training-for-beginners";
 
 describe("the translated Learn guides in the routing table", () => {

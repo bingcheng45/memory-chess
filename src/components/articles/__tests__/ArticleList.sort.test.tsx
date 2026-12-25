@@ -52,7 +52,7 @@ const HEADING = (
   </header>
 );
 const STATS: ArticleStats = {
-  "alder-fixture": { views: 20, likes: 9 },
+  "alder-fixture": { views: 80, likes: 9 },
   "birch-fixture": { views: 900, likes: 0 },
   "cedar-fixture": { views: 300, likes: 31 },
 };
@@ -79,8 +79,8 @@ describe("ArticleList counts", () => {
     const { container } = renderSorted();
     const [alder] = cards(container);
 
-    expect(alder).toHaveAccessibleDescription(`${summaries(1)[0].description} 20 views 9 likes`);
-    expect(within(alder).getByText("20 views")).toBeInTheDocument();
+    expect(alder).toHaveAccessibleDescription(`${summaries(1)[0].description} 80 views 9 likes`);
+    expect(within(alder).getByText("80 views")).toBeInTheDocument();
     expect(within(alder).getByText("9 likes")).toBeInTheDocument();
     expect(alder.querySelectorAll("button")).toHaveLength(0);
     expect(alder).toHaveAccessibleName(summaries(1)[0].title);
@@ -96,7 +96,7 @@ describe("ArticleList counts", () => {
     expect(container.querySelectorAll("[data-article-counts]")).toHaveLength(3);
   });
 
-  it("groups thousands and writes one view and one like in the singular", () => {
+  it("groups thousands, writes one like in the singular, and holds back a view count under 50", () => {
     const { container } = renderSorted(2, {
       "alder-fixture": { views: 2140, likes: 1 },
       "birch-fixture": { views: 1, likes: 1873 },
@@ -105,7 +105,7 @@ describe("ArticleList counts", () => {
 
     expect(within(alder).getByText("2,140 views")).toBeInTheDocument();
     expect(within(alder).getByText("1 like")).toBeInTheDocument();
-    expect(within(birch).getByText("1 view")).toBeInTheDocument();
+    expect(within(birch).queryByText(/views?$/)).not.toBeInTheDocument();
     expect(within(birch).getByText("1,873 likes")).toBeInTheDocument();
   });
 
@@ -116,7 +116,7 @@ describe("ArticleList counts", () => {
     const [alder, birch, cedar] = cards(container);
 
     expect(within(alder).getByText("10 likes")).toBeInTheDocument();
-    expect(alder).toHaveAccessibleDescription(`${summaries(1)[0].description} 20 views 10 likes`);
+    expect(alder).toHaveAccessibleDescription(`${summaries(1)[0].description} 80 views 10 likes`);
     expect(within(birch).queryByText(/likes?$/)).not.toBeInTheDocument();
     expect(within(cedar).getByText("31 likes")).toBeInTheDocument();
   });

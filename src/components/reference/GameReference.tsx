@@ -16,7 +16,7 @@ import { articlePath } from "@/lib/articles/paths";
 import { DEFAULT_ROUND_PIECES, DEFAULT_ROUND_SECONDS, RECALL_DATA, RECALL_PATH, presetCells } from "@/lib/data/recall";
 import { EXTRA_PIECE_PENALTY } from "@/lib/game/scoring";
 import { localizedPath } from "@/lib/seo/alternates";
-import { englishOnlyLinkSuffix } from "@/lib/seo/englishOnly";
+import { englishOnlyLinkSuffix, isServedAtBareEnglishUrl } from "@/lib/seo/englishOnly";
 
 const BOARD_GAME_GUIDE = "/learn/how-to-play-memory-chess-board-game";
 
@@ -40,6 +40,16 @@ function withNodes(template: string, nodes: Record<string, ReactNode>): ReactNod
   ));
 }
 
+function DeGrootLink({ locale, children }: { locale: string; children: string }) {
+  const path = articlePath("adriaan-de-groot");
+  if (locale === DEFAULT_LOCALE || !isServedAtBareEnglishUrl(path, locale)) return <Link href={localizedPath(path, locale)}>{children}</Link>;
+  return (
+    <Link hrefLang="en" href={path}>
+      {`${children}${englishOnlyLinkSuffix(locale)}`}
+    </Link>
+  );
+}
+
 function MemoryTestAnswer({ answer, locale }: { answer: ReferenceProse["game"]["answer"]; locale: string }) {
   const { easy, medium, hard } = presetCells(RECALL_DATA);
   const number = new Intl.NumberFormat(locale);
@@ -50,7 +60,7 @@ function MemoryTestAnswer({ answer, locale }: { answer: ReferenceProse["game"]["
     <section aria-labelledby="game-answer-title" className="lab-ref-answer">
       <h2 id="game-answer-title">{answer.heading}</h2>
       <div className="lab-ref-paras">
-        <p>{withNodes(answer.what, { deGroot: <Link href={localizedPath(articlePath("adriaan-de-groot"), locale)}>{answer.deGroot}</Link> })}</p>
+        <p>{withNodes(answer.what, { deGroot: <DeGrootLink locale={locale}>{answer.deGroot}</DeGrootLink> })}</p>
         <p>{interpolate(answer.scoring, { penalty: EXTRA_PIECE_PENALTY })}</p>
         <p>
           {interpolate(answer.typical, {

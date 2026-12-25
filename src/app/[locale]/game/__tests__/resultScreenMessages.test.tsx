@@ -81,24 +81,25 @@ afterEach(() => {
 });
 
 describe("the result screen under the messages its route's layouts send", () => {
-  it.each(routing.locales)("has every message its first render prints, the article tile's included, in %s", async (locale) => {
-    const missing = await renderResultScreen(locale);
-    const strings = tileStringsOf(locale);
+  it.each(routing.locales)("has every message its first render prints in %s", async (locale) => {
+    expect(await renderResultScreen(locale)).toEqual([]);
+    expect(document.body.textContent).not.toMatch(RAW_MESSAGE_KEY);
+  });
 
-    expect(missing).toEqual([]);
+  it("shows the article tile in English", async () => {
+    await renderResultScreen("en");
+    const strings = tileStringsOf("en");
+
     const tile = screen.getByRole("region", { name: strings.eyebrow });
     expect(tile.textContent).not.toMatch(RAW_MESSAGE_KEY);
     expect(within(tile).getByRole("link", { name: strings.read })).toBeInTheDocument();
     expect(within(tile).getByRole("button", { name: strings.tryDrill })).toBeInTheDocument();
   });
 
-  it("prints the tile in German on the German page", async () => {
+  it("shows no article tile on the German page, whose articles are English only", async () => {
     await renderResultScreen("de");
-    const tile = screen.getByRole("region", { name: "Als Nächstes lesen" });
 
-    expect(within(tile).getByText("Deine Runde").closest("div")).toHaveTextContent("Deine Runde6 Figuren, 10 Sekunden");
-    expect(within(tile).getByRole("link", { name: "Artikel lesen" })).toBeInTheDocument();
-    expect(within(tile).getByRole("button", { name: "Diese Übung ausprobieren" })).toBeInTheDocument();
+    expect(screen.queryByRole("region", { name: tileStringsOf("de").eyebrow })).not.toBeInTheDocument();
   });
 });
 

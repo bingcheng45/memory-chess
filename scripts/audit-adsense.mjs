@@ -61,7 +61,7 @@ function stripBlocks(html, tags) {
 
 const markedElement = (attribute, flags) => new RegExp(`<([a-zA-Z][\\w-]*)\\b[^>]*\\s${attribute}(?:="[^"]*")?[^>]*>([\\s\\S]*?)<\\/\\1>`, flags);
 
-const PROSE_EXEMPT_MARKS = ["data-authorship-note", "data-interface-label"];
+const PROSE_EXEMPT_MARKS = ["data-authorship-note", "data-interface-label", "data-affiliate-disclosure"];
 
 /** Drops every element carrying `attribute`, such as the guides' AI-assistance note. */
 function stripMarked(html, attribute) {
@@ -359,7 +359,7 @@ export const RULES = [
   },
   {
     id: "boilerplate",
-    guideline: "G6 no content sentence stamped onto many pages of a language (citations, authorship notes, interface labels and link text excepted)",
+    guideline: "G6 no content sentence stamped onto many pages of a language (citations, authorship notes, the affiliate disclosure, interface labels and link text excepted)",
     site: (pages) => {
       const problems = new Map();
       const pagesBySentence = new Map();

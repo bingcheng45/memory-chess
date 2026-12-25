@@ -26,7 +26,7 @@ jest.mock("@/i18n/navigation", () => ({
 const ENGLISH_CHROME = ["Sort", "Newest", "Most viewed", "Most liked", "Showing", "Page", "views", "likes"];
 const STATS: ArticleStats = {
   "alder-fixture": { views: 2140, likes: 1 },
-  "birch-fixture": { views: 1, likes: 1873 },
+  "birch-fixture": { views: 61, likes: 1873 },
 };
 const GERMAN_DATE_OF_ANOTHER_DAY = "3. Okt. 2026";
 
@@ -81,7 +81,7 @@ describe("ArticleList under a German catalogue", () => {
 
     expect(counts).toEqual([
       ["2.140 Aufrufe", "1 Empfehlung"],
-      ["1 Aufruf", "1.873 Empfehlungen"],
+      ["61 Aufrufe", "1.873 Empfehlungen"],
     ]);
   });
 

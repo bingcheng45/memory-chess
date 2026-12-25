@@ -13,32 +13,12 @@ import type { Locale } from "@/i18n/routing";
  * a reviewed translation made from the current English text. The build fails
  * on an article that is missing, stale or unreviewed. Jest runs
  * `scripts/articles-i18n.mjs verify`, which checks the section's strings too.
+ *
+ * Empty since 2026-12-25: every translated article answers a 308 to its
+ * English URL (docs/adsense-resubmission.md, "Decided and not to be redone").
+ * The files under `translations/` stay, so a locale can come back.
  */
-export const TRANSLATED_ARTICLE_LOCALES: readonly Locale[] = [
-  "es",
-  "ru",
-  "pt-BR",
-  "de",
-  "fr",
-  "hi",
-  "it",
-  "zh-CN",
-  "tr",
-  "sv",
-  "nl",
-  "pl",
-  "id",
-  "no",
-  "fi",
-  "ro",
-  "vi",
-  "cs",
-  "ja",
-  "ko",
-  "zh-TW",
-  "da",
-  "hu",
-];
+export const TRANSLATED_ARTICLE_LOCALES: readonly Locale[] = [];
 
 /**
  * Articles published in English before their translations exist. A translated

@@ -2,7 +2,7 @@
 import { NextRequest } from "next/server";
 
 jest.mock("@/lib/seo/learn/translatedGuides", () => ({
-  ...jest.requireActual("@/lib/seo/learn/translatedGuides"),
+  ...jest.requireActual("@/lib/seo/learn/__mocks__/translatedGuides"),
   isIndexedGuideLocale: (locale: string) => locale === "de",
 }));
 

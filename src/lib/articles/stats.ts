@@ -42,8 +42,11 @@ export function toArticleStats(rows: unknown): ArticleStats {
   );
 }
 
+/** A new article keeps its view count to itself until it reaches this many, since "4 views" tells a reader nothing. */
+export const MIN_VIEWS_SHOWN = 50;
+
 export function hasCounts(counts: ArticleCounts | undefined): counts is ArticleCounts {
-  return counts !== undefined && (counts.views > 0 || counts.likes > 0);
+  return counts !== undefined && (counts.views >= MIN_VIEWS_SHOWN || counts.likes > 0);
 }
 
 export function atLeastLikesSeen(counts: ArticleCounts | undefined, likesSeen: number): ArticleCounts | undefined {

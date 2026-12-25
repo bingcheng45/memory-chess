@@ -1,6 +1,9 @@
 import { RETIRED_LEARN_SLUGS, resolveRetiredLearnPath } from "@/lib/seo/learn/retired";
 import { LEARN_SLUGS } from "@/lib/seo/learn";
 
+jest.mock("@/lib/seo/learn/translatedGuides");
+jest.mock("@/lib/seo/learn/servedGuides.json");
+
 describe("resolveRetiredLearnPath", () => {
   it("sends a retired guide to the guide that absorbed it", () => {
     expect(resolveRetiredLearnPath("/learn/chess-board-vision-drills")).toBe(

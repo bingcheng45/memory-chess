@@ -3,6 +3,9 @@ import { join } from "node:path";
 import { isLabPaperRoute, type LabPaperRoute } from "@/lib/lab-paper/routes";
 import { UNKNOWN_PATH_GROUP } from "@/lib/lab-paper/useIsLabPaperRoute";
 
+jest.mock("@/lib/seo/learn/translatedGuides");
+jest.mock("@/lib/seo/learn/servedGuides.json");
+
 it("names the route group of the catch-all that sends every unmatched path to the Lab Paper 404", () => {
   expect(existsSync(join(process.cwd(), "src/app/[locale]", UNKNOWN_PATH_GROUP, "[...rest]/page.tsx"))).toBe(true);
 });

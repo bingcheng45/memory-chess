@@ -1,37 +1,7 @@
 {
-  "blindfold-chess-training-for-beginners": [
-    "ru",
-    "pt-BR",
-    "fr",
-    "de",
-    "es"
-  ],
-  "how-to-see-the-whole-board-in-chess": [
-    "ru",
-    "pt-BR",
-    "fr",
-    "de",
-    "es"
-  ],
-  "chess-visualization-exercises": [
-    "ru",
-    "pt-BR",
-    "fr",
-    "de",
-    "es"
-  ],
-  "how-to-stop-blundering-in-chess": [
-    "ru",
-    "pt-BR",
-    "fr",
-    "de",
-    "es"
-  ],
-  "how-to-get-better-at-chess-for-beginners": [
-    "ru",
-    "pt-BR",
-    "fr",
-    "de",
-    "es"
-  ]
+  "blindfold-chess-training-for-beginners": [],
+  "how-to-see-the-whole-board-in-chess": [],
+  "chess-visualization-exercises": [],
+  "how-to-stop-blundering-in-chess": [],
+  "how-to-get-better-at-chess-for-beginners": []
 }

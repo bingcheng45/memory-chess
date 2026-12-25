@@ -10,6 +10,9 @@ import messages from "../../../../messages/en.json";
 import { AFFILIATE } from "@/lib/affiliate/amazon";
 import { SHELVES } from "@/lib/affiliate/shelves";
 
+jest.mock("@/lib/seo/learn/translatedGuides");
+jest.mock("@/lib/seo/learn/servedGuides.json");
+
 jest.mock("next/link", () => {
   function MockNextLink({ children, href, prefetch, ...props }: ComponentProps<"a"> & { prefetch?: boolean }) {
     return (
@@ -286,7 +289,7 @@ describe("the wooden board game guide", () => {
       '<a href="https://link.amazon/B02uoulyl" target="_blank" rel="sponsored nofollow noopener" class="lg-link">',
       '<a href="https://link.amazon/B02uoulyl" target="_blank" rel="sponsored nofollow noopener" class="lab-btn lab-btn-secondary">',
     ]);
-    expect(markup).toMatch(/link\.amazon\/B02uoulyl[^]*?<\/a><p>As an Amazon Associate, Memory Chess earns from qualifying purchases\.<\/p>/);
+    expect(markup).toMatch(/link\.amazon\/B02uoulyl[^]*?<\/a><p data-affiliate-disclosure="true">As an Amazon Associate, Memory Chess earns from qualifying purchases\.<\/p>/);
   });
 
   it("carries no Amazon link, disclosure or set drawing while the product link is empty", async () => {

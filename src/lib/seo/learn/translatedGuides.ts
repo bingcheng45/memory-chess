@@ -22,13 +22,12 @@ export type GuideIndexing = { readonly indexed: false } | { readonly indexed: tr
 
 export type GuideLocaleIndexing = Readonly<Partial<Record<Locale, GuideIndexing>>>;
 
-export const GUIDE_LOCALE_INDEXING: GuideLocaleIndexing = {
-  ru: { indexed: false },
-  "pt-BR": { indexed: false },
-  fr: { indexed: false },
-  de: { indexed: false },
-  es: { indexed: false },
-};
+/**
+ * The locales that serve translated guides. Empty since 2026-12-25: every translated guide answers a 308 to its
+ * English URL (docs/adsense-resubmission.md, "Decided and not to be redone"). The files under `translations/` stay,
+ * so a locale can come back.
+ */
+export const GUIDE_LOCALE_INDEXING: GuideLocaleIndexing = {};
 
 export const TRANSLATED_GUIDE_LOCALES = Object.keys(GUIDE_LOCALE_INDEXING) as Locale[];
 

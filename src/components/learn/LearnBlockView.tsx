@@ -191,7 +191,7 @@ export default function LearnBlockView({ block, figure = 0, titles, context }: L
         return (
           <p className="lg-buy-inline">
             <LearnAffiliateLink href={href} label={block.label} placement="inline" />
-            <small>{AMAZON_DISCLOSURE}</small>
+            <small data-affiliate-disclosure>{AMAZON_DISCLOSURE}</small>
           </p>
         );
       }
@@ -200,7 +200,7 @@ export default function LearnBlockView({ block, figure = 0, titles, context }: L
           <WoodenSetIllustration />
           <div>
             <LearnAffiliateLink href={href} label={block.label} />
-            <p>{AMAZON_DISCLOSURE}</p>
+            <p data-affiliate-disclosure>{AMAZON_DISCLOSURE}</p>
           </div>
         </div>
       );

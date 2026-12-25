@@ -3,11 +3,12 @@
 import { spawnSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
+import { TRANSLATED_GUIDE_LOCALES } from "@/lib/seo/learn/translatedGuides";
 import { inGuideSandbox, read, readJson } from "./articlesI18nSandbox";
 
 const REPO_ROOT = join(__dirname, "..", "..");
 const SERVED = "src/lib/seo/learn/servedGuides.json";
-const LOCALES = ["ru", "pt-BR", "fr", "de", "es"];
+const LOCALES = TRANSLATED_GUIDE_LOCALES;
 const STALE = `${SERVED} is stale: run \`node scripts/articles-i18n.mjs --guides verify\` and commit the file`;
 const LEVER_PATH = join(REPO_ROOT, "scripts", "articles-i18n.mjs");
 
@@ -45,7 +46,7 @@ describe("the translations this repo serves", () => {
     const total = Object.keys(served).length * LOCALES.length;
     expect(servedPairs.filter((pair) => heldPairs.includes(pair))).toEqual([]);
     expect(servedPairs.length + heldPairs.length).toBe(total);
-    expect(run.stdout).toBe(`ok verify --guides: ${servedPairs.length} of ${total} translations served, in ${LOCALES.join(", ")}\n`);
+    expect(run.stdout).toBe(`ok verify --guides: ${servedPairs.length} of ${total} translations served${LOCALES.length > 0 ? `, in ${LOCALES.join(", ")}` : ""}\n`);
     expect(readFileSync(servedFile, "utf8")).toBe(trackedBefore);
     expect(servedText === trackedBefore ? "current" : STALE).toBe("current");
   });

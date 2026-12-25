@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { DEFAULT_LOCALE, LOCALE_LABELS, LOCALES } from "@/i18n/routing";
 import { ARTICLES_PATH, articlePath } from "@/lib/articles/paths";
+import { BLINDFOLD_PIECE_PATH } from "@/lib/data/blindfoldPiecePath";
 import { PRACTICE_PATH } from "@/lib/data/practicePath";
 import { localizedPath } from "@/lib/seo/alternates";
 import { ENGLISH_ONLY_ARTICLE_SLUGS, TRANSLATED_ARTICLE_LOCALES } from "@/lib/articles/translatedLocales";
@@ -35,7 +36,7 @@ function isUnder(path: string, route: string): boolean {
 export const ENGLISH_ONLY_ROUTES = ["/changelog", "/learn", "/blindfold"] as const;
 
 /** English-only pages under a translated route. Their parent page links them, so the footer does not. */
-export const ENGLISH_ONLY_PAGES = [PRACTICE_PATH] as const;
+export const ENGLISH_ONLY_PAGES = [PRACTICE_PATH, BLINDFOLD_PIECE_PATH] as const;
 
 /**
  * Routes served only at their bare English URL but kept out of search and the footer: a shared card's page exists

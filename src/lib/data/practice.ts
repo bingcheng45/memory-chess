@@ -1,9 +1,5 @@
-import { languageTag, localizedUrl } from "@/lib/seo/alternates";
-import { BRAND_ORGANIZATION, ORGANIZATION_ID, SCHEMA_IMAGES } from "@/lib/seo/brand";
-import { LEARN_AUTHOR } from "@/lib/seo/learn/schema";
-import { DEFAULT_LOCALE } from "@/i18n/routing";
+import { pieceStructuredData } from "./pieceSchema";
 import { PRACTICE_PATH, PRACTICE_PUBLISHED_AT } from "./practicePath";
-import { RECALL_PATH } from "./recall";
 
 export interface PracticeRow {
   readonly label: string;
@@ -34,34 +30,5 @@ export const PRACTICE_COPY = {
 /** Players who finished at least ten default rounds in the same days: how their next five compared with their first five. */
 export const SAME_PLAYERS = { improved: 29, worse: 11, level: 1 } as const;
 
-export function practiceStructuredData() {
-  const url = localizedUrl(PRACTICE_PATH, DEFAULT_LOCALE);
-  return {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Article",
-        "@id": `${url}#article`,
-        headline: PRACTICE_COPY.title,
-        description: PRACTICE_COPY.description,
-        image: SCHEMA_IMAGES,
-        datePublished: PRACTICE_PUBLISHED_AT,
-        dateModified: PRACTICE_PUBLISHED_AT,
-        inLanguage: languageTag(DEFAULT_LOCALE),
-        isAccessibleForFree: true,
-        author: { "@type": "Person", "@id": LEARN_AUTHOR.id, name: LEARN_AUTHOR.name, url: LEARN_AUTHOR.url },
-        publisher: { "@id": ORGANIZATION_ID },
-        mainEntityOfPage: url,
-      },
-      {
-        "@type": "BreadcrumbList",
-        itemListElement: [
-          { name: "Memory Chess", item: localizedUrl("/", DEFAULT_LOCALE) },
-          { name: "Position recall data", item: localizedUrl(RECALL_PATH, DEFAULT_LOCALE) },
-          { name: PRACTICE_COPY.title, item: url },
-        ].map((crumb, index) => ({ "@type": "ListItem", position: index + 1, ...crumb })),
-      },
-      BRAND_ORGANIZATION,
-    ],
-  };
-}
+export const practiceStructuredData = () =>
+  pieceStructuredData({ path: PRACTICE_PATH, publishedAt: PRACTICE_PUBLISHED_AT, ...PRACTICE_COPY });

@@ -1,3 +1,4 @@
+import { BLINDFOLD_PIECE_PATH } from "@/lib/data/blindfoldPiecePath";
 import { PRACTICE_PATH } from "@/lib/data/practicePath";
 import { servedLocalesOf } from "@/lib/seo/englishOnly";
 import { TRANSLATED_GUIDE_SLUGS } from "@/lib/seo/learn/translatedGuides";
@@ -28,6 +29,7 @@ export const LAB_PAPER_ROUTES: readonly LabPaperRoute[] = [
   { path: "/dashboard", scope: "page", locales: "all" },
   { path: "/daily", scope: "page", locales: "all" },
   { path: PRACTICE_PATH, scope: "page", locales: ["en"] },
+  { path: BLINDFOLD_PIECE_PATH, scope: "page", locales: ["en"] },
   // Served only at the bare English URL (UNLISTED_ROUTES), so only "en" ever reaches the layout.
   { path: "/share", scope: "subtree", locales: ["en"] },
 ];

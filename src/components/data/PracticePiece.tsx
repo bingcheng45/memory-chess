@@ -1,16 +1,12 @@
-import type { ReactNode } from "react";
 import { Link } from "@/i18n/navigation";
 import { LabReadingPage, LabReadingSection } from "@/components/lab-paper/LabReadingPage";
 import { FIRST_ROUNDS, PRACTICE_COPY, SAME_PLAYERS } from "@/lib/data/practice";
 import { PRACTICE_PUBLISHED_AT } from "@/lib/data/practicePath";
 import { DEFAULT_ROUND_SECONDS, RECALL_PATH } from "@/lib/data/recall";
 import { playHref } from "@/lib/game/roundLink";
-import { LEARN_AUTHOR } from "@/lib/seo/learn/schema";
+import { OwnerWords, PieceByline } from "./PieceParts";
 import { RecallBars } from "./RecallBars";
-import { englishDay } from "./RecallNotes";
-import "./practice.css";
 
-const AUTHOR_PATH = new URL(LEARN_AUTHOR.url).pathname;
 const EASY_PIECES = 2;
 const EASY_ROUND_HREF = playHref(EASY_PIECES, DEFAULT_ROUND_SECONDS, "article_cta");
 const SAME_PLAYERS_ID = "practice-same-players";
@@ -22,16 +18,6 @@ const OUTCOMES = [
   { outcome: "worse", count: SAME_PLAYERS.worse, label: "got worse" },
   { outcome: "level", count: SAME_PLAYERS.level, label: "stayed level" },
 ] as const;
-
-/** The owner's own answer. The AI-drafted text around it never goes in here. */
-function OwnerWords({ children }: { readonly children: ReactNode }) {
-  return (
-    <div className="practice-own" data-owner-words>
-      <p className="practice-own-by">{LEARN_AUTHOR.name}</p>
-      <p>{children}</p>
-    </div>
-  );
-}
 
 function SamePlayers() {
   return (
@@ -53,27 +39,13 @@ function SamePlayers() {
   );
 }
 
-function Byline() {
-  return (
-    <div className="lab-read-note">
-      <p>
-        By <Link href={AUTHOR_PATH}>{LEARN_AUTHOR.name}</Link>, <time dateTime={PRACTICE_PUBLISHED_AT}>{englishDay(PRACTICE_PUBLISHED_AT)}</time>
-      </p>
-      <p data-authorship-note>
-        The three parts marked “{LEARN_AUTHOR.name}” are my own answers, with the spelling and grammar tidied. AI drafted the rest from our play
-        data, and I approved it.
-      </p>
-    </div>
-  );
-}
-
 export function PracticePiece() {
   return (
     <LabReadingPage
       kicker="From the play data"
       title={PRACTICE_COPY.title}
       lede={`If your first round went badly, you are in good company. Between November 21 and December 24, 2026, ${FIRST.players} people played their first round on the default setting: 6 pieces, seen for 10 seconds. They averaged ${FIRST.accuracy}%, and ${FIRST.zeroShare}% of them scored zero.`}
-      notice={<Byline />}
+      notice={<PieceByline publishedAt={PRACTICE_PUBLISHED_AT} />}
     >
       <section className="lab-read-sec practice-rounds">
         <RecallBars

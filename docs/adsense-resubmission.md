@@ -95,6 +95,7 @@ Every new piece since 2026-09-28, for the cadence box above. The date is the pie
 | 2026-12-18 | Capablanca: the champion who knew no openings | `/articles/jose-raul-capablanca` | AI-drafted, fact-checked, owner review pending |
 | 2026-12-18 | Bobby Fischer's memory: 22 blitz games recited | `/articles/bobby-fischer` | AI-drafted, fact-checked, owner review pending |
 | 2026-12-25 | Does practice help at Memory Chess? | `/data/does-practice-help` | Owner's own answers in 3 passages, the rest AI-drafted from play data, owner-approved |
+| 2027-01-01 | How much harder is a blindfold round? | `/data/how-much-harder-is-blindfold` | Owner's own answers in 3 passages, the rest AI-drafted from play data, approved by the owner on 2026-12-25 |
 
 The three launch articles share one week, so together they count as one week of the cadence. None counts as
 owner-written. Each later article is one row, in its own week.

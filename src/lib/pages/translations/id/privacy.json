@@ -1,6 +1,6 @@
 {
-  "sourceHash": "78b7a50512536de927ce31fb1f7f5e1e9796a4cb6edf227efa065caee89ce8e9",
-  "approvedHash": "81f3ad86a49318d66d5f96cb4269330cb36a69a24b04ae5a316c30fc17b91c0b",
+  "sourceHash": "e502cdead6fda72481f5feb7b67cf13c7179b1cd2692e25568f560475ec5e9ee",
+  "approvedHash": "adef4dc2a981c06d868a5318ab2f5db5fd39708f36b8407f0933d7f74f7ed263",
   "sameAsEnglish": [],
   "text": {
     "meta": {
@@ -70,6 +70,9 @@
           },
           {
             "p": "Ronde yang Anda selesaikan di permainan juga memberi tahu Google Analytics berapa hari telah berlalu sejak ronde pertama Anda di perangkat ini, kira-kira berapa ronde yang telah Anda mainkan di perangkat ini (1, 2 sampai 5, atau 6 atau lebih), dan apakah itu papan hari ini. Untuk menghitungnya, penyimpanan lokal di perangkat ini menyimpan hari ronde pertama Anda, berupa tanggal dan tidak pernah jam, serta jumlah ronde Anda. Tidak satu pun dari ini menyebut nama Anda atau mengidentifikasi Anda, dan kami hanya menggunakannya untuk mengetahui berapa banyak pemain yang kembali. Saat Anda meminta cadangan lintas perangkat dari layar hasil permainan, peristiwa itu juga menyebutkan bahwa ia berasal dari layar hasil. Intro di halaman beranda diputar sendiri paling banyak satu kali, dan penyimpanan lokal mencatat bahwa intro sudah diputar. Google Analytics menerima peristiwa saat intro diputar, diputar ulang, dilewati, atau selesai. Saat dilewati, peristiwa menyebutkan langkah yang dicapai, saat dilewati atau selesai, peristiwa menyebutkan apakah itu putar ulang, dan ronde yang dimulai dari intro menyebut intro sebagai tempat ronde itu dimulai."
+          },
+          {
+            "p": "Peristiwa yang dikirim saat Anda memulai atau menyelesaikan ronde, atau mengirimkan skor, juga menyebutkan apakah itu ronde tutup mata."
           },
           {
             "p": "Halaman kemajuan membaca catatan yang sama di browser Anda dan tidak mengirim apa pun darinya. Hanya ketika Anda menekan “Bagikan kemajuanku”, browser Anda menggambar sebuah gambar dari angka-angka yang dapat dibaca dari catatan: rentang memori, rating keahlian, bidak diingat, kecepatan, akurasi terbaik dan terbaru, kemenangan beruntun, hari berturut-turut, ronde dimainkan, dan hari bermain Anda. Hanya ketika Anda menekan “Bagikan hasil” di layar hasil permainan, browser Anda menggambar sebuah gambar dari ronde itu: akurasinya, bidak yang Anda ingat, jumlah bidak, waktu menghafal yang diberikan dan yang dipakai, waktu menyusun ulang, dan, kecuali pada ronde ulasan, rating Anda, perubahannya, serta kemenangan beruntun jika ada, dan, kecuali pada papan hari ini, papan yang Anda amati dan papan yang Anda susun ulang."

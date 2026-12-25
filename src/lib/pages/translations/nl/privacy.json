@@ -1,6 +1,6 @@
 {
-  "sourceHash": "78b7a50512536de927ce31fb1f7f5e1e9796a4cb6edf227efa065caee89ce8e9",
-  "approvedHash": "afea21accd44c2acbb907a5e2657e714c36c6643cc68513a461c5ddde3403b41",
+  "sourceHash": "e502cdead6fda72481f5feb7b67cf13c7179b1cd2692e25568f560475ec5e9ee",
+  "approvedHash": "8939953f9a993d56dca30ecfe7b47a7810c4ff1d1b4c7790456d369749c37ba5",
   "sameAsEnglish": [],
   "text": {
     "meta": {
@@ -70,6 +70,9 @@
           },
           {
             "p": "Een ronde die je in het spel afmaakt, vertelt Google Analytics ook hoeveel dagen er zijn verstreken sinds je eerste ronde op dit apparaat, ongeveer hoeveel rondes je erop hebt gespeeld (1, 2 tot 5, of 6 of meer) en of het het bord van de dag was. Om dat te berekenen bewaart de lokale opslag op dit apparaat de dag van je eerste ronde, een datum en nooit een tijdstip, en het aantal rondes dat je hebt gespeeld. Niets hiervan noemt of identificeert je, en we gebruiken het alleen om te weten hoeveel spelers terugkomen. Wanneer je vanaf het resultatenscherm van het spel om een back-up op meerdere apparaten vraagt, meldt die gebeurtenis ook dat ze van het resultatenscherm kwam. De intro op de startpagina speelt hoogstens één keer vanzelf af, en de lokale opslag noteert dat hij is afgespeeld. Google Analytics ontvangt een gebeurtenis wanneer de intro afspeelt, opnieuw wordt afgespeeld, wordt overgeslagen of afloopt. Bij overslaan wordt de bereikte stap genoemd, bij overslaan of aflopen of de intro opnieuw werd afgespeeld, en een ronde die vanuit de intro is gestart, noemt de intro als de plek waar de ronde begon."
+          },
+          {
+            "p": "De gebeurtenissen die worden verzonden wanneer je een ronde start of afrondt, of een score instuurt, vermelden ook of het een blinde ronde was."
           },
           {
             "p": "De voortgangspagina leest hetzelfde verslag in je browser en verstuurt er niets van. Alleen wanneer je op Deel mijn voortgang drukt, tekent je browser een afbeelding van de cijfers die het verslag kan aflezen: je geheugenspanne, vaardigheidsrating, onthouden stukken, snelheid, beste en recente nauwkeurigheid, winstreeks, dagen op rij, gespeelde rondes en gespeelde dagen. Alleen wanneer je op het resultatenscherm van het spel op Resultaat delen drukt, tekent je browser een afbeelding van die ronde: de nauwkeurigheid, de stukken die je je herinnerde, het aantal stukken, de toegestane en gebruikte studietijd, de opbouwtijd en, behalve bij een herhaling, je rating, de verandering ervan en een eventuele winstreeks, en, behalve bij het bord van de dag, het bord dat je bestudeerde en het bord dat je opbouwde."

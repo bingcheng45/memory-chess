@@ -57,6 +57,14 @@ describe("PrivacyPage", () => {
     );
   });
 
+  it("says the start, finish and score events tell a blindfold round apart", async () => {
+    render(await PrivacyPage(IN_ENGLISH));
+
+    expect(
+      screen.getByText("The events sent when you start or finish a round, or submit a score, also say if it was a blindfold round."),
+    ).toBeInTheDocument();
+  });
+
   it("says the Remind me calendar file stays on the device and which event the press sends", async () => {
     render(await PrivacyPage(IN_ENGLISH));
 

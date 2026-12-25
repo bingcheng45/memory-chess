@@ -1,6 +1,6 @@
 {
-  "sourceHash": "78b7a50512536de927ce31fb1f7f5e1e9796a4cb6edf227efa065caee89ce8e9",
-  "approvedHash": "59e962a22a9e9a791170584088230531465272228bd6ca43b17c6c31925ef704",
+  "sourceHash": "e502cdead6fda72481f5feb7b67cf13c7179b1cd2692e25568f560475ec5e9ee",
+  "approvedHash": "7ad11deb4ab162ee52b084c5d2f6376f4f8d61e39c13b983a0a435038a604df8",
   "sameAsEnglish": [],
   "text": {
     "meta": {
@@ -70,6 +70,9 @@
           },
           {
             "p": "Pelissä päättämäsi kierros kertoo Google Analyticsille myös, montako päivää on kulunut ensimmäisestä kierroksestasi tällä laitteella, suunnilleen montako kierrosta olet pelannut sillä (1, 2:sta 5:een tai vähintään 6) ja oliko kyseessä päivän lauta. Näiden laskemiseksi laitteen paikallinen tallennustila säilyttää ensimmäisen kierroksesi päivän, päivämääränä eikä koskaan kellonaikana, sekä kierrostesi määrän. Mikään näistä ei kerro nimeäsi eikä tunnista sinua, ja käytämme niitä vain saadaksemme selville, montako pelaajaa palaa. Kun pyydät laitteiden välistä varmuuskopiota pelin tulosnäkymästä, tapahtuma kertoo myös tulleensa tulosnäkymästä. Etusivun intro käynnistyy itsestään enintään kerran, ja paikallinen tallennustila merkitsee, että se on toistettu. Google Analytics saa tapahtuman, kun intro toistetaan, toistetaan uudelleen, ohitetaan tai päättyy. Ohitus kertoo vaiheen, johon intro ehti, ohitus tai loppu kertoo, oliko kyseessä uusintatoisto, ja introsta aloitettu kierros nimeää sen paikaksi, josta kierros alkoi."
+          },
+          {
+            "p": "Tapahtumat, jotka lähetetään, kun aloitat kierroksen, pelaat sen loppuun tai lähetät pistemäärän, kertovat myös, oliko kyseessä sokkokierros."
           },
           {
             "p": "Edistymissivu lukee saman päiväkirjan selaimessasi eikä lähetä siitä mitään. Vain kun painat Jaa edistymiseni, selaimesi piirtää kuvan luvuista, jotka päiväkirjasta voidaan lukea: muistijänne, taitoluku, muistetut nappulat, nopeus, paras ja viimeaikainen tarkkuus, voittoputki, päivää putkeen, pelatut kierrokset ja pelipäivät. Vain kun painat pelin tulosnäkymässä Jaa tulos, selaimesi piirtää kuvan kyseisestä kierroksesta: sen tarkkuus, muistamasi nappulat, nappuloiden määrä, sallittu ja käytetty tutkimisaika, uudelleenrakentamisen aika sekä, paitsi kertauksessa, taitolukusi, sen muutos ja mahdollinen voittoputki, ja paitsi päivän laudalla, tutkimasi lauta ja uudelleen rakentamasi lauta."

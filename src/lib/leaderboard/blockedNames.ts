@@ -90,8 +90,8 @@ function hasTermInOtherLetters(name: string): boolean {
  */
 export function isBlockedName(name: string): boolean {
   const words = plainWords(name);
-  if (PUSSY_CAT_NAME.test(words.join(' '))) return false;
   if (hasTermInOtherLetters(name)) return true;
+  if (PUSSY_CAT_NAME.test(words.join(' '))) return false;
   const wordsHit = words.some((word) =>
     readings(word).some(
       (reading) =>

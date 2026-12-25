@@ -39,6 +39,7 @@ describe('isBlockedName', () => {
     ['Vietnamese', 'địt mẹ'], ['Vietnamese', 'cái lồn'], ['Russian', 'Блять'], ['Russian', 'Сука 123'],
     ['Russian', 'cyka blyat'], ['Korean', '씨발놈아'], ['Korean', '시 발 새 끼'], ['Japanese', 'チンコ大王'], ['Japanese', 'ﾁﾝﾎﾟ！'],
     ['Chinese', '你是傻逼'], ['Chinese', '幹你娘啊'], ['Arabic', 'شرموطة'], ['Arabic', 'كس امك'],
+    ['Russian, beside an allowed English phrase,', 'Pussy Cat Блять'],
   ])('blocks a %s swear word: %s', (_language, name) => {
     expect(isBlockedName(name)).toBe(true);
   });

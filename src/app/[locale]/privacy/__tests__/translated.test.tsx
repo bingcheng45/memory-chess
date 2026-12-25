@@ -57,7 +57,7 @@ describe("a trust page served in German", () => {
     expect(note).toHaveAttribute("data-english-governs");
     expect(screen.getByRole("link", { name: "Auf Englisch lesen" })).toHaveAttribute("href", "/privacy");
     expect(screen.getByRole("link", { name: "Auf Englisch lesen" })).toHaveAttribute("hrefLang", "en");
-    expect(screen.getByText("25. Dezember 2026").tagName).toBe("TIME");
+    expect(screen.getByText("1. Januar 2027").tagName).toBe("TIME");
     expect(screen.getByRole("navigation", { name: "Auf dieser Seite" })).toBeInTheDocument();
   });
 

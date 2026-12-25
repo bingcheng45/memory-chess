@@ -1,6 +1,6 @@
 {
-  "sourceHash": "e502cdead6fda72481f5feb7b67cf13c7179b1cd2692e25568f560475ec5e9ee",
-  "approvedHash": "adef4dc2a981c06d868a5318ab2f5db5fd39708f36b8407f0933d7f74f7ed263",
+  "sourceHash": "ebd9c305233b7c2e6d65b4f92b215c5e9b9eb7bee70c2cf6d4ccece9e1a8a899",
+  "approvedHash": "4cb9dd5ddc9bca6ae1bb965ca33ca6922e3192617f6a8346f2c10508eac3951c",
   "sameAsEnglish": [],
   "text": {
     "meta": {
@@ -154,6 +154,9 @@
           },
           {
             "p": "Di halaman <practice>“Does practice help at Memory Chess?”</practice>, kami memublikasikan skor rata-rata menurut urutan ronde seorang pengunjung, yang diambil dari PostHog. Data ini hanya berupa angka agregat, tanpa nama, ID pengunjung, atau posisi."
+          },
+          {
+            "p": "Di halaman <blindfold>“How much harder is a blindfold round?”</blindfold>, kami memublikasikan skor rata-rata ronde biasa dan ronde tutup mata menurut jumlah bidak, serta berapa banyak pemain yang mencoba keduanya mendapat skor lebih tinggi, lebih rendah, atau sama, yang diambil dari PostHog. Data ini hanya berupa rata-rata dan jumlah, tanpa nama, ID pengunjung, atau posisi. Rata-rata yang didasarkan pada kurang dari 30 ronde atau 5 pemain tidak kami tampilkan."
           }
         ]
       },

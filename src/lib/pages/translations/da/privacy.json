@@ -1,6 +1,6 @@
 {
-  "sourceHash": "e502cdead6fda72481f5feb7b67cf13c7179b1cd2692e25568f560475ec5e9ee",
-  "approvedHash": "7c5c6c80d57afaad36598fbe098ed2661844d660df208c4269f961783994e0e3",
+  "sourceHash": "ebd9c305233b7c2e6d65b4f92b215c5e9b9eb7bee70c2cf6d4ccece9e1a8a899",
+  "approvedHash": "5f30b70d5c7d14597ac53a9d8eb64d9b317ab44a79269083130bd104b21acb31",
   "sameAsEnglish": [],
   "text": {
     "meta": {
@@ -154,6 +154,9 @@
           },
           {
             "p": "På siden <practice>“Does practice help at Memory Chess?”</practice> offentliggør vi gennemsnitlige scorer efter rækkefølgen af en besøgendes runder, hentet fra PostHog. Det er kun samlede tal, uden navne, id'er for besøgende eller stillinger."
+          },
+          {
+            "p": "På siden <blindfold>“How much harder is a blindfold round?”</blindfold> offentliggør vi gennemsnitlige scorer for almindelige runder og blindrunder efter antal brikker, og hvor mange af de spillere, der har prøvet begge dele, der fik en højere, en lavere eller den samme score, hentet fra PostHog. Det er kun gennemsnit og antal, uden navne, id'er for besøgende eller stillinger. Vi udelader et gennemsnit, der bygger på færre end 30 runder eller 5 spillere."
           }
         ]
       },

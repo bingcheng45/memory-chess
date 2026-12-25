@@ -1,6 +1,6 @@
 {
-  "sourceHash": "e502cdead6fda72481f5feb7b67cf13c7179b1cd2692e25568f560475ec5e9ee",
-  "approvedHash": "1fc1e0c08f2d34e9e311df1306d528f340f0d51af057f7382795889e2428a0c1",
+  "sourceHash": "ebd9c305233b7c2e6d65b4f92b215c5e9b9eb7bee70c2cf6d4ccece9e1a8a899",
+  "approvedHash": "2299bbedc3afb90497d6c626014e8df633abebd2e1e091d672a3a90ccc18fa2b",
   "sameAsEnglish": [],
   "text": {
     "meta": {
@@ -154,6 +154,9 @@
           },
           {
             "p": "<practice>“Does practice help at Memory Chess?”</practice> sayfasında, PostHog'dan alınan ortalama skorları, bir turun ziyaretçinin kaçıncı turu olduğuna göre yayımlarız. Bunlar yalnızca toplu verilerdir; ad, ziyaretçi kimliği veya satranç konumu içermez."
+          },
+          {
+            "p": "<blindfold>“How much harder is a blindfold round?”</blindfold> sayfasında, PostHog'dan alınan verilerle normal ve körleme turların ortalama skorlarını taş sayısına göre, ayrıca ikisini de deneyen oyunculardan kaçının skorunun daha yüksek, daha düşük veya aynı olduğunu yayımlarız. Bunlar yalnızca ortalamalar ve sayılardır; ad, ziyaretçi kimliği veya satranç konumu içermez. 30'dan az tura ya da 5'ten az oyuncuya dayanan ortalamaları dışarıda bırakırız."
           }
         ]
       },

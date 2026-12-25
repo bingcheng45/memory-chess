@@ -1,3 +1,4 @@
+import { BLINDFOLD_PIECE_PATH } from "@/lib/data/blindfoldPiecePath";
 import { PRACTICE_PATH } from "@/lib/data/practicePath";
 import { EN_LEARN_PAGES } from "@/lib/seo/learn";
 import { PRIVACY_LAST_UPDATED } from "@/lib/seo/privacyPolicy";
@@ -52,6 +53,7 @@ export const PAGES: Readonly<Record<PageName, PageSpec>> = {
       adChoices: "https://optout.aboutads.info/",
       data: "/data",
       practice: PRACTICE_PATH,
+      blindfold: BLINDFOLD_PIECE_PATH,
       contact: "/contact-us",
       mail: MAILTO,
     },

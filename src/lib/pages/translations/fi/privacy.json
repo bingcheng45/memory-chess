@@ -1,6 +1,6 @@
 {
-  "sourceHash": "e502cdead6fda72481f5feb7b67cf13c7179b1cd2692e25568f560475ec5e9ee",
-  "approvedHash": "7ad11deb4ab162ee52b084c5d2f6376f4f8d61e39c13b983a0a435038a604df8",
+  "sourceHash": "ebd9c305233b7c2e6d65b4f92b215c5e9b9eb7bee70c2cf6d4ccece9e1a8a899",
+  "approvedHash": "593a61ba726a1170e74a3cd18caef97bc38c280407d64e2407325d07d283cc59",
   "sameAsEnglish": [],
   "text": {
     "meta": {
@@ -154,6 +154,9 @@
           },
           {
             "p": "Sivulla <practice>”Does practice help at Memory Chess?”</practice> julkaisemme keskimääräisiä pistemääriä kävijän kierrosten järjestyksen mukaan PostHogin tiedoista. Ne ovat vain koostettuja lukuja ilman nimiä, kävijätunnisteita tai asemia."
+          },
+          {
+            "p": "Sivulla <blindfold>”How much harder is a blindfold round?”</blindfold> julkaisemme tavallisten kierrosten ja sokkokierrosten keskimääräisiä pistemääriä nappuloiden määrän mukaan sekä sen, kuinka moni molempia kokeillut pelaaja sai suuremman, pienemmän tai saman pistemäärän, PostHogin tiedoista. Ne ovat vain keskiarvoja ja lukumääriä ilman nimiä, kävijätunnisteita tai asemia. Jätämme pois keskiarvon, joka perustuu alle 30 kierrokseen tai 5 pelaajaan."
           }
         ]
       },

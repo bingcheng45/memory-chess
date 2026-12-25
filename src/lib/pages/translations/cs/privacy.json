@@ -1,6 +1,6 @@
 {
-  "sourceHash": "e502cdead6fda72481f5feb7b67cf13c7179b1cd2692e25568f560475ec5e9ee",
-  "approvedHash": "6a232699af541450d180bf2dcb59b6a0411109f70ce5c763ca69b12de582fa84",
+  "sourceHash": "ebd9c305233b7c2e6d65b4f92b215c5e9b9eb7bee70c2cf6d4ccece9e1a8a899",
+  "approvedHash": "7357cd6ab0354e5c68ec6613b3ccdfd806942d5efa15f46e990085a7bcf3a02e",
   "sameAsEnglish": [],
   "text": {
     "meta": {
@@ -154,6 +154,9 @@
           },
           {
             "p": "Na stránce <practice>„Does practice help at Memory Chess?“</practice> zveřejňujeme průměrná skóre podle pořadí kol návštěvníka, převzatá z PostHogu. Jde pouze o souhrnné údaje, bez jmen, identifikátorů návštěvníků a pozic."
+          },
+          {
+            "p": "Na stránce <blindfold>„How much harder is a blindfold round?“</blindfold> zveřejňujeme průměrná skóre běžných kol a kol naslepo podle počtu figur a také to, kolik hráčů, kteří vyzkoušeli obojí, dosáhlo vyššího, nižšího nebo stejného skóre. Údaje pocházejí z PostHogu. Jde pouze o průměry a počty, bez jmen, identifikátorů návštěvníků a pozic. Průměr založený na méně než 30 kolech nebo 5 hráčích vynecháváme."
           }
         ]
       },

@@ -83,8 +83,8 @@ describe("ChangelogPage", () => {
     );
     const menu = screen.getByRole("button", { name: "Releases" }).parentElement as HTMLElement;
     const links = within(menu).getAllByRole("link", { hidden: true });
-    expect(links[0]).toHaveAttribute("href", "#v2-1-0");
-    expect(links[0]).toHaveTextContent("v2.1.0December 20, 2026");
+    expect(links[0]).toHaveAttribute("href", "#v2-2-0");
+    expect(links[0]).toHaveTextContent("v2.2.0January 1, 2027");
     expect(links.map((link) => link.getAttribute("href"))).toEqual(
       CHANGELOG_ENTRIES.map((entry) => `#v${entry.version.replaceAll(".", "-")}`),
     );
@@ -93,8 +93,8 @@ describe("ChangelogPage", () => {
   it("dates each release in a time element and tags only the newest as latest", () => {
     const { container } = render(<ChangelogPage />);
 
-    const newest = container.querySelector("article#v2-1-0") as HTMLElement;
-    expect(within(newest).getByText("December 20, 2026")).toHaveAttribute("datetime", "2026-12-20T23:00:00.000+08:00");
+    const newest = container.querySelector("article#v2-2-0") as HTMLElement;
+    expect(within(newest).getByText("January 1, 2027")).toHaveAttribute("datetime", "2027-01-01T08:30:00.000+08:00");
     expect(within(newest).getByText("Latest")).toBeInTheDocument();
     expect(screen.getAllByText("Latest")).toHaveLength(1);
   });
@@ -105,9 +105,9 @@ describe("ChangelogPage", () => {
     const index = screen.getByRole("navigation", { name: "Releases" });
     const links = within(index).getAllByRole("link");
     expect(links).toHaveLength(CHANGELOG_ENTRIES.length);
-    expect(links[0]).toHaveAttribute("href", "#v2-1-0");
-    expect(links[0]).toHaveTextContent("v2.1.0December 20, 2026Dark mode, and easier play on touch screens");
-    expect(within(links[0]).getByText("December 20, 2026")).toHaveAttribute("datetime", "2026-12-20T23:00:00.000+08:00");
+    expect(links[0]).toHaveAttribute("href", "#v2-2-0");
+    expect(links[0]).toHaveTextContent("v2.2.0January 1, 2027Blindfold rounds, put to the test");
+    expect(within(links[0]).getByText("January 1, 2027")).toHaveAttribute("datetime", "2027-01-01T08:30:00.000+08:00");
     expect(links.map((link) => link.getAttribute("href"))).toEqual(
       CHANGELOG_ENTRIES.map((entry) => `#v${entry.version.replaceAll(".", "-")}`),
     );

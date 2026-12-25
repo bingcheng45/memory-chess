@@ -110,6 +110,9 @@ it("says in the limits that skips, calibration, review and daily rounds are pool
   expect(within(limits).getByText(/^Review rounds/)).toHaveTextContent(
     "Review rounds, which replay a board the player saw before, and the daily board, the same seeded position for everyone that day, are pooled with the other rounds. The data cannot separate them.",
   );
+  expect(within(limits).getByText(/^Blindfold rounds/)).toHaveTextContent(
+    "Blindfold rounds, studied as notation with no pieces on the board, joined the game on October 20 and are pooled too. A second analytics tool counted them as 3% of all rounds from November 21 to December 22, but as most of the rounds with 3 pieces and 15 seconds, so that row says little about ordinary play.",
+  );
   expect(within(limits).getByText(/^6 pieces with 10 seconds is the default round/)).toHaveTextContent(
     "6 pieces with 10 seconds is the default round, and the home page's calibration round uses the same setting and is pooled into it. It holds the most players (200).",
   );

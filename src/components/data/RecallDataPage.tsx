@@ -14,38 +14,11 @@ import {
   type RecallCell,
   type RecallDataset,
 } from "@/lib/data/recall";
+import { RecallBars, type RecallBar } from "./RecallBars";
 import { RecallNotes } from "./RecallNotes";
-import "./recall.css";
 
 type Translate = Awaited<ReturnType<typeof getTranslations<"data">>>;
 type Formatter = Awaited<ReturnType<typeof getFormatter>>;
-
-interface ChartRow {
-  readonly cell: RecallCell;
-  readonly label: string;
-}
-
-function RecallChart({ id, title, rows, t, percent }: { id: string; title: string; rows: readonly ChartRow[]; t: Translate; percent: (value: number) => string }) {
-  return (
-    <figure className="recall-chart" aria-labelledby={id}>
-      <figcaption id={id}>{title}</figcaption>
-      <ul>
-        {rows.map(({ cell, label }) => (
-          <li key={label} className="recall-bar">
-            <span className="recall-bar-label">{label}</span>
-            <span className="recall-bar-track" aria-hidden="true">
-              <i style={{ width: `${cell.meanAccuracy}%` }} />
-            </span>
-            <span className="recall-bar-value">
-              {percent(cell.meanAccuracy)}
-              <small>{t("chart.rounds", { count: cell.rounds })}</small>
-            </span>
-          </li>
-        ))}
-      </ul>
-    </figure>
-  );
-}
 
 function RecallTable({ data, t, format }: { data: RecallDataset; t: Translate; format: Formatter }) {
   const percent = (value: number) => format.number(value / 100, { style: "percent" });
@@ -99,6 +72,12 @@ export async function RecallDataPage({ data, locale }: { readonly data: RecallDa
   const whole = (value: number) => format.number(value / 100, { style: "percent", maximumFractionDigits: 0 });
   const tenth = (value: number) => format.number(value / 100, { style: "percent", maximumFractionDigits: 1 });
   const day = (iso: string) => format.dateTime(new Date(`${iso}T12:00:00Z`), { dateStyle: "long", timeZone: "UTC" });
+  const bar = (cell: RecallCell, label: string): RecallBar => ({
+    label,
+    width: cell.meanAccuracy,
+    value: whole(cell.meanAccuracy),
+    note: t("chart.rounds", { count: cell.rounds }),
+  });
   const { easy, medium, hard } = presetCells(data);
   const isEnglish = locale === DEFAULT_LOCALE;
 
@@ -123,20 +102,16 @@ export async function RecallDataPage({ data, locale }: { readonly data: RecallDa
   return (
     <LabReadingPage locale={locale} kicker={t("kicker")} title={t("title")} lede={answer}>
       <section className="lab-read-sec recall-figures">
-        <RecallChart
+        <RecallBars
           id="recall-by-pieces"
           title={t("chart.byPieces", { seconds: DEFAULT_ROUND_SECONDS })}
-          rows={cellsAtSeconds(data, DEFAULT_ROUND_SECONDS).map((cell) => ({ cell, label: t("chart.pieces", { count: cell.pieceCount }) }))}
-          t={t}
-          percent={whole}
+          bars={cellsAtSeconds(data, DEFAULT_ROUND_SECONDS).map((cell) => bar(cell, t("chart.pieces", { count: cell.pieceCount })))}
         />
         <p className="recall-scale">{t("chart.byPiecesNote")}</p>
-        <RecallChart
+        <RecallBars
           id="recall-by-seconds"
           title={t("chart.bySeconds", { pieces: DEFAULT_ROUND_PIECES })}
-          rows={cellsWithPieces(data, DEFAULT_ROUND_PIECES).map((cell) => ({ cell, label: t("chart.seconds", { count: cell.memorizeSeconds }) }))}
-          t={t}
-          percent={whole}
+          bars={cellsWithPieces(data, DEFAULT_ROUND_PIECES).map((cell) => bar(cell, t("chart.seconds", { count: cell.memorizeSeconds })))}
         />
         <p className="recall-scale">{t("chart.bySecondsNote")}</p>
         <p className="recall-scale">{t("chart.scale")}</p>

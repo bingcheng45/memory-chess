@@ -1,6 +1,6 @@
 {
-  "sourceHash": "6fd1ef4ba1e33fc701e676b982ed2bc04382cea0994c58cf958120e3ee0ef636",
-  "approvedHash": "facbf1ad9f3b8581178dd5e5f86f48eb98bdf4e6462d5515063c674037556c97",
+  "sourceHash": "78b7a50512536de927ce31fb1f7f5e1e9796a4cb6edf227efa065caee89ce8e9",
+  "approvedHash": "cb123d50d67b60243b6ea1b32544f246288dff73340f8fef8b0f74153860d971",
   "sameAsEnglish": [],
   "text": {
     "meta": {
@@ -148,6 +148,9 @@
           },
           {
             "p": "我们在<data>记忆数据页面</data>上公布来自 Google Analytics 的已完成回合数，按棋子数、记忆用时和准确率分组。这些只是汇总计数，不包含姓名、玩家 ID 或局面，少于 30 个回合或 5 名玩家的组别不予列出。"
+          },
+          {
+            "p": "我们在<practice>“Does practice help at Memory Chess?”</practice>页面上公布来自 PostHog 的平均得分，按访客所玩回合的先后顺序分组。这些只是汇总数据，不包含姓名、访客 ID 或局面。"
           }
         ]
       },

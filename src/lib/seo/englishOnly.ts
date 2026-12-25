@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { DEFAULT_LOCALE, LOCALE_LABELS, LOCALES } from "@/i18n/routing";
 import { ARTICLES_PATH, articlePath } from "@/lib/articles/paths";
+import { PRACTICE_PATH } from "@/lib/data/practicePath";
 import { localizedPath } from "@/lib/seo/alternates";
 import { ENGLISH_ONLY_ARTICLE_SLUGS, TRANSLATED_ARTICLE_LOCALES } from "@/lib/articles/translatedLocales";
 import { PAGE_ROUTES, TRANSLATED_PAGE_LOCALES } from "@/lib/pages/translatedLocales";
@@ -32,6 +33,9 @@ function isUnder(path: string, route: string): boolean {
  * They are translated, so they are in `DEFAULT_LOCALE_INDEXED_ROUTES`.
  */
 export const ENGLISH_ONLY_ROUTES = ["/changelog", "/learn", "/blindfold"] as const;
+
+/** English-only pages under a translated route. Their parent page links them, so the footer does not. */
+export const ENGLISH_ONLY_PAGES = [PRACTICE_PATH] as const;
 
 /**
  * Routes served only at their bare English URL but kept out of search and the footer: a shared card's page exists
@@ -81,7 +85,7 @@ export function englishOnlyLinkSuffix(locale: string): string {
 export function isEnglishOnlyPath(path: string): boolean {
   const translated = translatedRouteOf(path);
   if (translated) return translated.translatedLocales.length === 0;
-  return ENGLISH_ONLY_ROUTES.some((route) => isUnder(path, route));
+  return [...ENGLISH_ONLY_ROUTES, ...ENGLISH_ONLY_PAGES].some((route) => isUnder(path, route));
 }
 
 type TranslatedRoute = {

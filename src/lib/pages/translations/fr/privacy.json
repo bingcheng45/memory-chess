@@ -1,6 +1,6 @@
 {
-  "sourceHash": "6fd1ef4ba1e33fc701e676b982ed2bc04382cea0994c58cf958120e3ee0ef636",
-  "approvedHash": "30d6e3b117894cddc6a5f8b8e0e98535f1c1eaeebd43bf3d59de0e861c975786",
+  "sourceHash": "78b7a50512536de927ce31fb1f7f5e1e9796a4cb6edf227efa065caee89ce8e9",
+  "approvedHash": "aff2f6f30ed4954bea621f6ea5d44c81ebf0e9b86f77588a24cbefd40a295b78",
   "sameAsEnglish": [],
   "text": {
     "meta": {
@@ -148,6 +148,9 @@
           },
           {
             "p": "Sur la <data>page des données de mémorisation</data>, nous publions le nombre de parties terminées par nombre de pièces, temps d’étude et précision, issu de Google Analytics. Il s’agit uniquement de décomptes agrégés, sans noms, identifiants de joueur ni positions, et tout groupe de moins de 30 parties ou de 5 joueurs est exclu."
+          },
+          {
+            "p": "Sur la page <practice>« Does practice help at Memory Chess? »</practice>, nous publions des scores moyens selon l’ordre des parties d’un visiteur, issus de PostHog. Il s’agit uniquement de chiffres agrégés, sans noms, identifiants de visiteur ni positions."
           }
         ]
       },

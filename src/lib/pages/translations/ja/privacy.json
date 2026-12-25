@@ -1,6 +1,6 @@
 {
-  "sourceHash": "6fd1ef4ba1e33fc701e676b982ed2bc04382cea0994c58cf958120e3ee0ef636",
-  "approvedHash": "7a59b30ef1b886b854638953131b88a30ec64190326d2fd84464dad7c113ed37",
+  "sourceHash": "78b7a50512536de927ce31fb1f7f5e1e9796a4cb6edf227efa065caee89ce8e9",
+  "approvedHash": "d3f0ceeb637876d719c869f2aa68cf9355ea48ba13c0ab5c0faad52572910813",
   "sameAsEnglish": [],
   "text": {
     "meta": {
@@ -148,6 +148,9 @@
           },
           {
             "p": "当サイトは、<data>記憶データのページ</data>で、Google Analytics から得た完了したラウンドの数を、駒数、記憶時間、正答率ごとに公開しています。これらは集計した件数だけで、名前、プレイヤー ID、局面は含まれず、ラウンドが30未満、またはプレイヤーが5人未満のグループは除外されます。"
+          },
+          {
+            "p": "当サイトは、<practice>「Does practice help at Memory Chess?」</practice>のページで、PostHog から得た平均スコアを、訪問者がプレイしたラウンドの順番ごとに公開しています。これらは集計した数値だけで、名前、訪問者 ID、局面は含まれません。"
           }
         ]
       },

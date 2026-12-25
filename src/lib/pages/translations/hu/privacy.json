@@ -1,6 +1,6 @@
 {
-  "sourceHash": "6fd1ef4ba1e33fc701e676b982ed2bc04382cea0994c58cf958120e3ee0ef636",
-  "approvedHash": "a7b756588fdd7afd9666b755153b2beaa41cba7ccfebb41444bc04fe39486a86",
+  "sourceHash": "78b7a50512536de927ce31fb1f7f5e1e9796a4cb6edf227efa065caee89ce8e9",
+  "approvedHash": "e9315d5a26026e657acfa61bdc0a678aed4c789c5fdba624538b4054651ce90c",
   "sameAsEnglish": [],
   "text": {
     "meta": {
@@ -148,6 +148,9 @@
           },
           {
             "p": "A <data>felidézési adatok oldalán</data> a befejezett körök számát tesszük közzé a bábuk száma, a megfigyelési idő és a pontosság szerint, a Google Analytics adatai alapján. Ezek kizárólag összesített számok, nevek, játékosazonosítók és állások nélkül, és a 30-nál kevesebb kört vagy 5-nél kevesebb játékost tartalmazó csoportokat kihagyjuk."
+          },
+          {
+            "p": "A <practice>„Does practice help at Memory Chess?”</practice> oldalon átlagos pontszámokat teszünk közzé a látogató köreinek sorrendje szerint, a PostHog adatai alapján. Ezek kizárólag összesített adatok, nevek, látogatóazonosítók és állások nélkül."
           }
         ]
       },

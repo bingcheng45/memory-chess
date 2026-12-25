@@ -94,6 +94,7 @@ Every new piece since 2026-09-28, for the cadence box above. The date is the pie
 | 2026-12-18 | How George Koltanowski played 34 blindfold games | `/articles/george-koltanowski` | AI-drafted, fact-checked, owner review pending |
 | 2026-12-18 | Capablanca: the champion who knew no openings | `/articles/jose-raul-capablanca` | AI-drafted, fact-checked, owner review pending |
 | 2026-12-18 | Bobby Fischer's memory: 22 blitz games recited | `/articles/bobby-fischer` | AI-drafted, fact-checked, owner review pending |
+| 2026-12-25 | Does practice help at Memory Chess? | `/data/does-practice-help` | Owner's own answers in 3 passages, the rest AI-drafted from play data, owner-approved |
 
 The three launch articles share one week, so together they count as one week of the cadence. None counts as
 owner-written. Each later article is one row, in its own week.
@@ -102,6 +103,10 @@ The three articles of 2026-10-28 also share one week, and none counts as owner-w
 AI reviewers (fact-check, reader, search) until all three approved. PR 195 shipped them in English only. The PR
 after it adds their translations in all 23 locales, each made by one AI agent and reviewed by another, noindex like the
 other translated articles.
+
+The piece of 2026-12-25 is the first with the owner's words in it, from answers given on 2026-12-25 and tidied for spelling
+and grammar only. Most of its text is still AI-drafted, and the page says so. Count it as owner-written only if the owner
+rewords the rest.
 
 ### Round funnel events
 

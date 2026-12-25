@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { ARTICLES, ARTICLES_LAST_UPDATED } from "@/lib/articles/registry";
 import { ARTICLES_PATH, articlePath } from "@/lib/articles/paths";
 import { LATEST_CHANGELOG_ENTRY } from "@/lib/changelog";
+import { PRACTICE_PATH, PRACTICE_PUBLISHED_AT } from "@/lib/data/practicePath";
 import { RECALL_DATA, RECALL_PATH } from "@/lib/data/recall";
 import { EN_LEARN_PAGES, LEARN_LAST_UPDATED } from "@/lib/seo/learn";
 import { BLINDFOLD_PATH } from "@/lib/seo/blindfold/copy";
@@ -77,6 +78,12 @@ const SITEMAP_ENTRIES: SitemapEntryConfig[] = [
     path: RECALL_PATH,
     lastModified: `${RECALL_DATA.end}T00:00:00.000Z`,
     changeFrequency: "monthly",
+    priority: 0.7,
+  },
+  {
+    path: PRACTICE_PATH,
+    lastModified: `${PRACTICE_PUBLISHED_AT}T00:00:00.000Z`,
+    changeFrequency: "yearly",
     priority: 0.7,
   },
   {

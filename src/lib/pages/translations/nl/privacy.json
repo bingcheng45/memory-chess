@@ -1,6 +1,6 @@
 {
-  "sourceHash": "6fd1ef4ba1e33fc701e676b982ed2bc04382cea0994c58cf958120e3ee0ef636",
-  "approvedHash": "debfb026272c37595b17661f3991ffcc96013f5d5a55aa32776439172bf7c0af",
+  "sourceHash": "78b7a50512536de927ce31fb1f7f5e1e9796a4cb6edf227efa065caee89ce8e9",
+  "approvedHash": "afea21accd44c2acbb907a5e2657e714c36c6643cc68513a461c5ddde3403b41",
   "sameAsEnglish": [],
   "text": {
     "meta": {
@@ -148,6 +148,9 @@
           },
           {
             "p": "Op de <data>pagina met geheugendata</data> publiceren we aantallen voltooide rondes per aantal stukken, studietijd en nauwkeurigheid, afkomstig uit Google Analytics. Het zijn alleen geaggregeerde aantallen, zonder namen, speler-ID’s of stellingen, en een groep van minder dan 30 rondes of 5 spelers wordt weggelaten."
+          },
+          {
+            "p": "Op de pagina <practice>“Does practice help at Memory Chess?”</practice> publiceren we gemiddelde scores naar de volgorde van de rondes van een bezoeker, afkomstig uit PostHog. Het zijn alleen geaggregeerde cijfers, zonder namen, bezoekers-ID’s of stellingen."
           }
         ]
       },

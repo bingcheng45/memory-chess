@@ -1,6 +1,6 @@
 {
-  "sourceHash": "6fd1ef4ba1e33fc701e676b982ed2bc04382cea0994c58cf958120e3ee0ef636",
-  "approvedHash": "5ea5bcc2cbb4213c43f33aa5fb3ca9096e8455584843f8bd4da47362bc04260c",
+  "sourceHash": "78b7a50512536de927ce31fb1f7f5e1e9796a4cb6edf227efa065caee89ce8e9",
+  "approvedHash": "81f3ad86a49318d66d5f96cb4269330cb36a69a24b04ae5a316c30fc17b91c0b",
   "sameAsEnglish": [],
   "text": {
     "meta": {
@@ -148,6 +148,9 @@
           },
           {
             "p": "Di <data>halaman data ingatan</data>, kami memublikasikan jumlah ronde yang selesai menurut jumlah bidak, waktu menghafal, dan akurasi, yang diambil dari Google Analytics. Data ini hanya berupa jumlah agregat, tanpa nama, ID pemain, atau posisi, dan kelompok dengan kurang dari 30 ronde atau 5 pemain tidak ditampilkan."
+          },
+          {
+            "p": "Di halaman <practice>“Does practice help at Memory Chess?”</practice>, kami memublikasikan skor rata-rata menurut urutan ronde seorang pengunjung, yang diambil dari PostHog. Data ini hanya berupa angka agregat, tanpa nama, ID pengunjung, atau posisi."
           }
         ]
       },

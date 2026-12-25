@@ -1,6 +1,6 @@
 {
-  "sourceHash": "6fd1ef4ba1e33fc701e676b982ed2bc04382cea0994c58cf958120e3ee0ef636",
-  "approvedHash": "427fefeec781e7f03dd65513f9e90e7933777931ab786589f092ce53b24c2cf0",
+  "sourceHash": "78b7a50512536de927ce31fb1f7f5e1e9796a4cb6edf227efa065caee89ce8e9",
+  "approvedHash": "2bbd9d5c618681b9803365c62777516522d91a9c87143bbfd5cc763e16fd9bd8",
   "sameAsEnglish": [],
   "text": {
     "meta": {
@@ -148,6 +148,9 @@
           },
           {
             "p": "Pe <data>pagina cu datele despre memorare</data> publicăm numărul de runde terminate în funcție de numărul de piese, timpul de studiu și precizie, preluat din Google Analytics. Sunt doar totaluri agregate, fără nume, identificatori de jucător sau poziții, iar un grup cu mai puțin de 30 de runde sau 5 jucători este omis."
+          },
+          {
+            "p": "Pe pagina <practice>„Does practice help at Memory Chess?”</practice> publicăm scoruri medii în funcție de ordinea rundelor unui vizitator, preluate din PostHog. Sunt doar date agregate, fără nume, identificatori de vizitator sau poziții."
           }
         ]
       },

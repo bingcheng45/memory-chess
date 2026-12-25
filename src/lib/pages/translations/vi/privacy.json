@@ -1,6 +1,6 @@
 {
-  "sourceHash": "6fd1ef4ba1e33fc701e676b982ed2bc04382cea0994c58cf958120e3ee0ef636",
-  "approvedHash": "d36d972f8569e97a117a3661a401556d640ad4ec094535b5291958b1a43c670f",
+  "sourceHash": "78b7a50512536de927ce31fb1f7f5e1e9796a4cb6edf227efa065caee89ce8e9",
+  "approvedHash": "f5124a16eb9d97ff675c5dd7fcba658007edccfeafc14edbda714b4e5cf5e342",
   "sameAsEnglish": [],
   "text": {
     "meta": {
@@ -148,6 +148,9 @@
           },
           {
             "p": "Trên <data>trang dữ liệu ghi nhớ</data>, chúng tôi công bố số ván đã chơi xong theo số quân, thời gian ghi nhớ và độ chính xác, lấy từ Google Analytics. Đây chỉ là số liệu tổng hợp, không có tên, mã người chơi hay thế cờ, và nhóm nào có ít hơn 30 ván hoặc 5 người chơi sẽ bị loại ra."
+          },
+          {
+            "p": "Trên trang <practice>“Does practice help at Memory Chess?”</practice>, chúng tôi công bố điểm trung bình phân theo thứ tự các ván của một khách truy cập, lấy từ PostHog. Đây chỉ là số liệu tổng hợp, không có tên, mã khách truy cập hay thế cờ."
           }
         ]
       },

@@ -147,6 +147,9 @@ const privacy: PageText = {
         {
           p: "On the <data>recall data page</data> we publish counts of finished rounds by number of pieces, study time and accuracy, taken from Google Analytics. They are aggregate counts only, with no names, player IDs or positions, and a group of fewer than 30 rounds or 5 players is left out.",
         },
+        {
+          p: 'On the <practice>"Does practice help at Memory Chess?"</practice> page we publish average scores by the order of a visitor\'s rounds, taken from PostHog. They are totals only, with no names, visitor IDs or positions.',
+        },
       ],
     },
     retention: {

@@ -47,6 +47,16 @@ describe("PrivacyPage", () => {
     );
   });
 
+  it("says the practice page publishes average scores by round order with no names or IDs, and links it", async () => {
+    render(await PrivacyPage(IN_ENGLISH));
+
+    const link = screen.getByRole("link", { name: '"Does practice help at Memory Chess?"' });
+    expect(link).toHaveAttribute("href", "/data/does-practice-help");
+    expect(link.parentElement).toHaveTextContent(
+      'On the "Does practice help at Memory Chess?" page we publish average scores by the order of a visitor\'s rounds, taken from PostHog. They are totals only, with no names, visitor IDs or positions.',
+    );
+  });
+
   it("says the Remind me calendar file stays on the device and which event the press sends", async () => {
     render(await PrivacyPage(IN_ENGLISH));
 

@@ -1,3 +1,4 @@
+import { PRACTICE_PATH } from "@/lib/data/practicePath";
 import { EN_LEARN_PAGES } from "@/lib/seo/learn";
 import { PRIVACY_LAST_UPDATED } from "@/lib/seo/privacyPolicy";
 import { TERMS_LAST_UPDATED } from "@/lib/seo/termsOfService";
@@ -50,6 +51,7 @@ export const PAGES: Readonly<Record<PageName, PageSpec>> = {
       adCenter: "https://myadcenter.google.com/",
       adChoices: "https://optout.aboutads.info/",
       data: "/data",
+      practice: PRACTICE_PATH,
       contact: "/contact-us",
       mail: MAILTO,
     },

@@ -1,6 +1,6 @@
 {
-  "sourceHash": "6fd1ef4ba1e33fc701e676b982ed2bc04382cea0994c58cf958120e3ee0ef636",
-  "approvedHash": "62c04cbe90f880a5899d7ba8ee07f12e713cf676829e5d0139c9a503291c125f",
+  "sourceHash": "78b7a50512536de927ce31fb1f7f5e1e9796a4cb6edf227efa065caee89ce8e9",
+  "approvedHash": "59e962a22a9e9a791170584088230531465272228bd6ca43b17c6c31925ef704",
   "sameAsEnglish": [],
   "text": {
     "meta": {
@@ -148,6 +148,9 @@
           },
           {
             "p": "<data>Muistamistietojen sivulla</data> julkaisemme loppuun pelattujen kierrosten määriä nappuloiden määrän, tutkimisajan ja tarkkuuden mukaan Google Analyticsin tiedoista. Ne ovat vain koostettuja määriä ilman nimiä, pelaajatunnisteita tai asemia, ja ryhmä, jossa on alle 30 kierrosta tai 5 pelaajaa, jätetään pois."
+          },
+          {
+            "p": "Sivulla <practice>”Does practice help at Memory Chess?”</practice> julkaisemme keskimääräisiä pistemääriä kävijän kierrosten järjestyksen mukaan PostHogin tiedoista. Ne ovat vain koostettuja lukuja ilman nimiä, kävijätunnisteita tai asemia."
           }
         ]
       },

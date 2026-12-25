@@ -1,6 +1,6 @@
 {
-  "sourceHash": "6fd1ef4ba1e33fc701e676b982ed2bc04382cea0994c58cf958120e3ee0ef636",
-  "approvedHash": "179215c0f7ede5842e8b26cff6489b537ca3063f4153b71f83da0f23fff4081f",
+  "sourceHash": "78b7a50512536de927ce31fb1f7f5e1e9796a4cb6edf227efa065caee89ce8e9",
+  "approvedHash": "d0f7bd409c526dcea57b042bed311f396e24c9ca6bc42de2a4e620ea044d3f18",
   "sameAsEnglish": [],
   "text": {
     "meta": {
@@ -148,6 +148,9 @@
           },
           {
             "p": "Na <data>stronie z danymi o zapamiętywaniu</data> publikujemy liczby ukończonych rund według liczby figur, czasu na zapamiętanie i celności, pobrane z Google Analytics. Są to wyłącznie zbiorcze liczby, bez nazw, identyfikatorów graczy ani pozycji, a grupa licząca mniej niż 30 rund lub 5 graczy jest pomijana."
+          },
+          {
+            "p": "Na stronie <practice>„Does practice help at Memory Chess?”</practice> publikujemy średnie wyniki według kolejności rund osoby odwiedzającej, pobrane z PostHog. Są to wyłącznie zbiorcze dane, bez nazw, identyfikatorów odwiedzających ani pozycji."
           }
         ]
       },

@@ -1,6 +1,6 @@
 {
-  "sourceHash": "6fd1ef4ba1e33fc701e676b982ed2bc04382cea0994c58cf958120e3ee0ef636",
-  "approvedHash": "9b5f84fa063929e5da8b03e2cf8850a099383d6401540537831b84c43eb2bb40",
+  "sourceHash": "78b7a50512536de927ce31fb1f7f5e1e9796a4cb6edf227efa065caee89ce8e9",
+  "approvedHash": "663c367c80499b9124161c814e5a5bfb37cfb5d3169d9512cea543a5dd5c3c29",
   "sameAsEnglish": [],
   "text": {
     "meta": {
@@ -148,6 +148,9 @@
           },
           {
             "p": "På <data>siden med hukommelsesdata</data> offentliggør vi antal gennemførte runder efter antal brikker, studietid og præcision, hentet fra Google Analytics. Det er kun samlede antal, uden navne, spiller-id'er eller stillinger, og en gruppe med færre end 30 runder eller 5 spillere udelades."
+          },
+          {
+            "p": "På siden <practice>“Does practice help at Memory Chess?”</practice> offentliggør vi gennemsnitlige scorer efter rækkefølgen af en besøgendes runder, hentet fra PostHog. Det er kun samlede tal, uden navne, id'er for besøgende eller stillinger."
           }
         ]
       },

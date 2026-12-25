@@ -1,6 +1,6 @@
 {
-  "sourceHash": "6fd1ef4ba1e33fc701e676b982ed2bc04382cea0994c58cf958120e3ee0ef636",
-  "approvedHash": "fb5984da3f34219e12f9bf70366fdf346411be1e577944adbf3b03f557b04139",
+  "sourceHash": "78b7a50512536de927ce31fb1f7f5e1e9796a4cb6edf227efa065caee89ce8e9",
+  "approvedHash": "b7e876b0a9eff925feab22cdbcacba56d01fe9a8bc712be9a64c1ef7ffe7d52d",
   "sameAsEnglish": [],
   "text": {
     "meta": {
@@ -148,6 +148,9 @@
           },
           {
             "p": "Na <data>stránce s daty o zapamatování</data> zveřejňujeme počty dokončených kol podle počtu figur, doby na zapamatování a přesnosti, převzaté z Google Analytics. Jde pouze o souhrnné počty, bez jmen, identifikátorů hráčů a pozic, a skupina s méně než 30 koly nebo 5 hráči se vynechává."
+          },
+          {
+            "p": "Na stránce <practice>„Does practice help at Memory Chess?“</practice> zveřejňujeme průměrná skóre podle pořadí kol návštěvníka, převzatá z PostHogu. Jde pouze o souhrnné údaje, bez jmen, identifikátorů návštěvníků a pozic."
           }
         ]
       },

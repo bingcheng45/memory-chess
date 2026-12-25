@@ -1,6 +1,6 @@
 {
-  "sourceHash": "6fd1ef4ba1e33fc701e676b982ed2bc04382cea0994c58cf958120e3ee0ef636",
-  "approvedHash": "d9ffbd94c65f5ba8177b72d6514b5b8e77a396eaad722d619c7fd406c58ac0c6",
+  "sourceHash": "78b7a50512536de927ce31fb1f7f5e1e9796a4cb6edf227efa065caee89ce8e9",
+  "approvedHash": "feeb4452e4d55fdf754f840a2393df0d5e8c4fa1e9f4989d108b5cf9fe53fa2e",
   "sameAsEnglish": [],
   "text": {
     "meta": {
@@ -148,6 +148,9 @@
           },
           {
             "p": "<data>Hatırlama verileri sayfasında</data>, Google Analytics'ten alınan bitirilmiş tur sayılarını taş sayısına, inceleme süresine ve isabete göre yayımlarız. Bunlar yalnızca toplu sayılardır; ad, oyuncu kimliği veya konum içermez ve 30'dan az tur ya da 5'ten az oyuncu içeren gruplar dışarıda bırakılır."
+          },
+          {
+            "p": "<practice>“Does practice help at Memory Chess?”</practice> sayfasında, PostHog'dan alınan ortalama skorları, bir turun ziyaretçinin kaçıncı turu olduğuna göre yayımlarız. Bunlar yalnızca toplu verilerdir; ad, ziyaretçi kimliği veya satranç konumu içermez."
           }
         ]
       },

@@ -1,6 +1,6 @@
 {
-  "sourceHash": "6fd1ef4ba1e33fc701e676b982ed2bc04382cea0994c58cf958120e3ee0ef636",
-  "approvedHash": "6a107221008b5d21fbd0a737c22fa6eff14d3df9d847e46e7ac8a008f4f86a17",
+  "sourceHash": "78b7a50512536de927ce31fb1f7f5e1e9796a4cb6edf227efa065caee89ce8e9",
+  "approvedHash": "541045c8952bdbeed0f000aa0ae5430fd381b0b2f4e735c88f1e9e9bf17b6198",
   "sameAsEnglish": [],
   "text": {
     "meta": {
@@ -148,6 +148,9 @@
           },
           {
             "p": "En la <data>página de datos de recuerdo</data> publicamos recuentos de rondas terminadas por número de piezas, tiempo de estudio y precisión, obtenidos de Google Analytics. Son solo recuentos agregados, sin nombres, identificadores de jugador ni posiciones, y se omite cualquier grupo de menos de 30 rondas o 5 jugadores."
+          },
+          {
+            "p": "En la página <practice>«Does practice help at Memory Chess?»</practice> publicamos puntuaciones medias según el orden de las rondas de cada visitante, obtenidas de PostHog. Son solo datos agregados, sin nombres, identificadores de visitante ni posiciones."
           }
         ]
       },

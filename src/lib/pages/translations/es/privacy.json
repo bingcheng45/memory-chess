@@ -1,6 +1,6 @@
 {
-  "sourceHash": "e502cdead6fda72481f5feb7b67cf13c7179b1cd2692e25568f560475ec5e9ee",
-  "approvedHash": "837176791db44310cf86ed1ea581be408bd7d5ebad80bfd75ecd612c835f3625",
+  "sourceHash": "ebd9c305233b7c2e6d65b4f92b215c5e9b9eb7bee70c2cf6d4ccece9e1a8a899",
+  "approvedHash": "4188f88a716a443ad11f0252209dfebf4c414d4f692d243832c8afb65303f5e7",
   "sameAsEnglish": [],
   "text": {
     "meta": {
@@ -154,6 +154,9 @@
           },
           {
             "p": "En la página <practice>«Does practice help at Memory Chess?»</practice> publicamos puntuaciones medias según el orden de las rondas de cada visitante, obtenidas de PostHog. Son solo datos agregados, sin nombres, identificadores de visitante ni posiciones."
+          },
+          {
+            "p": "En la página <blindfold>«How much harder is a blindfold round?»</blindfold> publicamos, con datos de PostHog, puntuaciones medias de rondas normales y a ciegas por número de piezas, y cuántos de los jugadores que probaron ambas obtuvieron una puntuación más alta, más baja o igual. Son solo promedios y recuentos, sin nombres, identificadores de visitante ni posiciones. Omitimos cualquier promedio basado en menos de 30 rondas o 5 jugadores."
           }
         ]
       },

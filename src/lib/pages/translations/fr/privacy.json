@@ -1,6 +1,6 @@
 {
-  "sourceHash": "e502cdead6fda72481f5feb7b67cf13c7179b1cd2692e25568f560475ec5e9ee",
-  "approvedHash": "c4e04abc4dd28adb1fa14dc97cd20381a79996db489fd57b9a7f1396618a45a8",
+  "sourceHash": "ebd9c305233b7c2e6d65b4f92b215c5e9b9eb7bee70c2cf6d4ccece9e1a8a899",
+  "approvedHash": "8ac567abf864a17d43b8e2edcbe9a73c2184b84e850497149df0cb953669d36a",
   "sameAsEnglish": [],
   "text": {
     "meta": {
@@ -154,6 +154,9 @@
           },
           {
             "p": "Sur la page <practice>« Does practice help at Memory Chess? »</practice>, nous publions des scores moyens selon l’ordre des parties d’un visiteur, issus de PostHog. Il s’agit uniquement de chiffres agrégés, sans noms, identifiants de visiteur ni positions."
+          },
+          {
+            "p": "Sur la page <blindfold>« How much harder is a blindfold round? »</blindfold>, nous publions les scores moyens des parties normales et des parties à l’aveugle par nombre de pièces, ainsi que le nombre de joueurs ayant essayé les deux qui ont obtenu un score plus élevé, plus bas ou identique, issus de PostHog. Il s’agit uniquement de moyennes et de décomptes, sans noms, identifiants de visiteur ni positions. Nous excluons toute moyenne fondée sur moins de 30 parties ou 5 joueurs."
           }
         ]
       },

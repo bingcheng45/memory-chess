@@ -1,6 +1,6 @@
 {
-  "sourceHash": "e502cdead6fda72481f5feb7b67cf13c7179b1cd2692e25568f560475ec5e9ee",
-  "approvedHash": "f3c3eb5c78d02348af27c92446f924f8b973d3a526d4e66b57b29d812bff43d4",
+  "sourceHash": "ebd9c305233b7c2e6d65b4f92b215c5e9b9eb7bee70c2cf6d4ccece9e1a8a899",
+  "approvedHash": "a0a40425f682dceb9e03af6eac6bac261a443686c757fe85cf436fbec017ed31",
   "sameAsEnglish": [],
   "text": {
     "meta": {
@@ -154,6 +154,9 @@
           },
           {
             "p": "Trên trang <practice>“Does practice help at Memory Chess?”</practice>, chúng tôi công bố điểm trung bình phân theo thứ tự các ván của một khách truy cập, lấy từ PostHog. Đây chỉ là số liệu tổng hợp, không có tên, mã khách truy cập hay thế cờ."
+          },
+          {
+            "p": "Trên trang <blindfold>“How much harder is a blindfold round?”</blindfold>, chúng tôi công bố điểm trung bình của ván thường và ván bịt mắt theo số quân, cùng số người chơi đã thử cả hai loại ván và có điểm ván bịt mắt cao hơn, thấp hơn hoặc bằng điểm ván thường của chính mình, lấy từ PostHog. Đây chỉ là số trung bình và số đếm, không có tên, mã khách truy cập hay thế cờ. Chúng tôi loại ra số trung bình dựa trên ít hơn 30 ván hoặc 5 người chơi."
           }
         ]
       },

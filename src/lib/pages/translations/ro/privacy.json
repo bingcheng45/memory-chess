@@ -1,6 +1,6 @@
 {
-  "sourceHash": "e502cdead6fda72481f5feb7b67cf13c7179b1cd2692e25568f560475ec5e9ee",
-  "approvedHash": "194725e419bb854239fbfdcb93e375f349178282f1b08e250163b9e3f0133220",
+  "sourceHash": "ebd9c305233b7c2e6d65b4f92b215c5e9b9eb7bee70c2cf6d4ccece9e1a8a899",
+  "approvedHash": "d0e4a8a3fa6bb189890f7d3ac423d525926f58adcb17c17f06585c1e0468e55f",
   "sameAsEnglish": [],
   "text": {
     "meta": {
@@ -154,6 +154,9 @@
           },
           {
             "p": "Pe pagina <practice>„Does practice help at Memory Chess?”</practice> publicăm scoruri medii în funcție de ordinea rundelor unui vizitator, preluate din PostHog. Sunt doar date agregate, fără nume, identificatori de vizitator sau poziții."
+          },
+          {
+            "p": "Pe pagina <blindfold>„How much harder is a blindfold round?”</blindfold> publicăm scorurile medii ale rundelor obișnuite și ale celor pe orbește în funcție de numărul de piese, precum și câți jucători care le-au încercat pe amândouă au obținut un scor mai mare, mai mic sau egal, pe baza datelor din PostHog. Sunt doar medii și totaluri, fără nume, identificatori de vizitator sau poziții. Omitem orice medie bazată pe mai puțin de 30 de runde sau 5 jucători."
           }
         ]
       },

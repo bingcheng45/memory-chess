@@ -1,53 +1,39 @@
-import { DEFAULT_LOCALE, LOCALES } from "@/i18n/routing";
-import { indexedLocalesOf } from "@/lib/seo/englishOnly";
-import { EN_LEARN_PAGES } from "@/lib/seo/learn";
-import { RETIRED_LEARN_SLUGS } from "@/lib/seo/learn/retired";
-import { localizedPath } from "@/lib/seo/alternates";
-
 const SITE_URL = "https://thememorychess.com";
 
 export const RETIRED_SITEMAP_PATH = "/retired-sitemap.xml";
 
-/**
- * The day these URLs stopped being indexable pages: every locale-prefixed
- * /learn, /changelog and /leaderboard URL has answered a 308 to English or
- * served noindex since then (commits 103d2e3e and 18f00b3b).
- */
-export const RETIRED_URLS_CHANGED_AT = "2026-09-15";
-
-/** Google's last crawl of the translated guides. A guide published after it was never indexed in translation. */
-const LAST_CRAWLED_AT = "2026-08-29";
-
-const RETIRED_ROUTES: readonly string[] = [
-  "/learn",
-  ...EN_LEARN_PAGES.filter(({ meta }) => meta.publishedAt < LAST_CRAWLED_AT).map(({ meta }) => `/learn/${meta.slug}`),
-  ...Object.keys(RETIRED_LEARN_SLUGS).map((slug) => `/learn/${slug}`),
-  "/changelog",
-  "/leaderboard",
-];
+type RetiredUrl = {
+  readonly path: string;
+  /** Google's last crawl, from Search Console's indexed pages list. */
+  readonly lastCrawled: string;
+  /** The day the URL began to redirect to English or serve noindex. */
+  readonly changedAt: string;
+};
 
 /**
- * Locale-prefixed URLs that Google indexed in August 2026 and has not crawled
- * since. On 2026-10-28 Search Console listed 370 indexed pages against 103 in
- * the sitemap, and 309 of them were translated /learn pages last crawled on
- * 29 August. Each now redirects or is noindex, but nothing tells Google to
- * look again: the main sitemap no longer lists them.
+ * Translated URLs that are no longer indexable but that Google still had
+ * indexed on 2026-12-25, because it has not crawled them since they changed.
  *
  * This sitemap lists them with a lastmod after that crawl, so Google fetches
- * each once and drops it. Remove it, and its robots.txt line, once Search
- * Console's indexed count is close to the main sitemap's.
+ * each once and drops it. It held all 437 retired URLs from 2026-10-28, when
+ * 309 translated guides were indexed. Google has dropped the rest, and listing
+ * a dropped or never indexed URL only keeps it in Search Console's "Page with
+ * redirect" and "Discovered - currently not indexed" reports.
+ *
+ * Remove a URL once Search Console no longer lists it as indexed. When none is
+ * left, remove this file, its route and its robots.txt line.
  */
-export function retiredUrls(): readonly string[] {
-  return LOCALES.filter((locale) => locale !== DEFAULT_LOCALE).flatMap((locale) =>
-    RETIRED_ROUTES.filter((route) => !indexedLocalesOf(route).includes(locale)).map(
-      (route) => `${SITE_URL}${localizedPath(route, locale)}`,
-    ),
-  );
-}
+export const RETIRED_URLS: readonly RetiredUrl[] = [
+  { path: "/da/learn/working-memory-exercises-for-chess", lastCrawled: "2026-09-09", changedAt: "2026-09-15" },
+  { path: "/es/learn/how-to-analyze-chess-games-for-beginners", lastCrawled: "2026-08-29", changedAt: "2026-09-15" },
+  { path: "/vi/learn/why-puzzle-rating-doesnt-transfer-to-games", lastCrawled: "2026-08-29", changedAt: "2026-09-15" },
+  { path: "/de/daily", lastCrawled: "2026-10-22", changedAt: "2026-10-28" },
+  { path: "/ro/contact-us", lastCrawled: "2026-09-07", changedAt: "2026-10-28" },
+];
 
 export function retiredSitemapXml(): string {
-  const entries = retiredUrls()
-    .map((url) => `<url><loc>${url}</loc><lastmod>${RETIRED_URLS_CHANGED_AT}</lastmod></url>`)
-    .join("\n");
+  const entries = RETIRED_URLS.map(
+    ({ path, changedAt }) => `<url><loc>${SITE_URL}${path}</loc><lastmod>${changedAt}</lastmod></url>`,
+  ).join("\n");
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${entries}\n</urlset>\n`;
 }

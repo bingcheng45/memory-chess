@@ -37,6 +37,8 @@ The full review is at https://claude.ai/artifact/UPqNtC1LBciiv9FMzKNJyq. In shor
 - [ ] **Google's index matches the sitemap.** In Search Console, Pages, the indexed count is within 10% of the sitemap's
       count (81 after PR 191), and no `/xx/learn/` URL is in the indexed list. Then remove `/retired-sitemap.xml` and its
       robots.txt line (PR 190).
+      On 2026-12-25 it was 89 indexed against 88 in the sitemap, with three `/xx/learn/` URLs left. The retired sitemap
+      now lists only those three, `/de/daily` and `/ro/contact-us`.
 - [ ] **Re-enable the AdSense script.** Since 2026-10-18 the `adsbygoogle.js` script is not loaded, because it cost
       221 KB of JavaScript per mobile view and no page has an ad slot. The `google-adsense-account` meta tag and
       `ads.txt` stay, so site verification keeps working. Set `ADSENSE_SCRIPT_ENABLED` to `true` in `src/lib/adsense.ts`,

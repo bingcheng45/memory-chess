@@ -2,49 +2,37 @@
 import sitemap from "@/app/sitemap";
 import robots from "@/app/robots";
 import { GET } from "@/app/retired-sitemap.xml/route";
-import { RETIRED_URLS_CHANGED_AT, retiredUrls } from "@/lib/seo/retiredUrls";
+import { RETIRED_URLS } from "@/lib/seo/retiredUrls";
 import { robotsFor, unprefixedPath } from "@/lib/seo/englishOnly";
 
 describe("retired sitemap", () => {
-  it("lists the translated Learn URLs Google indexed in August, including retired guides", () => {
-    const urls = retiredUrls();
+  it("lists only the old copies Google still has indexed, each dated after its last crawl", async () => {
+    const xml = await GET().text();
 
-    expect(urls).toContain("https://thememorychess.com/de/learn/chess-memory-training");
-    expect(urls).toContain("https://thememorychess.com/ja/learn");
-    expect(urls).toContain("https://thememorychess.com/it/learn/working-memory-exercises-for-chess");
-    expect(urls).toContain("https://thememorychess.com/ru/changelog");
-    expect(urls).toContain("https://thememorychess.com/ru/leaderboard");
+    expect(xml.match(/<url>.*<\/url>/g)).toEqual([
+      "<url><loc>https://thememorychess.com/da/learn/working-memory-exercises-for-chess</loc><lastmod>2026-09-15</lastmod></url>",
+      "<url><loc>https://thememorychess.com/es/learn/how-to-analyze-chess-games-for-beginners</loc><lastmod>2026-09-15</lastmod></url>",
+      "<url><loc>https://thememorychess.com/vi/learn/why-puzzle-rating-doesnt-transfer-to-games</loc><lastmod>2026-09-15</lastmod></url>",
+      "<url><loc>https://thememorychess.com/de/daily</loc><lastmod>2026-10-28</lastmod></url>",
+      "<url><loc>https://thememorychess.com/ro/contact-us</loc><lastmod>2026-10-28</lastmod></url>",
+    ]);
+    for (const { lastCrawled, changedAt } of RETIRED_URLS) expect(changedAt > lastCrawled).toBe(true);
   });
 
-  it("leaves out guides published after Google's last crawl, which it never indexed in translation", () => {
-    expect(retiredUrls()).not.toContain("https://thememorychess.com/de/learn/memory-chess-vs-darksquares");
-  });
+  it("lists no URL the main sitemap offers", async () => {
+    const live = new Set((await sitemap()).map((entry) => new URL(entry.url).pathname));
 
-  it("lists no URL the main sitemap offers, and no English URL", async () => {
-    const live = new Set((await sitemap()).map((entry) => entry.url));
-
-    for (const url of retiredUrls()) {
-      expect(live.has(url)).toBe(false);
-      expect(url).toMatch(/^https:\/\/thememorychess\.com\/[a-z]{2}(-[A-Z]{2})?\//);
-    }
+    for (const { path } of RETIRED_URLS) expect(live.has(path)).toBe(false);
   });
 
   it("lists only URLs that are not indexable in their locale", () => {
-    for (const url of retiredUrls()) {
-      const pathname = new URL(url).pathname;
-      const locale = pathname.split("/")[1];
-      expect(robotsFor(unprefixedPath(pathname), locale)).toMatchObject({ index: false });
+    for (const { path } of RETIRED_URLS) {
+      expect(robotsFor(unprefixedPath(path), path.split("/")[1])).toMatchObject({ index: false });
     }
   });
 
-  it("serves the list as XML dated after Google's last crawl of 29 August", async () => {
-    const response = GET();
-    const xml = await response.text();
-
-    expect(response.headers.get("Content-Type")).toContain("application/xml");
-    expect(xml.match(/<url>/g)).toHaveLength(retiredUrls().length);
-    expect(xml).toContain(`<lastmod>${RETIRED_URLS_CHANGED_AT}</lastmod>`);
-    expect(RETIRED_URLS_CHANGED_AT > "2026-08-29").toBe(true);
+  it("answers as XML", () => {
+    expect(GET().headers.get("Content-Type")).toContain("application/xml");
   });
 
   it("is advertised in robots.txt beside the main sitemap", () => {

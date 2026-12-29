@@ -23,7 +23,7 @@ export default function robots(): MetadataRoute.Robots {
         allow: '/',
       },
     ],
-    // The retired sitemap is temporary: see `retiredUrls`.
+    // The retired sitemap is temporary: see `RETIRED_URLS`.
     sitemap: ['https://thememorychess.com/sitemap.xml', `https://thememorychess.com${RETIRED_SITEMAP_PATH}`],
     host: 'https://thememorychess.com',
   };

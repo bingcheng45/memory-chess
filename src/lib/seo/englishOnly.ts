@@ -32,7 +32,7 @@ function isUnder(path: string, route: string): boolean {
  * The articles and the trust pages (/about, /privacy, /terms) are not here.
  * They are translated, so they are in `DEFAULT_LOCALE_INDEXED_ROUTES`.
  */
-export const ENGLISH_ONLY_ROUTES = ["/changelog", "/learn", "/blindfold"] as const;
+export const ENGLISH_ONLY_ROUTES = ["/changelog", "/learn", "/blindfold", "/chess-memory-trainer"] as const;
 
 /** English-only pages under a translated route. Their parent page links them, so the footer does not. */
 export const ENGLISH_ONLY_PAGES = [PRACTICE_PATH] as const;

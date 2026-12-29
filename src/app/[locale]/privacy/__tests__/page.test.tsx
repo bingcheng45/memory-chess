@@ -57,6 +57,16 @@ describe("PrivacyPage", () => {
     );
   });
 
+  it("says what the blindfold page publishes and what it leaves out, and links it", async () => {
+    render(await PrivacyPage(IN_ENGLISH));
+
+    const link = screen.getByRole("link", { name: '"How much harder is a blindfold round?"' });
+    expect(link).toHaveAttribute("href", "/data/how-much-harder-is-blindfold");
+    expect(link.parentElement).toHaveTextContent(
+      'On the "How much harder is a blindfold round?" page we publish average scores for normal and blindfold rounds by number of pieces, and how many players who tried both scored higher, lower or the same, taken from PostHog. They are averages and counts only, with no names, visitor IDs or positions. We leave out an average based on fewer than 30 rounds or 5 players.',
+    );
+  });
+
   it("says the start, finish and score events tell a blindfold round apart", async () => {
     render(await PrivacyPage(IN_ENGLISH));
 

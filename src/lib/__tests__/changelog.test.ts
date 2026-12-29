@@ -8,6 +8,9 @@ import {
   isChangelogAnnouncementActive,
 } from "@/lib/changelog";
 import { ARTICLE_SLUGS } from "@/lib/articles";
+import { BLINDFOLD_PIECE_PATH } from "@/lib/data/blindfoldPiecePath";
+import { PRACTICE_PATH } from "@/lib/data/practicePath";
+import { RECALL_PATH } from "@/lib/data/recall";
 import { parseResult } from "@/lib/share/shareCode";
 
 const KNOWN_ROUTES = [
@@ -23,7 +26,9 @@ const KNOWN_ROUTES = [
   "/settings",
   "/daily",
   "/dashboard",
-  "/data",
+  RECALL_PATH,
+  PRACTICE_PATH,
+  BLINDFOLD_PIECE_PATH,
 ];
 
 describe("changelog data", () => {

@@ -1,6 +1,6 @@
 {
-  "sourceHash": "e502cdead6fda72481f5feb7b67cf13c7179b1cd2692e25568f560475ec5e9ee",
-  "approvedHash": "8939953f9a993d56dca30ecfe7b47a7810c4ff1d1b4c7790456d369749c37ba5",
+  "sourceHash": "ebd9c305233b7c2e6d65b4f92b215c5e9b9eb7bee70c2cf6d4ccece9e1a8a899",
+  "approvedHash": "84a73158b1a5f381c8b43692a415284b29c5f13ad1c6edf59acc9d446ca3636c",
   "sameAsEnglish": [],
   "text": {
     "meta": {
@@ -154,6 +154,9 @@
           },
           {
             "p": "Op de pagina <practice>“Does practice help at Memory Chess?”</practice> publiceren we gemiddelde scores naar de volgorde van de rondes van een bezoeker, afkomstig uit PostHog. Het zijn alleen geaggregeerde cijfers, zonder namen, bezoekers-ID’s of stellingen."
+          },
+          {
+            "p": "Op de pagina <blindfold>“How much harder is a blindfold round?”</blindfold> publiceren we gemiddelde scores van gewone en blinde rondes per aantal stukken, en hoeveel van de spelers die beide probeerden, hoger, lager of gelijk scoorden, afkomstig uit PostHog. Het zijn alleen gemiddelden en aantallen, zonder namen, bezoekers-ID’s of stellingen. Een gemiddelde op basis van minder dan 30 rondes of 5 spelers laten we weg."
           }
         ]
       },

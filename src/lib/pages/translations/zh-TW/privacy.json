@@ -1,6 +1,6 @@
 {
-  "sourceHash": "e502cdead6fda72481f5feb7b67cf13c7179b1cd2692e25568f560475ec5e9ee",
-  "approvedHash": "2f8a7f1f4cdcda0b88c3e87f885c37bf79ce220633b7e687bae2998e9350fb22",
+  "sourceHash": "ebd9c305233b7c2e6d65b4f92b215c5e9b9eb7bee70c2cf6d4ccece9e1a8a899",
+  "approvedHash": "440a0fabc53aff5ba057dc594acd16205d57fc40dcfec7d4e21437002dbdf519",
   "sameAsEnglish": [],
   "text": {
     "meta": {
@@ -154,6 +154,9 @@
           },
           {
             "p": "我們在<practice>「Does practice help at Memory Chess?」</practice>頁面上公布來自 PostHog 的平均得分，依訪客所玩回合的先後順序分組。這些只是彙總資料，不包含姓名、訪客 ID 或局面。"
+          },
+          {
+            "p": "我們在<blindfold>「How much harder is a blindfold round?」</blindfold>頁面上公布一般回合與盲棋回合的平均得分，依棋子數分組，並公布在兩種回合都玩過的玩家中，盲棋回合得分高於、低於或等於其本人一般回合得分的人數。資料均來自 PostHog。這些只是平均值和計數，不包含姓名、訪客 ID 或局面。根據少於 30 個回合或 5 名玩家算出的平均值不予列出。"
           }
         ]
       },

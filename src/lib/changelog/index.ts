@@ -45,6 +45,50 @@ export interface ChangelogTable {
 
 export const CHANGELOG_ENTRIES: readonly ChangelogEntry[] = [
   {
+    version: "2.2.0",
+    publishedAt: "2027-01-01T08:30:00.000+08:00",
+    title: "Blindfold rounds, put to the test",
+    summary:
+      "In a blindfold round, you read where the pieces are in chess notation instead of seeing the board. Now you can find out how much harder that is, then try an easy one yourself.",
+    groups: [
+      {
+        title: "Learn from real rounds",
+        changes: [
+          {
+            segments: [
+              "See ",
+              { text: "how much harder a blindfold round is", href: "/data/how-much-harder-is-blindfold" },
+              ". With 2 pieces, scores are almost level with a normal round. The gap then grows to 7 points with 3 pieces, 16 with 4 and 24 with 6.",
+            ],
+          },
+          "On the same page, Bing Cheng, who makes Memory Chess, shares why blindfold rounds exist. When you are ready, the button near the end starts an easy one, with 3 pieces and 30 seconds.",
+          {
+            segments: [
+              "Find out ",
+              { text: "whether practice helps", href: "/data/does-practice-help" },
+              ". Of 41 players who finished at least ten rounds on the default setting, 29 scored better in their second five than in their first five. It is a small group, so take it as a hint, not a promise.",
+            ],
+          },
+          {
+            segments: [
+              "Compare your score with other players on ",
+              { text: "the data page", href: "/data" },
+              ", by number of pieces and study time. It now covers 37 combinations, up from 11.",
+            ],
+          },
+        ],
+      },
+      {
+        title: "Around the site",
+        changes: [
+          "The board responds a little faster to your taps on phones, mostly on Android.",
+          "Enjoy a cleaner leaderboard. Crude names are now blocked in more languages.",
+          "Guides and articles are now in English only. You can still play the game itself in 24 languages.",
+        ],
+      },
+    ],
+  },
+  {
     version: "2.1.0",
     publishedAt: "2026-12-20T23:00:00.000+08:00",
     title: "Dark mode, and easier play on touch screens",

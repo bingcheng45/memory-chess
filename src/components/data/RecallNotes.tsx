@@ -2,10 +2,13 @@ import { Link } from "@/i18n/navigation";
 import { LabReadingSection } from "@/components/lab-paper/LabReadingPage";
 import EnglishOnlyLink from "@/components/ui/EnglishOnlyLink";
 import { articlePath } from "@/lib/articles/paths";
+import { BLINDFOLD_PIECE_COPY, MODE_ROWS } from "@/lib/data/blindfoldPiece";
+import { BLINDFOLD_PIECE_PATH } from "@/lib/data/blindfoldPiecePath";
 import { FIRST_ROUNDS, PRACTICE_COPY } from "@/lib/data/practice";
 import { PRACTICE_PATH } from "@/lib/data/practicePath";
 import { DEFAULT_ROUND_PIECES, DEFAULT_ROUND_SECONDS, RECALL_CSV_PAGE, RECALL_README_PAGE, findCell, type RecallDataset } from "@/lib/data/recall";
 
+const [, , FOUR_PIECES] = MODE_ROWS;
 const englishNumber = new Intl.NumberFormat("en");
 const englishTenth = new Intl.NumberFormat("en", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 const englishDate = new Intl.DateTimeFormat("en", { dateStyle: "long", timeZone: "UTC" });
@@ -22,9 +25,13 @@ export function RecallNotes({ data }: { readonly data: RecallDataset }) {
       <LabReadingSection title="A closer look" id="closer-look">
         <p>
           <EnglishOnlyLink href={PRACTICE_PATH}>{(suffix) => `${PRACTICE_COPY.title}${suffix}`}</EnglishOnlyLink> First rounds
-          average {FIRST_ROUNDS[0].accuracy}%. From the sixth round on, the average is {FIRST_ROUNDS[2].accuracy}%. Those figures come from
-          PostHog, a second analytics tool, not from the table above.
+          average {FIRST_ROUNDS[0].accuracy}%. From the sixth round on, the average is {FIRST_ROUNDS[2].accuracy}%.
         </p>
+        <p>
+          <EnglishOnlyLink href={BLINDFOLD_PIECE_PATH}>{(suffix) => `${BLINDFOLD_PIECE_COPY.title}${suffix}`}</EnglishOnlyLink> With 4 pieces and
+          10 seconds, players average {FOUR_PIECES.board.accuracy}% when they see the board and {FOUR_PIECES.blindfold.accuracy}% blindfold.
+        </p>
+        <p>Both use figures from PostHog, a second analytics tool, not from the table above.</p>
       </LabReadingSection>
       <LabReadingSection title="Method" id="method">
         <p>

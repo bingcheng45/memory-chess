@@ -1,6 +1,6 @@
 {
-  "sourceHash": "e502cdead6fda72481f5feb7b67cf13c7179b1cd2692e25568f560475ec5e9ee",
-  "approvedHash": "3cfd10a0d38503015caa45346b4f188476ef1fb2d4673c536b40a05c5145aca4",
+  "sourceHash": "ebd9c305233b7c2e6d65b4f92b215c5e9b9eb7bee70c2cf6d4ccece9e1a8a899",
+  "approvedHash": "e5a28bdca0f830d2be8d309705961f2d0c589194ab2a08acac3c76e64d5f0613",
   "sameAsEnglish": [],
   "text": {
     "meta": {
@@ -154,6 +154,9 @@
           },
           {
             "p": "저희는 <practice>“Does practice help at Memory Chess?”</practice> 페이지에 PostHog에서 가져온 평균 점수를 방문자가 플레이한 라운드 순서별로 게시합니다. 이는 집계된 수치일 뿐이며 이름, 방문자 ID, 국면은 포함되지 않습니다."
+          },
+          {
+            "p": "저희는 <blindfold>“How much harder is a blindfold round?”</blindfold> 페이지에 일반 라운드와 블라인드 라운드의 평균 점수를 기물 수별로 게시하고, 둘 다 해 본 플레이어 중 자신의 일반 라운드 점수와 비교해 블라인드 라운드 점수가 더 높았던 사람, 더 낮았던 사람, 같았던 사람의 수도 게시합니다. 자료는 PostHog에서 가져옵니다. 이는 평균과 집계 수치일 뿐이며 이름, 방문자 ID, 국면은 포함되지 않습니다. 30라운드 미만 또는 플레이어 5명 미만을 바탕으로 한 평균은 제외합니다."
           }
         ]
       },

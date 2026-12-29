@@ -1,4 +1,5 @@
-import { RECALL_DATA } from "@/lib/data/recall";
+import { PRACTICE_PATH } from "@/lib/data/practicePath";
+import { RECALL_DATA, RECALL_PATH } from "@/lib/data/recall";
 import sitemap from "@/app/sitemap";
 import { ARTICLES, ARTICLES_LAST_UPDATED } from "@/lib/articles";
 import { CHANGELOG_ENTRIES } from "@/lib/changelog";
@@ -73,7 +74,9 @@ describe("sitemap", () => {
     // A stated date has to be moved by hand, so this catches the one that was
     // forgotten. Sitemap dates name a day, so days are compared, not moments.
     // /data is dated by the last day its figures cover, which the entry that
-    // launched it follows by design.
+    // launched it follows by design. The practice piece keeps the day it was
+    // published, because the entry that announced it a week later changed nothing on it.
+    const datedByThemselves: readonly string[] = [RECALL_PATH, PRACTICE_PATH];
     const dayOf = (date: string | Date) => new Date(date).toISOString().slice(0, 10);
     const listedDay = new Map((await sitemap()).map((entry) => [entry.url, dayOf(entry.lastModified ?? "")]));
     const stale = CHANGELOG_ENTRIES.flatMap((entry) =>
@@ -81,7 +84,7 @@ describe("sitemap", () => {
         .flatMap((group) => group.changes ?? [])
         .flatMap((change) => (typeof change === "string" ? [] : change.segments))
         .flatMap((segment) => {
-          if (typeof segment === "string" || segment.href === "/data") return [];
+          if (typeof segment === "string" || datedByThemselves.includes(segment.href)) return [];
           const listed = listedDay.get(`https://thememorychess.com${segment.href}`);
           const changed = dayOf(entry.publishedAt);
           return listed && listed < changed ? [`${segment.href} is dated ${listed}, but ${entry.version} changed it on ${changed}`] : [];

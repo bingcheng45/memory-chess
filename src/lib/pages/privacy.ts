@@ -153,6 +153,9 @@ const privacy: PageText = {
         {
           p: 'On the <practice>"Does practice help at Memory Chess?"</practice> page we publish average scores by the order of a visitor\'s rounds, taken from PostHog. They are totals only, with no names, visitor IDs or positions.',
         },
+        {
+          p: 'On the <blindfold>"How much harder is a blindfold round?"</blindfold> page we publish average scores for normal and blindfold rounds by number of pieces, and how many players who tried both scored higher, lower or the same, taken from PostHog. They are averages and counts only, with no names, visitor IDs or positions. We leave out an average based on fewer than 30 rounds or 5 players.',
+        },
       ],
     },
     retention: {

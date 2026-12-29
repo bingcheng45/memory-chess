@@ -1,6 +1,6 @@
 {
-  "sourceHash": "e502cdead6fda72481f5feb7b67cf13c7179b1cd2692e25568f560475ec5e9ee",
-  "approvedHash": "7215f3eca955bd941cf888a6fd191cc5a6b1f0391f494e89799ad12e48cca5cf",
+  "sourceHash": "ebd9c305233b7c2e6d65b4f92b215c5e9b9eb7bee70c2cf6d4ccece9e1a8a899",
+  "approvedHash": "2670ce5c463e8e6479c89b5038b551b974a2ec0266a6381e6c52a018c9b096d2",
   "sameAsEnglish": [],
   "text": {
     "meta": {
@@ -154,6 +154,9 @@
           },
           {
             "p": "当サイトは、<practice>「Does practice help at Memory Chess?」</practice>のページで、PostHog から得た平均スコアを、訪問者がプレイしたラウンドの順番ごとに公開しています。これらは集計した数値だけで、名前、訪問者 ID、局面は含まれません。"
+          },
+          {
+            "p": "当サイトは、<blindfold>「How much harder is a blindfold round?」</blindfold>のページで、通常のラウンドと目隠しラウンドの平均スコアを駒数ごとに公開し、両方を試したプレイヤーのうち、目隠しラウンドのスコアが自分の通常のラウンドのスコアと比べて高かった人、低かった人、同じだった人の数も公開しています。データは PostHog から得ています。これらは平均と件数だけで、名前、訪問者 ID、局面は含まれません。30未満のラウンド、または5人未満のプレイヤーに基づく平均は除外します。"
           }
         ]
       },

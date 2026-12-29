@@ -1,6 +1,6 @@
 {
-  "sourceHash": "e502cdead6fda72481f5feb7b67cf13c7179b1cd2692e25568f560475ec5e9ee",
-  "approvedHash": "43cb06343e36d2c7bbf03b0e36b9da7467e84d4620508eda8af61ac9fe5b1e8d",
+  "sourceHash": "ebd9c305233b7c2e6d65b4f92b215c5e9b9eb7bee70c2cf6d4ccece9e1a8a899",
+  "approvedHash": "3250b865fc8cbfe26dc25a94eea2fb39f4471479c486bad30ec6d5f23b1ae60d",
   "sameAsEnglish": [],
   "text": {
     "meta": {
@@ -154,6 +154,9 @@
           },
           {
             "p": "A <practice>„Does practice help at Memory Chess?”</practice> oldalon átlagos pontszámokat teszünk közzé a látogató köreinek sorrendje szerint, a PostHog adatai alapján. Ezek kizárólag összesített adatok, nevek, látogatóazonosítók és állások nélkül."
+          },
+          {
+            "p": "A <blindfold>„How much harder is a blindfold round?”</blindfold> oldalon a normál körök és a vakkörök átlagos pontszámait tesszük közzé a bábuk száma szerint, valamint azt, hogy a mindkettőt kipróbáló játékosok közül hányan értek el magasabb, alacsonyabb vagy ugyanolyan pontszámot, a PostHog adatai alapján. Ezek kizárólag átlagok és összesített számok, nevek, látogatóazonosítók és állások nélkül. A 30-nál kevesebb körön vagy 5-nél kevesebb játékoson alapuló átlagot kihagyjuk."
           }
         ]
       },

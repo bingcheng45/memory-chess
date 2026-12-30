@@ -1,6 +1,6 @@
 {
-  "sourceHash": "8987fa0d56f0a0c9139a0bd595c502ebc2802c060971836cc46d6bc82f39f818",
-  "approvedHash": "6b132c25eb01fc6a9b1bb569a661a186bf626fcd2572c9dd7ca4131a126c407c",
+  "sourceHash": "b2596f2bf26ae49808287fcdcc5ff0ab830809ecb5b4ebc91456cb5727bd2fe5",
+  "approvedHash": "c02a9198650645a676fef95ce4d55dfd881b306d6ea524bcf2dcb62b9015688d",
   "sameAsEnglish": [],
   "text": {
     "meta": {
@@ -17,7 +17,7 @@
         "title": "運営者について",
         "blocks": [
           {
-            "p": "私は Bing Cheng という個人開発者です。Memory Chess は私一人で運営しており、コードとサイトの文章には AI の支援を使っています。背後にチームや会社はありません。<tont>Tont</tont> も開発しており、このサイトの最新情報は <x>@TheMemoryChess</x> で発信しています。"
+            "p": "私は Bing Cheng という個人開発者です。Memory Chess は私一人で運営しており、コードとサイトの文章には AI の支援を使っています。背後にチームや会社はありません。<tont>Tont</tont> と <xenon>Xenon</xenon> も開発しており、このサイトの最新情報は <x>@TheMemoryChess</x> で発信しています。"
           },
           {
             "p": "一人ですべてを運営しているので、サイトはあえて小さく保っています。ゲームが一つ、トレーニング用のガイド、ランキング、そして実際にリリースした内容を記録する更新履歴です。"

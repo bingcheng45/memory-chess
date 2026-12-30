@@ -1,6 +1,6 @@
 {
-  "sourceHash": "8987fa0d56f0a0c9139a0bd595c502ebc2802c060971836cc46d6bc82f39f818",
-  "approvedHash": "f25d39afbb1773a2f381c2044cc1c59001762a9b077770e6e85264ad7beea8ba",
+  "sourceHash": "b2596f2bf26ae49808287fcdcc5ff0ab830809ecb5b4ebc91456cb5727bd2fe5",
+  "approvedHash": "e046b3288cf00d81945666fab4b7ad6352e00fc8dba739a39b907d2ba4ddafb3",
   "sameAsEnglish": [],
   "text": {
     "meta": {
@@ -17,7 +17,7 @@
         "title": "Wie deze site beheert",
         "blocks": [
           {
-            "p": "Ik ben Bing Cheng, een zelfstandige ontwikkelaar. Ik beheer Memory Chess in mijn eentje, met hulp van AI voor de code en de teksten van de site. Er zit geen team en geen bedrijf achter. Ik maak ook <tont>Tont</tont>, en updates over deze site plaats ik op <x>@TheMemoryChess</x>."
+            "p": "Ik ben Bing Cheng, een zelfstandige ontwikkelaar. Ik beheer Memory Chess in mijn eentje, met hulp van AI voor de code en de teksten van de site. Er zit geen team en geen bedrijf achter. Ik maak ook <tont>Tont</tont> en <xenon>Xenon</xenon>, en updates over deze site plaats ik op <x>@TheMemoryChess</x>."
           },
           {
             "p": "Omdat één persoon alles doet, blijft de site met opzet klein. Eén spel, een reeks trainingsgidsen, een ranglijst en een wijzigingslogboek dat bijhoudt wat er echt is uitgebracht."

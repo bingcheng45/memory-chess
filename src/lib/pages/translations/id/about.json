@@ -1,6 +1,6 @@
 {
-  "sourceHash": "8987fa0d56f0a0c9139a0bd595c502ebc2802c060971836cc46d6bc82f39f818",
-  "approvedHash": "b021ffc94d2fa6dd484d0ccfe8b503c97ca062a1098feed7f7d1a2417746c56f",
+  "sourceHash": "b2596f2bf26ae49808287fcdcc5ff0ab830809ecb5b4ebc91456cb5727bd2fe5",
+  "approvedHash": "0b242bb491a515bea56a17f911009c04328b9b47ec4a79ceaf8633fe0312100f",
   "sameAsEnglish": [],
   "text": {
     "meta": {
@@ -17,7 +17,7 @@
         "title": "Siapa yang menjalankan situs ini",
         "blocks": [
           {
-            "p": "Saya Bing Cheng, seorang pengembang tunggal. Saya menjalankan Memory Chess sendiri, dengan bantuan AI untuk kode dan teks situs. Tidak ada tim maupun perusahaan di baliknya. Saya juga membangun <tont>Tont</tont>, dan saya membagikan kabar terbaru tentang situs ini di <x>@TheMemoryChess</x>."
+            "p": "Saya Bing Cheng, seorang pengembang tunggal. Saya menjalankan Memory Chess sendiri, dengan bantuan AI untuk kode dan teks situs. Tidak ada tim maupun perusahaan di baliknya. Saya juga membangun <tont>Tont</tont> dan <xenon>Xenon</xenon>, dan saya membagikan kabar terbaru tentang situs ini di <x>@TheMemoryChess</x>."
           },
           {
             "p": "Karena semuanya dijalankan oleh satu orang, situs ini sengaja dibuat kecil. Satu permainan, sekumpulan panduan latihan, satu papan peringkat, dan catatan perubahan (halaman Yang Baru) yang merekam apa yang benar-benar dirilis."

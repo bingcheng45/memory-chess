@@ -1,6 +1,6 @@
 {
-  "sourceHash": "8987fa0d56f0a0c9139a0bd595c502ebc2802c060971836cc46d6bc82f39f818",
-  "approvedHash": "3daf3fdcdd1eafa63be6bfdddf0f437f9f5a4fc9110b4c6ae97e16e3a517290e",
+  "sourceHash": "b2596f2bf26ae49808287fcdcc5ff0ab830809ecb5b4ebc91456cb5727bd2fe5",
+  "approvedHash": "05132bd3b7be104d0edd85a1a45a3b8ff7f883598c4f909b69c6d5ff176c8fab",
   "sameAsEnglish": [],
   "text": {
     "meta": {
@@ -17,7 +17,7 @@
         "title": "Kto prowadzi tę stronę",
         "blocks": [
           {
-            "p": "Nazywam się Bing Cheng i samodzielnie tworzę oprogramowanie. Prowadzę Memory Chess na własną rękę, a przy kodzie i tekstach na stronie pomaga mi AI. Nie stoi za tym żaden zespół ani żadna firma. Tworzę też <tont>Tont</tont>, a informacje o tej stronie publikuję na <x>@TheMemoryChess</x>."
+            "p": "Nazywam się Bing Cheng i samodzielnie tworzę oprogramowanie. Prowadzę Memory Chess na własną rękę, a przy kodzie i tekstach na stronie pomaga mi AI. Nie stoi za tym żaden zespół ani żadna firma. Tworzę też <tont>Tont</tont> i <xenon>Xenon</xenon>, a informacje o tej stronie publikuję na <x>@TheMemoryChess</x>."
           },
           {
             "p": "Ponieważ wszystko prowadzi jedna osoba, strona jest celowo niewielka. Jedna gra, zestaw poradników treningowych, ranking i dziennik zmian, który zapisuje, co naprawdę zostało wydane."

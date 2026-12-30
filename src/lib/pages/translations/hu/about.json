@@ -1,6 +1,6 @@
 {
-  "sourceHash": "8987fa0d56f0a0c9139a0bd595c502ebc2802c060971836cc46d6bc82f39f818",
-  "approvedHash": "e783a2c5813e28162501af0f01063303a01ab28d60d67cbf20355bda4303c1c9",
+  "sourceHash": "b2596f2bf26ae49808287fcdcc5ff0ab830809ecb5b4ebc91456cb5727bd2fe5",
+  "approvedHash": "d5363d62d797beb23aee2f56d7402aef0c8526e1e6b10fa9088eb7de0b893dba",
   "sameAsEnglish": [],
   "text": {
     "meta": {
@@ -17,7 +17,7 @@
         "title": "Ki üzemelteti ezt az oldalt",
         "blocks": [
           {
-            "p": "Bing Cheng vagyok, egyedül dolgozó fejlesztő. A Memory Chess-t egyedül üzemeltetem, a kódhoz és az oldal szövegeihez AI segítségét veszem igénybe. Nincs mögötte se csapat, se cég. Emellett a <tont>Tont</tont> is az én munkám, az oldallal kapcsolatos újdonságokat pedig a <x>@TheMemoryChess</x> fiókon teszem közzé."
+            "p": "Bing Cheng vagyok, egyedül dolgozó fejlesztő. A Memory Chess-t egyedül üzemeltetem, a kódhoz és az oldal szövegeihez AI segítségét veszem igénybe. Nincs mögötte se csapat, se cég. Emellett a <tont>Tont</tont> és a <xenon>Xenon</xenon> is az én munkám, az oldallal kapcsolatos újdonságokat pedig a <x>@TheMemoryChess</x> fiókon teszem közzé."
           },
           {
             "p": "Mivel az egészet egyetlen ember viszi, az oldal szándékosan kicsi marad. Egy játék, egy sor edzési útmutató, egy ranglista és egy változásnapló, amely azt rögzíti, ami ténylegesen megjelent."

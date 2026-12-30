@@ -31,6 +31,8 @@ export const PAGES: Readonly<Record<PageName, PageSpec>> = {
     english: about,
     links: {
       tont: "https://tont.app",
+      // The tag lets Xenon count the visits that come from here.
+      xenon: "https://xenonhl.com/?s=memorychess",
       x: "https://x.com/TheMemoryChess",
       game: "/game",
       learn: "/learn",

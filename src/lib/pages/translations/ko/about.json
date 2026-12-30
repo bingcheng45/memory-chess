@@ -1,6 +1,6 @@
 {
-  "sourceHash": "8987fa0d56f0a0c9139a0bd595c502ebc2802c060971836cc46d6bc82f39f818",
-  "approvedHash": "a343c88e837c70745f188ca697a8c54a92357537b0e3932f2f8efabade3fe22d",
+  "sourceHash": "b2596f2bf26ae49808287fcdcc5ff0ab830809ecb5b4ebc91456cb5727bd2fe5",
+  "approvedHash": "45156445c5ec344124ee8ed893d1f64ce5f0d9ed36af4307fe784fad89c886b3",
   "sameAsEnglish": [],
   "text": {
     "meta": {
@@ -17,7 +17,7 @@
         "title": "이 사이트를 운영하는 사람",
         "blocks": [
           {
-            "p": "저는 1인 개발자 Bing Cheng입니다. Memory Chess는 제가 혼자 운영하며, 코드와 사이트 문구에는 AI의 도움을 받습니다. 뒤에 팀이나 회사는 없습니다. 저는 <tont>Tont</tont>도 만들고 있으며, 이 사이트의 소식은 <x>@TheMemoryChess</x>에 올립니다."
+            "p": "저는 1인 개발자 Bing Cheng입니다. Memory Chess는 제가 혼자 운영하며, 코드와 사이트 문구에는 AI의 도움을 받습니다. 뒤에 팀이나 회사는 없습니다. 저는 <tont>Tont</tont>와 <xenon>Xenon</xenon>도 만들고 있으며, 이 사이트의 소식은 <x>@TheMemoryChess</x>에 올립니다."
           },
           {
             "p": "한 사람이 모든 것을 운영하기 때문에 사이트는 일부러 작게 유지합니다. 게임 하나, 훈련 가이드 모음, 리더보드, 그리고 실제로 출시한 내용을 기록하는 업데이트 소식이 전부입니다."

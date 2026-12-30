@@ -1,6 +1,6 @@
 {
-  "sourceHash": "8987fa0d56f0a0c9139a0bd595c502ebc2802c060971836cc46d6bc82f39f818",
-  "approvedHash": "26b5b08bdfb11f6f09c1f83d7e44fb395e7159334c15386b22edaa53444b129b",
+  "sourceHash": "b2596f2bf26ae49808287fcdcc5ff0ab830809ecb5b4ebc91456cb5727bd2fe5",
+  "approvedHash": "d40b8d5a41b3e1d361ee81b3a3e9bacf850e76a167ebf226ffd7e19f4b10b7b0",
   "sameAsEnglish": [],
   "text": {
     "meta": {
@@ -17,7 +17,7 @@
         "title": "Kdo tento web provozuje",
         "blocks": [
           {
-            "p": "Jsem Bing Cheng a vyvíjím web na vlastní pěst. Memory Chess provozuji samostatně a s kódem a texty na webu mi pomáhá AI. Nestojí za tím žádný tým ani žádná firma. Vyvíjím také <tont>Tont</tont> a novinky o tomto webu zveřejňuji na <x>@TheMemoryChess</x>."
+            "p": "Jsem Bing Cheng a vyvíjím web na vlastní pěst. Memory Chess provozuji samostatně a s kódem a texty na webu mi pomáhá AI. Nestojí za tím žádný tým ani žádná firma. Vyvíjím také <tont>Tont</tont> a <xenon>Xenon</xenon>. Novinky o tomto webu zveřejňuji na <x>@TheMemoryChess</x>."
           },
           {
             "p": "Protože všechno obstarává jeden člověk, je web záměrně malý. Jedna hra, sada tréninkových návodů, žebříček a seznam změn, který zaznamenává, co skutečně vyšlo."

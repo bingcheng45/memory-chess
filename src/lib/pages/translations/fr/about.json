@@ -1,6 +1,6 @@
 {
-  "sourceHash": "8987fa0d56f0a0c9139a0bd595c502ebc2802c060971836cc46d6bc82f39f818",
-  "approvedHash": "312f7b11c6cf79e632d243c9ecdd60640b66e6792f01bae49d618fe2c74c065d",
+  "sourceHash": "b2596f2bf26ae49808287fcdcc5ff0ab830809ecb5b4ebc91456cb5727bd2fe5",
+  "approvedHash": "817484b0923cdc01c596d0f5681c9dc3991c323987c606668b009eb2fe81ee82",
   "sameAsEnglish": [],
   "text": {
     "meta": {
@@ -17,7 +17,7 @@
         "title": "Qui gère ce site",
         "blocks": [
           {
-            "p": "Je suis Bing Cheng, développeur en solo. Je gère Memory Chess seul, avec l’aide de l’IA pour le code et les textes du site. Il n’y a ni équipe ni entreprise derrière. Je développe aussi <tont>Tont</tont>, et je publie des nouvelles de ce site sur <x>@TheMemoryChess</x>."
+            "p": "Je suis Bing Cheng, développeur en solo. Je gère Memory Chess seul, avec l’aide de l’IA pour le code et les textes du site. Il n’y a ni équipe ni entreprise derrière. Je développe aussi <tont>Tont</tont> et <xenon>Xenon</xenon>, et je publie des nouvelles de ce site sur <x>@TheMemoryChess</x>."
           },
           {
             "p": "Comme une seule personne s’occupe de tout, le site reste volontairement modeste. Un jeu, une série de guides d’entraînement, un classement et un journal des nouveautés qui consigne ce qui a réellement été publié."

@@ -1,6 +1,6 @@
 {
-  "sourceHash": "8987fa0d56f0a0c9139a0bd595c502ebc2802c060971836cc46d6bc82f39f818",
-  "approvedHash": "c8f86bd2c5f7457450117626c800f4b08cebd8f372f1b09424433b78d9c5847b",
+  "sourceHash": "b2596f2bf26ae49808287fcdcc5ff0ab830809ecb5b4ebc91456cb5727bd2fe5",
+  "approvedHash": "08ec273556c9b59d685c77af9112d307243d1732c6ba7bda499cdb8aaaad05fe",
   "sameAsEnglish": [],
   "text": {
     "meta": {
@@ -17,7 +17,7 @@
         "title": "Kuka sivustoa ylläpitää",
         "blocks": [
           {
-            "p": "Olen Bing Cheng, itsenäinen kehittäjä. Ylläpidän Memory Chessiä yksin, ja koodissa ja sivuston teksteissä minulla on apuna tekoäly. Taustalla ei ole tiimiä eikä yritystä. Teen myös <tont>Tontia</tont>, ja julkaisen tätä sivustoa koskevia päivityksiä tilillä <x>@TheMemoryChess</x>."
+            "p": "Olen Bing Cheng, itsenäinen kehittäjä. Ylläpidän Memory Chessiä yksin, ja koodissa ja sivuston teksteissä minulla on apuna tekoäly. Taustalla ei ole tiimiä eikä yritystä. Teen myös <tont>Tontia</tont> ja <xenon>Xenonia</xenon>, ja julkaisen tätä sivustoa koskevia päivityksiä tilillä <x>@TheMemoryChess</x>."
           },
           {
             "p": "Koska yksi ihminen hoitaa kaiken, sivusto pidetään tarkoituksella pienenä. Yksi peli, joukko harjoitusoppaita, tulostaulukko ja muutosloki, joka kertoo, mitä oikeasti julkaistiin."

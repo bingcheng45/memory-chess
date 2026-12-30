@@ -1,6 +1,6 @@
 {
-  "sourceHash": "8987fa0d56f0a0c9139a0bd595c502ebc2802c060971836cc46d6bc82f39f818",
-  "approvedHash": "085d27af481b6f8ce273e2c0702479b6c56f5c9f65eb643a44ea25b8d7a22295",
+  "sourceHash": "b2596f2bf26ae49808287fcdcc5ff0ab830809ecb5b4ebc91456cb5727bd2fe5",
+  "approvedHash": "aeaa6e1f8c81040a9453505a0ca584bea81acf5eb12e774759aaad771ee33ea1",
   "sameAsEnglish": [],
   "text": {
     "meta": {
@@ -17,7 +17,7 @@
         "title": "Wer diese Website betreibt",
         "blocks": [
           {
-            "p": "Ich bin Bing Cheng, ein Einzelentwickler. Ich betreibe Memory Chess allein, mit KI-Unterstützung für den Code und die Texte der Website. Es gibt kein Team und keine Firma dahinter. Ich entwickle auch <tont>Tont</tont>, und Neuigkeiten zu dieser Website poste ich unter <x>@TheMemoryChess</x>."
+            "p": "Ich bin Bing Cheng, ein Einzelentwickler. Ich betreibe Memory Chess allein, mit KI-Unterstützung für den Code und die Texte der Website. Es gibt kein Team und keine Firma dahinter. Ich entwickle auch <tont>Tont</tont> und <xenon>Xenon</xenon>, und Neuigkeiten zu dieser Website poste ich unter <x>@TheMemoryChess</x>."
           },
           {
             "p": "Weil eine Person alles betreibt, bleibt die Website absichtlich klein. Ein Spiel, eine Reihe von Trainings-Guides, eine Bestenliste und ein Änderungsprotokoll, das festhält, was tatsächlich veröffentlicht wurde."

@@ -16,7 +16,7 @@ const about: PageText = {
       title: "Who runs this site",
       blocks: [
         {
-          p: "I am Bing Cheng, a solo developer. I run Memory Chess on my own, with AI assistance for the code and the site copy. There is no team and no company behind it. I also build <tont>Tont</tont>, and I post updates about this site at <x>@TheMemoryChess</x>.",
+          p: "I am Bing Cheng, a solo developer. I run Memory Chess on my own, with AI assistance for the code and the site copy. There is no team and no company behind it. I also build <tont>Tont</tont> and <xenon>Xenon</xenon>, and I post updates about this site at <x>@TheMemoryChess</x>.",
         },
         {
           p: "Because one person runs all of it, the site stays small on purpose. One game, a set of training guides, a leaderboard, and a changelog that records what actually shipped.",

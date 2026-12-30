@@ -8,8 +8,6 @@ import terms from "./terms";
 import type { PageText } from "./schema";
 import type { PageName } from "./translatedLocales";
 
-export const XENON_URL = "https://xenonhl.com";
-
 export const CONTACT_EMAIL = "bingcheng45@gmail.com";
 
 /** What a trust page's text cannot carry: where each rich tag links, the values it prints, and how it is laid out. */
@@ -33,7 +31,8 @@ export const PAGES: Readonly<Record<PageName, PageSpec>> = {
     english: about,
     links: {
       tont: "https://tont.app",
-      xenon: XENON_URL,
+      // The tag lets Xenon count the visits that come from here.
+      xenon: "https://xenonhl.com/?s=memorychess",
       x: "https://x.com/TheMemoryChess",
       game: "/game",
       learn: "/learn",

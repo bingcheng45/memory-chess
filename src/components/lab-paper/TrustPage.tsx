@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import { Link } from "@/i18n/navigation";
 import { DEFAULT_LOCALE, type Locale } from "@/i18n/routing";
 import type { LoadedPage } from "@/lib/pages/load";
-import { PAGES } from "@/lib/pages/registry";
+import { PAGES, XENON_URL } from "@/lib/pages/registry";
 import type { Block, ReadingChrome } from "@/lib/pages/schema";
 import { LEGAL_PAGE_NAMES, type PageName } from "@/lib/pages/translatedLocales";
 import { englishOnlyLinkSuffix, isServedAtBareEnglishUrl } from "@/lib/seo/englishOnly";
@@ -19,8 +19,9 @@ interface TextLinkProps {
 // A page of the site this locale does not serve is linked at its bare English URL and says so, as SiteLink does.
 function TextLink({ href, locale, children }: TextLinkProps) {
   if (href.startsWith("https:")) {
+    // Xenon counts its visits by the site they came from, so its link keeps the referrer.
     return (
-      <a href={href} target="_blank" rel="noopener noreferrer">
+      <a href={href} target="_blank" rel={href === XENON_URL ? "noopener" : "noopener noreferrer"}>
         {children}
       </a>
     );

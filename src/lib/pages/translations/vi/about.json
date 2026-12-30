@@ -1,6 +1,6 @@
 {
-  "sourceHash": "8987fa0d56f0a0c9139a0bd595c502ebc2802c060971836cc46d6bc82f39f818",
-  "approvedHash": "4f7f2c5580000c0bff03c5db4c0f1d5480de7e9e596d479e8d9c15fd278bc846",
+  "sourceHash": "b2596f2bf26ae49808287fcdcc5ff0ab830809ecb5b4ebc91456cb5727bd2fe5",
+  "approvedHash": "4d0b3c6e8383b66f888ab3049a59719bbc0773b8f1076c3d1cbe1e19cbe29d24",
   "sameAsEnglish": [],
   "text": {
     "meta": {
@@ -17,7 +17,7 @@
         "title": "Ai vận hành trang web này",
         "blocks": [
           {
-            "p": "Tôi là Bing Cheng, một lập trình viên độc lập làm việc một mình. Tôi tự vận hành Memory Chess, với sự hỗ trợ của AI cho phần mã nguồn và nội dung chữ trên trang. Không có đội ngũ nào và cũng không có công ty nào đứng sau. Tôi cũng làm <tont>Tont</tont>, và tôi đăng thông tin cập nhật về trang này tại <x>@TheMemoryChess</x>."
+            "p": "Tôi là Bing Cheng, một lập trình viên độc lập làm việc một mình. Tôi tự vận hành Memory Chess, với sự hỗ trợ của AI cho phần mã nguồn và nội dung chữ trên trang. Không có đội ngũ nào và cũng không có công ty nào đứng sau. Tôi cũng làm <tont>Tont</tont> và <xenon>Xenon</xenon>, và tôi đăng thông tin cập nhật về trang này tại <x>@TheMemoryChess</x>."
           },
           {
             "p": "Vì chỉ một người vận hành tất cả, trang web được cố ý giữ ở quy mô nhỏ. Một trò chơi, một bộ bài hướng dẫn luyện tập, một bảng xếp hạng, và một nhật ký thay đổi (trang Có gì mới) ghi lại những gì đã thực sự được phát hành."

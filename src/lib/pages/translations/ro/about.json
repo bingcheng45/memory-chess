@@ -1,6 +1,6 @@
 {
-  "sourceHash": "8987fa0d56f0a0c9139a0bd595c502ebc2802c060971836cc46d6bc82f39f818",
-  "approvedHash": "049189e6ee830c834f0663e00c62dda7fb09713d25bc276405e800ee4416d628",
+  "sourceHash": "b2596f2bf26ae49808287fcdcc5ff0ab830809ecb5b4ebc91456cb5727bd2fe5",
+  "approvedHash": "725ae86ee9b55ea1928e3c1196ae8c9ce9f849869163bae6c3407ca4f64ef08c",
   "sameAsEnglish": [],
   "text": {
     "meta": {
@@ -17,7 +17,7 @@
         "title": "Cine administrează acest site",
         "blocks": [
           {
-            "p": "Sunt Bing Cheng și dezvolt software pe cont propriu. Memory Chess îl administrez eu, cu ajutorul AI pentru cod și pentru textele site-ului. Nu există nicio echipă și nicio companie în spatele lui. Construiesc și <tont>Tont</tont> și public noutăți despre acest site la <x>@TheMemoryChess</x>."
+            "p": "Sunt Bing Cheng și dezvolt software pe cont propriu. Memory Chess îl administrez eu, cu ajutorul AI pentru cod și pentru textele site-ului. Nu există nicio echipă și nicio companie în spatele lui. De asemenea, construiesc <tont>Tont</tont> și <xenon>Xenon</xenon>, iar noutățile despre acest site le public la <x>@TheMemoryChess</x>."
           },
           {
             "p": "Pentru că o singură persoană se ocupă de tot, site-ul rămâne mic în mod intenționat. Un joc, o serie de ghiduri de antrenament, un clasament și o pagină de noutăți care consemnează ce a fost lansat cu adevărat."

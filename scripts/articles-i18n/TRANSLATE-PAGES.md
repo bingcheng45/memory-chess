@@ -85,7 +85,7 @@ placeholders:
   `@TheMemoryChess`.
 - Product and company names: Google AdSense, Google Analytics, Google Sheets, My Ad Center, YourAdChoices,
   DoubleClick, DART, Vercel, Vercel Analytics, Vercel Speed Insights, Ahrefs, Ahrefs Analytics, Supabase,
-  Tont, X, Facebook, LinkedIn, Reddit, WhatsApp, Threads, Bluesky, IndexedDB.
+  Tont, Xenon, X, Facebook, LinkedIn, Reddit, WhatsApp, Threads, Bluesky, IndexedDB.
 - The analytics names on the privacy page: event names such as `lab_dashboard_share` and `result_share`,
   method values such as `native`, `copy_image` and `post`, the network values `x`, `facebook` and the
   others, and the path `/share/result/`. They name what the code sends, so a translated one would be false.

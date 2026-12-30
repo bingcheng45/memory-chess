@@ -69,6 +69,8 @@ describe("a trust page served in German", () => {
     expect(screen.getByRole("link", { name: "Learn library (English)" })).toHaveAttribute("href", "/learn");
     expect(screen.getByRole("link", { name: "Learn library (English)" })).not.toHaveAttribute("data-localized");
     expect(screen.getByRole("link", { name: "privacy policy" })).toHaveAttribute("data-localized");
+    expect(screen.getByRole("link", { name: "Xenon" })).toHaveAttribute("href", "https://xenonhl.com");
+    expect(screen.getByRole("link", { name: "Xenon" })).toHaveAttribute("rel", "noopener");
   });
 
   it("is noindex, canonical to itself, and names no language alternates", async () => {

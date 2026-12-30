@@ -1,6 +1,6 @@
 {
-  "sourceHash": "8987fa0d56f0a0c9139a0bd595c502ebc2802c060971836cc46d6bc82f39f818",
-  "approvedHash": "ddfc3b4d699f245aa618aa123f465872f674f92d098c10ddde01cc4935f545e2",
+  "sourceHash": "b2596f2bf26ae49808287fcdcc5ff0ab830809ecb5b4ebc91456cb5727bd2fe5",
+  "approvedHash": "91e77412d57c11ca0f4686badeebb4411876564c5208cd3cfac23597d4a26c30",
   "sameAsEnglish": [],
   "text": {
     "meta": {
@@ -17,7 +17,7 @@
         "title": "誰在經營這個網站",
         "blocks": [
           {
-            "p": "我是 Bing Cheng，一名獨立開發者。Memory Chess 由我一個人經營，程式碼和網站文案藉助了 AI。背後沒有團隊，也沒有公司。我也在做 <tont>Tont</tont>，並在 <x>@TheMemoryChess</x> 發布這個網站的最新消息。"
+            "p": "我是 Bing Cheng，一名獨立開發者。Memory Chess 由我一個人經營，程式碼和網站文案藉助了 AI。背後沒有團隊，也沒有公司。我也在做 <tont>Tont</tont> 和 <xenon>Xenon</xenon>，並在 <x>@TheMemoryChess</x> 發布這個網站的最新消息。"
           },
           {
             "p": "因為所有事情都由一個人負責，網站刻意保持小巧：一個遊戲、一套訓練指南、一個排行榜，以及一份記錄實際上線內容的更新紀錄。"

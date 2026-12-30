@@ -1,6 +1,6 @@
 {
-  "sourceHash": "8987fa0d56f0a0c9139a0bd595c502ebc2802c060971836cc46d6bc82f39f818",
-  "approvedHash": "9b76a17023f9d217f3fc7f76d8fad237c348d70974e43f5ed5372692a22654a7",
+  "sourceHash": "b2596f2bf26ae49808287fcdcc5ff0ab830809ecb5b4ebc91456cb5727bd2fe5",
+  "approvedHash": "d1556a446fd8d03d0e858cfd9bdeb6f6144b7a2ee6d1d440d635ab3196952794",
   "sameAsEnglish": [],
   "text": {
     "meta": {
@@ -17,7 +17,7 @@
         "title": "Bu siteyi kim yönetiyor",
         "blocks": [
           {
-            "p": "Ben Bing Cheng, tek başına çalışan bir geliştiriciyim. Memory Chess'i kendi başıma yönetiyorum; kod ve site metinleri için yapay zekâ desteği kullanıyorum. Arkasında bir ekip ya da şirket yok. <tont>Tont</tont> da benim işim ve bu siteyle ilgili güncellemeleri <x>@TheMemoryChess</x> hesabında paylaşıyorum."
+            "p": "Ben Bing Cheng, tek başına çalışan bir geliştiriciyim. Memory Chess'i kendi başıma yönetiyorum; kod ve site metinleri için yapay zekâ desteği kullanıyorum. Arkasında bir ekip ya da şirket yok. <tont>Tont</tont> ve <xenon>Xenon</xenon> da benim işim ve bu siteyle ilgili güncellemeleri <x>@TheMemoryChess</x> hesabında paylaşıyorum."
           },
           {
             "p": "Her şeyi tek kişi yürüttüğü için site bilerek küçük tutuluyor. Bir oyun, bir dizi antrenman rehberi, bir sıralama ve gerçekten yayımlanan şeyleri kaydeden bir değişiklik günlüğü."

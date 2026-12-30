@@ -1,6 +1,6 @@
 {
-  "sourceHash": "8987fa0d56f0a0c9139a0bd595c502ebc2802c060971836cc46d6bc82f39f818",
-  "approvedHash": "98925f60634244cd116bc7cb63513f597daf1ea5e88d721965b5af70f92159da",
+  "sourceHash": "b2596f2bf26ae49808287fcdcc5ff0ab830809ecb5b4ebc91456cb5727bd2fe5",
+  "approvedHash": "6e46b6b5a28a0d86ad7ee922b9cdfdc2a6ea063c4e9aad2843901c419b119a8f",
   "sameAsEnglish": [],
   "text": {
     "meta": {
@@ -17,7 +17,7 @@
         "title": "谁在运营这个网站",
         "blocks": [
           {
-            "p": "我是 Bing Cheng，一名独立开发者。Memory Chess 由我一个人运营，代码和网站文案借助了 AI。背后没有团队，也没有公司。我也在做 <tont>Tont</tont>，并在 <x>@TheMemoryChess</x> 发布这个网站的动态。"
+            "p": "我是 Bing Cheng，一名独立开发者。Memory Chess 由我一个人运营，代码和网站文案借助了 AI。背后没有团队，也没有公司。我也在做 <tont>Tont</tont> 和 <xenon>Xenon</xenon>，并在 <x>@TheMemoryChess</x> 发布这个网站的动态。"
           },
           {
             "p": "因为所有事情都由一个人负责，网站刻意保持小巧：一个游戏、一套训练指南、一个排行榜，以及一份记录实际上线内容的更新日志。"

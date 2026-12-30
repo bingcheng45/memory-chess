@@ -1,6 +1,6 @@
 {
-  "sourceHash": "8987fa0d56f0a0c9139a0bd595c502ebc2802c060971836cc46d6bc82f39f818",
-  "approvedHash": "5469224f993ffccd4720a90eb038cb4c5397b1315165bee59f005baf4be40245",
+  "sourceHash": "b2596f2bf26ae49808287fcdcc5ff0ab830809ecb5b4ebc91456cb5727bd2fe5",
+  "approvedHash": "8ec654781374d886177ad139905a4a408c6ea43751fbb5c435f4c0ef3f8f048b",
   "sameAsEnglish": [],
   "text": {
     "meta": {
@@ -17,7 +17,7 @@
         "title": "Hvem der driver siden",
         "blocks": [
           {
-            "p": "Jeg hedder Bing Cheng og er soloudvikler. Jeg driver Memory Chess alene, med hjælp fra AI til koden og teksterne på siden. Der står intet team og intet firma bag. Jeg bygger også <tont>Tont</tont>, og jeg lægger nyheder om siden ud på <x>@TheMemoryChess</x>."
+            "p": "Jeg hedder Bing Cheng og er soloudvikler. Jeg driver Memory Chess alene, med hjælp fra AI til koden og teksterne på siden. Der står intet team og intet firma bag. Jeg bygger også <tont>Tont</tont> og <xenon>Xenon</xenon>, og jeg lægger nyheder om siden ud på <x>@TheMemoryChess</x>."
           },
           {
             "p": "Fordi én person driver det hele, holdes siden bevidst lille. Ét spil, en række træningsguider, en rangliste og en ændringslog, der viser, hvad der faktisk er blevet udgivet."
